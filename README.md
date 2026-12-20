@@ -1,7 +1,6 @@
 # 算術的テンソル幾何学（Arithmetic Tensor Geometry）
 
 初学者のための体系的入門書（全12章＋付録A）の LuaLaTeX ソースリポジトリです。
-https://ruca-maths.github.io/arithmetic_tensor_geometry/main.pdf
 
 ## ディレクトリ構成
 
