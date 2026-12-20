@@ -1,0 +1,388 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第11章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第11章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{11.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{11.\arabic{figure}}
+\renewcommand{\thetable}{11.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{11.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{11.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{11.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{11.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{11.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第11章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries モチーフとガロア表現のテンソル三角幾何}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第10章では、アーベル圏のテンソル構造とファイバー関手から群を復元する\textbf{淡中圏}の理論を学び、その頂点に「モチーフの淡中圏と動機的ガロア群」という Grothendieck の壮大な構想があることを見た。しかし、一般の代数多様体に対する混合モチーフのアーベル圏（およびその淡中構造）は、現代でもなお深い未解決予想（標準予想やモチーフ的 $t$-構造の存在予想）に包まれている。
+
+この壁を打ち破ったのが、Vladimir Voevodsky による\textbf{混合モチーフのテンソル三角圏 $\mathrm{DM}(F; k)$} の構成である。アーベル圏の代わりに\textbf{テンソル三角圏（tt-圏）} を直接構成したことで、第III部で学んだ Balmer スペクトルと層化の理論を、モチーフとガロア表現の世界へそのまま投入できるようになった。本章では、6関手形式の鳥瞰図を経由したうえで、最も基本的かつ数論的に豊かな部分圏である\textbf{アルティン・モチーフ $\mathrm{DAM}^{\mathrm{gm}}(F; k)$} に焦点を当てる。そして、有限体 $\mathbb{F}_q$ 上のアルティン・モチーフの Balmer スペクトルと層化、さらに整数係数版 $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})) \to \mathrm{Spec}(\mathbb{Z})$ のファイバー構造を解明した \textbf{Balmer–Gallauer (2024/2025)} の画期的成果を読み解く。
+
+\takeaway{本章の前提知識}{第8章（正標数・有限群のモジュラー表現の tt-幾何）、第9章（大きな導来圏と層化）、第10章（ガロア理論の淡中化とモチーフの動機）。}
+
+
+\section{モチーフの夢：淡中圏（予想）から Voevodsky のテンソル三角圏 $\mathrm{DM}(F)$ へ}\label{c11:sec:dm}
+なお、\ref{c11:sec:dm}〜\ref{c11:sec:six-functors} 節ではモチーフ理論の全体像を鳥瞰図として概観し、\ref{c11:sec:dam} 節の定理~\ref{c11:thm:dam-equiv} によって以後の計算を完全に具体的な置換加群圏 $K(G_F; k)$ へ帰着させる。
+
+代数多様体 $X$ には、Betti コホモロジー・de Rham コホモロジー・$\ell$ 進エタールコホモロジーなど、一見まったく異なるさまざまなコホモロジー理論が存在する。Grothendieck は、これらすべてのコホモロジー理論の背後に共通の「普遍的コホモロジー対象」——すなわち\textbf{モチーフ（motive）} のアーベル淡中圏 $\mathbf{MM}(F)$——が存在し、各コホモロジー理論はそのファイバー関手（実現関手）として統一されるという壮大な夢を描いた。
+
+しかし、$\mathbf{MM}(F)$ をアーベル圏として直接構成することは極めて難しい。そこで 1990 年代に Voevodsky が発想を転換し、アーベル圏の代わりに「混合モチーフの導来圏」に相当する\textbf{大きなテンソル三角圏 $\mathrm{DM}(F; k)$}（体 $F$ 上、係数可換環 $k$）を、滑らかな $F$-多様体と\textbf{有限対応（finite correspondence）} の圏から $\mathbb{A}^1$-ホモトピー不変性と Nisnevich（またはエタール）降下を課して直接構成した。
+\begin{itemize}
+  \item $\mathrm{DM}(F; k)$ は剛コンパクト生成 tt-圏（第9章定義~\ref{c9:def:rcg}）をなし、そのコンパクト対象全体がなす小さな剛 tt-圏を\textbf{幾何的モチーフの圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$} と記す。
+  \item 任意の滑らかな $F$-多様体 $X$ に対してモチーフ $M(X) \in \mathrm{DM}^{\mathrm{gm}}(F; k)$ が対応し、直積多様体はテンソル積 $M(X \times_F Y) \simeq M(X) \otimes M(Y)$ へ移る（単位対象は一点のモチーフ $\mathbf{1} = M(\mathrm{Spec}(F))$）。
+  \item 各種コホモロジー実現（Betti・de Rham・$\ell$ 進エタールなど）は、$\mathrm{DM}^{\mathrm{gm}}(F; k)$ からの \textbf{tt-関手} として定式化される。
+\end{itemize}
+アーベル圏 $\mathbf{MM}(F)$ の構成が未完成であっても、tt-圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$ は厳密に存在する。したがって、\textbf{「$\mathrm{DM}^{\mathrm{gm}}(F; k)$ の Balmer スペクトル $\mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(F; k))$ を計算すること」} は、現代の算術的テンソル幾何学における究極の目標の1つとなっている。
+
+
+\section{6関手形式（$f^*, f_*, f_!, f^!, \otimes, \underline{\mathrm{Hom}}$）の鳥瞰図}\label{c11:sec:six-functors}
+モチーフの圏は1つの体 $F$ 上だけでなく、任意のスキーム $S$（特に算術的スキーム $\mathrm{Spec}(\mathbb{Z})$ や $\mathrm{Spec}(\mathcal{O}_K)$）上に相対化され、スキームの射 $f: X \to S$ に沿ってモチーフを自在に行き来させる強力な装置——\textbf{Grothendieck の 6関手形式（six-functor formalism）}（モチーフ版は Ayoub・Cisinski–Déglise により確立）——を備えている。
+
+各スキーム $S$ に対して大きな tt-圏 $\mathrm{DM}(S; k)$ が割り当てられ、次の3組の随伴関手対（計6つの関手）が連動する：
+\begin{enumerate}
+  \item \textbf{テンソル積と内部 Hom（$\otimes \dashv \underline{\mathrm{Hom}}$）}: 各 $\mathrm{DM}(S; k)$ 上の閉対称モノイド構造。
+  \item \textbf{引き戻しと押し出し（$f^* \dashv f_*$）}: 任意のスキームの射 $f: X \to S$ に対して定まる随伴対。特に引き戻し $f^*: \mathrm{DM}(S; k) \to \mathrm{DM}(X; k)$ はテンソル積と単位対象を保つ \textbf{tt-関手} であり、コンパクト対象を保つため Balmer スペクトル間の連続写像 $\mathrm{Spc}(f^*): \mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(X; k)) \to \mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(S; k))$ を誘導する。
+  \item \textbf{例外押し出しと例外引き戻し（$f_! \dashv f^!$）}: 分離的有限型射 $f: X \to S$ に対して定まる随伴対（位相空間における「コンパクト台をもつ押し出し」の代数幾何版）。$f$ が固有（proper）なら $f_! \simeq f_*$、$f$ が開埋め込みなら $f^! \simeq f^*$ となる。
+\end{enumerate}
+これら6つの関手は次の基本法則を満たす：
+\begin{itemize}
+  \item \textbf{射影公式（projection formula）}: $f_!(A \otimes f^* B) \simeq f_! A \otimes B$。
+  \item \textbf{固有基底変換（base change）}: カルテシアン図式（引き戻し四角形）に対して $g^* f_! \simeq f'_! g'^*$。
+  \item \textbf{局所化完全三角（localization triangle）}: 開部分スキーム $j: U \hookrightarrow S$ とその補集合である閉部分スキーム $i: Z \hookrightarrow S$ に対し、任意の $M \in \mathrm{DM}(S; k)$ は完全三角
+  \[
+    j_! j^* M \longrightarrow M \longrightarrow i_* i^* M \longrightarrow \Sigma j_! j^* M
+  \]
+  に分解される（第8章の Verdier 局所化および第9章の Balmer–Favi 冪等対象による分解と構造的に完全に呼応している！）。
+\end{itemize}
+
+
+\section{アルティン・モチーフ $\mathrm{DAM}^{\mathrm{gm}}(F; k)$ と副有限群の置換加群}\label{c11:sec:dam}
+$\mathrm{DM}^{\mathrm{gm}}(F; k)$ 全体（曲線や高次元多様体のモチーフまで含む巨大な圏）の Balmer スペクトルをいきなり計算するのはまだ困難である。そこでまず、\textbf{0次元多様体（すなわち有限分離拡大 $\mathrm{Spec}(E)$）が生成するモチーフの部分圏}から攻略する。これが\textbf{アルティン・モチーフ（Artin motives）} である。
+
+\begin{definition}[幾何的アルティン・モチーフの tt-圏 $\mathrm{DAM}^{\mathrm{gm}}(F; k)$]\label{c11:def:dam}
+$F$ を体、$k$ を可換環とする。Voevodsky の幾何的モチーフの tt-圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$ の中で、$F$ のすべての有限分離拡大体 $E/F$ に対応する0次元滑らかスキームのモチーフ $M(\mathrm{Spec}(E))$ 全体が生成する最小の厚三角部分圏を\textbf{幾何的アルティン・モチーフの圏}といい、\textbf{$\mathrm{DAM}^{\mathrm{gm}}(F; k)$} と記す。有限分離拡大の直積は有限分離拡大の直和に分解され（$M(\mathrm{Spec}(E_1)) \otimes M(\mathrm{Spec}(E_2)) \simeq M(\mathrm{Spec}(E_1 \otimes_F E_2))$）、各 $M(\mathrm{Spec}(E))$ は自己双対（双対可能）であるため、$\mathrm{DAM}^{\mathrm{gm}}(F; k)$ は $\mathrm{DM}^{\mathrm{gm}}(F; k)$ の充満な剛 tt-部分圏をなす。また、大きな圏 $\mathrm{DM}(F; k)$ の中で $M(\mathrm{Spec}(E))$ たちが生成する局所化部分圏を \textbf{$\mathrm{DAM}(F; k)$} と記す。
+\end{definition}
+
+一方、群の表現論の側からは、副有限群の\textbf{置換加群}から作られる tt-圏を導入する。
+
+\begin{definition}[副有限群 $G$ の置換加群の有界ホモトピー圏 $K(G; k)$]\label{c11:def:perm}
+$G$ を副有限群、$k$ を可換環とする。
+\begin{enumerate}
+  \item \textbf{置換加群（permutation module）}: $G$ の開部分群（すなわち有限指数の閉部分群）$H \le G$ に対し、有限集合 $G/H$ を基底とする自由 $k$-加群 $k[G/H]$ に $G$ が左並進で連続的に作用する $k[G]$-加群を基本置換加群という。基本置換加群の有限直和全体がなす加法圏を \textbf{$\mathrm{perm}(G; k)$} と記す。テンソル積は
+  \[
+    k[G/H_1] \otimes_k k[G/H_2] \;\cong\; k[(G/H_1) \times (G/H_2)]
+  \]
+  （対角 $G$-作用。軌道分解により基本置換加群の有限直和に分解される）によって $\mathrm{perm}(G; k)$ 上の対称モノイド構造を定め、単位対象は自明加群 $k = k[G/G]$ である。
+  \item \textbf{置換加群の有界ホモトピー圏 $K(G; k)$}: 加法圏 $\mathrm{perm}(G; k)$ の有界鎖複体のホモトピー圏 $K^b(\mathrm{perm}(G; k))$ の冪等完備化（第8章~\ref{c8:sec:verdier} 節・定義~\ref{c8:def:verdier} (2) の Karoubi 展開：直和因子で閉じた圏）を
+  \[
+    K(G; k) \;:=\; K^b(\mathrm{perm}(G; k))^\natural
+  \]
+  と定義する。各 $k[G/H]$ は自由 $k$-加群として自己双対なので、$K(G; k)$ は\textbf{本質的に小さい剛な tt-圏}をなす。
+\end{enumerate}
+\end{definition}
+
+ここで、幾何学（アルティン・モチーフ）と表現論（絶対ガロア群の置換加群）が完全に一致する基本定理が成り立つ。
+
+\begin{theorem}[Voevodsky / Balmer–Gallauer：アルティン・モチーフと置換加群圏の同値]\label{c11:thm:dam-equiv}
+任意の体 $F$（絶対ガロア群 $G_F := \mathrm{Gal}(F^{\mathrm{sep}}/F)$）および任意の可換環 $k$ に対し、自然な tt-同値
+\[
+  \mathrm{DAM}^{\mathrm{gm}}(F; k) \;\xrightarrow{\;\simeq\;}\; K(G_F; k) \;=\; K^b(\mathrm{perm}(G_F; k))^\natural
+\]
+が成り立つ。
+\end{theorem}
+
+\emph{(同値の直観的仕組み)} 第10章具体例~\ref{c10:ex:galois-tannaka} で見た Grothendieck のガロア対応により、有限エタール $F$-スキームの圏は有限連続 $G_F$-集合の圏と圏同値であり、有限分離拡大 $\mathrm{Spec}(E)$ は有限 $G_F$-集合 $\mathrm{Hom}_F(E, F^{\mathrm{sep}}) \cong G_F/H$（$H = \mathrm{Gal}(F^{\mathrm{sep}}/E)$）に対応する。モチーフの構成において有限対応（finite correspondences）をとる操作は、0次元ではちょうど $G_F$-集合を $k$-線形化して置換加群 $k[G_F/H]$ を作る操作に一致し、$\mathbb{A}^1$-不変性も0次元では非自明な関係式を生まないため、有界複体のホモトピー圏（冪等完備化）として完全に同値となる。
+
+さらに、包含関手 $i: \mathrm{DAM}(F; k) \hookrightarrow \mathrm{DM}(F; k)$ は任意の直和を保つ充満忠実な tt-関手であり、その右随伴関手 $U$ は $U(\mathbf{1}_{\mathrm{DM}}) = U(i(\mathbf{1}_{\mathrm{DAM}})) \simeq \mathbf{1}_{\mathrm{DAM}}$ を満たす。したがって Balmer (2018) の全射性判定定理により、コンパクト対象への制限 $\mathrm{DAM}^{\mathrm{gm}}(F; k) \hookrightarrow \mathrm{DM}^{\mathrm{gm}}(F; k)$ は Balmer スペクトル間の\textbf{連続な全射}
+\[
+  \mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(F; k)) \;\twoheadrightarrow\; \mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(F; k)) \;\cong\; \mathrm{Spc}(K(G_F; k))
+\]
+を誘導する（図~\ref{c11:fig:dam-spc}）。すなわち、アルティン・モチーフのスペクトルは、巨大なモチーフ圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$ のスペクトルの「確かな商空間（基礎となる影）」を捉えているのである。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.9cm, minimum height=1.05cm},
+  sbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.9cm, minimum height=0.85cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  % Top row: tt-categories
+  \node[box] (DM)  at ( 0.0, 2.8) {$\mathrm{DM}^{\mathrm{gm}}(F; k)$\\[-1pt]{\scriptsize 幾何的モチーフの tt-圏}};
+  \node[box] (DAM) at ( 6.2, 2.8) {$\mathrm{DAM}^{\mathrm{gm}}(F; k)$\\[-1pt]{\scriptsize アルティン・モチーフ}};
+  \node[box] (KG)  at (12.4, 2.8) {$K(G_F; k)$\\[-1pt]{\scriptsize 絶対ガロア群の置換加群圏}};
+
+  \draw[->, thick, primary]   (DAM.west) -- node[elbl, above=2pt] {充満忠実な tt-包含 $i$} (DM.east);
+  \draw[<->, thick, primary]  (DAM.east) -- node[elbl, above=2pt] {定理~\ref{c11:thm:dam-equiv}（$\simeq$）} (KG.west);
+
+  % Bottom row: Balmer spectra
+  \node[sbox] (SpcDM)  at ( 0.0, 0.0) {$\mathrm{Spc}\bigl(\mathrm{DM}^{\mathrm{gm}}(F; k)\bigr)$};
+  \node[sbox] (SpcDAM) at ( 6.2, 0.0) {$\mathrm{Spc}\bigl(\mathrm{DAM}^{\mathrm{gm}}(F; k)\bigr)$};
+  \node[sbox] (SpcKG)  at (12.4, 0.0) {$\mathrm{Spc}\bigl(K(G_F; k)\bigr)$};
+
+  \draw[->>, thick, primary]  (SpcDM.east)  -- node[elbl, below=2pt] {連続全射 $\mathrm{Spc}(i)$} (SpcDAM.west);
+  \draw[<->, thick, primary]  (SpcDAM.east) -- node[elbl, below=2pt] {同相（$\cong$）} (SpcKG.west);
+
+  % Vertical correspondence arrows (Spc)
+  \draw[->, dashed, primary] (DM.south)  -- node[elbl] {$\mathrm{Spc}$} (SpcDM.north);
+  \draw[->, dashed, primary] (DAM.south) -- node[elbl] {$\mathrm{Spc}$} (SpcDAM.north);
+  \draw[->, dashed, primary] (KG.south)  -- node[elbl] {$\mathrm{Spc}$} (SpcKG.north);
+\end{tikzpicture}%
+}
+\caption{アルティン・モチーフの包含関手 $i$ が誘導する Balmer スペクトルの連続全射 $\mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(F; k)) \twoheadrightarrow \mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(F; k))$ と、絶対ガロア群の置換加群圏 $K(G_F; k)$ との対応。}\label{c11:fig:dam-spc}
+\end{figure}
+
+
+\section{有限体 $\mathbb{F}_q$ 上のアルティン・モチーフの Balmer スペクトル（Balmer–Gallauer 2024）}\label{c11:sec:fq-spc}
+定理~\ref{c11:thm:dam-equiv} によって、体 $F$ 上のアルティン・モチーフの tt-幾何は、副有限群 $G_F$ の置換加群圏 $K(G_F; k)$ の tt-幾何へと完全に帰着された。数論において最も基本的な体である\textbf{有限体 $F = \mathbb{F}_q$} の場合を考えよう。
+
+有限体 $\mathbb{F}_q$ の絶対ガロア群は、フロベニウス自己同型 $\mathrm{Frob}_q(x) = x^q$ が位相的に生成する\textbf{副有限整数環}
+\[
+  G_{\mathbb{F}_q} \;=\; \mathrm{Gal}(\overline{\mathbb{F}}_q / \mathbb{F}_q) \;\cong\; \widehat{\mathbb{Z}} \;=\; \varprojlim_{n \ge 1} \mathbb{Z}/n\mathbb{Z} \;\cong\; \prod_{\ell \text{ 素数}} \mathbb{Z}_\ell
+\]
+である（演習~\ref{c11:exer:zhat}）。Paul Balmer と Martin Gallauer (2024/2025) は、副有限群の置換加群に対するモジュラー固定点関手と逆極限公式 $\mathrm{Spc}(K(G; k)) \cong \varprojlim_{N \trianglelefteq_o G} \mathrm{Spc}(K(G/N; k))$（演習~\ref{c11:exer:profinite-spc}）を確立し、$F = \mathbb{F}_q$ の Balmer スペクトルと層化を完全に決定した。
+
+\begin{theorem}[Balmer–Gallauer 2024/2025：有限体上のアルティン・モチーフのスペクトルと層化]\label{c11:thm:fq-spc}
+$F = \mathbb{F}_q$ を有限体、$k$ を任意の係数体とする。このとき $\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k) \simeq K(\widehat{\mathbb{Z}}; k)$ について次が成り立つ：
+\begin{enumerate}
+  \item \textbf{標数 $0$ の係数（$\mathrm{char}(k) = 0$）}: Balmer スペクトルは\textbf{ただ1点}である：
+  \[
+    \mathrm{Spc}\!\left(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k)\right) \;=\; \{\ast\}.
+  \]
+  （唯一の素 $\otimes$-イデアルは $\{0\}$ である。演習~\ref{c11:exer:char0-spc} 参照。）
+  \item \textbf{正標数の係数（$\mathrm{char}(k) = p > 0$）}: $\widehat{\mathbb{Z}}$ の任意の有限商 $\mathbb{Z}/m\mathbb{Z}$ の $p$-Sylow 部分群は巡回 $p$-群 $C_{p^n} := \mathbb{Z}/p^n\mathbb{Z}$（$n \ge 0$）であり、$p$ と互いに素な部分は標数 $p$ で半単純となるため、スペクトルは $\widehat{\mathbb{Z}}$ の副 $p$-Sylow 部分群 $\mathbb{Z}_p = \varprojlim_n C_{p^n}$ のみに依存する：
+  \[
+    \mathrm{Spc}\!\left(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k)\right) \;\cong\; \mathrm{Spc}\!\left(K(\mathbb{Z}_p; k)\right) \;\cong\; \varprojlim_{n \ge 0} \mathrm{Spc}\!\left(K(C_{p^n}; k)\right).
+  \]
+  各有限段階 $\mathrm{Spc}(K(C_{p^n}; k))$ は \textbf{$2n + 1$ 個の点}（各部分群 $H_r \le C_{p^n}$ ($0 \le r < n$) に対応する商 $C_{p^n}/H_r$ のコホモロジー的スペクトル $V_{C_{p^{n-r}}}$ が与える2点ずつと、$H_n = C_{p^n}$ が与える1点）からなり、特殊化関係が W 字型のジグザグをなす。その逆極限として得られる $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k))$ は、開部分群 $p^r \mathbb{Z}_p$（$r \ge 0$）に対応する無限ジグザグ空間 $W_\infty$ に自明部分群 $\{0\} \le \mathbb{Z}_p$ に対応する極限点を付加した \textbf{Alexandroff 拡張空間 $W_\infty^+$} と同相である。
+  \item \textbf{大きな圏の層化（Stratification）}: 任意の係数体 $k$ に対し、位相空間 $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k))$ は弱ネーター空間（第9章定義~\ref{c9:def:bf-supp}）であり、大きなアルティン・モチーフの導来圏 $\mathrm{DAM}(\mathbb{F}_q; k)$ は Barthel–Heard–Sanders の意味で\textbf{層化されている}（すなわち、局所化 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; k))$ の任意の部分集合全体が1対1に対応する）。
+\end{enumerate}
+\end{theorem}
+
+\paragraph{なぜ巡回 $p$-群 $C_{p^n}$ で「$2n+1$ 点のジグザグ」が現れるのか？}
+最も小さい非自明例 $n = 1$（$C_p = \mathbb{Z}/p\mathbb{Z}$、$\mathrm{char}(k) = p$）で仕組みを覗いてみよう。$C_p$ の部分群は $\{1\}$ と $C_p$ の2つである：
+\begin{itemize}
+  \item 自明部分群 $H = \{1\}$ に対応するモジュラー商関手 $K(C_p; k) \to D^b(k C_p)$ の像は、有界導来圏 $D^b(k C_p)$ のスペクトル $V_{C_p} = \mathrm{Spc}(D^b(k C_p)) \cong \mathrm{Spec}^h(H^\bullet(C_p; k))$ を与える。これは第8章で学んだ安定加群圏のスペクトル $\mathrm{Proj}\,H^\bullet(C_p; k)$（1つの生成点）に、非本質イデアル $\mathfrak{m} = H^{>0}(C_p; k)$ に対応する\textbf{1つの閉点}を付加した\textbf{2点空間}である。
+  \item 全群 $H = C_p$ に対応する固定点（Brauer 商）関手 $\Psi^{C_p}: K(C_p; k) \to D^{\mathrm{perf}}(k)$ の像は、体のスペクトル $V_1 = \mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\ast\}$（\textbf{1点}）を与える。
+\end{itemize}
+これら $2 + 1 = 3$ 点が、閉点 $\mathfrak{m}$ を底辺として両側の2つの生成点から特殊化を受ける「V 字型（3点）」をなす。一般の $C_{p^n}$ では各部分群 $H_r$（$0 \le r \le n$）の商がこの構造を連鎖させることで $n$ 個の V 字が連なった \textbf{$2n+1$ 点の W 字型ジグザグ} を作り、$n \to \infty$ の逆極限で無限に連なる $W_\infty^+$ が誕生するのである！
+
+
+\section{整数係数 $\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})$ と $\mathrm{Spec}(\mathbb{Z})$ 上のファイバー分解}\label{c11:sec:z-coeff}
+ここまでの結果を統合して、ついに\textbf{整数係数} $k = \mathbb{Z}$ のアルティン・モチーフ $\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z}) \simeq K(\widehat{\mathbb{Z}}; \mathbb{Z})$ を見上げよう。
+
+自明な $\widehat{\mathbb{Z}}$-作用をもつ定数アルティン・モチーフを送る自然な tt-関手
+\[
+  c: D^{\mathrm{perf}}(\mathbb{Z}) \longrightarrow \mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})
+\]
+は、Balmer スペクトル間の連続な全射（算術的構造射）
+\[
+  \rho \;:=\; \mathrm{Spc}(c): \mathrm{Spc}\!\left(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})\right) \;\twoheadrightarrow\; \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right) \;\cong\; \mathrm{Spec}(\mathbb{Z})
+\]
+を誘導する。$\mathrm{Spec}(\mathbb{Z})$ の各点 $\mathfrak{p}$ における剰余体 $\kappa(\mathfrak{p})$ への基底変換（第8章の局所化・剰余体関手）を適用すると、$\rho$ のファイバー $\rho^{-1}(\mathfrak{p})$ はちょうど係数体 $\kappa(\mathfrak{p})$ でのスペクトル $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \kappa(\mathfrak{p})))$ に一致する（Balmer–Gallauer 2024/2025, Corollary 7.4）：
+\begin{itemize}
+  \item \textbf{生成点 $(0) \in \mathrm{Spec}(\mathbb{Z})$ 上のファイバー}: 剰余体は $\kappa((0)) = \mathbb{Q}$（標数 $0$）なので、定理~\ref{c11:thm:fq-spc} (1) よりファイバーは\textbf{ただ1点 $\{\ast\}$} である。
+  \item \textbf{各閉点 $(p) \in \mathrm{Spec}(\mathbb{Z})$ 上のファイバー}: 剰余体は $\kappa((p)) = \mathbb{F}_p$（標数 $p$）なので、定理~\ref{c11:thm:fq-spc} (2) よりファイバーは\textbf{無限ジグザグの Alexandroff 拡張空間 $W_\infty^+$ のコピー}である！
+\end{itemize}
+この驚くべき算術的ファイバー構造を図~\ref{c11:fig:z-fiber} に描く。第7章で初めて手にした数論の舞台 $\mathrm{Spec}(\mathbb{Z})$ の上に、標数 $0$ では1点に潰れていたガロア対称性が、各素数 $p$ の上に立った瞬間に無限のモジュラー表現論的構造 $W_\infty^+$ として華麗に花開く様子が一望できる。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  fbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5.5pt, minimum width=3.3cm, minimum height=1.35cm},
+  zbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=3.3cm, minimum height=0.8cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  \node[fbox] (F0) at (-5.7, 0.0) {生成点上のファイバー\\$1$ 点空間 $\{\ast\}$\\[-1pt]{\scriptsize （係数 $\mathbb{Q}$：半単純）}};
+  \node[fbox] (F2) at (-1.9, 0.0) {$(2)$ 上のファイバー\\$W_\infty^+$\\[-1pt]{\scriptsize （$2$ 進モジュラー構造）}};
+  \node[fbox] (F3) at ( 1.9, 0.0) {$(3)$ 上のファイバー\\$W_\infty^+$\\[-1pt]{\scriptsize （$3$ 進モジュラー構造）}};
+  \node[fbox] (Fp) at ( 5.7, 0.0) {$(p)$ 上のファイバー\\$W_\infty^+$\\[-1pt]{\scriptsize （$p$ 進モジュラー構造）}};
+
+  \node[zbox] (Z0) at (-5.7, -2.5) {生成点 $(0)$};
+  \node[zbox] (Z2) at (-1.9, -2.5) {閉点 $(2)$};
+  \node[zbox] (Z3) at ( 1.9, -2.5) {閉点 $(3)$};
+  \node[zbox] (Zp) at ( 5.7, -2.5) {閉点 $(p)\ \cdots$};
+
+  \draw[->, thick, primary] (F0.south) -- node[elbl] {$\rho$} (Z0.north);
+  \draw[->, thick, primary] (F2.south) -- node[elbl] {$\rho$} (Z2.north);
+  \draw[->, thick, primary] (F3.south) -- node[elbl] {$\rho$} (Z3.north);
+  \draw[->, thick, primary] (Fp.south) -- node[elbl] {$\rho$} (Zp.north);
+\end{tikzpicture}%
+}
+\caption{整数係数アルティン・モチーフの Balmer スペクトル $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z}))$ の $\mathrm{Spec}(\mathbb{Z})$ 上のファイバー分解。生成点 $(0)$ 上には1点空間が、各素数 $(p)$ 上には無限に連なる特殊化構造 $W_\infty^+$ が乗る。}\label{c11:fig:z-fiber}
+\end{figure}
+
+次章（第12章）は本書の最終章として、ここまで学んだ算術的テンソル幾何学の全体像を統合し、\textbf{漸近スペクトル・数論的スキーム・最新の研究動向（2026年現在のフロンティア）} および今後の学習ロードマップを提示する。
+
+
+\section{章末演習問題}\label{c11:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[有限体 $\mathbb{F}_q$ の絶対ガロア群 $\widehat{\mathbb{Z}}$ と有限商の列挙]\label{c11:exer:zhat}
+有限体 $\mathbb{F}_q$（$q$ は素数べき）の代数的閉包 $\overline{\mathbb{F}}_q$ に対し、各正の整数 $n \in \mathbb{Z}_{>0}$ について $n$ 次拡大 $\mathbb{F}_{q^n}/\mathbb{F}_q$ がただ1つ存在し、$\mathrm{Gal}(\mathbb{F}_{q^n}/\mathbb{F}_q) \cong \mathbb{Z}/n\mathbb{Z}$ である。
+\begin{enumerate}
+  \item $\mathrm{Gal}(\overline{\mathbb{F}}_q/\mathbb{F}_q) \cong \widehat{\mathbb{Z}} := \varprojlim_{n \ge 1} \mathbb{Z}/n\mathbb{Z}$ であることを確認し、中国剰余定理を用いて位相群の同型 $\widehat{\mathbb{Z}} \cong \prod_{p \text{ 素数}} \mathbb{Z}_p$（ここで $\mathbb{Z}_p = \varprojlim_{k \ge 1} \mathbb{Z}/p^k\mathbb{Z}$ は $p$ 進整数環の加法群）を導け。
+  \item $\widehat{\mathbb{Z}}$ の開正規部分群と対応する有限商をすべて列挙せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[標数 $0$ における $\mathrm{Spc}(K(\Gamma; k)) = \{\ast\}$ の証明]\label{c11:exer:char0-spc}
+$\Gamma$ を有限群、$k$ を標数 $0$ の体とする。
+\begin{enumerate}
+  \item Maschke の定理（有限群の標数 $0$ 表現の完全可約性）を用いて、任意の有界鎖複体 $X_\bullet \in K(\Gamma; k) = K^b(\mathrm{perm}(\Gamma; k))^\natural$ が、そのホモロジーの直和 $\bigoplus_{n \in \mathbb{Z}} H_n(X_\bullet)[n]$ にホモトピー同値であることを示せ（ヒント：$K^b(\mathrm{proj}(k\Gamma)) = K^b(\mathrm{mod}^{\mathrm{fd}}(k\Gamma))$ であり、任意の短完全列が分裂することを用いよ）。
+  \item (1) を用いて、任意の非零対象 $X_\bullet \in K(\Gamma; k)$ に対し $X_\bullet \otimes_k X_\bullet^\vee$ が単位対象 $\mathbf{1} = k[0]$ を直和因子に含むことを示し、$K(\Gamma; k)$ の唯一の素 $\otimes$-イデアルが $\{0\}$（すなわち $\mathrm{Spc}(K(\Gamma; k)) = \{\ast\}$）であることを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[副有限群の逆極限と Balmer スペクトルの逆極限]\label{c11:exer:profinite-spc}
+$G = \varprojlim_{N \in \mathcal{N}} G/N$ を副有限群とする（$\mathcal{N}$ は $G$ の開正規部分群全体のなす有向集合）。各 $N \in \mathcal{N}$ に対し、自然な商写像 $G \twoheadrightarrow G/N$ は膨張関手（inflation functor）$\mathrm{inf}_N: K(G/N; k) \hookrightarrow K(G; k)$ を誘導し、$K(G; k) = \bigcup_{N \in \mathcal{N}} \mathrm{inf}_N(K(G/N; k))$（充満 tt-部分圏の有向和）と表せる。
+\begin{enumerate}
+  \item 任意の素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(K(G; k))$ に対し、引き戻し $\mathcal{P}_N := \mathrm{inf}_N^{-1}(\mathcal{P})$ が $\mathrm{Spc}(K(G/N; k))$ の元をなし、適合族 $(\mathcal{P}_N)_{N \in \mathcal{N}} \in \varprojlim_{N \in \mathcal{N}} \mathrm{Spc}(K(G/N; k))$ を定めることを示せ。
+  \item 逆に、任意の適合族 $(\mathcal{Q}_N)_{N \in \mathcal{N}} \in \varprojlim_{N \in \mathcal{N}} \mathrm{Spc}(K(G/N; k))$ に対し、和集合 $\mathcal{Q} := \bigcup_{N \in \mathcal{N}} \mathrm{inf}_N(\mathcal{Q}_N)$ が $K(G; k)$ の素 $\otimes$-イデアルをなすことを検証し、集合レベルの全単射
+  \[
+    \mathrm{Spc}(K(G; k)) \;\xrightarrow{\;\cong\;}\; \varprojlim_{N \in \mathcal{N}} \mathrm{Spc}(K(G/N; k))
+  \]
+  （さらに基本閉集合の比較により位相空間の同相写像であること）を示せ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c11:sol:zhat}
+\begin{enumerate}
+  \item $\overline{\mathbb{F}}_q = \bigcup_{n \ge 1} \mathbb{F}_{q^n}$ であり、$m \mid n$ のときの制限写像 $\mathrm{Gal}(\mathbb{F}_{q^n}/\mathbb{F}_q) \twoheadrightarrow \mathrm{Gal}(\mathbb{F}_{q^m}/\mathbb{F}_q)$ は自然な全射 $\mathbb{Z}/n\mathbb{Z} \twoheadrightarrow \mathbb{Z}/m\mathbb{Z}$ に一致するため、$\mathrm{Gal}(\overline{\mathbb{F}}_q/\mathbb{F}_q) \cong \varprojlim_{n \ge 1} \mathbb{Z}/n\mathbb{Z} = \widehat{\mathbb{Z}}$ を得る。各 $n = \prod_p p^{e_p}$ に対し、中国剰余定理より $\mathbb{Z}/n\mathbb{Z} \cong \prod_p \mathbb{Z}/p^{e_p}\mathbb{Z}$ である。この同型は制限写像と整合するため、逆極限と直積の交換により
+  \[
+    \widehat{\mathbb{Z}} \;=\; \varprojlim_{n} \mathbb{Z}/n\mathbb{Z} \;\cong\; \prod_{p \text{ 素数}} \left(\varprojlim_{k \ge 1} \mathbb{Z}/p^k\mathbb{Z}\right) \;=\; \prod_{p \text{ 素数}} \mathbb{Z}_p
+  \]
+  が位相群の同型として成り立つ。
+  \item $\widehat{\mathbb{Z}}$ の任意の開正規部分群は、ある正の整数 $n \in \mathbb{Z}_{>0}$ に対して $n\widehat{\mathbb{Z}} = \ker(\widehat{\mathbb{Z}} \twoheadrightarrow \mathbb{Z}/n\mathbb{Z})$ の形に一意に表される。したがって有限商はすべて巡回群 $\mathbb{Z}/n\mathbb{Z}$（$n \in \mathbb{Z}_{>0}$）であり、その $p$-Sylow 部分群は $n$ の $p$-成分 $p^{v_p(n)}$ に対応する巡回 $p$-群 $C_{p^{v_p(n)}}$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c11:sol:char0-spc}
+\begin{enumerate}
+  \item $\mathrm{char}(k) = 0$ なので、Maschke の定理により群環 $k[\Gamma]$ は半単純環である。したがってすべての有限次元 $k[\Gamma]$-加群は射影的かつ入射的であり、任意の $k[\Gamma]$-加群の短完全列は分裂する。特に $K(\Gamma; k) = K^b(\mathrm{perm}(\Gamma; k))^\natural$ は有限生成射影 $k[\Gamma]$-加群の有界ホモトピー圏 $K^b(\mathrm{proj}(k\Gamma))$ に一致する（任意の既約表現は正則表現 $k[\Gamma] = k[\Gamma/\{1\}] \in \mathrm{perm}(\Gamma; k)$ の直和因子であるため、冪等完備化によりすべての有限次元表現が $\mathrm{perm}(\Gamma; k)^\natural$ に含まれる）。任意の有界鎖複体 $(X_\bullet, d)$ において、各境界部分加群 $B_n = \im(d_{n+1})$ と輪体部分加群 $Z_n = \ker(d_n)$ に関する短完全列 $0 \to Z_n \to X_n \to B_{n-1} \to 0$ および $0 \to B_n \to Z_n \to H_n(X_\bullet) \to 0$ はすべて分裂するため、$X_n \cong H_n(X_\bullet) \oplus B_n \oplus B_{n-1}$ と分解される。ここで $B_n \xrightarrow{\mathrm{id}} B_n$ の形をした可縮な2項複体（円盤複体）を切り離すことで、$X_\bullet \simeq \bigoplus_{n \in \mathbb{Z}} H_n(X_\bullet)[n]$ を得る。
+  \item 任意の非零対象 $X_\bullet \in K(\Gamma; k)$ に対し、(1) よりある次数 $n$ で $V := H_n(X_\bullet) \neq 0$ であり、$V[n]$ は $X_\bullet$ の直和因子である。したがって $V[n] \otimes_k V^\vee[-n] \cong (V \otimes_k V^\vee)[0]$ は $X_\bullet \otimes_k X_\bullet^\vee$ の直和因子となる。$V$ は非零有限次元 $k$-ベクトル空間であり $\mathrm{char}(k) = 0$ なので、$\Gamma$-同変な評価射 $\mathrm{ev}_V: V^\vee \otimes_k V \to k$ と余評価射 $\mathrm{coev}_V: k \to V \otimes_k V^\vee$ の合成（$\Gamma$-同変な対称入替 $\tau: V \otimes_k V^\vee \xrightarrow{\cong} V^\vee \otimes_k V$ 経由）は $\mathrm{ev}_V \circ \tau \circ \mathrm{coev}_V = (\dim_k V) \cdot \mathrm{id}_k$ である。$\dim_k V \ge 1$ は標数 $0$ の体 $k$ で可逆なので、$\frac{1}{\dim_k V} \mathrm{coev}_V$ が $\mathrm{ev}_V \circ \tau$ の分裂を与え、$\mathbf{1} = k[0]$ は $V \otimes_k V^\vee$（ゆえに $X_\bullet \otimes_k X_\bullet^\vee$）の直和因子となる！よって $X_\bullet \neq 0$ を含む任意の厚 $\otimes$-イデアル $\mathcal{J}$ は $X_\bullet \otimes_k X_\bullet^\vee \in \mathcal{J}$ を含み、直和因子閉性から $\mathbf{1} \in \mathcal{J}$、すなわち $\mathcal{J} = K(\Gamma; k)$ となる。ゆえに真の厚 $\otimes$-イデアルは $\{0\}$ のみであり、$\{0\}$ が唯一の素 $\otimes$-イデアルとなって $\mathrm{Spc}(K(\Gamma; k)) = \{\ast\}$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c11:sol:profinite-spc}
+\begin{enumerate}
+  \item 各膨張関手 $\mathrm{inf}_N: K(G/N; k) \hookrightarrow K(G; k)$ は tt-関手であるため、素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(K(G; k))$ の引き戻し $\mathcal{P}_N = \mathrm{inf}_N^{-1}(\mathcal{P})$ は $\mathrm{Spc}(K(G/N; k))$ に属する。$M \subseteq N$（ともに $\mathcal{N}$ の元）ならば遷移写像 $\mathrm{inf}_{N, M}: K(G/N; k) \hookrightarrow K(G/M; k)$ について $\mathrm{inf}_M \circ \mathrm{inf}_{N, M} = \mathrm{inf}_N$ なので $\mathrm{inf}_{N, M}^{-1}(\mathcal{P}_M) = \mathcal{P}_N$ となり、$(\mathcal{P}_N)_{N \in \mathcal{N}} \in \varprojlim_{N} \mathrm{Spc}(K(G/N; k))$ を定める。
+  \item 適合族 $(\mathcal{Q}_N)_{N \in \mathcal{N}}$ に対し $\mathcal{Q} := \bigcup_{N \in \mathcal{N}} \mathrm{inf}_N(\mathcal{Q}_N)$ とおく。$\mathcal{N}$ は有向（任意の $N_1, N_2 \in \mathcal{N}$ に対し $N_1 \cap N_2 \in \mathcal{N}$）なので、$K(G; k)$ 内の任意の有限個の対象（三角の3項、直和因子、テンソル積 $a \otimes b$ など）は共通の十分小さい開正規部分群 $N \in \mathcal{N}$ の像 $\mathrm{inf}_N(K(G/N; k))$ に収まる。したがって：
+  \begin{itemize}
+    \item 厚 $\otimes$-イデアル性・真部分圏性（$\mathbf{1} \notin \mathcal{Q}_N$ ゆえ $\mathbf{1} \notin \mathcal{Q}$）・素性（$a \otimes b \in \mathcal{Q} \implies$ 共通の $N$ で $a \otimes b \in \mathcal{Q}_N \implies a \in \mathcal{Q}_N$ または $b \in \mathcal{Q}_N \implies a \in \mathcal{Q}$ または $b \in \mathcal{Q}$）がすべて成立し、$\mathcal{Q} \in \mathrm{Spc}(K(G; k))$ である。
+    \item 適合条件 $\mathrm{inf}_{N, M}^{-1}(\mathcal{Q}_M) = \mathcal{Q}_N$ より $\mathrm{inf}_N^{-1}(\mathcal{Q}) = \mathcal{Q}_N$ が成り立ち、逆に $\bigcup_N \mathrm{inf}_N(\mathrm{inf}_N^{-1}(\mathcal{P})) = \mathcal{P}$ であるから、両写像は互いに逆の全単射をなす。
+    \item \textbf{位相の同相性}: $K(G; k)$ の任意の対象 $a$ はある $N \in \mathcal{N}$ の対象 $a_N \in K(G/N; k)$ の膨張 $\mathrm{inf}_N(a_N)$ である。したがって $\mathrm{Spc}(K(G; k))$ の基本閉集合 $\mathrm{supp}(a) = \{\mathcal{P} \mid a \notin \mathcal{P}\}$ は、射影 $\pi_N: \varprojlim_M \mathrm{Spc}(K(G/M; k)) \to \mathrm{Spc}(K(G/N; k))$ による基本閉集合 $\mathrm{supp}(a_N)$ の逆像 $\pi_N^{-1}(\mathrm{supp}(a_N))$ にちょうど一致する。逆極限位相の閉基はまさにこのような逆像で生成されるため、この全単射は位相空間の同相写像である。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\end{document}

@@ -1,0 +1,571 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第6章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第6章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{6.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{6.\arabic{figure}}
+\renewcommand{\thetable}{6.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{6.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{6.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{6.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{6.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{6.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第6章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries テンソル三角圏と Balmer スペクトル}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第I部と第II部を通じて、我々は3つの異なる数学の柱を築いてきた：第2章の\textbf{対称モノイド圏と剛性}、第3章の可換環 $R$ の\textbf{素スペクトル $\mathrm{Spec}(R)$}、そして第4〜5章の\textbf{三角圏・導来圏 $D^{\mathrm{perf}}(R)$ と厚部分圏}である。
+
+本章では、これら3つの柱を一つに融合させ、Paul Balmer (2005) によって創始された\textbf{テンソル三角幾何学（Tensor Triangular Geometry; TTG）} の中核理論をゼロから構築する。可換環 $R$ の「素イデアル」を、テンソル三角圏 $\mathcal{K}$ の「\textbf{素 $\otimes$-イデアル}」へと昇華させることで、圏 $\mathcal{K}$ 自身から位相空間・局所環付き空間としての \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} が自然に立ち現れる。そして普遍支持理論の定理と \textbf{Balmer の分類定理} を省略なく証明し、第III部（算術的テンソル幾何学の本論）への扉を開く。
+
+\takeaway{本章の前提知識}{第2章（対称モノイド圏・剛性・双対可能対象）、第3章（素スペクトル $\mathrm{Spec}(R)$・ザリスキ位相・層・局所環付き空間）、第5章（三角圏・三角関手・$D^{\mathrm{perf}}(R)$・厚部分圏）。 \textbf{集合論的補題の参照}: 補題~\ref{c6:lem:prime-sep} の証明で Zorn の補題（付録 A）を用いる。}
+
+
+\section{テンソル三角圏（tt-圏）の定義と基本例}\label{c6:sec:tt-cat}
+「テンソル積をもつ三角圏」とは、第2章の対称モノイド圏の構造と第5章の三角圏の構造が、互いに矛盾なく調和した圏である。
+
+\begin{definition}[テンソル三角圏・剛な tt-圏・tt-関手]\label{c6:def:tt-cat}
+\begin{enumerate}
+  \item \textbf{テンソル三角圏（tensor triangulated category; tt-圏）} とは、本質的に小さい（対象の同型類全体が集合をなす）三角圏 $(\mathcal{K}, \Sigma, \Delta)$ に対称モノイド構造 $(\otimes, \mathbf{1})$（第2章定義~\ref{c2:def:smc}）が備わり、次の整合条件を満たす組 $(\mathcal{K}, \otimes, \mathbf{1})$ をいう：
+  \begin{itemize}
+    \item 任意の対象 $a \in \mathcal{K}$ に対し、左・右のテンソル関手 $a \otimes -: \mathcal{K} \to \mathcal{K}$ および $-\otimes a: \mathcal{K} \to \mathcal{K}$ がともに\textbf{三角関手}（第5章定義~\ref{c5:def:tri-functor}；特に完全三角を完全三角へ送り、シフトと自然同型 $\Sigma(a \otimes b) \cong a \otimes \Sigma b \cong (\Sigma a) \otimes b$ で可換）であり、かつ対称律子 $\tau_{a, b}: a \otimes b \xrightarrow{\cong} b \otimes a$ や結合・単位律子がシフト同型と両立する。（なお、第6章以降では $D^{\mathrm{perf}}(R)$ の導来テンソル積 $\otimes_R^{\mathbf{L}}$ も tt-圏の文脈では簡潔に $\otimes$ と略記することがある。）
+  \end{itemize}
+  \item すべての対象 $a \in \mathcal{K}$ が双対可能対象（第2章定義~\ref{c2:def:dualizable}：双対 $a^\vee$、評価射 $\mathrm{ev}_a: a^\vee \otimes a \to \mathbf{1}$、余評価射 $\mathrm{coev}_a: \mathbf{1} \to a \otimes a^\vee$ がジグザグ恒等式を満たす）である tt-圏 $\mathcal{K}$ を\textbf{剛な tt-圏（rigid tt-category）} という。
+  \item 2つの tt-圏 $\mathcal{K}, \mathcal{L}$ の間の\textbf{tt-関手（tensor triangulated functor）} $F: \mathcal{K} \to \mathcal{L}$ とは、三角関手かつ強対称モノイド関手（自然同型 $F(a \otimes b) \cong F(a) \otimes F(b)$ および $F(\mathbf{1}_{\mathcal{K}}) \cong \mathbf{1}_{\mathcal{L}}$ を備える関手）であるものをいう。
+\end{enumerate}
+\end{definition}
+
+
+\begin{example}[完全複体の圏 $D^{\mathrm{perf}}(R)$ は剛な tt-圏である]\label{c6:ex:dperf-tt}
+任意の可換環 $R$ に対し、第5章定義~\ref{c5:def:perf} で導入した完全複体の導来圏 $\mathcal{K} = D^{\mathrm{perf}}(R) \simeq K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ は、
+
+\begin{itemize}
+  \item テンソル積：導来テンソル積 $P_\bullet \otimes_R^{\mathbf{L}} Q_\bullet$（$K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ 上では第4章定義~\ref{c4:def:total-tensor} の全テンソル積 $P_\bullet \otimes_R Q_\bullet$ であり、第5章演習~\ref{c5:exer:perf-tensor} より閉じている）、
+  \item 単位対象：$\mathbf{1} = R[0]$ によって\textbf{剛な tt-圏}をなす。実際、各 $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ の双対複体 $P_\bullet^\vee$ は、次数 $n$ に $(P_\bullet^\vee)_n := \mathrm{Hom}_R(P_{-n}, R)$（有限生成射影 $R$-加群の双対は第2章命題~\ref{c2:prop:dualizable-mod} より再び有限生成射影 $R$-加群）、微分に $(d_n^{P^\vee}(f))(x) := (-1)^{n-1} f(d_{1-n}^P(x))$ を与えることで $K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ に属し、各次数の評価・余評価射から鎖写像 $\mathrm{ev}_P: P^\vee \otimes_R P \to R[0]$ および $\mathrm{coev}_P: R[0] \to P \otimes_R P^\vee$ がジグザグ恒等式を満たす。
+\end{itemize}
+また、環準同型 $\varphi: R \to S$ は底変換関手 $F = -\otimes_R^{\mathbf{L}} S: D^{\mathrm{perf}}(R) \to D^{\mathrm{perf}}(S)$ を誘導し、これは代表的な \textbf{tt-関手}である（$R[0] \otimes_R^{\mathbf{L}} S \simeq S[0]$、$(P \otimes_R Q) \otimes_R S \cong (P \otimes_R S) \otimes_S (Q \otimes_R S)$）。
+\end{example}
+
+
+\section{厚 $\otimes$-イデアル・根基 $\otimes$-イデアル・素 $\otimes$-イデアル}\label{c6:sec:ideals}
+可換環 $R$ のイデアル論（第3章~\ref{c3:sec:prime-loc} 節）を、そのまま tt-圏 $\mathcal{K}$ の部分圏へと翻訳しよう。環の「加法で閉じる」が三角圏の「厚部分圏（シフト・錐・直和因子で閉じる）」に、環の「元を掛けても吸収する」が「任意の $a \in \mathcal{K}$ をテンソルしても吸収する」に対応する。
+
+\begin{definition}[厚 $\otimes$-イデアル・生成イデアル・根基・素 $\otimes$-イデアル]\label{c6:def:ideals}
+$(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏とする。
+
+\begin{enumerate}
+  \item \textbf{厚 $\otimes$-イデアル（thick $\otimes$-ideal）}: $\mathcal{K}$ の厚部分圏 $\mathcal{J} \subseteq \mathcal{K}$（第5章定義~\ref{c5:def:thick}）であって、任意の $a \in \mathcal{K}$ と $b \in \mathcal{J}$ に対し 
+\[
+a \otimes b \in \mathcal{J}
+\]
+ を満たすものを\textbf{厚 $\otimes$-イデアル}という（対称性より $b \otimes a \in \mathcal{J}$ も従う）。対象の部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し、$\mathcal{E}$ を含む最小の厚 $\otimes$-イデアルを \textbf{$\langle \mathcal{E} \rangle$}（$\mathcal{E}$ が生成する厚 $\otimes$-イデアル）と記す。
+  \item \textbf{根基（radical）}: 厚 $\otimes$-イデアル $\mathcal{J} \subseteq \mathcal{K}$ の\textbf{根基}を 
+\[
+\sqrt{\mathcal{J}} := \{a \in \mathcal{K} \mid \exists n \in \mathbb{Z}_{>0},\; a^{\otimes n} \in \mathcal{J}\}
+\]
+ と定義する（ここで $a^{\otimes n} := a \otimes \cdots \otimes a$ は $n$ 個のテンソル積）。$\sqrt{\mathcal{J}} = \mathcal{J}$ であるとき、$\mathcal{J}$ を\textbf{根基厚 $\otimes$-イデアル（radical thick $\otimes$-ideal）} という。
+  \item \textbf{素 $\otimes$-イデアル（prime $\otimes$-ideal）}: 真の厚 $\otimes$-イデアル $\mathcal{P} \subsetneq \mathcal{K}$（$\mathbf{1} \notin \mathcal{P}$ と同値；なぜなら $\mathbf{1} \in \mathcal{P}$ ならば任意の $a \in \mathcal{K}$ で $a \cong a \otimes \mathbf{1} \in \mathcal{P}$ となり $\mathcal{P} = \mathcal{K}$）であって、任意の $a, b \in \mathcal{K}$ に対し 
+\[
+a \otimes b \in \mathcal{P} \implies a \in \mathcal{P} \;\text{ または }\; b \in \mathcal{P}
+\]
+ を満たすものを\textbf{素 $\otimes$-イデアル}という。
+\end{enumerate}
+\end{definition}
+
+まず、$\sqrt{\mathcal{J}}$ が実際に再び厚 $\otimes$-イデアルであることを確かめておこう：
+
+\begin{itemize}
+  \item \textbf{シフト・$\otimes$-吸収・直和因子}: $a^{\otimes n} \in \mathcal{J}$ ならば、$(\Sigma^{\pm 1} a)^{\otimes n} \cong \Sigma^{\pm n}(a^{\otimes n}) \in \mathcal{J}$、$(x \otimes a)^{\otimes n} \cong x^{\otimes n} \otimes a^{\otimes n} \in \mathcal{J}$。また $(a \oplus b)^{\otimes n}$ は直和因子として $a^{\otimes n}$ と $b^{\otimes n}$ を含むため、$(a \oplus b)^{\otimes n} \in \mathcal{J} \implies a^{\otimes n}, b^{\otimes n} \in \mathcal{J}$。
+  \item \textbf{錐閉性（2-out-of-3）}: 完全三角 $a \to b \to c \to \Sigma a$ において $a^{\otimes n} \in \mathcal{J}$ かつ $c^{\otimes m} \in \mathcal{J}$（$n, m \in \mathbb{Z}_{>0}$）とする。このとき $b^{\otimes (n+m-1)} \in \mathcal{J}$ となることを、非負整数 $i, j, l$（$i + j + l = n + m - 1$）に対する主張「$a^{\otimes i} \otimes b^{\otimes j} \otimes c^{\otimes l} \in \mathcal{J}$」の $j$ に関する帰納法で示す（ここで $x^{\otimes 0} := \mathbf{1}$ と約束する）。
+  \item \textbf{$j = 0$ のとき}: $i + l = n + m - 1$ より必ず $i \ge n$ または $l \ge m$ のいずれかが成り立つ。$i \ge n$ なら $a^{\otimes i} \otimes c^{\otimes l} \cong (a^{\otimes (i-n)} \otimes c^{\otimes l}) \otimes a^{\otimes n} \in \mathcal{J}$、$l \ge m$ なら $a^{\otimes i} \otimes c^{\otimes l} \cong (a^{\otimes i} \otimes c^{\otimes (l-m)}) \otimes c^{\otimes m} \in \mathcal{J}$ となる。
+  \item \textbf{$j - 1$ から $j$ への帰納ステップ（$j \ge 1$）}: $x := a^{\otimes i} \otimes b^{\otimes (j-1)} \otimes c^{\otimes l}$ とおき、三角関手 $x \otimes -$ を完全三角 $a \to b \to c \to \Sigma a$ に適用すると、完全三角 $x \otimes a \to x \otimes b \to x \otimes c \to \Sigma(x \otimes a)$ が得られる。両端の $x \otimes a \cong a^{\otimes (i+1)} \otimes b^{\otimes (j-1)} \otimes c^{\otimes l}$ と $x \otimes c \cong a^{\otimes i} \otimes b^{\otimes (j-1)} \otimes c^{\otimes (l+1)}$ は帰納法の仮定よりともに $\mathcal{J}$ に属するため、$\mathcal{J}$ の錐閉性から中央の $x \otimes b \cong a^{\otimes i} \otimes b^{\otimes j} \otimes c^{\otimes l}$ も $\mathcal{J}$ に属する。 最後に $i = l = 0,\; j = n + m - 1$ をとれば $b^{\otimes (n+m-1)} \in \mathcal{J}$ が得られ、$b \in \sqrt{\mathcal{J}}$ が従う。
+  \item 特に $\sqrt{\sqrt{\mathcal{J}}} = \sqrt{\mathcal{J}}$ なので $\sqrt{\mathcal{J}}$ は根基厚 $\otimes$-イデアルである。また任意の素 $\otimes$-イデアル $\mathcal{P}$ は $a^{\otimes n} \in \mathcal{P} \implies a \in \mathcal{P}$（帰納法）より自動的に\textbf{根基}である。
+\end{itemize}
+さらに、可換環論で $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ を証明したのと全く同じ精神で、Balmer 理論の心臓部である\textbf{素イデアル分離補題}を証明する。
+
+\begin{lemma}[素イデアル分離補題：Balmer 2005, Lemma 2.2]\label{c6:lem:prime-sep}
+$\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する。
+
+\end{lemma}
+
+\begin{proof}
+$\mathcal{J} \subseteq \mathcal{I}$ かつ $\mathcal{I} \cap \mathcal{S} = \emptyset$ を満たす根基厚 $\otimes$-イデアル $\mathcal{I}$ 全体の集合を $\mathfrak{X}$ とおき、包含関係で半順序を入れる（$\mathcal{K}$ は本質的に小さいので $\mathfrak{X}$ は集合である）。$\mathcal{J} \in \mathfrak{X}$ なので $\mathfrak{X} \neq \emptyset$ である。$\mathfrak{X}$ の任意の空でない全順序部分集合（鎖）$\{\mathcal{I}_\lambda\}_{\lambda \in \Lambda}$ に対し、和集合 $\mathcal{I} := \bigcup_{\lambda \in \Lambda} \mathcal{I}_\lambda$ は、厚 $\otimes$-イデアルおよび根基のすべての閉性条件が有限個の対象のみに関わることから再び根基厚 $\otimes$-イデアルであり、かつ $\mathcal{I} \cap \mathcal{S} = \emptyset$ を満たすので $\mathfrak{X}$ の上界である。よって Zorn の補題（付録 A）により、$\mathfrak{X}$ には極大元 $\mathcal{P}$ が存在する。$\mathbf{1} \in \mathcal{S}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ より $\mathbf{1} \notin \mathcal{P}$ ゆえ $\mathcal{P}$ は真のイデアルである。
+
+$\mathcal{P}$ が素 $\otimes$-イデアルであることを示すため、まず次の\textbf{輸送イデアル（transporter）} の性質を確認する：任意の根基厚 $\otimes$-イデアル $\mathcal{I}$ と任意の対象 $x \in \mathcal{K}$ に対し、 
+\[
+(\mathcal{I} : x) := \{y \in \mathcal{K} \mid x \otimes y \in \mathcal{I}\}
+\]
+ は再び根基厚 $\otimes$-イデアルである（シフト・錐・直和因子・$\otimes$-吸収は $x \otimes -$ が三角関手かつ対称モノイド積であることと $\mathcal{I}$ の性質から従い、根基性も $x \otimes y^{\otimes n} \in \mathcal{I} \implies (x \otimes y)^{\otimes n} \cong x^{\otimes (n-1)} \otimes (x \otimes y^{\otimes n}) \in \mathcal{I} \implies x \otimes y \in \mathcal{I}$ から従う）。
+
+いま $a, b \in \mathcal{K}$ が $a \notin \mathcal{P}$ かつ $b \notin \mathcal{P}$ を満たすとする。$\mathcal{I}_a := \sqrt{\langle \mathcal{P}, a \rangle}$ および $\mathcal{I}_b := \sqrt{\langle \mathcal{P}, b \rangle}$ はともに $\mathcal{P}$ を真に含む根基厚 $\otimes$-イデアルであるから、$\mathcal{P}$ の $\mathfrak{X}$ における極大性より、ある $s \in \mathcal{I}_a \cap \mathcal{S}$ および $t \in \mathcal{I}_b \cap \mathcal{S}$ が存在する。ここで $\mathcal{M} := \sqrt{\langle \mathcal{P}, a \otimes b \rangle}$ とおく。
+
+\begin{enumerate}
+  \item 輸送イデアル $(\mathcal{M} : a)$ は根基厚 $\otimes$-イデアルであり、$\mathcal{P} \subseteq (\mathcal{M} : a)$ かつ $b \in (\mathcal{M} : a)$（$a \otimes b \in \mathcal{M}$ より）を満たす。よって最小性から $\mathcal{I}_b = \sqrt{\langle \mathcal{P}, b \rangle} \subseteq (\mathcal{M} : a)$ であり、$t \in \mathcal{I}_b$ ゆえ $a \otimes t \in \mathcal{M}$ である。
+  \item 次に輸送イデアル $(\mathcal{M} : t)$ は根基厚 $\otimes$-イデアルであり、$\mathcal{P} \subseteq (\mathcal{M} : t)$ かつ $a \in (\mathcal{M} : t)$（今示した $a \otimes t \in \mathcal{M}$ より）を満たす。よって $\mathcal{I}_a = \sqrt{\langle \mathcal{P}, a \rangle} \subseteq (\mathcal{M} : t)$ であり、$s \in \mathcal{I}_a$ ゆえ $s \otimes t \in \mathcal{M} = \sqrt{\langle \mathcal{P}, a \otimes b \rangle}$ である。
+\end{enumerate}
+もし $a \otimes b \in \mathcal{P}$ であったなら $\mathcal{M} = \sqrt{\mathcal{P}} = \mathcal{P}$ となり、$s \otimes t \in \mathcal{P} \cap \mathcal{S} = \emptyset$ という矛盾が生じる。したがって $a \otimes b \notin \mathcal{P}$ であり、$\mathcal{P}$ は素 $\otimes$-イデアルである。
+
+\end{proof}
+
+\section{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ とザリスキ位相の構成}\label{c6:sec:spc}
+補題~\ref{c6:lem:prime-sep} を手にした今、第3章で $\mathrm{Spec}(R)$ を構成したのと完全に並行に、tt-圏 $\mathcal{K}$ の幾何学的空間 \textbf{Balmer スペクトル} を定義しよう。
+
+\begin{definition}[Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$・支持 $\mathrm{supp}(a)$・ザリスキ位相]\label{c6:def:spc}
+$\mathcal{K}$ を tt-圏とする。
+
+\begin{enumerate}
+  \item $\mathcal{K}$ の素 $\otimes$-イデアル全体の集合を $\mathcal{K}$ の \textbf{Balmer スペクトル（Balmer spectrum）} といい、 
+\[
+\mathrm{Spc}(\mathcal{K}) := \{\mathcal{P} \subsetneq \mathcal{K} \mid \mathcal{P} \text{ は } \mathcal{K} \text{ の素 } \otimes\text{-イデアル}\}
+\]
+ と記す。
+  \item 任意の対象の族 $\mathcal{E} \subseteq \mathcal{K}$ に対し、$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Z(\mathcal{E})$ を 
+\[
+Z(\mathcal{E}) := \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid \mathcal{P} \cap \mathcal{E} = \emptyset\}
+\]
+ と定める。特に単一の対象 $a \in \mathcal{K}$ に対して、 
+\[
+\mathrm{supp}(a) := Z(\{a\}) = \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid a \notin \mathcal{P}\}
+\]
+ を $a$ の\textbf{支持（support）} といい、その補集合 $U(a) := \mathrm{Spc}(\mathcal{K}) \setminus \mathrm{supp}(a) = \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid a \in \mathcal{P}\}$ を基本開集合と呼ぶ。
+\end{enumerate}
+\end{definition}
+
+$\{Z(\mathcal{E}) \mid \mathcal{E} \subseteq \mathcal{K}\}$ が実際に $\mathrm{Spc}(\mathcal{K})$ 上の位相の\textbf{閉集合系}をなすことを検証しよう：
+
+\begin{enumerate}
+  \item \textbf{全体と空集合}: すべての素 $\otimes$-イデアル $\mathcal{P}$ は $\mathbf{1} \notin \mathcal{P}$ かつ $0 \in \mathcal{P}$ を満たすため、$Z(\{\mathbf{1}\}) = \mathrm{supp}(\mathbf{1}) = \mathrm{Spc}(\mathcal{K})$、$Z(\{0\}) = \mathrm{supp}(0) = \emptyset$（また $Z(\emptyset) = \mathrm{Spc}(\mathcal{K})$）。
+  \item \textbf{任意交叉}: 任意の族 $\{\mathcal{E}_\lambda\}_{\lambda \in \Lambda}$ に対し、$\mathcal{P} \in \bigcap_{\lambda} Z(\mathcal{E}_\lambda) \iff \forall \lambda,\; \mathcal{P} \cap \mathcal{E}_\lambda = \emptyset \iff \mathcal{P} \cap \left(\bigcup_\lambda \mathcal{E}_\lambda\right) = \emptyset \iff \mathcal{P} \in Z\!\left(\bigcup_\lambda \mathcal{E}_\lambda\right)$。
+  \item \textbf{有限和}: 2つの族 $\mathcal{E}_1, \mathcal{E}_2$ に対し、どちらかが空集合なら和は $\mathrm{Spc}(\mathcal{K}) = Z(\emptyset)$。どちらも非空のとき $\mathcal{E}_1 \oplus \mathcal{E}_2 := \{a \oplus b \mid a \in \mathcal{E}_1,\; b \in \mathcal{E}_2\}$ とおくと、$\mathcal{P}$ は厚部分圏ゆえ「$a \oplus b \notin \mathcal{P} \iff a \notin \mathcal{P} \text{ または } b \notin \mathcal{P}$」が成り立つ。したがって 
+\[
+\mathcal{P} \in Z(\mathcal{E}_1 \oplus \mathcal{E}_2) \iff \forall a \in \mathcal{E}_1,\; \forall b \in \mathcal{E}_2,\; (a \notin \mathcal{P} \text{ または } b \notin \mathcal{P}) \iff \mathcal{P} \in Z(\mathcal{E}_1) \cup Z(\mathcal{E}_2).
+\]
+
+\end{enumerate}
+こうして定まる位相を $\mathrm{Spc}(\mathcal{K})$ の\textbf{ザリスキ位相}という。なお $Z(\mathcal{E}) = \bigcap_{a \in \mathcal{E}} \mathrm{supp}(a)$ より、開集合族 $\{U(a)\}_{a \in \mathcal{K}}$ はザリスキ位相の\textbf{開基}をなす。
+
+\textbf{極めて重要な注意点（包含の反転）}: 第3章の $\mathrm{Spec}(R)$ では $V(f) = \{\mathfrak{p} \mid f \in \mathfrak{p}\}$ を閉集合としたのに対し、$\mathrm{Spc}(\mathcal{K})$ では $\mathrm{supp}(a) = \{\mathcal{P} \mid a \notin \mathcal{P}\}$ を閉集合としている！その理由は幾何学的に明快である：第7章で見る通り、環 $R$ の元 $f$ に対応する「零点集合 $V(f)$ に集中した複体」が Koszul 複体 $\mathrm{Cone}(R \xrightarrow{\times f} R)$ であり、素イデアル $\mathfrak{p}$ に対応する素 $\otimes$-イデアルは「$\mathfrak{p}$ で局所化すると $0$ になる複体全体」$\mathcal{P}(\mathfrak{p}) = \{X \mid X_{\mathfrak{p}} \simeq 0\}$ となる。したがって「$X_{\mathfrak{p}} \not\simeq 0$（点 $\mathfrak{p}$ が $X$ の支持に属する）」はちょうど「$X \notin \mathcal{P}(\mathfrak{p})$」に対応する！
+
+この結果として、点の閉包における包含の向きが $\mathrm{Spec}(R)$ とは\textbf{反転}する（演習~\ref{c6:exer:spc-field} で証明）： 
+\[
+\overline{\{\mathcal{P}\}} = \{\mathcal{Q} \in \mathrm{Spc}(\mathcal{K}) \mid \mathcal{Q} \subseteq \mathcal{P}\}.
+\]
+ すなわち $\mathrm{Spc}(\mathcal{K})$ では\textbf{極小な素 $\otimes$-イデアルが閉点}、\textbf{極大な素 $\otimes$-イデアルが生成点}に対応する（図~\ref{c6:fig:spec-vs-spc} および表~\ref{c6:tab:spec-vs-spc} 参照）。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm, minimum height=1.15cm},
+  rlbl/.style={font=\small\bfseries\color{primary}, anchor=east}
+]
+  % Row labels
+  \node[rlbl] at (-2.7, 2.2) {$\mathrm{Spec}(R)$：};
+  \node[rlbl] at (-2.7, 0.0) {$\mathrm{Spc}(\mathcal{K})$：};
+
+  % Row 1: Spec(R)
+  \node[box] (RP) at (0.0, 2.2) {素イデアル $\mathfrak{p}$\\[-1pt]{\scriptsize（生成点側・小さい）}};
+  \node[box] (RQ) at (8.2, 2.2) {極大イデアル $\mathfrak{q}$\\[-1pt]{\scriptsize（閉点側・大きい）}};
+  \draw[->, dashed, thick, primary] (RP) -- node[above=2pt, font=\scriptsize, align=center] {特殊化 $\mathfrak{p} \rightsquigarrow \mathfrak{q}$\\($\mathfrak{p} \subseteq \mathfrak{q}$)} (RQ);
+
+  % Row 2: Spc(K)
+  \node[box] (KP) at (0.0, 0.0) {極大な素 $\otimes$-イデアル $\mathcal{P}$\\[-1pt]{\scriptsize（生成点側・大きい）}};
+  \node[box] (KQ) at (8.2, 0.0) {極小な素 $\otimes$-イデアル $\mathcal{Q}$\\[-1pt]{\scriptsize（閉点側・小さい）}};
+  \draw[->, dashed, thick, primary] (KP) -- node[above=2pt, font=\scriptsize, align=center] {特殊化 $\mathcal{P} \rightsquigarrow \mathcal{Q}$\\($\mathcal{P} \supseteq \mathcal{Q}$：包含が反転！)} (KQ);
+\end{tikzpicture}%
+}
+\caption{$\mathrm{Spec}(R)$ と $\mathrm{Spc}(\mathcal{K})$ における点の特殊化とイデアル包含の反転関係。$\mathrm{Spc}(\mathcal{K})$ では小さい素 $\otimes$-イデアルほど閉点側（特殊化先）に位置する。}\label{c6:fig:spec-vs-spc}
+\end{figure}
+補題~\ref{c6:lem:prime-sep} の最初の大きな帰結が、次の $\otimes$-冪零性判定定理である。
+
+\begin{theorem}[根基の特徴付けと $\otimes$-冪零性判定]\label{c6:thm:radical-nilp}
+$\mathcal{K}$ を tt-圏とする。
+
+\begin{enumerate}
+  \item 任意の根基厚 $\otimes$-イデアル $\mathcal{J} \subseteq \mathcal{K}$ は、自身を含むすべての素 $\otimes$-イデアルの交叉に一致する： 
+\[
+\mathcal{J} = \bigcap_{\substack{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \\ \mathcal{J} \subseteq \mathcal{P}}} \mathcal{P}.
+\]
+
+  \item 任意の対象 $a \in \mathcal{K}$ に対し、 
+\[
+\mathrm{supp}(a) = \emptyset \iff a \in \bigcap_{\mathcal{P} \in \mathrm{Spc}(\mathcal{K})} \mathcal{P} \iff \exists n \in \mathbb{Z}_{>0},\quad a^{\otimes n} = 0.
+\]
+ 特に $\mathcal{K}$ が\textbf{剛な tt-圏}であれば、$\mathrm{supp}(a) = \emptyset \iff a = 0$ が成り立つ。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1)} 包含 $\subseteq$ は、右辺の交叉をとるすべての $\mathcal{P}$ が $\mathcal{J} \subseteq \mathcal{P}$ を満たすことから従う。逆を示すため $a \notin \mathcal{J}$ とする。$\mathcal{S} := \{\mathbf{1}, a, a^{\otimes 2}, a^{\otimes 3}, \dots\}$ は $\otimes$-積閉族である。もし $a^{\otimes n} \in \mathcal{J}$（$n \ge 1$）なら $\mathcal{J}$ が根基なので $a \in \mathcal{J}$ となり矛盾し、もし $\mathbf{1} \in \mathcal{J}$ なら $\mathcal{J} = \mathcal{K}$ で $a \in \mathcal{J}$ に矛盾する。よって $\mathcal{J} \cap \mathcal{S} = \emptyset$ である。補題~\ref{c6:lem:prime-sep} より $\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ なる $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ が存在し、特に $a \notin \mathcal{P}$ である。ゆえに $a \notin \bigcap_{\mathcal{P} \supseteq \mathcal{J}} \mathcal{P}$。
+
+\textbf{(2)} (1) を根基厚 $\otimes$-イデアル $\mathcal{J} = \sqrt{\{0\}} = \{a \in \mathcal{K} \mid \exists n \in \mathbb{Z}_{>0},\; a^{\otimes n} = 0\}$ に適用すれば、すべての素 $\otimes$-イデアルは $0$（したがって $\sqrt{\{0\}}$）を含むため $\bigcap_{\mathcal{P} \in \mathrm{Spc}(\mathcal{K})} \mathcal{P} = \sqrt{\{0\}}$ が得られる。$\mathrm{supp}(a) = \emptyset \iff \forall \mathcal{P} \in \mathrm{Spc}(\mathcal{K}),\; a \in \mathcal{P}$ より前半が従う。剛な場合は、演習~\ref{c6:exer:rigid-radical} で示すように任意の $a \in \mathcal{K}$ が $a \otimes a^\vee \otimes a$ の直和因子であることから $a^{\otimes n} = 0 \implies a = 0$ が帰納的に従い、$\sqrt{\{0\}} = \{0\}$ となる。
+
+\end{proof}
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X}
+\toprule
+\textbf{概念} & \textbf{可換環 $R$ の $\mathrm{Spec}(R)$} & \textbf{tt-圏 $\mathcal{K}$ の $\mathrm{Spc}(\mathcal{K})$} \\
+\midrule
+空間の点 & 素イデアル $\mathfrak{p} \subsetneq R$ & 素 $\otimes$-イデアル $\mathcal{P} \subsetneq \mathcal{K}$ \\
+根基 & $\sqrt{I} = \{a \mid \exists n\, a^n \in I\} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ & $\sqrt{\mathcal{J}} = \{a \mid \exists n\, a^{\otimes n} \in \mathcal{J}\} = \bigcap_{\mathcal{P} \supseteq \mathcal{J}} \mathcal{P}$ \\
+閉集合（基本） & $V(f) = \{\mathfrak{p} \mid f \in \mathfrak{p}\}$ & $\mathrm{supp}(a) = \{\mathcal{P} \mid a \notin \mathcal{P}\}$ \\
+開基 & $D(f) = \{\mathfrak{p} \mid f \notin \mathfrak{p}\}$ & $U(a) = \{\mathcal{P} \mid a \in \mathcal{P}\}$ \\
+点の閉包（特殊化） & $\overline{\{\mathfrak{p}\}} = \{\mathfrak{q} \mid \mathfrak{p} \subseteq \mathfrak{q}\}$ & $\overline{\{\mathcal{P}\}} = \{\mathcal{Q} \mid \mathcal{Q} \subseteq \mathcal{P}\}$ \\
+零化判定（$\emptyset$） & $D(f) = \emptyset \iff f$ が冪零元 & $\mathrm{supp}(a) = \emptyset \iff a$ が $\otimes$-冪零（剛なら $a = 0$） \\
+\bottomrule
+\end{tabularx}
+\caption{可換環の素スペクトル $\mathrm{Spec}(R)$ と tt-圏の Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ の完全対照表。}\label{c6:tab:spec-vs-spc}
+\end{table}
+
+\section{普遍支持理論 $\mathrm{supp}(a)$ と Balmer の分類定理}\label{c6:sec:classify}
+Balmer スペクトルが「正しい」幾何学的空間である最大の根拠は、\textbf{あらゆる支持理論の中で普遍的（終対象）である}という定理にある。
+
+位相空間 $X$ と、各対象 $a \in \mathcal{K}$ に $X$ の閉部分集合 $\sigma(a) \subseteq X$ を対応させる写像の組 $(X, \sigma)$ が次の5条件を満たすとき、$(X, \sigma)$ を $\mathcal{K}$ 上の\textbf{支持データ（support data）} という：
+
+\begin{itemize}
+  \item \textbf{(SD1)} $\sigma(0) = \emptyset$、$\sigma(\mathbf{1}) = X$。
+  \item \textbf{(SD2)} $\sigma(a \oplus b) = \sigma(a) \cup \sigma(b)$。
+  \item \textbf{(SD3)} $\sigma(\Sigma a) = \sigma(a)$。
+  \item \textbf{(SD4)} 任意の完全三角 $a \to b \to c \to \Sigma a$ に対し $\sigma(b) \subseteq \sigma(a) \cup \sigma(c)$。
+  \item \textbf{(SD5)} $\sigma(a \otimes b) = \sigma(a) \cap \sigma(b)$。
+\end{itemize}
+$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ 自身が支持データをなすことは、素 $\otimes$-イデアルの定義（厚部分圏の閉性と素性）から直接確かめられる（演習~\ref{c6:exer:supp-data}）。
+
+\begin{theorem}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：Balmer 2005, Theorem 3.2]\label{c6:thm:univ-supp}
+$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は tt-圏 $\mathcal{K}$ 上の\textbf{終支持データ（普遍支持理論）} である。すなわち、$\mathcal{K}$ 上の任意の支持データ $(X, \sigma)$ に対し、すべての $a \in \mathcal{K}$ について 
+\[
+\sigma(a) = f^{-1}(\mathrm{supp}(a))
+\]
+ を満たす\textbf{連続写像 $f: X \to \mathrm{Spc}(\mathcal{K})$ がただ一つ存在する}。具体的には、$f$ は 
+\[
+f(x) := \{a \in \mathcal{K} \mid x \notin \sigma(a)\} \qquad (x \in X)
+\]
+ で与えられる。
+
+\end{theorem}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.4cm, minimum height=1.0cm}
+]
+  \node[box, minimum width=2.8cm] (K)   at (0.0, 1.5) {対象 $a \in \mathcal{K}$};
+  \node[box, minimum width=4.6cm] (X)   at (7.6, 3.0) {任意の支持データ $(X, \sigma)$};
+  \node[box, minimum width=4.6cm] (Spc) at (7.6, 0.0) {普遍支持データ $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$};
+
+  \draw[->, dashed, thick, primary] (K.east) -- node[above=3pt, sloped, font=\scriptsize] {$\sigma(a) = f^{-1}(\mathrm{supp}(a))$} (X.west);
+  \draw[->, dashed, thick, primary] (K.east) -- node[below=3pt, sloped, font=\scriptsize] {$\mathrm{supp}(a)$} (Spc.west);
+  \draw[->, thick, primary] (X.south) -- node[right=4pt, font=\scriptsize, align=left] {唯一の連続写像 $f: X \to \mathrm{Spc}(\mathcal{K})$\\$x \longmapsto \{a \in \mathcal{K} \mid x \notin \sigma(a)\}$} (Spc.north);
+\end{tikzpicture}%
+}
+\caption{支持データ $(X, \sigma)$ に対する $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性。第7章では $X = \mathrm{Spec}(\mathbb{Z})$ 上のホモロジー支持から唯一の連続写像 $f: \mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を構成する。}\label{c6:fig:univ-supp}
+\end{figure}
+\begin{proof}
+\begin{itemize}
+  \item \textbf{well-defined 性（各 $x \in X$ で $f(x) \in \mathrm{Spc}(\mathcal{K})$）}:
+  \item (SD1) より $x \notin \emptyset = \sigma(0)$ ゆえ $0 \in f(x)$、また $x \in X = \sigma(\mathbf{1})$ ゆえ $\mathbf{1} \notin f(x)$（真部分圏）。
+  \item (SD2) より $a \oplus b \in f(x) \iff x \notin \sigma(a) \cup \sigma(b) \iff a \in f(x)$ かつ $b \in f(x)$（直和・直和因子で閉じる）。
+  \item (SD3) より $a \in f(x) \iff \Sigma a \in f(x)$（シフトで閉じる）。
+  \item (SD4) より、完全三角 $a \to b \to c \to \Sigma a$ で $a, c \in f(x)$ ならば $x \notin \sigma(a) \cup \sigma(c) \supseteq \sigma(b)$ ゆえ $b \in f(x)$（錐閉性）。
+  \item (SD5) より、$a \otimes b \in f(x) \iff x \notin \sigma(a) \cap \sigma(b) \iff x \notin \sigma(a) \text{ または } x \notin \sigma(b) \iff a \in f(x) \text{ または } b \in f(x)$。これより $\otimes$-吸収性（$b \in f(x) \implies a \otimes b \in f(x)$）と素性（$a \otimes b \in f(x) \implies a \in f(x) \text{ または } b \in f(x)$）の双方が同時に従う！よって $f(x) \in \mathrm{Spc}(\mathcal{K})$。
+  \item \textbf{条件 $\sigma(a) = f^{-1}(\mathrm{supp}(a))$ と連続性}: 任意の $a \in \mathcal{K}$ と $x \in X$ に対し、 
+\[
+x \in f^{-1}(\mathrm{supp}(a)) \iff f(x) \in \mathrm{supp}(a) \iff a \notin f(x) \iff x \in \sigma(a).
+\]
+ よって $f^{-1}(\mathrm{supp}(a)) = \sigma(a)$ である。$\mathrm{Spc}(\mathcal{K})$ の任意の閉集合は $Z(\mathcal{E}) = \bigcap_{a \in \mathcal{E}} \mathrm{supp}(a)$ の形なので、その逆像は $f^{-1}(Z(\mathcal{E})) = \bigcap_{a \in \mathcal{E}} \sigma(a)$（閉集合の交叉ゆえ閉集合）となり、$f$ は連続である。
+  \item \textbf{一意性}: $g: X \to \mathrm{Spc}(\mathcal{K})$ がすべての $a \in \mathcal{K}$ で $g^{-1}(\mathrm{supp}(a)) = \sigma(a)$ を満たすなら、任意の $x \in X$ と $a \in \mathcal{K}$ に対し $a \in g(x) \iff g(x) \notin \mathrm{supp}(a) \iff x \notin \sigma(a) \iff a \in f(x)$。よって $g(x) = f(x)$ であり $g = f$。
+\end{itemize}
+\end{proof}
+続いて、テンソル三角幾何学の第一主定理である \textbf{Balmer の分類定理} を証明する。準備として、位相空間 $X$ の部分集合 $Y \subseteq X$ が「補集合 $X \setminus Y_\alpha$ が\textbf{準コンパクト}（第3章演習~\ref{c3:exer:quasi-compact}）であるような閉集合 $Y_\alpha$ たちの和集合 $Y = \bigcup_\alpha Y_\alpha$」として表されるとき、$Y$ を\textbf{トムソン部分集合（Thomason subset）} という。
+
+$\mathrm{Spc}(\mathcal{K})$ における「補集合が準コンパクトな閉集合」は、ちょうど基本閉集合 $\mathrm{supp}(a)$ 全体と一致することをまず確かめよう：
+
+\begin{enumerate}
+  \item 任意の $a \in \mathcal{K}$ に対し、補集合 $U(a) = \{\mathcal{P} \mid a \in \mathcal{P}\}$ は\textbf{準コンパクト}である。実際、$\{U(b)\}_{b \in \mathcal{K}}$ は開基をなすため、基本開集合による任意の開被覆 $U(a) \subseteq \bigcup_{\lambda \in \Lambda} U(b_\lambda)$ から有限部分被覆が選べることを示せば十分である。根基厚 $\otimes$-イデアル $\mathcal{J} := \sqrt{\langle a \rangle}$ と、$\{b_\lambda\}_{\lambda \in \Lambda}$ が生成する $\otimes$-積閉族 
+\[
+\mathcal{S} := \{b_{\lambda_1} \otimes \cdots \otimes b_{\lambda_r} \mid r \in \mathbb{N},\; \lambda_1, \dots, \lambda_r \in \Lambda\}
+\]
+ （$r = 0$ の空積は $\mathbf{1}$ とする）をとる。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ であれば、補題~\ref{c6:lem:prime-sep} により $\mathcal{J} \subseteq \mathcal{P}$（特に $a \in \mathcal{P}$ ゆえ $\mathcal{P} \in U(a)$）かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$（すべての $\lambda \in \Lambda$ で $b_\lambda \notin \mathcal{P}$ ゆえ $\mathcal{P} \notin \bigcup_{\lambda \in \Lambda} U(b_\lambda)$）を満たす $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ が存在し、開被覆の仮定に矛盾する。したがって $\mathcal{J} \cap \mathcal{S} \neq \emptyset$ であり、ある $m \in \mathbb{N}$ と $\lambda_1, \dots, \lambda_m \in \Lambda$ に対して $b_{\lambda_1} \otimes \cdots \otimes b_{\lambda_m} \in \sqrt{\langle a \rangle}$ が成り立つ。
+  \begin{itemize}
+    \item もし $m = 0$ ならば $\mathbf{1} \in \sqrt{\langle a \rangle}$ より $\sqrt{\langle a \rangle} = \mathcal{K}$ であり、任意の素 $\otimes$-イデアル $\mathcal{P}$ は $\mathbf{1} \notin \mathcal{P}$ を満たすため $a \notin \mathcal{P}$、すなわち $U(a) = \emptyset$（空な有限部分被覆で覆われる）。
+    \item $m \ge 1$ のとき、任意の $\mathcal{P} \in U(a)$（$a \in \mathcal{P}$）は $\sqrt{\langle a \rangle} \subseteq \mathcal{P}$ を満たすため $b_{\lambda_1} \otimes \cdots \otimes b_{\lambda_m} \in \mathcal{P}$ となり、素性よりある $i \in \{1, \dots, m\}$ で $b_{\lambda_i} \in \mathcal{P}$ すなわち $\mathcal{P} \in U(b_{\lambda_i})$ である。よって $U(a) \subseteq U(b_{\lambda_1}) \cup \cdots \cup U(b_{\lambda_m})$ となり、\textbf{$U(a)$ は準コンパクト}である。
+  \end{itemize}
+  \item 逆に、任意の閉集合 $Z = Z(\mathcal{E}) = \bigcap_{c \in \mathcal{E}} \mathrm{supp}(c)$ の補集合 $U = \bigcup_{c \in \mathcal{E}} U(c)$ が準コンパクトならば、有限部分被覆 $U = U(c_1) \cup \cdots \cup U(c_m)$（$m \in \mathbb{N}$）が選べる。$m = 0$（$U = \emptyset$）のときは $a := \mathbf{1}$ とおけば $\mathrm{supp}(\mathbf{1}) = \mathrm{Spc}(\mathcal{K}) = Z$ であり、$m \ge 1$ のときは $a := c_1 \otimes \cdots \otimes c_m$ とおけば $\mathrm{supp}(a) = \mathrm{supp}(c_1) \cap \cdots \cap \mathrm{supp}(c_m) = \mathrm{Spc}(\mathcal{K}) \setminus U = Z$ と書ける。
+\end{enumerate}
+以上より、\textbf{$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Y$ がトムソン部分集合であることと、ある部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と表せることは完全に同値である}。
+
+\begin{theorem}[Balmer の分類定理：Balmer 2005, Theorem 4.10]\label{c6:thm:balmer-class}
+tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathcal{K})$ のトムソン部分集合全体の間に、包含関係を保つ1対1対応 
+\[
+\bigl\{\text{根基厚 }\otimes\text{-イデアル }\mathcal{J} \subseteq \mathcal{K}\bigr\} \;\underset{\Psi}{\overset{\Phi}{\rightleftarrows}}\; \bigl\{\text{トムソン部分集合 } Y \subseteq \mathrm{Spc}(\mathcal{K})\bigr\}
+\]
+ が次で与えられる： 
+\[
+\Phi(\mathcal{J}) := \bigcup_{a \in \mathcal{J}} \mathrm{supp}(a), \qquad \Psi(Y) := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Y\}.
+\]
+
+
+\end{theorem}
+
+\begin{proof}
+\begin{itemize}
+  \item \textbf{well-defined 性}: $\Phi(\mathcal{J})$ は $\mathrm{supp}(a)$ たちの和集合ゆえ上の特徴付けからトムソン部分集合である。また $\Psi(Y)$ は、$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ が支持データ (SD1)〜(SD5) を満たすことから根基厚 $\otimes$-イデアルとなる：実際、$\mathrm{supp}(0) = \emptyset \subseteq Y$ より $0 \in \Psi(Y)$、$\mathrm{supp}(\Sigma^{\pm 1} a) = \mathrm{supp}(a)$ よりシフト閉性、$\mathrm{supp}(a \oplus b) = \mathrm{supp}(a) \cup \mathrm{supp}(b)$ より直和・直和因子閉性、完全三角に対する $\mathrm{supp}(b) \subseteq \mathrm{supp}(a) \cup \mathrm{supp}(c)$ より錐閉性、$\mathrm{supp}(a \otimes b) = \mathrm{supp}(a) \cap \mathrm{supp}(b) \subseteq \mathrm{supp}(b)$ より $\otimes$-吸収性、そして $\mathrm{supp}(a^{\otimes n}) = \mathrm{supp}(a)$ より根基性がすべて従う。
+  \item \textbf{$\Psi(\Phi(\mathcal{J})) = \mathcal{J}$}: 任意の $a \in \mathcal{J}$ は $\mathrm{supp}(a) \subseteq \Phi(\mathcal{J})$ を満たすので $\mathcal{J} \subseteq \Psi(\Phi(\mathcal{J}))$。逆に $a \in \Psi(\Phi(\mathcal{J}))$、すなわち $\mathrm{supp}(a) \subseteq \bigcup_{b \in \mathcal{J}} \mathrm{supp}(b)$ とする。$\mathcal{J} \subseteq \mathcal{P}$ を満たす任意の素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ をとると、すべての $b \in \mathcal{J}$ で $b \in \mathcal{P}$ ゆえ $\mathcal{P} \notin \mathrm{supp}(b)$、したがって $\mathcal{P} \notin \bigcup_{b \in \mathcal{J}} \mathrm{supp}(b) \supseteq \mathrm{supp}(a)$ である。よって $a \in \mathcal{P}$ である。これが $\mathcal{J} \subseteq \mathcal{P}$ なるすべての素 $\otimes$-イデアル $\mathcal{P}$ について成り立つため、定理~\ref{c6:thm:radical-nilp} (1) より $a \in \bigcap_{\mathcal{P} \supseteq \mathcal{J}} \mathcal{P} = \mathcal{J}$ が従う。
+  \item \textbf{$\Phi(\Psi(Y)) = Y$}: 定義より $\Phi(\Psi(Y)) = \bigcup_{\mathrm{supp}(a) \subseteq Y} \mathrm{supp}(a) \subseteq Y$。逆に $Y$ はトムソン部分集合なので、上の特徴付けよりある族 $\mathcal{E} \subseteq \mathcal{K}$ を用いて $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と書ける。各 $a \in \mathcal{E}$ は $\mathrm{supp}(a) \subseteq Y$ すなわち $a \in \Psi(Y)$ を満たすため、$\mathrm{supp}(a) \subseteq \Phi(\Psi(Y))$ であり、和集合をとって $Y \subseteq \Phi(\Psi(Y))$ が従う。
+\end{itemize}
+以上より $\Phi$ と $\Psi$ は互いに逆の全単射である。
+
+\end{proof}
+
+\section{反変関手性 $\mathrm{Spc}(F)$ と構造層 $\mathcal{O}_{\mathcal{K}}$}\label{c6:sec:functor-sheaf}
+第3章命題~\ref{c3:prop:spec-functor}（$\mathrm{Spec}$ の反変関手性）と定理~\ref{c3:thm:structure-sheaf}（構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$）の tt-圏版を定式化して本章を締めくくろう。
+
+\begin{proposition}[$\mathrm{Spc}$ の反変関手性]\label{c6:prop:spc-functor}
+tt-関手 $F: \mathcal{K} \to \mathcal{L}$ に対し、写像 
+\[
+\mathrm{Spc}(F): \mathrm{Spc}(\mathcal{L}) \longrightarrow \mathrm{Spc}(\mathcal{K}), \qquad \mathcal{Q} \longmapsto F^{-1}(\mathcal{Q}) := \{a \in \mathcal{K} \mid F(a) \in \mathcal{Q}\}
+\]
+ は well-defined な連続写像であり、任意の $a \in \mathcal{K}$ に対して 
+\[
+\mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) = \mathrm{supp}(F(a))
+\]
+ を満たす。さらに $\mathrm{Spc}(\mathrm{id}_{\mathcal{K}}) = \mathrm{id}_{\mathrm{Spc}(\mathcal{K})}$ および $\mathrm{Spc}(G \circ F) = \mathrm{Spc}(F) \circ \mathrm{Spc}(G)$（反変関手性）が成り立つ。
+
+\end{proposition}
+
+\begin{proof}
+$F$ は三角関手かつ強対称モノイド関手なので、$\mathcal{Q} \in \mathrm{Spc}(\mathcal{L})$ に対し $F^{-1}(\mathcal{Q})$ はシフト・錐・直和因子・$\otimes$-吸収性で閉じている。また $F(\mathbf{1}_{\mathcal{K}}) \cong \mathbf{1}_{\mathcal{L}} \notin \mathcal{Q}$ ゆえ $\mathbf{1}_{\mathcal{K}} \notin F^{-1}(\mathcal{Q})$（真部分圏）、さらに $a \otimes b \in F^{-1}(\mathcal{Q}) \iff F(a) \otimes F(b) \cong F(a \otimes b) \in \mathcal{Q} \implies F(a) \in \mathcal{Q} \text{ または } F(b) \in \mathcal{Q}$ ゆえ素 $\otimes$-イデアルである。逆像公式は $\mathcal{Q} \in \mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) \iff a \notin F^{-1}(\mathcal{Q}) \iff F(a) \notin \mathcal{Q} \iff \mathcal{Q} \in \mathrm{supp}(F(a))$ より従い、閉集合の逆像が閉集合なので $\mathrm{Spc}(F)$ は連続である。恒等射と合成の反変性も、集合の逆像の等式 $\mathrm{id}^{-1}(\mathcal{P}) = \mathcal{P}$ および $(G \circ F)^{-1}(\mathcal{R}) = F^{-1}(G^{-1}(\mathcal{R}))$ から成り立つ。
+
+\end{proof}
+最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する。
+
+\begin{definition}[$\mathrm{Spc}(\mathcal{K})$ 上の構造層 $\mathcal{O}_{\mathcal{K}}$]\label{c6:def:spc-sheaf}
+$\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$ は厚 $\otimes$-イデアルをなす。$\mathcal{K}$ を $\mathcal{K}_Z$ で \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章 8.1 節で行う）した圏における単位対象 $\mathbf{1}$ の自己準同型環 
+\[
+\mathcal{O}_{\mathcal{K}}^{\mathrm{pre}}(U) := \mathrm{End}_{\mathcal{K}/\mathcal{K}_Z}(\mathbf{1})
+\]
+ は、開集合の包含 $V \subseteq U$（$Z_U \subseteq Z_V$）に対する自然な商関手 $\mathcal{K}/\mathcal{K}_{Z_U} \to \mathcal{K}/\mathcal{K}_{Z_V}$ を制限写像とする可換環の前層をなす（任意の加法モノイド圏において、自己準同型 $f, g: \mathbf{1} \to \mathbf{1}$ は単位律子 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ のもとで $f \circ g = (f \otimes \mathrm{id}_{\mathbf{1}}) \circ (\mathrm{id}_{\mathbf{1}} \otimes g) = f \otimes g = (\mathrm{id}_{\mathbf{1}} \otimes g) \circ (f \otimes \mathrm{id}_{\mathbf{1}}) = g \circ f$ を満たす——これを \textbf{Eckmann–Hilton の議論}という——ため、$\mathrm{End}(\mathbf{1})$ は常に可換環となる）。この前層を層化（各点の茎を保ちつつ局所的に整合的な切断の族からなる唯一の層を構成する標準操作；第3章定理~\ref{c3:thm:structure-sheaf} の構成の一般化）して得られる環の層を $\mathrm{Spc}(\mathcal{K})$ の\textbf{構造層 $\mathcal{O}_{\mathcal{K}}$} という。各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ における茎 $\mathcal{O}_{\mathcal{K}, \mathcal{P}} \cong \mathrm{End}_{\mathcal{K}/\mathcal{P}}(\mathbf{1})$ は局所環となり、$(\mathrm{Spc}(\mathcal{K}), \mathcal{O}_{\mathcal{K}})$ は\textbf{局所環付き空間}をなす。
+
+\end{definition}
+
+これで第II部（基礎理論編）のすべての道具が揃った。次章（第7章）では、ついに本書の金字塔である基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を完全に証明する！
+
+
+\section{章末演習問題}\label{c6:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は支持データである]\label{c6:exer:supp-data} 定義~\ref{c6:def:spc} で定めた $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ が \ref{c6:sec:classify} 節の支持データの5条件 (SD1)〜(SD5) をすべて満たすことを、素 $\otimes$-イデアルの定義から直接証明せよ。
+
+\end{exercise}
+
+\begin{exercise}[体 $k$ の上の完全複体圏の Balmer スペクトルと閉包公式]\label{c6:exer:spc-field}
+
+\begin{enumerate}
+  \item 体 $k$ に対し、$\mathcal{K} = D^{\mathrm{perf}}(k)$ の素 $\otimes$-イデアルは零イデアル $\{0\}$ のみであり、$\mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\{0\}\}$（1点空間）であることを証明せよ（ヒント：体上の鎖複体はホモロジーの直和 $\bigoplus_n H_n(X)[n]$ と同型であることから、任意の非零対象 $X \in D^{\mathrm{perf}}(k)$ に対し $k[0]$ が $X$ のシフトの直和因子として現れることを示せ）。
+  \item 一般の tt-圏 $\mathcal{K}$ において、任意の点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ の閉包が $\overline{\{\mathcal{P}\}} = \{\mathcal{Q} \in \mathrm{Spc}(\mathcal{K}) \mid \mathcal{Q} \subseteq \mathcal{P}\}$ に一致することを証明せよ。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[剛な tt-圏ではすべての厚 $\otimes$-イデアルが根基である]\label{c6:exer:rigid-radical} $\mathcal{K}$ を剛な tt-圏とする。
+
+\begin{enumerate}
+  \item 任意の対象 $a \in \mathcal{K}$ は $a \otimes a^\vee \otimes a$ の直和因子であることを、第2章定義~\ref{c2:def:dualizable} のジグザグ恒等式から証明せよ。
+  \item これを用いて、任意の厚 $\otimes$-イデアル $\mathcal{J} \subseteq \mathcal{K}$ と任意の $a \in \mathcal{K}$ に対し「$a \otimes a \in \mathcal{J} \implies a \in \mathcal{J}$」が成り立ち、帰納的に $\sqrt{\mathcal{J}} = \mathcal{J}$（すべての厚 $\otimes$-イデアルが自動的に根基）であることを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[$\mathrm{Spc}(\mathcal{K})$ の準コンパクト性と空集合判定]\label{c6:exer:qc-empty}
+
+\begin{enumerate}
+  \item 任意の tt-圏 $\mathcal{K}$ に対し、$\mathrm{Spc}(\mathcal{K})$ 全体が準コンパクトであることを示せ（ヒント：$\mathrm{Spc}(\mathcal{K}) = U(0)$ に注意せよ）。
+  \item $\mathrm{Spc}(\mathcal{K}) = \emptyset$ であるための必要十分条件は $\mathcal{K} \simeq 0$（すべての対象が零対象と同型、すなわち $\mathbf{1} = 0$）であることを、補題~\ref{c6:lem:prime-sep} または定理~\ref{c6:thm:radical-nilp} を用いて証明せよ。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[tt-圏の直積の Balmer スペクトル]\label{c6:exer:product-spc} 2つの tt-圏 $\mathcal{K}_1, \mathcal{K}_2$ の直積 tt-圏 $\mathcal{K}_1 \times \mathcal{K}_2$（対象は組 $(a_1, a_2)$、テンソル積は成分ごと $(a_1, a_2) \otimes (b_1, b_2) = (a_1 \otimes b_1, a_2 \otimes b_2)$、単位対象は $(\mathbf{1}_1, \mathbf{1}_2)$）を考える。このとき位相同型 
+\[
+\mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2) \;\cong\; \mathrm{Spc}(\mathcal{K}_1) \sqcup \mathrm{Spc}(\mathcal{K}_2)
+\]
+ （位相空間の非交和）が成り立つことを証明せよ。
+
+\end{exercise}
+
+\begin{exercise}[生成される根基厚 $\otimes$-イデアルと支持の包含]\label{c6:exer:gen-supp} tt-圏 $\mathcal{K}$ の2つの対象 $a, b \in \mathcal{K}$ に対し、Balmer の分類定理（定理~\ref{c6:thm:balmer-class}）を用いて次の同値性を証明せよ： 
+\[
+a \in \sqrt{\langle b \rangle} \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b).
+\]
+ 特に剛な tt-圏では「$a \in \langle b \rangle \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b)$」が成り立つ（第7章以降で厚 $\otimes$-イデアルの生成関係を支持の包含だけで判定する強力な道具となる）。
+
+
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c6:sol:supp-data} 任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ について以下を確認する：
+
+\begin{itemize}
+  \item \textbf{(SD1)}: $0 \in \mathcal{P}$ より $\mathcal{P} \notin \mathrm{supp}(0)$ ゆえ $\mathrm{supp}(0) = \emptyset$。$\mathbf{1} \notin \mathcal{P}$ より $\mathcal{P} \in \mathrm{supp}(\mathbf{1})$ ゆえ $\mathrm{supp}(\mathbf{1}) = \mathrm{Spc}(\mathcal{K})$。
+  \item \textbf{(SD2)}: $\mathcal{P}$ は厚部分圏なので $a \oplus b \in \mathcal{P} \iff a \in \mathcal{P} \text{ かつ } b \in \mathcal{P}$。否定をとって $a \oplus b \notin \mathcal{P} \iff a \notin \mathcal{P} \text{ または } b \notin \mathcal{P}$、すなわち $\mathrm{supp}(a \oplus b) = \mathrm{supp}(a) \cup \mathrm{supp}(b)$。
+  \item \textbf{(SD3)}: $a \in \mathcal{P} \iff \Sigma a \in \mathcal{P}$ より $\mathrm{supp}(\Sigma a) = \mathrm{supp}(a)$。
+  \item \textbf{(SD4)}: 完全三角 $a \to b \to c \to \Sigma a$ に対し、$\mathcal{P} \notin \mathrm{supp}(a) \cup \mathrm{supp}(c)$ なら $a \in \mathcal{P}$ かつ $c \in \mathcal{P}$。錐閉性より $b \in \mathcal{P}$ すなわち $\mathcal{P} \notin \mathrm{supp}(b)$。対偶をとって $\mathrm{supp}(b) \subseteq \mathrm{supp}(a) \cup \mathrm{supp}(c)$。
+  \item \textbf{(SD5)}: $\mathcal{P}$ の $\otimes$-吸収性と素性より $a \otimes b \in \mathcal{P} \iff a \in \mathcal{P} \text{ または } b \in \mathcal{P}$。否定をとって $a \otimes b \notin \mathcal{P} \iff a \notin \mathcal{P} \text{ かつ } b \notin \mathcal{P}$、すなわち $\mathrm{supp}(a \otimes b) = \mathrm{supp}(a) \cap \mathrm{supp}(b)$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}\label{c6:sol:spc-field}
+
+\begin{enumerate}
+  \item 体 $k$ 上の任意のベクトル空間は自由であり、任意の短完全列は分裂する。したがって $X_\bullet \in D^{\mathrm{perf}}(k)$ の各次数 $n$ で $Z_n = B_n \oplus H_n$、$X_n = Z_n \oplus L_n$ と直和分解でき、$X_\bullet$ は $D^{\mathrm{perf}}(k)$ において $\bigoplus_{n \in \mathbb{Z}} H_n(X)[n]$ と同型である。もし $D^{\mathrm{perf}}(k)$ において $X \not\simeq 0$ ならばある $n \in \mathbb{Z}$ で $H_n(X) \cong k^{r_n}$（$r_n \ge 1$）が非零であり、$k[n]$ が $X$ の直和因子となる。よって任意の厚部分圏 $\mathcal{P}$ が非零対象 $X$ を含むならば、直和因子閉性より $k[n] \in \mathcal{P}$、シフト閉性より $\mathbf{1} = k[0] \in \mathcal{P}$ となり $\mathcal{P} = D^{\mathrm{perf}}(k)$（真イデアルでない）となる。一方 $\{0\}$ は真の厚 $\otimes$-イデアルであり、体上の Künneth の公式 $H_n(X \otimes_k Y) \cong \bigoplus_{i+j=n} H_i(X) \otimes_k H_j(Y)$ から $X \otimes_k Y \simeq 0 \iff \forall i, j,\; H_i(X) \otimes_k H_j(Y) = 0 \iff X \simeq 0 \text{ または } Y \simeq 0$ が成り立つため素 $\otimes$-イデアルである。ゆえに $\mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\{0\}\}$。
+  \item 任意の閉集合 $Z(\mathcal{E})$ について $\mathcal{P} \in Z(\mathcal{E}) \iff \mathcal{P} \cap \mathcal{E} = \emptyset$。もし $\mathcal{Q} \subseteq \mathcal{P}$ ならば $\mathcal{Q} \cap \mathcal{E} \subseteq \mathcal{P} \cap \mathcal{E} = \emptyset$ ゆえ $\mathcal{Q} \in Z(\mathcal{E})$。よって $\{\mathcal{Q} \mid \mathcal{Q} \subseteq \mathcal{P}\} \subseteq \overline{\{\mathcal{P}\}}$。逆に $\mathcal{E} := \mathcal{K} \setminus \mathcal{P}$ とおくと $\mathcal{P} \cap \mathcal{E} = \emptyset$ ゆえ $\mathcal{P} \in Z(\mathcal{E})$ であり、$\overline{\{\mathcal{P}\}} \subseteq Z(\mathcal{E}) = \{\mathcal{Q} \mid \mathcal{Q} \cap (\mathcal{K} \setminus \mathcal{P}) = \emptyset\} = \{\mathcal{Q} \mid \mathcal{Q} \subseteq \mathcal{P}\}$。両包含より等号が成り立つ。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c6:sol:rigid-radical}
+
+\begin{enumerate}
+  \item 第2章定義~\ref{c2:def:dualizable} のジグザグ恒等式 1 より、単位律子・結合律子の自然な同一視のもとで合成 
+\[
+a \cong \mathbf{1} \otimes a \xrightarrow{\;i := \mathrm{coev}_a \otimes \mathrm{id}_a\;} (a \otimes a^\vee) \otimes a \cong a \otimes (a^\vee \otimes a) \xrightarrow{\;r := \mathrm{id}_a \otimes \mathrm{ev}_a\;} a \otimes \mathbf{1} \cong a
+\]
+ が恒等射 $\mathrm{id}_a$ に一致する。すなわち射 $i: a \to a \otimes a^\vee \otimes a$ と $r: a \otimes a^\vee \otimes a \to a$ が $r \circ i = \mathrm{id}_a$ を満たす。$i$ を完全三角 $a \xrightarrow{i} a \otimes a^\vee \otimes a \xrightarrow{p} c \xrightarrow{w} \Sigma a$ に埋め込むと、回転した完全三角の連続する2射の合成は $0$ なので $(\Sigma i) \circ w = 0$ である。左から $\Sigma r$ を合成して $w = (\Sigma r) \circ (\Sigma i) \circ w = 0$ を得る。すると完全系列 $\mathrm{Hom}(c, a \otimes a^\vee \otimes a) \xrightarrow{p_*} \mathrm{Hom}(c, c) \xrightarrow{w_* = 0} \mathrm{Hom}(c, \Sigma a)$ より $p \circ s = \mathrm{id}_c$ を満たす射 $s: c \to a \otimes a^\vee \otimes a$ が存在し、公理 (TR3) と 5項補題から $(i, s): a \oplus c \xrightarrow{\cong} a \otimes a^\vee \otimes a$ は同型となる。よって $a$ は $a \otimes a^\vee \otimes a$ の直和因子である。
+  \item $a \otimes a \in \mathcal{J}$ とする。$\mathcal{J}$ の $\otimes$-吸収性より $a \otimes a^\vee \otimes a \cong a^\vee \otimes (a \otimes a) \in \mathcal{J}$。1. より $a$ は $a \otimes a^\vee \otimes a$ の直和因子なので、$\mathcal{J}$ の直和因子閉性から $a \in \mathcal{J}$ が従う。一般の $n \in \mathbb{Z}_{>0}$ で $a^{\otimes n} \in \mathcal{J}$ ならば、$2^k \ge n$ となる $k \in \mathbb{N}$ をとると $a^{\otimes 2^k} = a^{\otimes (2^k - n)} \otimes a^{\otimes n} \in \mathcal{J}$ であり、今の性質を $k$ 回繰り返し適用すれば $a \in \mathcal{J}$ が得られる。ゆえに $\sqrt{\mathcal{J}} = \mathcal{J}$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c6:sol:qc-empty}
+
+\begin{enumerate}
+  \item 任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ は $0 \in \mathcal{P}$ を満たすため $\mathrm{Spc}(\mathcal{K}) = U(0)$ である。\ref{c6:sec:classify} 節で証明した通り任意の基本開集合 $U(a)$ は準コンパクトなので、特に $\mathrm{Spc}(\mathcal{K}) = U(0)$ は準コンパクトである。
+  \item $\mathcal{K} \simeq 0$ ならば $\mathbf{1} = 0$ なので真の厚 $\otimes$-イデアルが存在せず $\mathrm{Spc}(\mathcal{K}) = \emptyset$。逆に $\mathrm{Spc}(\mathcal{K}) = \emptyset$ ならば $\mathrm{supp}(\mathbf{1}) = \mathrm{Spc}(\mathcal{K}) = \emptyset$ なので、定理~\ref{c6:thm:radical-nilp} (2) よりある $n \in \mathbb{Z}_{>0}$ で $\mathbf{1} \cong \mathbf{1}^{\otimes n} = 0$ である。すると任意の対象 $a \in \mathcal{K}$ に対し $a \cong a \otimes \mathbf{1} \cong a \otimes 0 = 0$ となり $\mathcal{K} \simeq 0$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c6:sol:product-spc} 射影 tt-関手 $\pi_1: \mathcal{K}_1 \times \mathcal{K}_2 \to \mathcal{K}_1$ および $\pi_2: \mathcal{K}_1 \times \mathcal{K}_2 \to \mathcal{K}_2$ は、命題~\ref{c6:prop:spc-functor} より連続写像 $\mathrm{Spc}(\pi_1): \mathrm{Spc}(\mathcal{K}_1) \to \mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2)$（$\mathcal{P}_1 \mapsto \mathcal{P}_1 \times \mathcal{K}_2$）および $\mathrm{Spc}(\pi_2): \mathrm{Spc}(\mathcal{K}_2) \to \mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2)$（$\mathcal{P}_2 \mapsto \mathcal{K}_1 \times \mathcal{P}_2$）を誘導し、これらから連続写像 $\Theta: \mathrm{Spc}(\mathcal{K}_1) \sqcup \mathrm{Spc}(\mathcal{K}_2) \to \mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2)$ が定まる。
+
+\begin{itemize}
+  \item \textbf{全射性と像の非交性}: 任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2)$ をとる。$(\mathbf{1}_1, 0) \otimes (0, \mathbf{1}_2) = (0, 0) \in \mathcal{P}$ なので、素性より $(\mathbf{1}_1, 0) \in \mathcal{P}$ または $(0, \mathbf{1}_2) \in \mathcal{P}$ である。もし両方が $\mathcal{P}$ に属せば直和 $(\mathbf{1}_1, \mathbf{1}_2) \in \mathcal{P}$ となり矛盾するため、ちょうど一方のみが属する。$(0, \mathbf{1}_2) \in \mathcal{P}$ のときは任意の $(0, a_2) = (0, \mathbf{1}_2) \otimes (0, a_2) \in \mathcal{P}$ であり、任意の $(a_1, a_2) = (a_1, 0) \oplus (0, a_2)$ に対して「$(a_1, a_2) \in \mathcal{P} \iff (a_1, 0) \in \mathcal{P}$」が成り立つ。よって $\mathcal{P}_1 := \{a_1 \in \mathcal{K}_1 \mid (a_1, 0) \in \mathcal{P}\}$ とおけば $\mathcal{P} = \mathcal{P}_1 \times \mathcal{K}_2$ であり、$(\mathbf{1}_1, 0) \notin \mathcal{P}$ より $\mathbf{1}_1 \notin \mathcal{P}_1$、また $(a_1 \otimes b_1, 0) = (a_1, 0) \otimes (b_1, 0)$ および厚部分圏の閉性から $\mathcal{P}_1 \in \mathrm{Spc}(\mathcal{K}_1)$ である。同様に $(\mathbf{1}_1, 0) \in \mathcal{P}$ のときは $\mathcal{P}_2 := \{a_2 \in \mathcal{K}_2 \mid (0, a_2) \in \mathcal{P}\} \in \mathrm{Spc}(\mathcal{K}_2)$ に対して $\mathcal{P} = \mathcal{K}_1 \times \mathcal{P}_2$ と書ける。よって $\Theta$ は全単射である。
+  \item \textbf{閉写像性（同相性）}: 任意の閉集合 $Z_1 = Z(\mathcal{E}_1) \subseteq \mathrm{Spc}(\mathcal{K}_1)$ の像は $\mathcal{E}_1' := \{(a_1, 0) \mid a_1 \in \mathcal{E}_1\}$ に対し $\Theta(Z_1) = Z(\mathcal{E}_1') \cap \mathrm{supp}((\mathbf{1}_1, 0))$ と表せて閉集合であり、$Z_2 = Z(\mathcal{E}_2) \subseteq \mathrm{Spc}(\mathcal{K}_2)$ の像も $\mathcal{E}_2' := \{(0, a_2) \mid a_2 \in \mathcal{E}_2\}$ に対し $\Theta(Z_2) = Z(\mathcal{E}_2') \cap \mathrm{supp}((0, \mathbf{1}_2))$ と表せて閉集合である。よって $\Theta$ は連続な全単射閉写像、すなわち位相同型である。
+\end{itemize}
+\end{solution}
+
+\begin{solution}\label{c6:sol:gen-supp} Balmer の分類定理（定理~\ref{c6:thm:balmer-class}）の対応 $\Phi, \Psi$ は包含関係を保つ1対1対応である。$\mathcal{J} := \sqrt{\langle b \rangle}$ に対して $\Phi(\mathcal{J}) = \mathrm{supp}(b)$ をまず確かめよう：$b \in \mathcal{J}$ より $\mathrm{supp}(b) \subseteq \Phi(\mathcal{J})$。一方、任意の $x \in \sqrt{\langle b \rangle}$ に対し、もし $\mathcal{P} \notin \mathrm{supp}(b)$（すなわち $b \in \mathcal{P}$）ならば $\sqrt{\langle b \rangle} \subseteq \mathcal{P}$ ゆえ $x \in \mathcal{P}$ すなわち $\mathcal{P} \notin \mathrm{supp}(x)$。対偶をとって $\mathrm{supp}(x) \subseteq \mathrm{supp}(b)$ なので $\Phi(\mathcal{J}) \subseteq \mathrm{supp}(b)$、よって $\Phi(\sqrt{\langle b \rangle}) = \mathrm{supp}(b)$ である。したがって定理~\ref{c6:thm:balmer-class} より 
+\[
+a \in \sqrt{\langle b \rangle} = \Psi(\Phi(\sqrt{\langle b \rangle})) = \Psi(\mathrm{supp}(b)) \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b).
+\]
+ 剛な tt-圏では演習~\ref{c6:exer:rigid-radical} より $\sqrt{\langle b \rangle} = \langle b \rangle$ なので $a \in \langle b \rangle \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b)$ となる。
+
+
+\end{solution}
+
+\end{document}

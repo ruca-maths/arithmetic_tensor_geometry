@@ -1,0 +1,632 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第7章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第7章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{7.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{7.\arabic{figure}}
+\renewcommand{\thetable}{7.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{7.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{7.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{7.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{7.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{7.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第7章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ と算術的スキーム}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+ここから第III部（算術的テンソル幾何学の本論）に入る。第6章では、任意のテンソル三角圏（tt-圏）$\mathcal{K}$ から幾何学的空間としての \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成し、普遍支持理論（第6章定理~\ref{c6:thm:univ-supp}）と Balmer の分類定理（第6章定理~\ref{c6:thm:balmer-class}）を証明した。
+
+本章の目的は、この抽象理論を数論の心臓部である\textbf{整数環 $\mathbb{Z}$} の完全複体圏 $D^{\mathrm{perf}}(\mathbb{Z})$ に適用し、本書の第一の金字塔である基本定理 
+\[
+\mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right) \;\cong\; \mathrm{Spec}(\mathbb{Z})
+\]
+ を省略なく完全に証明することである。さらに後半では、Balmer の\textbf{比較写像 $\rho_{\mathcal{K}}$} を導入し、代数体の整数環 $\mathcal{O}_K$ や算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T])$ を含む一般の算術的スキーム $X$ に対する \textbf{Neeman–Thomason–Balmer の再構成定理} へと視野を広げる。
+
+\takeaway{本章の前提知識}{第3章（$\mathrm{Spec}(\mathbb{Z})$・$\mathrm{Spec}(\mathcal{O}_K)$・$\mathrm{Spec}(\mathbb{Z}[T])$・局所化とザリスキ位相）、第4章（鎖複体・全テンソル積・単項イデアル整域上の加群）、第5章（$D^{\mathrm{perf}}(R)$・完全三角・八面体公理 (TR4)）、第6章（Balmer スペクトル・支持データ・普遍性・分類定理・反変関手性・構造層）。}
+
+
+\section{$\mathbb{Z}$ の素数から素 $\otimes$-イデアルを作る：$\mathcal{P}(\mathfrak{p}) = \ker(-\otimes_R^{\mathbf{L}} R_{\mathfrak{p}})$}\label{c7:sec:prime-ideal}
+一般の可換環 $R$ とその素イデアル $\mathfrak{p} \in \mathrm{Spec}(R)$ から出発しよう。第3章~\ref{c3:sec:prime-loc} 節（定義~\ref{c3:def:localization}）で構成した局所化 $R_{\mathfrak{p}}$ は平坦 $R$-加群であるため、底変換関手 
+\[
+-\otimes_R^{\mathbf{L}} R_{\mathfrak{p}} : D^{\mathrm{perf}}(R) \longrightarrow D^{\mathrm{perf}}(R_{\mathfrak{p}})
+\]
+ は tt-関手である（第6章具体例~\ref{c6:ex:dperf-tt}）。この関手によって $0$ に送られる複体全体、すなわち「点 $\mathfrak{p}$ の近傍で消える複体全体」を $\mathcal{P}(\mathfrak{p})$ とおこう。
+
+\begin{definition}[局所化核 $\mathcal{P}(\mathfrak{p})$]\label{c7:def:loc-kernel}
+$R$ を可換環、$\mathfrak{p} \in \mathrm{Spec}(R)$ を素イデアルとする。完全複体 $X \in D^{\mathrm{perf}}(R)$ の $\mathfrak{p}$ における局所化を $X_{\mathfrak{p}} := X \otimes_R^{\mathbf{L}} R_{\mathfrak{p}} \in D^{\mathrm{perf}}(R_{\mathfrak{p}})$ と記し、その核を 
+\[
+\mathcal{P}(\mathfrak{p}) := \bigl\{X \in D^{\mathrm{perf}}(R) \;\big|\; D^{\mathrm{perf}}(R_{\mathfrak{p}}) \text{ において } X_{\mathfrak{p}} \simeq 0\bigr\}
+\]
+ と定義する。特に $R = \mathbb{Z}$ のとき、素数 $p$ に対して $\mathcal{P}(p) := \mathcal{P}((p)) = \{X \in D^{\mathrm{perf}}(\mathbb{Z}) \mid X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0\}$、零イデアル $(0)$ に対して $\mathcal{P}(0) := \mathcal{P}((0)) = \{X \in D^{\mathrm{perf}}(\mathbb{Z}) \mid X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq 0\}$ と略記する。
+
+\end{definition}
+
+$\mathcal{P}(\mathfrak{p})$ が本当に\textbf{素 $\otimes$-イデアル}であることを証明したい。$X_{\mathfrak{p}} \otimes_{R_{\mathfrak{p}}}^{\mathbf{L}} Y_{\mathfrak{p}} \simeq 0$ から「$X_{\mathfrak{p}} \simeq 0$ または $Y_{\mathfrak{p}} \simeq 0$」を導くための鍵は、局所環 $(R_{\mathfrak{p}}, \mathfrak{p}R_{\mathfrak{p}})$ の剰余体 $\kappa(\mathfrak{p}) := R_{\mathfrak{p}} / \mathfrak{p}R_{\mathfrak{p}}$ への底変換と、\textbf{中山の補題}である。
+
+
+\begin{lemma}[局所環上の中山の補題と剰余体による零化判定]\label{c7:lem:nakayama-residue}
+$(A, \mathfrak{m}, k)$ を局所環（唯一の極大イデアル $\mathfrak{m}$ と剰余体 $k = A/\mathfrak{m}$ をもつ可換環）とする。
+\begin{enumerate}
+  \item \textbf{中山の補題（Nakayama's lemma）}: $M$ を有限生成 $A$-加群とする。もし $M \otimes_A k \cong M/\mathfrak{m}M = 0$（すなわち $M = \mathfrak{m}M$）ならば $M = 0$ である。
+  \item \textbf{完全複体の剰余体判定}: 任意の $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_A)$ に対し、
+\[
+P_\bullet \simeq 0 \;\bigl(D^{\mathrm{perf}}(A)\bigr) \iff P_\bullet \otimes_A k \simeq 0 \;\bigl(D^{\mathrm{perf}}(k)\bigr)
+\]
+が成り立つ。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} $M \neq 0$ と仮定し、極小個数 $r \ge 1$ の生成元 $m_1, \dots, m_r \in M$ をとる。$m_r \in M = \mathfrak{m}M$ より、ある $a_1, \dots, a_r \in \mathfrak{m}$ に対し $m_r = a_1 m_1 + \cdots + a_r m_r$、すなわち $(1 - a_r) m_r = a_1 m_1 + \cdots + a_{r-1} m_{r-1}$ が成り立つ。$A$ は局所環で $a_r \in \mathfrak{m}$ なので $1 - a_r \notin \mathfrak{m}$ は単元である（もし $1 - a_r \in \mathfrak{m}$ なら $1 = (1-a_r) + a_r \in \mathfrak{m}$ となり矛盾）。よって $m_r = (1-a_r)^{-1}(a_1 m_1 + \cdots + a_{r-1} m_{r-1})$ は $m_1, \dots, m_{r-1}$ の $A$-線形結合となり、生成元個数 $r$ の極小性に矛盾する（$r=1$ のときは $m_1 = 0$ で $M \neq 0$ に矛盾）。
+
+\textbf{(2)} （$\Rightarrow$）は $-\otimes_A^{\mathbf{L}} k$ が三角関手なので零対象を零対象へ送ることから成り立つ。（$\Leftarrow$）を対偶で示す。$P_\bullet \not\simeq 0$ と仮定する。$P_\bullet$ は有界なので、非零なホモロジーをもつ\textbf{最小の次数} $q \in \mathbb{Z}$（すなわち $H_q(P_\bullet) \neq 0$ かつすべての $i < q$ で $H_i(P_\bullet) = 0$）が存在する。$P_i = 0$（$i < n_0$）となる $n_0 \le q$ をとると、完全列
+\[
+0 \longrightarrow Z_q(P) \longrightarrow P_q \xrightarrow{\;d_q\;} P_{q-1} \xrightarrow{\;d_{q-1}\;} \cdots \longrightarrow P_{n_0} \longrightarrow 0
+\]
+が得られる。$n_0 = q$ のときは $P_{q-1} = 0$ ゆえ $\im(d_q) = 0$ であり $Z_q(P) = P_q$ として短完全列は自明に分裂する。$n_0 < q$ のときは右端から帰納的に、各 $P_i$ が射影 $A$-加群であるため $\im(d_{n_0+1}) = P_{n_0}$ は射影的であり短完全列 $0 \to \im(d_{n_0+2}) \to P_{n_0+1} \to P_{n_0} \to 0$ は分裂する；これを $q$ まで繰り返すと $\im(d_q)$ が射影的となり、いずれの場合も短完全列
+\[
+0 \longrightarrow Z_q(P) \longrightarrow P_q \xrightarrow{\;d_q\;} \im(d_q) \longrightarrow 0
+\]
+が分裂する。したがって (a) $Z_q(P)$ は有限生成射影加群 $P_q$ の直和因子ゆえ有限生成であり、その商 $H_q(P_\bullet) = Z_q(P)/B_q(P)$ も\textbf{非零な有限生成 $A$-加群}である；(b) 分裂短完全列に $-\otimes_A k$ を施しても完全性が保たれるため $Z_q(P) \otimes_A k \cong \ker(d_q \otimes \mathrm{id}_k) = Z_q(P \otimes_A k)$ であり、さらに右完全列 $P_{q+1} \xrightarrow{d_{q+1}} Z_q(P) \to H_q(P_\bullet) \to 0$ に右完全関手 $-\otimes_A k$ を施すことで
+\[
+H_q(P_\bullet \otimes_A k) \;\cong\; H_q(P_\bullet) \otimes_A k
+\]
+を得る。(1) の中山の補題より $H_q(P_\bullet) \otimes_A k \neq 0$ なので $H_q(P_\bullet \otimes_A k) \neq 0$、よって $P_\bullet \otimes_A k \not\simeq 0$ である。
+\end{proof}
+この判定法により、任意の $X \in D^{\mathrm{perf}}(R)$ と $\mathfrak{p} \in \mathrm{Spec}(R)$ に対して 
+\[
+X \in \mathcal{P}(\mathfrak{p}) \iff X_{\mathfrak{p}} \simeq 0 \iff X_{\mathfrak{p}} \otimes_{R_{\mathfrak{p}}}^{\mathbf{L}} \kappa(\mathfrak{p}) \simeq 0 \iff X \otimes_R^{\mathbf{L}} \kappa(\mathfrak{p}) \simeq 0
+\]
+ が成り立つ！ここで tt-関手 $F_{\mathfrak{p}} := -\otimes_R^{\mathbf{L}} \kappa(\mathfrak{p}): D^{\mathrm{perf}}(R) \to D^{\mathrm{perf}}(\kappa(\mathfrak{p}))$ を考えると、第6章演習~\ref{c6:exer:spc-field} (1) より $\{0\} \in \mathrm{Spc}(D^{\mathrm{perf}}(\kappa(\mathfrak{p})))$ は体 $\kappa(\mathfrak{p})$ 上の唯一の素 $\otimes$-イデアルである。よって第6章命題~\ref{c6:prop:spc-functor}（$\mathrm{Spc}$ の反変関手性）より、その逆像 
+\[
+\mathcal{P}(\mathfrak{p}) = F_{\mathfrak{p}}^{-1}(\{0\}) = \mathrm{Spc}(F_{\mathfrak{p}})(\{0\})
+\]
+ は\textbf{必ず $D^{\mathrm{perf}}(R)$ の素 $\otimes$-イデアルである}！
+
+
+\begin{example}[$\mathbb{Z}$ 上の $\mathcal{P}(p)$ と $\mathcal{P}(0)$ の中身]\label{c7:ex:zp-p0}
+$R = \mathbb{Z}$ において、完全複体 $\mathbb{Z}[0]$ および $\mathbb{Z}/m\mathbb{Z}$（長さ1の自由分解 $0 \to \mathbb{Z} \xrightarrow{\times m} \mathbb{Z} \to 0$ として $D^{\mathrm{perf}}(\mathbb{Z})$ に属する；次節で詳述）がどの素 $\otimes$-イデアルに属するかを確認しよう。
+
+\begin{itemize}
+  \item $\mathbb{Z}[0]$ は単位対象 $\mathbf{1}$ なので、すべての $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ で $\mathbb{Z}[0] \notin \mathcal{P}(\mathfrak{p})$。
+  \item 素数 $p$ に対し、$(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Q} = 0$ なので $\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}(0)$。
+  \item 素数 $p, q$ に対し、$(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Z}_{(q)}$ は $q = p$ のとき $\mathbb{Z}/p\mathbb{Z} \neq 0$、$q \neq p$ のとき $p$ が $\mathbb{Z}_{(q)}$ で可逆なので $0$ である。よって 
+\[
+\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}(q) \iff q \neq p.
+\]
+
+  \item 特に、任意の素数 $p$ に対して $\mathcal{P}(p) \subsetneq \mathcal{P}(0)$ が成り立つ（$\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}(0) \setminus \mathcal{P}(p)$ であり、後述の分解定理より $\mathcal{P}(p)$ の任意の元は $p$ と互いに素なねじれホモロジーしかもたないため $\mathcal{P}(0)$ に含まれる）。第6章図~\ref{c6:fig:spec-vs-spc} で学んだ通り、$\mathrm{Spec}(\mathbb{Z})$ の包含 $(0) \subsetneq (p)$ に対して $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ では $\mathcal{P}(p) \subsetneq \mathcal{P}(0)$ と\textbf{包含が反転}している！
+\end{itemize}
+\end{example}
+
+\section{Koszul 複体と生成の技法}\label{c7:sec:koszul}
+可換環 $R$ の閉集合 $V(x_1, \dots, x_r) \subseteq \mathrm{Spec}(R)$ を完全複体圏 $D^{\mathrm{perf}}(R)$ の対象として実現する最も重要な道具が \textbf{Koszul 複体} である。
+
+\begin{definition}[Koszul 複体 $K(x_1, \dots, x_r)$]\label{c7:def:koszul}
+可換環 $R$ とその元 $x \in R$ に対し、$x$ 倍写像 $\times x: R[0] \to R[0]$ の写像錐（第5章~\ref{c5:sec:homotopy-cat} 節）として定まる完全複体 
+\[
+K(x) := \mathrm{Cone}\!\left(R[0] \xrightarrow{\;\times x\;} R[0]\right) \;=\; \bigl(0 \longrightarrow \underset{\text{次数 }1}{R} \xrightarrow{\;\times x\;} \underset{\text{次数 }0}{R} \longrightarrow 0\bigr) \;\in\; D^{\mathrm{perf}}(R)
+\]
+ を $x$ の \textbf{Koszul 複体} という。一般に有限列 $x_1, \dots, x_r \in R$（$r \ge 1$）の Koszul 複体を、全テンソル積によって 
+\[
+K(x_1, \dots, x_r) := K(x_1) \otimes_R K(x_2) \otimes_R \cdots \otimes_R K(x_r) \;\in\; D^{\mathrm{perf}}(R)
+\]
+ と定義する。
+
+\end{definition}
+
+Koszul 複体 $K(x)$ の局所化 $K(x)_{\mathfrak{p}} = \mathrm{Cone}(R_{\mathfrak{p}} \xrightarrow{\times x} R_{\mathfrak{p}})$ を計算しよう。
+
+\begin{itemize}
+  \item $x \notin \mathfrak{p}$ のとき：$x$ は $R_{\mathfrak{p}}$ の単元なので $\times x: R_{\mathfrak{p}} \to R_{\mathfrak{p}}$ は同型であり、その写像錐 $K(x)_{\mathfrak{p}}$ は $0$ と擬同型（$K(x)_{\mathfrak{p}} \simeq 0$）。
+  \item $x \in \mathfrak{p}$ のとき：$H_0(K(x)_{\mathfrak{p}}) \cong R_{\mathfrak{p}}/xR_{\mathfrak{p}}$ は $x \in \mathfrak{p}R_{\mathfrak{p}}$ ゆえ $1 \notin xR_{\mathfrak{p}}$ なので非零（$K(x)_{\mathfrak{p}} \not\simeq 0$）。
+\end{itemize}
+したがって、任意の $x \in R$ について $K(x)_{\mathfrak{p}} \not\simeq 0 \iff x \in \mathfrak{p}$ すなわち $V(x)$ にちょうど一致する！特に $R = \mathbb{Z}$ で $n \in \mathbb{Z} \setminus \{0\}$ のとき、$\times n: \mathbb{Z} \to \mathbb{Z}$ は単射なので $H_1(K(n)) = 0,\; H_0(K(n)) = \mathbb{Z}/n\mathbb{Z}$ となり、$D^{\mathrm{perf}}(\mathbb{Z})$ において 
+\[
+K(n) \;\simeq\; (\mathbb{Z}/n\mathbb{Z})[0]
+\]
+ である（$n = 0$ のときは $K(0) = \mathbb{Z}[0] \oplus \mathbb{Z}[1]$）。
+
+ここで、任意の可換環 $R$ 上の完全複体 $X \in D^{\mathrm{perf}}(R)$ に対する\textbf{ホモロジー支持}が、第6章~\ref{c6:sec:classify} 節の意味で支持データをなすことを証明しよう。
+
+\begin{lemma}[ホモロジー支持 $\mathrm{supp}_h$ の支持データ性]\label{c7:lem:supph}
+任意の可換環 $R$ に対し、各 $X \in D^{\mathrm{perf}}(R)$ に $\mathrm{Spec}(R)$ の部分集合 
+\[
+\mathrm{supp}_h(X) := \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X_{\mathfrak{p}} \not\simeq 0\bigr\} \;=\; \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X \notin \mathcal{P}(\mathfrak{p})\bigr\}
+\]
+ を対応させる組 $(\mathrm{Spec}(R), \mathrm{supp}_h)$ は $D^{\mathrm{perf}}(R)$ 上の\textbf{支持データ}（第6章~\ref{c6:sec:classify} 節）をなす。特に任意の $x_1, \dots, x_r \in R$ に対し 
+\[
+\mathrm{supp}_h(K(x_1, \dots, x_r)) \;=\; V(x_1, \dots, x_r)
+\]
+ が成り立つ。
+
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}
+  \item \textbf{$\mathrm{supp}_h(X)$ が $\mathrm{Spec}(R)$ の閉集合であること}: 補集合 $U := \mathrm{Spec}(R) \setminus \mathrm{supp}_h(X) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid X_{\mathfrak{p}} \simeq 0\}$ が開集合であることを示す。$X$ を有界な有限生成射影 $R$-加群の複体 $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ で代表させ、$\mathfrak{p} \in U$ を任意にとる。$Q_\bullet := P_\bullet \otimes_R R_{\mathfrak{p}}$ は有界かつ各次数が射影 $R_{\mathfrak{p}}$-加群で完全（$Z_n(Q) = B_n(Q)$）であるため、\ref{c7:sec:prime-ideal} 節の右端からの分裂帰納法により各次数で $Q_n = Z_n(Q) \oplus L_n$ かつ $d_{n+1}: L_{n+1} \xrightarrow{\cong} B_n(Q) = Z_n(Q)$ と分解される。ここで $h_n: Q_n = Z_n(Q) \oplus L_n \to Q_{n+1} = Z_{n+1}(Q) \oplus L_{n+1}$ を $(z, l) \mapsto (0, d_{n+1}^{-1}(z))$ と定めれば、すべての $n \in \mathbb{Z}$ で 
+\[
+d_{n+1} \circ h_n + h_{n-1} \circ d_n = \mathrm{id}_{(P_n)_{\mathfrak{p}}}
+\]
+ を満たす。各 $P_n$ は有限生成射影 $R$-加群（すなわち有限階数自由加群 $R^r$ の直和因子）であるため、直和と局所化の交換から $\mathrm{Hom}_{R_{\mathfrak{p}}}((P_n)_{\mathfrak{p}}, (P_{n+1})_{\mathfrak{p}}) \cong \mathrm{Hom}_R(P_n, P_{n+1})_{\mathfrak{p}}$ が成り立ち、さらに $P_n \neq 0$ となる次数 $n$ は有限個しかない。したがって、すべての非零な $h_n$ の分母と、有限個のホモトピー等式 $d_{n+1} h_n + h_{n-1} d_n - \mathrm{id} = 0$ を実現する共通の分母を掛け合わせた単一の元 $f \in R \setminus \mathfrak{p}$ を選ぶことができ、局所化 $P_\bullet[1/f] := P_\bullet \otimes_R R[1/f]$ 上で鎖ホモトピー $\{h_n\}$ と関係式 $d_{n+1} h_n + h_{n-1} d_n = \mathrm{id}$ がそのまま成立する。ゆえに $P_\bullet[1/f] \simeq 0$ である。すると任意の $\mathfrak{q} \in D(f)$（すなわち $f \notin \mathfrak{q}$）に対し、$R_{\mathfrak{q}}$ は $R[1/f]$ のさらなる局所化なので $P_\bullet \otimes_R R_{\mathfrak{q}} \simeq P_\bullet[1/f] \otimes_{R[1/f]} R_{\mathfrak{q}} \simeq 0$ となり $\mathfrak{q} \in U$ である。よって $\mathfrak{p} \in D(f) \subseteq U$ であり、$U$ は開集合、したがって $\mathrm{supp}_h(X)$ は閉集合である。
+  \item \textbf{公理 (SD1)〜(SD5)}: 各 $\mathfrak{p} \in \mathrm{Spec}(R)$ に対して $\mathcal{P}(\mathfrak{p})$ は \ref{c7:sec:prime-ideal} 節で証明した通り $D^{\mathrm{perf}}(R)$ の素 $\otimes$-イデアルである。よって各 $\mathfrak{p} \in \mathrm{Spec}(R)$ について第6章演習~\ref{c6:exer:supp-data} と全く同じ論理により、(SD1) $\mathrm{supp}_h(0) = \emptyset,\; \mathrm{supp}_h(R[0]) = \mathrm{Spec}(R)$、(SD2) $\mathrm{supp}_h(X \oplus Y) = \mathrm{supp}_h(X) \cup \mathrm{supp}_h(Y)$、(SD3) $\mathrm{supp}_h(\Sigma X) = \mathrm{supp}_h(X)$、(SD4) 完全三角 $X \to Y \to Z \to \Sigma X$ に対し $\mathrm{supp}_h(Y) \subseteq \mathrm{supp}_h(X) \cup \mathrm{supp}_h(Z)$、(SD5) $\mathrm{supp}_h(X \otimes_R^{\mathbf{L}} Y) = \mathrm{supp}_h(X) \cap \mathrm{supp}_h(Y)$ がすべて成り立つ。
+  \item \textbf{Koszul 複体の支持}: すでに確認した $\mathrm{supp}_h(K(x)) = V(x)$ と (SD5) を $r$ 回適用すれば、 
+\[
+\mathrm{supp}_h(K(x_1, \dots, x_r)) = \bigcap_{i=1}^r \mathrm{supp}_h(K(x_i)) = \bigcap_{i=1}^r V(x_i) = V(x_1, \dots, x_r)
+\]
+ が得られる。
+\end{enumerate}
+\end{proof}
+続いて、$R = \mathbb{Z}$ における完全複体の構造を完全に解き明かそう。整数環 $\mathbb{Z}$ は単項イデアル整域（PID）であり、自由 $\mathbb{Z}$-加群の部分加群は再び自由である。この事実から、$D^{\mathrm{perf}}(\mathbb{Z})$ のすべての対象は驚くほど単純な形に分解される。
+
+
+\begin{lemma}[PID 上の完全複体の直和分解と $p$-べき生成]\label{c7:lem:pid-decomp}
+\begin{enumerate}
+  \item \textbf{ホモロジー直和分解}: 任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ は、自身のホモロジー加群のシフトの直和と同型である：
+\[
+X \;\simeq\; \bigoplus_{n \in \mathbb{Z}} H_n(X)[n] \qquad \bigl(D^{\mathrm{perf}}(\mathbb{Z}) \text{ において}\bigr).
+\]
+さらに有限生成アーベル群の構造定理（任意の有限生成アーベル群は、ある $r, s \in \mathbb{N}$ と素数べき $p_i^{e_i}$ に対し $\mathbb{Z}^r \oplus \bigoplus_{i=1}^s \mathbb{Z}/p_i^{e_i}\mathbb{Z}$ に同型である）より、各 $H_n(X)$ は $\mathbb{Z}$ と有限個の巡回群 $\mathbb{Z}/p^e\mathbb{Z}$（$p$ は素数、$e \ge 1$）の直和に分解されるため、\textbf{$D^{\mathrm{perf}}(\mathbb{Z})$ の任意の対象 $X$ は、$\mathbb{Z}[n]$ と $(\mathbb{Z}/p^e\mathbb{Z})[n]$ たちの有限直和と同型である}。
+  \item \textbf{$p$-べき巡回群の生成一致}: 任意の素数 $p$ と任意の $e \in \mathbb{Z}_{>0}$ に対し、$D^{\mathrm{perf}}(\mathbb{Z})$ の厚 $\otimes$-イデアルとして
+\[
+\langle \mathbb{Z}/p^e\mathbb{Z} \rangle \;=\; \langle \mathbb{Z}/p\mathbb{Z} \rangle
+\]
+が成り立つ（詳細の完全証明は演習~\ref{c7:exer:p-power}）。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{(1)} $X$ を有限生成自由 $\mathbb{Z}$-加群の有界複体 $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_{\mathbb{Z}})$ で代表させる。各次数 $n$ において、輪体 $Z_n = \ker(d_n) \subseteq P_n$ および境界 $B_{n-1} = \im(d_n) \subseteq P_{n-1}$ は自由 $\mathbb{Z}$-加群の部分加群なので再び有限生成自由 $\mathbb{Z}$-加群である。よって短完全列 $0 \to Z_n \to P_n \xrightarrow{d_n} B_{n-1} \to 0$ は分裂し、補空間 $L_n \subseteq P_n$（$d_n: L_n \xrightarrow{\cong} B_{n-1}$）をとって $P_n = Z_n \oplus L_n$ と直和分解できる。この分解により、複体 $P_\bullet$ は各次数 $n$ ごとの2項複体 $C^{(n)}_\bullet := (0 \to L_{n+1} \xrightarrow{d_{n+1}} Z_n \to 0)$（次数 $n+1$ と $n$ に集中）の直和 $P_\bullet = \bigoplus_{n \in \mathbb{Z}} C^{(n)}_\bullet$ に分解される。各 $C^{(n)}_\bullet$ において $d_{n+1}: L_{n+1} \to Z_n$ は単射（像は $B_n$）なので $C^{(n)}_\bullet$ は $H_n(P_\bullet) = Z_n/B_n$ の長さ1の自由分解であり、$D^{\mathrm{perf}}(\mathbb{Z})$ において $C^{(n)}_\bullet \simeq H_n(P_\bullet)[n]$ である。ゆえに $P_\bullet \simeq \bigoplus_{n \in \mathbb{Z}} H_n(P_\bullet)[n]$ を得る。
+
+\textbf{(2)} 短完全列 $0 \to \mathbb{Z}/p^{e-1}\mathbb{Z} \xrightarrow{\times p} \mathbb{Z}/p^e\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to 0$ から帰納的に $\mathbb{Z}/p^e\mathbb{Z} \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ が従い、逆に $(\mathbb{Z}/p^e\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/p\mathbb{Z}) \simeq (\mathbb{Z}/p\mathbb{Z})[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ の直和因子として $\mathbb{Z}/p\mathbb{Z}$ が現れるため $\mathbb{Z}/p\mathbb{Z} \in \langle \mathbb{Z}/p^e\mathbb{Z} \rangle$ が従う（詳細は演習~\ref{c7:exer:p-power} で証明する）。
+\end{proof}
+
+\section{基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ の完全証明}\label{c7:sec:main-thm}
+すべての準備が整った。いよいよ本書の中心定理を完全に証明しよう。
+
+\begin{theorem}[基本定理：$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$]\label{c7:thm:spc-z}
+写像 
+\[
+f: \mathrm{Spec}(\mathbb{Z}) \longrightarrow \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right), \qquad \mathfrak{p} \longmapsto \mathcal{P}(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; X_{\mathfrak{p}} \simeq 0\bigr\}
+\]
+ は位相空間の\textbf{同相写像（位相同型）} である。すなわち、$D^{\mathrm{perf}}(\mathbb{Z})$ の素 $\otimes$-イデアルは各素数 $p$ に対応する $\mathcal{P}(p)$ と生成点 $(0)$ に対応する $\mathcal{P}(0)$ のちょうどこれらですべて尽くされ、任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対して $f^{-1}(\mathrm{supp}(X)) = \mathrm{supp}_h(X)$ が成り立つ。
+
+\end{theorem}
+
+\begin{proof}
+補題~\ref{c7:lem:supph} により $(\mathrm{Spec}(\mathbb{Z}), \mathrm{supp}_h)$ は $D^{\mathrm{perf}}(\mathbb{Z})$ 上の支持データであるから、第6章定理~\ref{c6:thm:univ-supp}（$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性）により、 
+\[
+f(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; \mathfrak{p} \notin \mathrm{supp}_h(X)\bigr\} = \mathcal{P}(\mathfrak{p})
+\]
+ はすべての $X \in D^{\mathrm{perf}}(\mathbb{Z})$ で $f^{-1}(\mathrm{supp}(X)) = \mathrm{supp}_h(X)$ を満たす\textbf{連続写像} $f: \mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を与える。以下、$f$ が単射・全射・閉写像であることを順に証明する。
+
+\begin{enumerate}
+  \item \textbf{単射性}: $\mathfrak{p} \neq \mathfrak{q} \in \mathrm{Spec}(\mathbb{Z})$ をとる。
+  \begin{itemize}
+    \item 異なる2つの素数 $p \neq q$ の場合、\ref{c7:sec:prime-ideal} 節具体例~\ref{c7:ex:zp-p0} より $\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}(q)$ かつ $\mathbb{Z}/p\mathbb{Z} \notin \mathcal{P}(p)$ なので $\mathcal{P}(p) \neq \mathcal{P}(q)$。
+    \item $\mathfrak{p} = (p)$ と $\mathfrak{q} = (0)$ の場合、$\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}(0)$ かつ $\mathbb{Z}/p\mathbb{Z} \notin \mathcal{P}(p)$ なので $\mathcal{P}(p) \neq \mathcal{P}(0)$。
+  \end{itemize}
+  よって $f$ は単射である。
+  \item \textbf{全射性}: 任意の素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ をとり、$\mathcal{P}$ に属さない素数巡回群の集合 
+\[
+S(\mathcal{P}) := \bigl\{p \text{（素数）} \;\big|\; \mathbb{Z}/p\mathbb{Z} \notin \mathcal{P}\bigr\}
+\]
+ を考える。まず \textbf{$S(\mathcal{P})$ の元は高々1個である}ことを示す。異なる2つの素数 $p \neq q$ をとると、Koszul 複体 $K(p) \simeq \mathbb{Z}/p\mathbb{Z}$ と $K(q) \simeq \mathbb{Z}/q\mathbb{Z}$ の導来テンソル積は 
+\[
+(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/q\mathbb{Z}) \;\simeq\; \mathrm{Cone}\!\left(\mathbb{Z}/p\mathbb{Z} \xrightarrow{\;\times q\;} \mathbb{Z}/p\mathbb{Z}\right) \;\simeq\; 0
+\]
+ である（$p \neq q$ ゆえ $\times q$ は $\mathbb{Z}/p\mathbb{Z}$ 上の同型写像）。したがって $(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/q\mathbb{Z}) \in \mathcal{P}$ となり、$\mathcal{P}$ の素性より $\mathbb{Z}/p\mathbb{Z} \in \mathcal{P}$ または $\mathbb{Z}/q\mathbb{Z} \in \mathcal{P}$ の少なくとも一方が成り立つ。よって $p$ と $q$ が同時に $S(\mathcal{P})$ に属することはなく、$|S(\mathcal{P})| \le 1$ である。
+
+ ここで補題~\ref{c7:lem:pid-decomp} (1) により、任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ は $\mathbb{Z}[n]$ と $(\mathbb{Z}/q^e\mathbb{Z})[n]$（$q$ 素数、$e \ge 1$）の有限直和と同型であることに注意する。$\mathcal{P}$ は真の厚部分圏ゆえ $\mathbb{Z}[0] = \mathbf{1} \notin \mathcal{P}$ であり、シフト閉性からすべての $n \in \mathbb{Z}$ で $\mathbb{Z}[n] \notin \mathcal{P}$ である。したがって直和因子閉性より、$X \in \mathcal{P}$ ならば $X$ の直和分解に $\mathbb{Z}[n]$ は現れず、現れるすべての直和因子 $(\mathbb{Z}/q^e\mathbb{Z})[n]$ が $\mathcal{P}$ に属する。
+  \begin{itemize}
+    \item \textbf{場合 1（$S(\mathcal{P}) = \emptyset$）}: すべての素数 $q$ で $\mathbb{Z}/q\mathbb{Z} \in \mathcal{P}$ である。補題~\ref{c7:lem:pid-decomp} (2)（演習~\ref{c7:exer:p-power}）よりすべての $e \ge 1$ で $\mathbb{Z}/q^e\mathbb{Z} \in \langle \mathbb{Z}/q\mathbb{Z} \rangle \subseteq \mathcal{P}$ となる。よって 
+\[
+X \in \mathcal{P} \iff X \text{ の直和分解に } \mathbb{Z}[n] \text{ が現れない} \iff X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq 0 \iff X \in \mathcal{P}(0).
+\]
+ ゆえに $\mathcal{P} = \mathcal{P}(0) = f((0))$ である。
+    \item \textbf{場合 2（$S(\mathcal{P}) = \{p\}$）}: 唯一の素数 $p$ のみ $\mathbb{Z}/p\mathbb{Z} \notin \mathcal{P}$ であり、他のすべての素数 $q \neq p$ で $\mathbb{Z}/q\mathbb{Z} \in \mathcal{P}$ である。任意の $e \ge 1$ に対し、もし $(\mathbb{Z}/p^e\mathbb{Z})[n] \in \mathcal{P}$ であれば $\mathbb{Z}/p\mathbb{Z} \in \langle \mathbb{Z}/p^e\mathbb{Z} \rangle \subseteq \mathcal{P}$ となり矛盾するので $(\mathbb{Z}/p^e\mathbb{Z})[n] \notin \mathcal{P}$ である。一方 $q \neq p$ ならば $\mathbb{Z}/q^e\mathbb{Z} \in \langle \mathbb{Z}/q\mathbb{Z} \rangle \subseteq \mathcal{P}$ である。よって 
+\[
+X \in \mathcal{P} \iff X \text{ の直和分解に } \mathbb{Z}[n] \text{ も } (\mathbb{Z}/p^e\mathbb{Z})[n] \text{ も現れない} \iff X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0 \iff X \in \mathcal{P}(p).
+\]
+ ゆえに $\mathcal{P} = \mathcal{P}(p) = f((p))$ である。
+  \end{itemize}
+ 以上で $f$ は全単射である。
+  \item \textbf{閉写像性（同相性）}: $\mathrm{Spec}(\mathbb{Z})$ の任意の閉集合は、$\mathbb{Z}$ が PID であるためある整数 $n \in \mathbb{Z}$ を用いて $V(n)$ と表される。補題~\ref{c7:lem:supph} より $V(n) = \mathrm{supp}_h(K(n)) = f^{-1}(\mathrm{supp}(K(n)))$ である。$f$ は全単射なので両辺の $f$ による像をとれば 
+\[
+f(V(n)) \;=\; f\!\left(f^{-1}(\mathrm{supp}(K(n)))\right) \;=\; \mathrm{supp}(K(n))
+\]
+ となり、これは $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ の閉集合である。したがって $f$ は連続な全単射閉写像、すなわち\textbf{位相同型}である。
+\end{enumerate}
+\end{proof}
+定理~\ref{c7:thm:spc-z} で確立した $\mathrm{Spec}(\mathbb{Z})$ と $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ の対応関係を図~\ref{c7:fig:spc-z} に、代表的な完全複体の支持と生成イデアルを表~\ref{c7:tab:perf-z} にまとめる。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  lbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=3.2cm, minimum height=0.85cm},
+  rbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=4.8cm, minimum height=0.85cm},
+  ctitle/.style={font=\small\bfseries\color{primary}, align=center}
+]
+  % Column titles
+  \node[ctitle] at (0.0, 7.6) {$\mathrm{Spec}(\mathbb{Z})$};
+  \node[ctitle] at (8.4, 7.6) {$\mathrm{Spc}\bigl(D^{\mathrm{perf}}(\mathbb{Z})\bigr)$};
+
+  % Left column: Spec(Z)
+  \node[lbox] (Z0) at (0.0, 6.4) {生成点 $(0)$};
+  \node[lbox] (Z2) at (0.0, 4.6) {閉点 $(2)$};
+  \node[lbox] (Z3) at (0.0, 3.1) {閉点 $(3)$};
+  \node[lbox] (Z5) at (0.0, 1.6) {閉点 $(5)$};
+  \node[lbox] (Zp) at (0.0, 0.1) {閉点 $(p)\ \cdots$};
+
+  % Right column: Spc(D^perf(Z))
+  \node[rbox] (P0) at (8.4, 6.4) {極大素 $\otimes$-イデアル $\mathcal{P}(0)$\\[-1pt]{\scriptsize（ねじれ複体全体）}};
+  \node[rbox] (P2) at (8.4, 4.6) {極小素 $\otimes$-イデアル $\mathcal{P}(2)$\\[-1pt]{\scriptsize（$2$ と互いに素なねじれ複体）}};
+  \node[rbox] (P3) at (8.4, 3.1) {極小素 $\otimes$-イデアル $\mathcal{P}(3)$};
+  \node[rbox] (P5) at (8.4, 1.6) {極小素 $\otimes$-イデアル $\mathcal{P}(5)$};
+  \node[rbox] (Pp) at (8.4, 0.1) {極小素 $\otimes$-イデアル $\mathcal{P}(p)\ \cdots$};
+
+  % Left specialization arrows (routed cleanly on the left)
+  \draw[->, dashed, thick, primary] (Z0.west) to[out=200, in=160] (Z2.west);
+  \draw[->, dashed, thick, primary] (Z0.west) to[out=205, in=165] (Z3.west);
+  \draw[->, dashed, thick, primary] (Z0.west) to[out=210, in=170] (Z5.west);
+  \draw[->, dashed, thick, primary] (Z0.west) to[out=215, in=175] (Zp.west);
+  \node[font=\scriptsize, align=center, text=primary, fill=white, inner sep=2pt] at (-3.75, 3.25) {特殊化\\$(0) \subseteq (p)$};
+
+  % Right specialization arrows (routed cleanly on the right)
+  \draw[->, dashed, thick, primary] (P0.east) to[out=-20, in=20] (P2.east);
+  \draw[->, dashed, thick, primary] (P0.east) to[out=-25, in=15] (P3.east);
+  \draw[->, dashed, thick, primary] (P0.east) to[out=-30, in=10] (P5.east);
+  \draw[->, dashed, thick, primary] (P0.east) to[out=-35, in=5]  (Pp.east);
+  \node[font=\scriptsize, align=center, text=primary, fill=white, inner sep=2pt] at (13.15, 3.25) {特殊化\\$\mathcal{P}(0) \supseteq \mathcal{P}(p)$};
+
+  % Horizontal homeomorphism arrows f
+  \draw[<->, thick, primary] (Z0) -- node[above=1pt, font=\scriptsize] {同相写像 $f((0)) = \mathcal{P}(0)$} (P0);
+  \draw[<->, thick, primary] (Z2) -- node[above=1pt, font=\scriptsize] {$f((2)) = \mathcal{P}(2)$} (P2);
+  \draw[<->, thick, primary] (Z3) -- node[above=1pt, font=\scriptsize] {$f((3)) = \mathcal{P}(3)$} (P3);
+  \draw[<->, thick, primary] (Z5) -- node[above=1pt, font=\scriptsize] {$f((5)) = \mathcal{P}(5)$} (P5);
+  \draw[<->, thick, primary] (Zp) -- node[above=1pt, font=\scriptsize] {$f((p)) = \mathcal{P}(p)$} (Pp);
+\end{tikzpicture}%
+}
+\caption{$\mathrm{Spec}(\mathbb{Z})$ の各点 $(0), (p)$ と $D^{\mathrm{perf}}(\mathbb{Z})$ の素 $\otimes$-イデアル $\mathcal{P}(0), \mathcal{P}(p)$ の位相同型対応 $f$。$\mathrm{Spec}(\mathbb{Z})$ の生成点 $(0)$ は最大の素 $\otimes$-イデアル $\mathcal{P}(0)$ へ、各閉点 $(p)$ は極小な素 $\otimes$-イデアル $\mathcal{P}(p)$ へと1対1に対応する。}\label{c7:fig:spc-z}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X X}
+\toprule
+\textbf{代表的な完全複体 $X \in D^{\mathrm{perf}}(\mathbb{Z})$} & \textbf{自由分解（$K^b(\mathbf{Proj}^{\mathrm{fg}}_{\mathbb{Z}})$ での表示）} & \textbf{支持 $\mathrm{supp}(X) \cong \mathrm{supp}_h(X) \subseteq \mathrm{Spec}(\mathbb{Z})$} & \textbf{生成する厚 $\otimes$-イデアル $\langle X \rangle$} \\
+\midrule
+$0$ & $0$ & $\emptyset$ & $\{0\}$ \\
+$\mathbb{Z}[0]$ & $0 \to \mathbb{Z} \to 0$ & $\mathrm{Spec}(\mathbb{Z})$（全体） & $D^{\mathrm{perf}}(\mathbb{Z})$（全体） \\
+$\mathbb{Z}/p\mathbb{Z}$ & $0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0$ & $\{(p)\}$（1閉点） & $p$-べきねじれ複体全体 \\
+$\mathbb{Z}/6\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}$ & $0 \to \mathbb{Z} \xrightarrow{\times 6} \mathbb{Z} \to 0$ & $\{(2), (3)\}$（2閉点） & $2$-べき・$3$-べきねじれ複体全体 \\
+$\mathbb{Z}[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ & $(0 \to \mathbb{Z} \to 0) \oplus (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0)[1]$ & $\mathrm{Spec}(\mathbb{Z})$（全体） & $D^{\mathrm{perf}}(\mathbb{Z})$（全体） \\
+\bottomrule
+\end{tabularx}
+\caption{$D^{\mathrm{perf}}(\mathbb{Z})$ の代表的な完全複体とその支持 $\mathrm{supp}(X)$、および生成される厚 $\otimes$-イデアルの一覧。$D^{\mathrm{perf}}(\mathbb{Z})$ は剛なので、第6章演習~\ref{c6:exer:gen-supp} より $\langle X \rangle = \langle Y \rangle \iff \mathrm{supp}(X) = \mathrm{supp}(Y)$ が成り立つ。}\label{c7:tab:perf-z}
+\end{table}
+
+\begin{corollary}[$D^{\mathrm{perf}}(\mathbb{Z})$ の厚 $\otimes$-イデアルの完全分類]\label{c7:cor:thick-z}
+定理~\ref{c7:thm:spc-z} と第6章定理~\ref{c6:thm:balmer-class}（Balmer の分類定理）および第6章演習~\ref{c6:exer:rigid-radical}（剛な tt-圏ではすべての厚 $\otimes$-イデアルが根基）を組み合わせると、$D^{\mathrm{perf}}(\mathbb{Z})$ の厚 $\otimes$-イデアル全体は $\mathrm{Spec}(\mathbb{Z})$ のトムソン部分集合全体と1対1に対応する。$\mathrm{Spec}(\mathbb{Z})$ の空でない真の閉集合は有限個の閉点 $\{(p_1), \dots, (p_r)\}$ のみであり（その補集合は補有限開集合ゆえ任意の開被覆が有限部分被覆をもち準コンパクト）、したがって $\mathrm{Spec}(\mathbb{Z})$ のトムソン部分集合は
+
+\begin{enumerate}
+  \item 全体 $\mathrm{Spec}(\mathbb{Z})$（対応する厚 $\otimes$-イデアルは $D^{\mathrm{perf}}(\mathbb{Z})$ 全体）、および
+  \item 任意の（有限または無限の）素数の集合 $T \subseteq \{\text{素数全体}\}$ に対する $Y_T := \{(p) \mid p \in T\}$（対応する厚 $\otimes$-イデアルは「ホモロジーが $T$ の素数べきのねじれのみからなる完全複体全体」$\langle \{\mathbb{Z}/p\mathbb{Z} \mid p \in T\} \rangle$）
+\end{enumerate}
+のちょうどこれらですべて尽くされる！数論における「素数の集合 $T$ を選ぶこと」が、導来圏 $D^{\mathrm{perf}}(\mathbb{Z})$ の厚 $\otimes$-イデアルを分類することと完全に同じなのである。
+\end{corollary}
+
+
+\section{比較写像 $\rho_{\mathcal{K}}: \mathrm{Spc}(\mathcal{K}) \to \mathrm{Spec}(\mathrm{End}_{\mathcal{K}}(\mathbf{1}))$}\label{c7:sec:comparison}
+前節では $\mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を普遍性から構成した。逆に、\textbf{任意の} tt-圏 $\mathcal{K}$ が与えられたとき、その Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ から可換環の素スペクトルへと向かう自然な連続写像が存在する。これが Paul Balmer (2010) が導入した\textbf{比較写像（comparison map）} である。
+
+第6章定義~\ref{c6:def:spc-sheaf} で確認した通り、任意の tt-圏 $\mathcal{K}$ の単位対象の自己準同型環 $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ は Eckmann–Hilton の議論により可換環をなす。また任意の $g \in R_{\mathcal{K}}$ と任意の対象 $x \in \mathcal{K}$ に対し、$g$ は $g \otimes \mathrm{id}_x: x \cong \mathbf{1} \otimes x \to \mathbf{1} \otimes x \cong x$ として $x$ 上に自然に作用する（\textbf{中心作用}）。
+
+\begin{definition}[比較写像 $\rho_{\mathcal{K}}$：Balmer 2010, Definition 5.1]\label{c7:def:rho}
+tt-圏 $\mathcal{K}$ の単位対象の自己準同型環を $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ とおく。各素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し、 
+\[
+\rho_{\mathcal{K}}(\mathcal{P}) := \bigl\{f \in R_{\mathcal{K}} \;\big|\; \mathrm{Cone}(f) \notin \mathcal{P}\bigr\}
+\]
+ と定める。このとき $\rho_{\mathcal{K}}(\mathcal{P}) \in \mathrm{Spec}(R_{\mathcal{K}})$ であり、写像 
+\[
+\rho_{\mathcal{K}}: \mathrm{Spc}(\mathcal{K}) \longrightarrow \mathrm{Spec}\!\left(\mathrm{End}_{\mathcal{K}}(\mathbf{1})\right)
+\]
+ はすべての $f \in R_{\mathcal{K}}$ に対して $\rho_{\mathcal{K}}^{-1}(V(f)) = \mathrm{supp}(\mathrm{Cone}(f))$ を満たす\textbf{連続写像}である。これを $\mathcal{K}$ の\textbf{比較写像}という。
+
+\end{definition}
+
+\begin{proof}[well-defined 性と連続性の証明]
+まず、任意の $f \in R_{\mathcal{K}}$ に対して中心作用 $f \otimes \mathrm{id}_{\mathrm{Cone}(f)}$ が\textbf{2乗すると $0$ になる}という重要な補題を確かめる。完全三角 $\mathbf{1} \xrightarrow{f} \mathbf{1} \xrightarrow{u} \mathrm{Cone}(f) \xrightarrow{v} \Sigma\mathbf{1}$ において、連続する2射の合成は $0$ なので $u \circ f = 0$ かつ $(\Sigma f) \circ v = 0$ である。中心作用の自然性より $(f \otimes \mathrm{id}_{\mathrm{Cone}(f)}) \circ u = u \circ f = 0$ であるため、$\mathrm{Hom}(-, \mathrm{Cone}(f))$ が誘導する完全系列からある射 $h: \Sigma\mathbf{1} \to \mathrm{Cone}(f)$ が存在して $f \otimes \mathrm{id}_{\mathrm{Cone}(f)} = h \circ v$ と分解される。中心作用の自然性とシフト同型との両立性より $v \circ (f \otimes \mathrm{id}_{\mathrm{Cone}(f)}) = (f \otimes \mathrm{id}_{\Sigma\mathbf{1}}) \circ v = (\Sigma f) \circ v$ なので、 
+\[
+\bigl(f \otimes \mathrm{id}_{\mathrm{Cone}(f)}\bigr)^2 = h \circ v \circ (f \otimes \mathrm{id}_{\mathrm{Cone}(f)}) = h \circ (\Sigma f) \circ v = h \circ 0 = 0
+\]
+ である。さらに、任意の $a \in R_{\mathcal{K}}$ と任意の対象 $x \in \mathcal{K}$ に対し、$-\otimes x$ が三角関手であることから $\mathrm{Cone}(a \otimes \mathrm{id}_x) \cong \mathrm{Cone}(a) \otimes x$ が成り立ち、$k \ge 2$ に対しては合成 $x \xrightarrow{a \otimes \mathrm{id}_x} x \xrightarrow{a^{k-1} \otimes \mathrm{id}_x} x$ に八面体公理 (TR4) を適用した完全三角 $\mathrm{Cone}(a \otimes \mathrm{id}_x) \to \mathrm{Cone}(a^k \otimes \mathrm{id}_x) \to \mathrm{Cone}(a^{k-1} \otimes \mathrm{id}_x) \to \Sigma\mathrm{Cone}(a \otimes \mathrm{id}_x)$ から、帰納法と錐閉性によりすべての $k \in \mathbb{Z}_{>0}$ で $\mathrm{Cone}(a^k \otimes \mathrm{id}_x) \in \langle \mathrm{Cone}(a) \otimes x \rangle$ が従う。
+
+これを用いて $\rho_{\mathcal{K}}(\mathcal{P}) \in \mathrm{Spec}(R_{\mathcal{K}})$ を検証する：
+
+\begin{itemize}
+  \item \textbf{真部分集合と $0$}: $\mathrm{Cone}(0: \mathbf{1} \to \mathbf{1}) \cong \mathbf{1} \oplus \Sigma\mathbf{1} \notin \mathcal{P}$（$\mathbf{1} \notin \mathcal{P}$ より）ゆえ $0 \in \rho_{\mathcal{K}}(\mathcal{P})$。また $\mathrm{Cone}(\mathrm{id}_{\mathbf{1}}) \simeq 0 \in \mathcal{P}$ ゆえ $1 = \mathrm{id}_{\mathbf{1}} \notin \rho_{\mathcal{K}}(\mathcal{P})$。
+  \item \textbf{乗法吸収性（$f \in \rho_{\mathcal{K}}(\mathcal{P}),\; g \in R_{\mathcal{K}} \implies g \circ f \in \rho_{\mathcal{K}}(\mathcal{P})$）}: 対偶を示すため $\mathrm{Cone}(g \circ f) \in \mathcal{P}$ と仮定する。$x := \mathrm{Cone}(f)$ 上では中心作用 $(g \circ f) \otimes \mathrm{id}_x = (g \otimes \mathrm{id}_x) \circ (f \otimes \mathrm{id}_x)$ の2乗が $0$ である（$(f \otimes \mathrm{id}_x)^2 = 0$ と可換性より）。よって上の (TR4) の系（$k=2$）より 
+\[
+\mathrm{Cone}(f) \oplus \Sigma\mathrm{Cone}(f) \;\cong\; \mathrm{Cone}\!\left((g \circ f)^2 \otimes \mathrm{id}_x\right) \;\in\; \langle \mathrm{Cone}(g \circ f) \otimes \mathrm{Cone}(f) \rangle \;\subseteq\; \mathcal{P}.
+\]
+ 直和因子閉性より $\mathrm{Cone}(f) \in \mathcal{P}$、すなわち $f \notin \rho_{\mathcal{K}}(\mathcal{P})$ である。
+  \item \textbf{加法閉性（$f, g \in \rho_{\mathcal{K}}(\mathcal{P}) \implies f + g \in \rho_{\mathcal{K}}(\mathcal{P})$）}: 対偶を示すため $\mathrm{Cone}(f + g) \in \mathcal{P}$ と仮定する。$C := \mathrm{Cone}(f) \otimes \mathrm{Cone}(g)$ 上では $(f \otimes \mathrm{id}_C)^2 = 0$ かつ $(g \otimes \mathrm{id}_C)^2 = 0$（しかも互いに可換）なので、二項展開より $((f+g) \otimes \mathrm{id}_C)^3 = (f^3 + 3f^2 g + 3f g^2 + g^3) \otimes \mathrm{id}_C = 0$ である。よって上の (TR4) の系（$k=3$）より 
+\[
+C \oplus \Sigma C \;\cong\; \mathrm{Cone}\!\left((f+g)^3 \otimes \mathrm{id}_C\right) \;\in\; \langle \mathrm{Cone}(f+g) \otimes C \rangle \;\subseteq\; \mathcal{P}.
+\]
+ 直和因子閉性より $\mathrm{Cone}(f) \otimes \mathrm{Cone}(g) = C \in \mathcal{P}$ となり、$\mathcal{P}$ の素性から $\mathrm{Cone}(f) \in \mathcal{P}$ または $\mathrm{Cone}(g) \in \mathcal{P}$、すなわち $f \notin \rho_{\mathcal{K}}(\mathcal{P})$ または $g \notin \rho_{\mathcal{K}}(\mathcal{P})$ が従う。
+  \item \textbf{素性（$g \circ f \in \rho_{\mathcal{K}}(\mathcal{P}) \implies f \in \rho_{\mathcal{K}}(\mathcal{P})$ または $g \in \rho_{\mathcal{K}}(\mathcal{P})$）}: 合成 $\mathbf{1} \xrightarrow{f} \mathbf{1} \xrightarrow{g} \mathbf{1}$ に対する八面体公理 (TR4) の完全三角 $\mathrm{Cone}(f) \to \mathrm{Cone}(g \circ f) \to \mathrm{Cone}(g) \to \Sigma\mathrm{Cone}(f)$ より、もし $\mathrm{Cone}(f) \in \mathcal{P}$ かつ $\mathrm{Cone}(g) \in \mathcal{P}$ ならば錐閉性から $\mathrm{Cone}(g \circ f) \in \mathcal{P}$ である。対偶をとれば素性が得られる。
+  \item \textbf{連続性}: 任意の $f \in R_{\mathcal{K}}$ に対し 
+\[
+\rho_{\mathcal{K}}^{-1}(V(f)) = \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid f \in \rho_{\mathcal{K}}(\mathcal{P})\} = \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid \mathrm{Cone}(f) \notin \mathcal{P}\} = \mathrm{supp}(\mathrm{Cone}(f)).
+\]
+ 任意の閉集合 $V(I) = \bigcap_{f \in I} V(f)$ の逆像は $\bigcap_{f \in I} \mathrm{supp}(\mathrm{Cone}(f))$（閉集合の交叉ゆえ閉集合）なので、$\rho_{\mathcal{K}}$ は連続である。
+\end{itemize}
+\end{proof}
+
+\paragraph{比較写像と局所化関手の可換図式}
+$\mathcal{K} = D^{\mathrm{perf}}(R)$ のとき、$\mathrm{End}_{D^{\mathrm{perf}}(R)}(R[0]) \cong R$ であるから、比較写像は $\rho_R: \mathrm{Spc}(D^{\mathrm{perf}}(R)) \to \mathrm{Spec}(R)$ となる。このとき、補題~\ref{c7:lem:supph} の普遍性から得た連続写像 $f_R: \mathrm{Spec}(R) \to \mathrm{Spc}(D^{\mathrm{perf}}(R))$（$\mathfrak{p} \mapsto \mathcal{P}(\mathfrak{p})$）との合成を計算すると、任意の $\mathfrak{p} \in \mathrm{Spec}(R)$ と $x \in R$ に対し 
+\[
+x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \mathcal{P}(\mathfrak{p}) \iff K(x)_{\mathfrak{p}} \not\simeq 0 \iff x \in \mathfrak{p}
+\]
+ となるため、\textbf{$\rho_R \circ f_R = \mathrm{id}_{\mathrm{Spec}(R)}$} が任意の可換環 $R$ で常に成り立つ！さらに環準同型（特に局所化 $R \to R_{\mathfrak{p}}$）に対して、比較写像は次の可換図式（図~\ref{c7:fig:rho-nat}）を満たす。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.8cm, minimum height=0.95cm}
+]
+  \node[box] (SpcRp)  at (0.0, 3.0) {$\mathrm{Spc}\bigl(D^{\mathrm{perf}}(R_{\mathfrak{p}})\bigr)$};
+  \node[box] (SpcR)   at (8.8, 3.0) {$\mathrm{Spc}\bigl(D^{\mathrm{perf}}(R)\bigr)$};
+  \node[box] (SpecRp) at (0.0, 0.0) {$\mathrm{Spec}(R_{\mathfrak{p}})$};
+  \node[box] (SpecR)  at (8.8, 0.0) {$\mathrm{Spec}(R)$};
+
+  \draw[->, thick, primary] (SpcRp)  -- node[above=3pt, font=\scriptsize] {$\mathrm{Spc}(-\otimes_R^{\mathbf{L}} R_{\mathfrak{p}})$} (SpcR);
+  \draw[->, thick, primary] (SpcRp)  -- node[left=4pt, font=\scriptsize, align=right] {比較写像 $\rho_{R_{\mathfrak{p}}}$\\（同相）} (SpecRp);
+  \draw[->, thick, primary] (SpcR)   -- node[right=4pt, font=\scriptsize, align=left] {比較写像 $\rho_R$\\（同相）} (SpecR);
+  \draw[->, thick, primary] (SpecRp) -- node[below=5pt, font=\scriptsize] {局所化の誘導写像 $\mathrm{Spec}(R_{\mathfrak{p}}) \to \mathrm{Spec}(R)$} (SpecR);
+\end{tikzpicture}%
+}
+\caption{局所化関手 $-\otimes_R^{\mathbf{L}} R_{\mathfrak{p}}: D^{\mathrm{perf}}(R) \to D^{\mathrm{perf}}(R_{\mathfrak{p}})$ が誘導するスペクトル写像と比較写像 $\rho$ の自然性（可換図式）。両方の縦矢印 $\rho_{R_{\mathfrak{p}}}, \rho_R$ は定理~\ref{c7:thm:ntb} により同相写像となる。}\label{c7:fig:rho-nat}
+\end{figure}
+
+\section{代数体の整数環 $\mathcal{O}_K$ と算術的スキームに対する再構成定理}\label{c7:sec:ntb}
+\ref{c7:sec:main-thm} 節では $\mathbb{Z}$ が PID であることを用いて $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を初等的に証明した。実は驚くべきことに、この同型は PID やネーター環の仮定すら不要で、任意の可換環 $R$、さらには一般のスキーム $X$（局所環付き空間であって、各点がアフィンスキーム $\mathrm{Spec}(R)$ と同型な開近傍で覆われるもの；第3章~\ref{c3:sec:sheaf} 節）に対しても成り立つ！これが \textbf{Neeman (1992)・Thomason (1997)・Balmer (2005)} の3人の巨人の成果を結集した再構成定理である。
+
+\begin{theorem}[Neeman–Thomason–Balmer の再構成定理]\label{c7:thm:ntb}
+\begin{enumerate}
+  \item 任意の可換環 $R$ に対し、\ref{c7:sec:comparison} 節の比較写像 $\rho_R: \mathrm{Spc}(D^{\mathrm{perf}}(R)) \to \mathrm{Spec}(R)$ と \ref{c7:sec:main-thm} 節の普遍写像 $f_R: \mathrm{Spec}(R) \to \mathrm{Spc}(D^{\mathrm{perf}}(R))$ は互いに逆な\textbf{位相同型}であり、さらに構造層（第6章定義~\ref{c6:def:spc-sheaf}）まで込めて局所環付き空間の同型 
+\[
+\bigl(\mathrm{Spc}(D^{\mathrm{perf}}(R)),\; \mathcal{O}_{D^{\mathrm{perf}}(R)}\bigr) \;\cong\; \bigl(\mathrm{Spec}(R),\; \mathcal{O}_{\mathrm{Spec}(R)}\bigr)
+\]
+ を与える。
+  \item より一般に、任意の\textbf{準コンパクトかつ準分離的スキーム} $X$（有限個のアフィン開集合で覆われ、2つのアフィン開集合の共通部分も有限個のアフィン開集合で覆われるスキーム；すべてのアフィンスキーム $\mathrm{Spec}(R)$ およびネータースキームを含む）に対し、$X$ 上の完全複体の導来圏 $D^{\mathrm{perf}}(X)$（局所的に有限生成射影加群の有界複体に擬同型な $\mathcal{O}_X$-加群の複体の導来圏）の Balmer スペクトルは、局所環付き空間として元のスキーム $X$ を完全に復元する： 
+\[
+\bigl(\mathrm{Spc}(D^{\mathrm{perf}}(X)),\; \mathcal{O}_{D^{\mathrm{perf}}(X)}\bigr) \;\cong\; (X,\; \mathcal{O}_X).
+\]
+
+\end{enumerate}
+\end{theorem}
+
+\emph{(証明の指針)} アフィン場合 (1) で残るのは $f_R \circ \rho_R = \mathrm{id}$ を示すことであり、これは任意の $X, Y \in D^{\mathrm{perf}}(R)$ に対する Thomason (1997) の生成定理「$\mathrm{supp}_h(X) \subseteq \mathrm{supp}_h(Y) \implies X \in \langle Y \rangle$」（これにより各 $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(R))$ が $\mathcal{P}(\rho_R(\mathcal{P}))$ に一致する）から従う。一般のスキーム (2) は、アフィン開被覆 $X = \bigcup_{i=1}^m U_i$ に対する局所化関手 $D^{\mathrm{perf}}(X) \to D^{\mathrm{perf}}(U_i)$ を用いて局所同型 $(\mathrm{Spc}(D^{\mathrm{perf}}(U_i)), \mathcal{O}) \cong (U_i, \mathcal{O}_{U_i})$ を貼り合わせることで得られる（Balmer 2005, Theorem 6.3）。
+
+
+\paragraph{算術的スキームへの2つの重要適用例}
+定理~\ref{c7:thm:ntb} により、第3章~\ref{c3:sec:dvr-dedekind} 節で出会った重要な算術的対象がすべてテンソル三角幾何学の舞台に載る：
+
+\begin{enumerate}
+  \item \textbf{代数体の整数環 $\mathcal{O}_K$（デデキント整域）}: ガウス整数環 $\mathbb{Z}[i]$ や一般の代数体 $K$ の整数環 $\mathcal{O}_K$ に対し、 
+\[
+\mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathcal{O}_K)\right) \;\cong\; \mathrm{Spec}(\mathcal{O}_K)
+\]
+ が成り立つ。さらに環の包含 $\mathbb{Z} \hookrightarrow \mathcal{O}_K$ が誘導する底変換 tt-関手 $-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathcal{O}_K: D^{\mathrm{perf}}(\mathbb{Z}) \to D^{\mathrm{perf}}(\mathcal{O}_K)$ に反変関手 $\mathrm{Spc}$ を適用すると、第3章~\ref{c3:sec:dvr-dedekind} 節で学んだ\textbf{分岐被覆} $\mathrm{Spec}(\mathcal{O}_K) \to \mathrm{Spec}(\mathbb{Z})$（素数の分解・惰性・分岐）がそのまま復元される（演習~\ref{c7:exer:zi-basechange} で $\mathbb{Z}[i]$ を具体的に計算する）。
+  \item \textbf{算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T])$}: 1変数整数係数多項式環 $\mathbb{Z}[T]$ に対し、 
+\[
+\mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z}[T])\right) \;\cong\; \mathrm{Spec}(\mathbb{Z}[T])
+\]
+ は2次元の Balmer スペクトルを与える。ここには生成点 $(0)$、各素数 $p$ 上の垂直なファイバー $\mathbb{A}^1_{\mathbb{F}_p} = \mathrm{Spec}(\mathbb{F}_p[T])$ に対応する素 $\otimes$-イデアル $\mathcal{P}((p))$、既約多項式 $f(T)$ が定める水平曲線 $\mathcal{P}((f(T)))$、そして極小素 $\otimes$-イデアルとしての閉点 $\mathcal{P}((p, g(T)))$（$g(T) \bmod p$ は $\mathbb{F}_p[T]$ 上既約）が立体的に配置されている。たとえば $K(p, T) = K(p) \otimes_{\mathbb{Z}[T]} K(T) \simeq \mathbb{F}_p[0]$ の支持はちょうど1閉点 $\{(p, T)\}$ となる！
+\end{enumerate}
+次章（第8章）では、Balmer スペクトルを「1つの素数 $p$ にズームイン」する強力な道具——\textbf{Verdier 局所化}と\textbf{局所-大域原理}——を学び、$p$ 進整数環 $\mathbb{Z}_p$ や有限体 $\mathbb{F}_q$ 上のテンソル幾何学へと踏み込む。
+
+
+\section{章末演習問題}\label{c7:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[$\mathbb{Z}/12\mathbb{Z}$ の支持の直接計算]\label{c7:exer:z12-supp} $D^{\mathrm{perf}}(\mathbb{Z})$ の対象 $X = (\mathbb{Z}/12\mathbb{Z})[0] \simeq K(12)$ に対し、定義~\ref{c7:def:loc-kernel} の局所化核 $\mathcal{P}(\mathfrak{p})$ と補題~\ref{c7:lem:supph} を用いて、 
+\[
+\mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z}) \;=\; \{(2), (3)\} \;\subset\; \mathrm{Spec}(\mathbb{Z})
+\]
+ を直接計算して証明せよ。また $\mathbb{Z}/12\mathbb{Z}$ が生成する厚 $\otimes$-イデアル $\langle \mathbb{Z}/12\mathbb{Z} \rangle$ が $\langle \mathbb{Z}/6\mathbb{Z} \rangle$ と一致することを説明せよ。
+
+
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[$\langle \mathbb{Z}/p\mathbb{Z} \rangle = \langle \mathbb{Z}/p^n\mathbb{Z} \rangle$ の完全証明]\label{c7:exer:p-power} 任意の素数 $p$ と任意の $n \in \mathbb{Z}_{>0}$ に対し、$D^{\mathrm{perf}}(\mathbb{Z})$ の厚 $\otimes$-イデアルとして 
+\[
+\langle \mathbb{Z}/p\mathbb{Z} \rangle \;=\; \langle \mathbb{Z}/p^n\mathbb{Z} \rangle
+\]
+ が成り立つことを、以下の手順で証明せよ。
+
+\begin{enumerate}
+  \item 短完全列 $0 \to \mathbb{Z}/p^{k-1}\mathbb{Z} \xrightarrow{\times p} \mathbb{Z}/p^k\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to 0$（$k \ge 2$）が $D^{\mathrm{perf}}(\mathbb{Z})$ の完全三角を与えることを用いて、$n$ に関する帰納法で $\mathbb{Z}/p^n\mathbb{Z} \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ を示せ。
+  \item 導来テンソル積 $(\mathbb{Z}/p^n\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/p\mathbb{Z})$ を Koszul 複体 $K(p) = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0)$ を用いて計算し、$(\mathbb{Z}/p\mathbb{Z})[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ と同型であることを示せ。これより $\mathbb{Z}/p\mathbb{Z} \in \langle \mathbb{Z}/p^n\mathbb{Z} \rangle$ を導け。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[{ガウス整数環 $\mathbb{Z}[i]$ への底変換と分岐被覆の復元}]\label{c7:exer:zi-basechange} 環の包含 $\iota: \mathbb{Z} \hookrightarrow \mathbb{Z}[i]$ が誘導する底変換 tt-関手 $F := -\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[i]: D^{\mathrm{perf}}(\mathbb{Z}) \to D^{\mathrm{perf}}(\mathbb{Z}[i])$ を考える。定理~\ref{c7:thm:ntb} による同相 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}[i])) \cong \mathrm{Spec}(\mathbb{Z}[i])$ および $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ のもとで、連続写像 
+\[
+\mathrm{Spc}(F): \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z}[i])\right) \longrightarrow \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right)
+\]
+ が $\mathrm{Spec}(\iota): \mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$（$\mathfrak{P} \mapsto \mathfrak{P} \cap \mathbb{Z}$）と一致することを証明せよ。さらに素数 $p = 2, 3, 5$ のそれぞれについて、$F(\mathbb{Z}/p\mathbb{Z}) = (\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[i] \simeq (\mathbb{Z}[i]/p\mathbb{Z}[i])[0]$ の支持 $\mathrm{supp}(F(\mathbb{Z}/p\mathbb{Z})) \subseteq \mathrm{Spec}(\mathbb{Z}[i])$ を計算し、第3章~\ref{c3:sec:dvr-dedekind} 節の分岐（$p=2$）・惰性（$p=3$）・分解（$p=5$）と完全に一致することを検証せよ。
+
+
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c7:sol:z12-supp} 中国剰余定理より $\mathbb{Z}/12\mathbb{Z} \cong \mathbb{Z}/4\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}$ である。各 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における局所化を計算する：
+
+\begin{itemize}
+  \item $\mathfrak{p} = (0)$ のとき：$(\mathbb{Z}/12\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Q} = 0$ ゆえ $(0) \notin \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
+  \item $\mathfrak{p} = (2)$ のとき：$3$ は $\mathbb{Z}_{(2)}$ で可逆なので $(\mathbb{Z}/3\mathbb{Z})_{(2)} = 0$、一方 $(\mathbb{Z}/4\mathbb{Z})_{(2)} \cong \mathbb{Z}/4\mathbb{Z} \neq 0$。よって $(2) \in \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
+  \item $\mathfrak{p} = (3)$ のとき：$4$ は $\mathbb{Z}_{(3)}$ で可逆なので $(\mathbb{Z}/4\mathbb{Z})_{(3)} = 0$、一方 $(\mathbb{Z}/3\mathbb{Z})_{(3)} \cong \mathbb{Z}/3\mathbb{Z} \neq 0$。よって $(3) \in \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
+  \item $p \notin \{2, 3\}$ の素数に対し：$12 = 2^2 \cdot 3$ は $\mathbb{Z}_{(p)}$ で可逆なので $(\mathbb{Z}/12\mathbb{Z})_{(p)} = 0$。よって $(p) \notin \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
+\end{itemize}
+以上より $\mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z}) = \{(2), (3)\}$ である。一方 $\mathrm{supp}_h(\mathbb{Z}/6\mathbb{Z}) = \mathrm{supp}_h(\mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}) = \{(2), (3)\}$ も一致するため、定理~\ref{c7:thm:spc-z} と第6章演習~\ref{c6:exer:gen-supp}（$D^{\mathrm{perf}}(\mathbb{Z})$ は剛なので $\langle X \rangle = \langle Y \rangle \iff \mathrm{supp}(X) = \mathrm{supp}(Y)$）により $\langle \mathbb{Z}/12\mathbb{Z} \rangle = \langle \mathbb{Z}/6\mathbb{Z} \rangle$ が従う。
+
+\end{solution}
+
+\begin{solution}\label{c7:sol:p-power}
+
+\begin{enumerate}
+  \item $n = 1$ のときは $\mathbb{Z}/p\mathbb{Z} \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ より成立する。$k \ge 2$ とし、帰納法の仮定より $\mathbb{Z}/p^{k-1}\mathbb{Z} \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ とする。短完全列 $0 \to \mathbb{Z}/p^{k-1}\mathbb{Z} \xrightarrow{\times p} \mathbb{Z}/p^k\mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to 0$ は導来圏 $D^{\mathrm{perf}}(\mathbb{Z})$ において完全三角 
+\[
+(\mathbb{Z}/p^{k-1}\mathbb{Z})[0] \longrightarrow (\mathbb{Z}/p^k\mathbb{Z})[0] \longrightarrow (\mathbb{Z}/p\mathbb{Z})[0] \longrightarrow (\mathbb{Z}/p^{k-1}\mathbb{Z})[1]
+\]
+ を誘導する（実際、各群の長さ1自由分解 $K(p^{k-1}), K(p^k), K(p)$ の間に鎖写像の短完全列が組めるため、第5章~\ref{c5:sec:triangulated} 節より完全三角となる）。両端が $\langle \mathbb{Z}/p\mathbb{Z} \rangle$ に属するため錐閉性より $\mathbb{Z}/p^k\mathbb{Z} \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ である。帰納法によりすべての $n \ge 1$ で $\langle \mathbb{Z}/p^n\mathbb{Z} \rangle \subseteq \langle \mathbb{Z}/p\mathbb{Z} \rangle$ が成り立つ。
+  \item $\mathbb{Z}/p\mathbb{Z}$ の自由分解 $K(p) = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0)$ に $(\mathbb{Z}/p^n\mathbb{Z})[0]$ をテンソルすると、 
+\[
+(\mathbb{Z}/p^n\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/p\mathbb{Z}) \;\simeq\; \bigl(0 \longrightarrow \underset{\text{次数 }1}{\mathbb{Z}/p^n\mathbb{Z}} \xrightarrow{\;\times p\;} \underset{\text{次数 }0}{\mathbb{Z}/p^n\mathbb{Z}} \longrightarrow 0\bigr)
+\]
+ を得る。この複体のホモロジーを計算すると、$n \ge 1$ より 
+\[
+H_0 = (\mathbb{Z}/p^n\mathbb{Z}) / p(\mathbb{Z}/p^n\mathbb{Z}) \cong \mathbb{Z}/p\mathbb{Z}, \qquad H_1 = \ker\!\left(\times p: \mathbb{Z}/p^n\mathbb{Z} \to \mathbb{Z}/p^n\mathbb{Z}\right) = p^{n-1}\mathbb{Z}/p^n\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}
+\]
+ であり、他の次数のホモロジーは $0$ である。補題~\ref{c7:lem:pid-decomp} (1)より、$D^{\mathrm{perf}}(\mathbb{Z})$ において 
+\[
+(\mathbb{Z}/p^n\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} (\mathbb{Z}/p\mathbb{Z}) \;\simeq\; (\mathbb{Z}/p\mathbb{Z})[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]
+\]
+ となる。左辺は $\otimes$-吸収性から $\langle \mathbb{Z}/p^n\mathbb{Z} \rangle$ に属するので、直和因子閉性より $(\mathbb{Z}/p\mathbb{Z})[0] \in \langle \mathbb{Z}/p^n\mathbb{Z} \rangle$、したがって $\langle \mathbb{Z}/p\mathbb{Z} \rangle \subseteq \langle \mathbb{Z}/p^n\mathbb{Z} \rangle$ を得る。両包含より等号が成り立つ。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c7:sol:zi-basechange}
+
+\begin{enumerate}
+  \item \textbf{$\mathrm{Spc}(F)$ と $\mathrm{Spec}(\iota)$ の一致}: 任意の素イデアル $\mathfrak{P} \in \mathrm{Spec}(\mathbb{Z}[i])$ をとり、$\mathfrak{p} := \mathfrak{P} \cap \mathbb{Z} = \mathrm{Spec}(\iota)(\mathfrak{P}) \in \mathrm{Spec}(\mathbb{Z})$ とおく。定理~\ref{c7:thm:ntb} による同一視のもとで $\mathfrak{P}$ に対応する素 $\otimes$-イデアルは $\mathcal{P}_{\mathbb{Z}[i]}(\mathfrak{P}) = \{Y \in D^{\mathrm{perf}}(\mathbb{Z}[i]) \mid Y \otimes_{\mathbb{Z}[i]}^{\mathbf{L}} \kappa(\mathfrak{P}) \simeq 0\}$ である。任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対し、 
+\[
+X \in \mathrm{Spc}(F)(\mathcal{P}_{\mathbb{Z}[i]}(\mathfrak{P})) \iff (X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[i]) \otimes_{\mathbb{Z}[i]}^{\mathbf{L}} \kappa(\mathfrak{P}) \simeq 0 \iff (X \otimes_{\mathbb{Z}}^{\mathbf{L}} \kappa(\mathfrak{p})) \otimes_{\kappa(\mathfrak{p})} \kappa(\mathfrak{P}) \simeq 0.
+\]
+ 体拡大 $\kappa(\mathfrak{p}) \hookrightarrow \kappa(\mathfrak{P})$ において $\kappa(\mathfrak{P})$ は $\kappa(\mathfrak{p})$ 上の非零自由ベクトル空間であるため、非零ベクトル空間のテンソル積は非零である（第1章系~\ref{c1:cor:free-tensor-basis} の基底公式より）。よってこれは $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \kappa(\mathfrak{p}) \simeq 0$、すなわち $X \in \mathcal{P}_{\mathbb{Z}}(\mathfrak{p})$ と同値である。よって $\mathrm{Spc}(F)(\mathcal{P}_{\mathbb{Z}[i]}(\mathfrak{P})) = \mathcal{P}_{\mathbb{Z}}(\mathfrak{P} \cap \mathbb{Z})$ となり、$\mathrm{Spec}(\iota)$ と一致する。
+  \item \textbf{$p = 2, 3, 5$ の支持の計算}: 第6章命題~\ref{c6:prop:spc-functor} より $\mathrm{supp}(F(\mathbb{Z}/p\mathbb{Z})) = \mathrm{Spc}(F)^{-1}(\mathrm{supp}(\mathbb{Z}/p\mathbb{Z})) = \mathrm{Spec}(\iota)^{-1}(\{(p)\}) = V(p\mathbb{Z}[i])$ である。実際に $F(\mathbb{Z}/p\mathbb{Z}) \simeq K_{\mathbb{Z}[i]}(p) \simeq (\mathbb{Z}[i]/p\mathbb{Z}[i])[0]$ の素イデアル分解を確認すると：
+  \begin{itemize}
+    \item \textbf{$p = 2$（分岐）}: $(2) = (1+i)^2$ なので $\mathrm{supp}(F(\mathbb{Z}/2\mathbb{Z})) = \{(1+i)\}$（1点、重複度2の分岐）。
+    \item \textbf{$p = 3$（惰性）}: $(3)$ は $\mathbb{Z}[i]$ で素イデアルのままなので $\mathrm{supp}(F(\mathbb{Z}/3\mathbb{Z})) = \{(3)\}$（1点、剰余体 $\mathbb{F}_9$）。
+    \item \textbf{$p = 5$（完全分解）}: $(5) = (2+i)(2-i)$ なので $\mathrm{supp}(F(\mathbb{Z}/5\mathbb{Z})) = \{(2+i), (2-i)\}$（異なる2閉点へ分解）。
+  \end{itemize}
+  これは第3章~\ref{c3:sec:dvr-dedekind} 節のガウス整数環の分岐被覆と完全に一致する。
+\end{enumerate}
+
+\end{solution}
+
+\end{document}

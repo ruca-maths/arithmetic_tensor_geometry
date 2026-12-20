@@ -1,0 +1,565 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第5章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第5章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{5.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{5.\arabic{figure}}
+\renewcommand{\thetable}{5.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{5.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{5.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{5.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{5.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{5.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第5章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 三角圏と導来圏の構成}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第4章の最後で、整数環 $\mathbb{Z}$ 上の2つの鎖複体 $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ と $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ が、複体としては異なるにもかかわらず、すべての次数で同じホモロジーをもつ（擬同型で結ばれる）ことを見た。一方、第4章注意・反例~\ref{c4:rem:qis-not-htpy} で見たように、擬同型 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/p\mathbb{Z})[0]$ には複体の圏 $\mathrm{Ch}(\mathbb{Z})$ の中で逆射が存在しない。
+
+\textbf{導来圏（derived category）} $D(R)$ とは、「擬同型をすべて強制的に同型にしてしまう」ことで得られる圏である。しかし、擬同型を逆転させると核や余核の概念が壊れ、もはやアーベル圏ではなくなる。その代わりに短完全列の役割を完全に引き継ぐのが、\textbf{写像錐（mapping cone）} を軸とする\textbf{三角圏（triangulated category）} の構造である。本章では、ホモトピー圏 $K(\mathcal{A})$、三角圏の公理（TR1〜TR4）、導来圏 $D(\mathcal{A})$、そして本書の主舞台となる\textbf{完全複体の圏 $D^{\mathrm{perf}}(R)$} と\textbf{厚部分圏（thick subcategory）} を構成する。
+
+\takeaway{本章の前提知識}{第2章（圏・関手・加法圏・アーベル圏）、第4章（鎖複体、鎖ホモトピー、擬同型、射影分解、全テンソル積）。}
+
+
+\section{ホモトピー圏 $K(\mathcal{A})$ とシフト関手 $\Sigma = [1]$}\label{c5:sec:homotopy-cat}
+第4章演習~\ref{c4:exer:homotopy-equiv} で証明した通り、鎖複体の圏 $\mathrm{Ch}(\mathcal{A})$（以下、具体計算の明快さのため主に $\mathcal{A} = \mathbf{Mod}_R$、すなわち $\mathrm{Ch}(R)$ で記述するが、すべての構成は任意のアーベル圏 $\mathcal{A}$ でそのまま成り立つ）における鎖ホモトピー関係 $\sim$ は、各 Hom 群 $\mathrm{Hom}_{\mathrm{Ch}(R)}(X_\bullet, Y_\bullet)$ 上の同値関係であり、しかも射の合成と両立する。したがって、鎖ホモトピックな射を同一視して新しい圏を作ることができる。
+
+\begin{definition}[ホモトピー圏・シフト関手・写像錐]\label{c5:def:homotopy-cat}
+\begin{enumerate}
+  \item \textbf{ホモトピー圏（homotopy category）} $K(R) := K(\mathbf{Mod}_R)$（一般のアーベル圏では $K(\mathcal{A})$）とは、
+  \begin{itemize}
+    \item 対象は $\mathrm{Ch}(R)$ と同じ（すべての鎖複体 $X_\bullet$）、
+    \item 射の集合は鎖ホモトピー類全体の商アーベル群 
+\[
+\mathrm{Hom}_{K(R)}(X_\bullet, Y_\bullet) := \mathrm{Hom}_{\mathrm{Ch}(R)}(X_\bullet, Y_\bullet) / \!\sim
+\]
+ （すなわち $f_\bullet \sim 0$ なる零ホモトピックな鎖写像全体からなる部分群で割った商）
+  \end{itemize}
+  によって定まる加法圏である。$K(R)$ における同型射とは、ちょうど第4章定義~\ref{c4:def:homotopy} の\textbf{ホモトピー同値}にほかならない。
+  \item \textbf{シフト関手（懸垂関手 / shift functor）} $\Sigma = [1]: K(R) \to K(R)$ を、各鎖複体 $(X_\bullet, d_\bullet^X)$ に対して 
+\[
+(X[1])_n := X_{n-1}, \qquad d_n^{X[1]} := -d_{n-1}^X,
+\]
+ 各鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ に対して $(f[1])_n := f_{n-1}: X_{n-1} \to Y_{n-1}$ によって定める（逆関手 $[-1]$ は $(X[-1])_n := X_{n+1}$, $d_n^{X[-1]} := -d_{n+1}^X$ である）。一般に整数 $k \in \mathbb{Z}$ に対し $(X[k])_n := X_{n-k}$, $d_n^{X[k]} := (-1)^k d_{n-k}^X$ と書く。
+  \item 鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ の\textbf{写像錐（mapping cone）} $\mathrm{Cone}(f)_\bullet$ とは、各次数 $n \in \mathbb{Z}$ における加群と微分を 
+\[
+\mathrm{Cone}(f)_n := X_{n-1} \oplus Y_n = (X[1])_n \oplus Y_n, \qquad d_n^{\mathrm{Cone}(f)}(x, y) := \bigl(-d_{n-1}^X(x),\; f_{n-1}(x) + d_n^Y(y)\bigr)
+\]
+ で定めた鎖複体である（$d_{n-1}^{\mathrm{Cone}(f)} \circ d_n^{\mathrm{Cone}(f)} = 0$ は第4章演習~\ref{c4:exer:cone} で検証済みである）。
+\end{enumerate}
+\end{definition}
+
+ここで、ホモロジー次数とコホモロジー次数の整合性を確認しておこう。第4章定義~\ref{c4:def:chain} (4) の変換 $X^k = X_{-k}$ のもとでは、 
+\[
+(X[1])^k = (X[1])_{-k} = X_{-k-1} = X^{k+1}, \qquad H_n(X[1]) = H_{n-1}(X) \;\Longleftrightarrow\; H^k(X[1]) = H^{k+1}(X)
+\]
+ となる。また、第1章・第4章のように単一の加群 $M$ を次数 $0$ に置いた複体 $M[0]$ を1回シフトした $M[1]$ は、\textbf{ホモロジー次数 $1$}（コホモロジー次数 $-1$）に $M$ が置かれた複体である（第4章表~\ref{c4:tab:derived-tensor} の $\mathbb{Z}/p\mathbb{Z} \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ と完全に整合している）。なお本書では、複体の具体的な次数計算では $[1]$ を、抽象的な三角圏・テンソル三角圏の議論では $\Sigma$ を主に用いる（両者は完全に同義である）。
+
+
+\section{写像錐（Mapping Cone）と標準完全三角}\label{c5:sec:cone}
+ホモトピー圏 $K(R)$ では、任意の鎖写像 $f: X \to Y$（以下、煩雑さを避けるため複体の下付き $\bullet$ を適宜省略する）に対し、写像錐 $\mathrm{Cone}(f)$ に付随する2つの標準的な鎖写像 
+\[
+\iota: Y \longrightarrow \mathrm{Cone}(f),\quad \iota_n(y) := (0, y), \qquad \pi: \mathrm{Cone}(f) \longrightarrow X[1],\quad \pi_n(x, y) := x
+\]
+ が存在する（第4章演習~\ref{c4:exer:cone} より両者は鎖写像である）。これらを並べた図式 
+\[
+X \xrightarrow{\;f\;} Y \xrightarrow{\;\iota\;} \mathrm{Cone}(f) \xrightarrow{\;\pi\;} X[1]
+\]
+ を $f$ の\textbf{標準完全三角（standard exact triangle）} と呼ぶ。
+
+アーベル圏 $\mathbf{Mod}_R$ の短完全列 $0 \to A \xrightarrow{i} B \xrightarrow{p} C \to 0$ では「$C$ が $i$ の余核であり、$A$ が $p$ の核である」という剛直な関係があった。ところが $K(R)$ では、一般の射 $f: X \to Y$ に核や余核が存在しない代わりに、写像錐 $\mathrm{Cone}(f)$ が\textbf{「余核（$Y$ を $f(X)$ で割る操作）のホモトピー版」} かつ\textbf{「核（$f(x) = 0$ の解）のホモトピー版」} を同時に担う。
+
+実際、第4章演習~\ref{c4:exer:cone} (2) で証明した通り、標準完全三角はホモロジー長完全列 
+\[
+\cdots \longrightarrow H_n(X) \xrightarrow{\;H_n(f)\;} H_n(Y) \xrightarrow{\;H_n(\iota)\;} H_n(\mathrm{Cone}(f)) \xrightarrow{\;H_n(\pi)\;} H_{n-1}(X) \xrightarrow{\;H_{n-1}(f)\;} H_{n-1}(Y) \longrightarrow \cdots
+\]
+ を誘導する！この長完全列から直ちに重要な判定法が得られる：
+
+\begin{quote}
+\textbf{鎖写像 $f: X \to Y$ が擬同型であることと、写像錐 $\mathrm{Cone}(f)$ が非輪状（全次数で $H_n(\mathrm{Cone}(f)) = 0$）であることは同値である。}
+
+\end{quote}
+
+なぜなら、すべての $n$ で $H_n(f)$ が同型ならば長完全列の完全性により $H_n(\mathrm{Cone}(f)) = 0$ となり、逆にすべての $n$ で $H_n(\mathrm{Cone}(f)) = 0$ ならば $0 \to H_n(X) \xrightarrow{H_n(f)} H_n(Y) \to 0$ が完全となるため $H_n(f)$ が同型だからである。
+
+
+\section{三角圏の公理（TR1〜TR4）と三角関手}\label{c5:sec:triangulated}
+ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である。
+
+\begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}
+加法圏 $\mathcal{T}$、自己圏同値 $\Sigma: \mathcal{T} \xrightarrow{\;\simeq\;} \mathcal{T}$（\textbf{シフト関手}）、および $\mathcal{T}$ 内の図式 
+\[
+X \xrightarrow{\;u\;} Y \xrightarrow{\;v\;} Z \xrightarrow{\;w\;} \Sigma X
+\]
+ の集まり $\Delta$（その元を\textbf{完全三角 / distinguished triangle} という）の3つ組 $(\mathcal{T}, \Sigma, \Delta)$ が次の4公理を満たすとき、これを\textbf{三角圏（triangulated category）} という。
+
+\begin{itemize}
+  \item \textbf{TR1（存在・自明三角・同型閉性）}:
+\end{itemize}
+\begin{enumerate}
+  \item 任意の射 $u: X \to Y$ に対し、完全三角 $X \xrightarrow{u} Y \to Z \to \Sigma X$ が存在する。
+  \item 任意の対象 $X \in \mathcal{T}$ に対し、$X \xrightarrow{\mathrm{id}_X} X \to 0 \to \Sigma X$ は完全三角である。
+  \item 完全三角と同型な三角（3つの同型射 $f: X \xrightarrow{\cong} X',\; g: Y \xrightarrow{\cong} Y',\; h: Z \xrightarrow{\cong} Z'$ が3つの四角形を可換にする三角）は再び完全三角である。
+\end{enumerate}
+\begin{itemize}
+  \item \textbf{TR2（回転公理）}: $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ が完全三角であることと、 
+\[
+Y \xrightarrow{\;v\;} Z \xrightarrow{\;w\;} \Sigma X \xrightarrow{\;-\Sigma u\;} \Sigma Y
+\]
+ が完全三角であることは同値である（最後の射にマイナス符号が付くことに注意）。
+  \item \textbf{TR3（三角の射の拡張）}: 2つの完全三角と、左側の四角形を可換にする射の組 $(f, g)$（すなわち $g \circ u = u' \circ f$）が与えられたとき、全体（3つの四角形すべて）を可換にする射 $h: Z \to Z'$ が（一意とは限らないが）少なくとも1つ存在する： 
+\[
+\begin{array}{ccccccc} X & \xrightarrow{\;u\;} & Y & \xrightarrow{\;v\;} & Z & \xrightarrow{\;w\;} & \Sigma X \\ \downarrow\scriptstyle f & & \downarrow\scriptstyle g & & \downarrow\scriptstyle \exists h & & \downarrow\scriptstyle \Sigma f \\ X' & \xrightarrow{\;u'\;} & Y' & \xrightarrow{\;v'\;} & Z' & \xrightarrow{\;w'\;} & \Sigma X' \end{array}
+\]
+
+  \item \textbf{TR4（八面体公理 / Octahedral Axiom）}: 合成可能な2つの射 $X \xrightarrow{u} Y \xrightarrow{v} Z$ に対し、$u, v, v \circ u$ をそれぞれ含む3つの完全三角 
+\[
+X \xrightarrow{u} Y \xrightarrow{i_1} C(u) \xrightarrow{p_1} \Sigma X, \quad Y \xrightarrow{v} Z \xrightarrow{i_2} C(v) \xrightarrow{p_2} \Sigma Y, \quad X \xrightarrow{v \circ u} Z \xrightarrow{i_3} C(v \circ u) \xrightarrow{p_3} \Sigma X
+\]
+ があるとき、第4の完全三角 
+\[
+C(u) \xrightarrow{\;\varphi\;} C(v \circ u) \xrightarrow{\;\psi\;} C(v) \xrightarrow{\;\Sigma(i_1) \circ p_2\;} \Sigma C(u)
+\]
+ であって、$\varphi \circ i_1 = i_3 \circ v$、$p_3 \circ \varphi = p_1$、$\psi \circ i_3 = i_2$、および $p_2 \circ \psi = \Sigma(u) \circ p_3$ を満たすものが存在する。
+\end{itemize}
+\end{definition}
+
+八面体公理（TR4）は一見複雑に見えるが、その本質は\textbf{「第3同型定理 $(Z/X)/(Y/X) \cong Z/Y$ のホモトピー版」} である！すなわち $C(u) \approx Y/X$, $C(v \circ u) \approx Z/X$, $C(v) \approx Z/Y$ と思えば、TR4 はちょうど $Y/X \to Z/X \to Z/Y$ が完全三角をなすことを主張している。標準完全三角と八面体公理の直観を示したものが\textbf{図~\ref{c5:fig:tri-oct}}である。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=4.5pt, minimum width=1.6cm, minimum height=0.7cm},
+  widebox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=4.5pt, minimum width=2.55cm, minimum height=0.72cm},
+  ptitle/.style={font=\small\bfseries\color{primary}, anchor=west}
+]
+  % Panel (a): Standard exact triangle
+  \node[ptitle] at (-0.4, 5.95) {(a) 標準完全三角};
+  \node[box] (X)  at (0.9, 5.05) {$X$};
+  \node[box] (Y)  at (4.0, 5.05) {$Y$};
+  \node[box, minimum width=2.2cm] (Cf) at (7.5, 5.05) {$\mathrm{Cone}(f)$};
+  \node[box] (X1) at (11.1, 5.05) {$X[1]$};
+  \draw[->, thick, primary] (X)  -- node[above, font=\scriptsize] {$f$} (Y);
+  \draw[->, thick, primary] (Y)  -- node[above, font=\scriptsize] {$\iota$} (Cf);
+  \draw[->, thick, primary] (Cf) -- node[above, font=\scriptsize] {$\pi$} (X1);
+
+  % Separator rule
+  \draw[rulegray, thick] (-0.4, 4.2) -- (12.4, 4.2);
+
+  % Panel (b): Octahedral axiom TR4
+  \node[ptitle] at (-0.4, 3.65) {(b) 八面体公理（TR4）：第3同型定理のホモトピー版};
+
+  % Top row of (b): X -> Y -> Z
+  \node[box] (OX) at (1.5, 2.05) {$X$};
+  \node[box] (OY) at (5.3, 2.05) {$Y$};
+  \node[box] (OZ) at (9.1, 2.05) {$Z$};
+  \draw[->, thick, primary] (OX) -- node[above, font=\scriptsize] {$u$} (OY);
+  \draw[->, thick, primary] (OY) -- node[above, font=\scriptsize] {$v$} (OZ);
+  \draw[->, thick, primary, bend left=16] (OX.north) to node[above, font=\scriptsize] {$v \circ u$} (OZ.north);
+
+  % Bottom row of (b): C(u) -> C(v o u) -> C(v) -> Sigma C(u)
+  \node[widebox] (Cu)  at (1.2, 0.0) {$C(u) \approx Y/X$};
+  \node[widebox] (Cvu) at (4.7, 0.0) {$C(v \circ u) \approx Z/X$};
+  \node[widebox] (Cv)  at (8.2, 0.0) {$C(v) \approx Z/Y$};
+  \node[box]     (Cu1) at (11.8, 0.0) {$\Sigma C(u)$};
+
+  \draw[->, thick, primary] (Cu)  -- node[below=2pt, font=\scriptsize] {$\varphi$} (Cvu);
+  \draw[->, thick, primary] (Cvu) -- node[below=2pt, font=\scriptsize] {$\psi$} (Cv);
+  \draw[->, thick, primary] (Cv)  -- node[below=2pt, font=\scriptsize] {$\Sigma(i_1)\circ p_2$} (Cu1);
+
+  % Connecting dashed arrows from Y, Z to cones
+  \draw[->, dashed, thick, primary] (OY.south west) -- node[left, font=\scriptsize, pos=0.45] {$i_1$} (Cu.north east);
+  \draw[->, dashed, thick, primary] (OZ.south west) -- node[left, font=\scriptsize, pos=0.45] {$i_3$} (Cvu.north east);
+  \draw[->, dashed, thick, primary] (OZ.south) -- node[right, font=\scriptsize, pos=0.45] {$i_2$} (Cv.north);
+\end{tikzpicture}%
+}
+\caption{(a) 写像錐が作る標準完全三角。(b) 八面体公理 TR4 の直観図。合成 $X \xrightarrow{u} Y \xrightarrow{v} Z$ に対し、それぞれの写像錐 $C(u), C(v \circ u), C(v)$ が再び完全三角をなす。}\label{c5:fig:tri-oct}
+\end{figure}
+\begin{theorem}[ホモトピー圏 $K(R)$ の三角圏構造]\label{c5:thm:kr-triangulated}
+$K(R)$ にシフト関手 $[1]$ と、標準完全三角と同型な三角全体の族 $\Delta$ を与えると、$(K(R), [1], \Delta)$ は\textbf{三角圏}をなす。
+
+\end{theorem}
+
+\begin{proof}
+公理 TR1〜TR4 を一つずつ直接検証する（同型で閉じていることは $\Delta$ の定義から成立するため、代表として標準完全三角について確かめれば十分である）。
+
+\begin{itemize}
+  \item \textbf{TR1}: 任意の鎖写像 $f: X \to Y$ は標準完全三角 $X \xrightarrow{f} Y \xrightarrow{\iota} \mathrm{Cone}(f) \xrightarrow{\pi} X[1]$ に埋め込まれる。また $f = \mathrm{id}_X$ に対して $\mathrm{Cone}(\mathrm{id}_X) \simeq 0$ であることを確かめる：$\mathrm{Cone}(\mathrm{id}_X)_n = X_{n-1} \oplus X_n$ の微分は $d_n(x', x) = (-d_{n-1}^X(x'),\; x' + d_n^X(x))$ である。$s_n: \mathrm{Cone}(\mathrm{id}_X)_n \to \mathrm{Cone}(\mathrm{id}_X)_{n+1}$ を $s_n(x', x) := (x, 0)$ と定めると、 
+\[
+(d_{n+1} s_n + s_{n-1} d_n)(x', x) = (-d_n^X(x),\; x) + (x' + d_n^X(x),\; 0) = (x', x) = \mathrm{id}(x', x)
+\]
+ より $\mathrm{id}_{\mathrm{Cone}(\mathrm{id}_X)} \sim 0$ である。よって $X \xrightarrow{\mathrm{id}_X} X \to 0 \to X[1]$ は標準完全三角と同型であり $\Delta$ に属する。
+\end{itemize}
+\begin{itemize}
+  \item \textbf{TR2（回転とマイナス符号の出現）}: 標準完全三角 $X \xrightarrow{f} Y \xrightarrow{\iota} \mathrm{Cone}(f) \xrightarrow{\pi} X[1]$ を1回回転した三角 $Y \xrightarrow{\iota} \mathrm{Cone}(f) \xrightarrow{\pi} X[1] \xrightarrow{-f[1]} Y[1]$ が、$\iota$ の標準完全三角 $Y \xrightarrow{\iota} \mathrm{Cone}(f) \xrightarrow{\iota'} \mathrm{Cone}(\iota) \xrightarrow{\pi'} Y[1]$ と $K(R)$ で同型であることを示す。$\mathrm{Cone}(\iota)_n = Y_{n-1} \oplus X_{n-1} \oplus Y_n$ の微分は 
+\[
+d_n^{\mathrm{Cone}(\iota)}(y', x, y) = \bigl(-d_{n-1}^Y(y'),\; -d_{n-1}^X(x),\; y' + f_{n-1}(x) + d_n^Y(y)\bigr)
+\]
+ である。2つの鎖写像 $\alpha: X[1] \to \mathrm{Cone}(\iota)$ と $\beta: \mathrm{Cone}(\iota) \to X[1]$ を 
+\[
+\alpha_n(x) := (-f_{n-1}(x),\; x,\; 0), \qquad \beta_n(y', x, y) := x
+\]
+ で定める。どちらも鎖写像である（$\alpha$ については $d_n^{\mathrm{Cone}(\iota)}(\alpha_n(x)) = (d_{n-1}^Y f_{n-1}(x),\; -d_{n-1}^X(x),\; 0) = (f_{n-2} d_{n-1}^X(x),\; -d_{n-1}^X(x),\; 0) = \alpha_{n-1}(d_n^{X[1]}(x))$、$\beta$ については $\beta_{n-1}(d_n^{\mathrm{Cone}(\iota)}(y', x, y)) = -d_{n-1}^X(x) = d_n^{X[1]}(\beta_n(y', x, y))$）。直接計算より $\beta_n(\alpha_n(x)) = \beta_n(-f_{n-1}(x), x, 0) = x$ すなわち $\beta \circ \alpha = \mathrm{id}_{X[1]}$ であり、一方 $(\mathrm{id} - \alpha \circ \beta)_n(y', x, y) = (y' + f_{n-1}(x),\; 0,\; y)$ に対して $s_n: \mathrm{Cone}(\iota)_n \to \mathrm{Cone}(\iota)_{n+1}$ を $s_n(y', x, y) := (y, 0, 0)$ とおくと、 
+\[
+(d_{n+1} s_n + s_{n-1} d_n)(y', x, y) = (-d_n^Y(y), 0, y) + (y' + f_{n-1}(x) + d_n^Y(y), 0, 0) = (\mathrm{id} - \alpha \circ \beta)_n(y', x, y)
+\]
+ となる。よって $\alpha$ と $\beta$ は互いにホモトピー逆射である。さらに $\beta_n(\iota'_n(x, y)) = \beta_n(0, x, y) = x = \pi_n(x, y)$ および $\pi'_n(\alpha_n(x)) = -f_{n-1}(x) = (-f[1])_n(x)$ が成り立つため、回転した三角は標準完全三角と同型である。逆向きの回転を示すため、$Y \xrightarrow{v} Z \xrightarrow{w} X[1] \xrightarrow{-u[1]} Y[1]$ が完全三角であると仮定しよう。すでに示した順方向の回転を2回適用すると、完全三角 $X[1] \xrightarrow{-u[1]} Y[1] \xrightarrow{-v[1]} Z[1] \xrightarrow{-w[1]} X[2]$ が得られる。ここで縦の同型射 $(\mathrm{id}_{X[1]},\; \mathrm{id}_{Y[1]},\; -\mathrm{id}_{Z[1]})$ により、これは三角 $X[1] \xrightarrow{-u[1]} Y[1] \xrightarrow{v[1]} Z[1] \xrightarrow{w[1]} X[2]$ と同型（ゆえに完全三角）である。一方、任意の標準完全三角 $A \xrightarrow{f} B \xrightarrow{\iota} \mathrm{Cone}(f) \xrightarrow{\pi} A[1]$ にシフト $[-1]$ を施すと、$\mathrm{Cone}(f)[-1]_n = A_n \oplus B_{n+1} = \mathrm{Cone}(-f[-1])_n$ かつその微分が $d_n^{\mathrm{Cone}(f)[-1]}(a, b) = \bigl(d_n^A(a),\; -f_n(a) - d_{n+1}^B(b)\bigr) = d_n^{\mathrm{Cone}(-f[-1])}(a, b)$ となることから、第1射の符号が反転した標準完全三角 $A[-1] \xrightarrow{-f[-1]} B[-1] \xrightarrow{\iota[-1]} \mathrm{Cone}(f)[-1] \xrightarrow{\pi[-1]} A$ が得られる（すなわち $[-1]$ は第1射の符号反転を伴って完全三角を保つ）。これを上の完全三角 $X[1] \xrightarrow{-u[1]} Y[1] \xrightarrow{v[1]} Z[1] \xrightarrow{w[1]} X[2]$ に適用すれば、$X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} X[1]$ が完全三角であることが厳密に従う。
+\end{itemize}
+\begin{itemize}
+  \item \textbf{TR3}: 2つの標準完全三角（$f: X \to Y$ と $f': X' \to Y'$）と鎖写像 $u: X \to X'$, $v: Y \to Y'$ が $v \circ f \sim f' \circ u$ を満たすとする。鎖ホモトピー $h_n: X_n \to Y'_{n+1}$ を $v_n f_n - f'_n u_n = d_{n+1}^{Y'} h_n + h_{n-1} d_n^X$ ととる。写像 $w_n: \mathrm{Cone}(f)_n \to \mathrm{Cone}(f')_n$ を 
+\[
+w_n(x, y) := \bigl(u_{n-1}(x),\; v_n(y) + h_{n-1}(x)\bigr)
+\]
+ と定めると、 
+\[
+\begin{aligned} d_n^{\mathrm{Cone}(f')}(w_n(x, y)) &= \bigl(-d_{n-1}^{X'} u_{n-1}(x),\; f'_{n-1} u_{n-1}(x) + d_n^{Y'} v_n(y) + d_n^{Y'} h_{n-1}(x)\bigr) \\ &= \bigl(-u_{n-2} d_{n-1}^X(x),\; v_{n-1} f_{n-1}(x) - h_{n-2} d_{n-1}^X(x) + v_{n-1} d_n^Y(y)\bigr) \\ &= w_{n-1}\bigl(-d_{n-1}^X(x),\; f_{n-1}(x) + d_n^Y(y)\bigr) = w_{n-1}(d_n^{\mathrm{Cone}(f)}(x, y)) \end{aligned}
+\]
+ より $w$ は鎖写像であり、$w \circ \iota = \iota' \circ v$ かつ $\pi' \circ w = u[1] \circ \pi$ が厳密に成り立つ。
+\end{itemize}
+\begin{itemize}
+  \item \textbf{TR4（八面体公理）}: $X \xrightarrow{u} Y \xrightarrow{v} Z$ に対し、標準写像錐の間の鎖写像 $\varphi: \mathrm{Cone}(u) \to \mathrm{Cone}(v \circ u)$ と $\psi: \mathrm{Cone}(v \circ u) \to \mathrm{Cone}(v)$ を 
+\[
+\varphi_n(x, y) := (x,\; v_n(y)), \qquad \psi_n(x, z) := (u_{n-1}(x),\; z)
+\]
+ で定める。どちらも微分と可換であり、公理の4つの可換関係式（$\varphi \circ i_1 = i_3 \circ v$ 等）をすべて満たす。残るは $\mathrm{Cone}(\varphi) \simeq \mathrm{Cone}(v)$ である。$\mathrm{Cone}(\varphi)_n = X_{n-2} \oplus Y_{n-1} \oplus X_{n-1} \oplus Z_n$ の微分は 
+\[
+d_n^{\mathrm{Cone}(\varphi)}(x'', y', x', z) = \bigl(d_{n-2}^X(x''),\; -u_{n-2}(x'') - d_{n-1}^Y(y'),\; x'' - d_{n-1}^X(x'),\; v_{n-1}(y') + v_{n-1}u_{n-1}(x') + d_n^Z(z)\bigr)
+\]
+ である。2つの鎖写像 $p: \mathrm{Cone}(\varphi) \to \mathrm{Cone}(v)$ と $q: \mathrm{Cone}(v) \to \mathrm{Cone}(\varphi)$ を 
+\[
+p_n(x'', y', x', z) := (y' + u_{n-1}(x'),\; z), \qquad q_n(y', z) := (0,\; y',\; 0,\; z)
+\]
+ と定めると、$p \circ q = \mathrm{id}_{\mathrm{Cone}(v)}$ であり、$(\mathrm{id} - q \circ p)_n(x'', y', x', z) = (x'', -u{n-1}(x'), x', 0)$ に対し鎖ホモトピー $t_n(x'', y', x', z) := (x', 0, 0, 0)$ をとれば $(d_{n+1} t_n + t_{n-1} d_n)(x'', y', x', z) = (d_{n-1}^X(x'), -u_{n-1}(x'), x', 0) + (x'' - d_{n-1}^X(x'), 0, 0, 0) = (\mathrm{id} - q \circ p)_n(x'', y', x', z)$ となる。また $p \circ \iota_{\mathrm{Cone}(\varphi)} = \psi$ および $\pi_{\mathrm{Cone}(\varphi)} \circ q = (i_1[1]) \circ p_2$ が成り立つため、TR4 が完全に成立する。
+\end{itemize}
+\end{proof}
+三角圏の間の「構造を保つ関手」を定義しておこう。
+
+\begin{definition}[三角関手]\label{c5:def:tri-functor}
+2つの三角圏 $(\mathcal{T}, \Sigma_{\mathcal{T}}, \Delta_{\mathcal{T}})$ と $(\mathcal{T}', \Sigma_{\mathcal{T}'}, \Delta_{\mathcal{T}'})$ の間の加法関手 $F: \mathcal{T} \to \mathcal{T}'$ と、自然同型 $\eta: F \circ \Sigma_{\mathcal{T}} \xrightarrow{\;\cong\;} \Sigma_{\mathcal{T}'} \circ F$ の組 $(F, \eta)$ であって、$\mathcal{T}$ の任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma_{\mathcal{T}} X$ を $\mathcal{T}'$ の完全三角 
+\[
+F(X) \xrightarrow{F(u)} F(Y) \xrightarrow{F(v)} F(Z) \xrightarrow{\eta_X \circ F(w)} \Sigma_{\mathcal{T}'} F(X)
+\]
+ に送るものを\textbf{三角関手（triangulated / exact functor）} という。
+
+\end{definition}
+
+
+\section{擬同型の局所化としての導来圏 $D(\mathcal{A})$}\label{c5:sec:derived}
+いよいよ、ホモトピー圏 $K(R)$ の中のすべての\textbf{擬同型（quasi-isomorphism）} を強制的に同型にする操作——\textbf{圏の局所化}——によって\textbf{導来圏 $D(R)$} を構成する。これは第3章で可換環 $R$ の積閉集合 $S$ の元を分母に置いて $S^{-1}R$ を作った構成の、圏論版（Gabriel–Zisman / Verdier の分数計算）である。
+
+\begin{definition}[導来圏 $D(\mathcal{A})$ と $D(R)$]\label{c5:def:derived}
+$K(\mathcal{A})$ 内の擬同型全体のクラスを $\mathrm{Qis}$ と記す。\textbf{導来圏（derived category）} $D(\mathcal{A}) := K(\mathcal{A})[\mathrm{Qis}^{-1}]$（特に $\mathcal{A} = \mathbf{Mod}_R$ のとき \textbf{$D(R) := D(\mathbf{Mod}_R)$}）とは、次の普遍性によって特徴付けられる三角圏および三角関手 $Q: K(\mathcal{A}) \to D(\mathcal{A})$ である：
+
+\begin{enumerate}
+  \item 任意の擬同型 $s \in \mathrm{Qis}$ に対して $Q(s)$ は $D(\mathcal{A})$ の同型射である。
+  \item 任意の圏 $\mathcal{C}$ と、すべての $s \in \mathrm{Qis}$ を同型射に送る関手 $F: K(\mathcal{A}) \to \mathcal{C}$ に対し、$F = \bar{F} \circ Q$ を満たす関手 $\bar{F}: D(\mathcal{A}) \to \mathcal{C}$ が一意に存在する。
+\end{enumerate}
+\end{definition}
+
+$D(R)$ の射は具体的に「屋根（roof / 分数）」として表される：$X$ から $Y$ への $D(R)$ の射とは、$K(R)$ の射の組 
+\[
+X \xleftarrow{\;s\;} W \xrightarrow{\;f\;} Y \qquad (s \in \mathrm{Qis})
+\]
+ （形式的な分数 $f \circ s^{-1}$ と思う）の適切な同値類である。この分数表示がうまく機能する鍵は、$\mathrm{Qis}$ が「左・右の分数計算条件（Ore 条件）」を満たすことにある：任意の図式 $X \xrightarrow{f} Y \xleftarrow{s} W$（$s \in \mathrm{Qis}$）に対し、写像錐と TR3 を用いて $X \xleftarrow{t} V \xrightarrow{g} W$（$t \in \mathrm{Qis}$）で $f \circ t = s \circ g$（$K(R)$ での可換性）を満たすものが必ず存在する（実際、合成 $X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ の写像錐のシフト $V := \mathrm{Cone}(X \to \mathrm{Cone}(s))[-1]$ をとれば、$\mathrm{Cone}(s)$ が非輪状なので $V \to X$ が擬同型となる）。
+
+特に、\textbf{射影分解}と $D(R)$ の関係が極めて重要である。$P_\bullet \xrightarrow{\varepsilon} M[0]$ を $M$ の射影分解とすると、$\varepsilon$ は擬同型なので $D(R)$ において $P_\bullet \simeq M[0]$（同型！）となる。しかも、任意の鎖複体 $Y$ と下に有界な射影加群の複体 $P$ に対して、自然な写像 
+\[
+\mathrm{Hom}_{K(R)}(P, Y) \xrightarrow{\;\cong\;} \mathrm{Hom}_{D(R)}(P, Y)
+\]
+ が同型になる（なぜなら任意の擬同型 $s: W \to P$ に対し、$P$ が下に有界な射影複体であることから $s$ のホモトピー右逆射 $r: P \to W$ を比較定理と同じ帰納法で構成でき、屋根 $P \xleftarrow{s} W \xrightarrow{f} Y$ が通常の鎖写像 $f \circ r: P \to Y$ と同値になるからである）。
+
+これにより、第4章の最後で予告した\textbf{導来テンソル積} $X \otimes_R^{\mathbf{L}} Y$ が、ホモロジー次数が下に有界な複体の導来圏（コホモロジー次数では上に有界なため標準的に $D^-(R)$ と記される；すなわち十分小さい $n$ で $X_n = 0$ となる複体）上で厳密に定義される： 
+\[
+X \otimes_R^{\mathbf{L}} Y := P_X \otimes_R Y \;\simeq\; P_X \otimes_R P_Y \in D(R)
+\]
+ （ここで $P_X \to X$ は下に有界な射影分解または平坦分解であり、比較定理より分解の選び方によらず $D(R)$ 内で同型を除き一意に定まる。さらに任意の非有界複体 $X, Y \in D(R)$ についても、任意の非輪状複体との全テンソル積が非輪状となるような分解［$K$-平坦分解］を用いることで、$D(R)$ 全体に対称モノイド構造 $\otimes_R^{\mathbf{L}}$ が定まる）。
+
+
+\section{完全複体の圏 $D^{\mathrm{perf}}(R)$ と厚部分圏（Thick Subcategory）}\label{c5:sec:perf-thick}
+導来圏 $D(R)$ は無限直和や無限長の複体も含む巨大な圏である（その研究は第9章で行う）。第6〜8章で Balmer スペクトル $\mathrm{Spc}$ を構成する際の主役は、$D(R)$ の中の「有限で、双対可能な（剛な）よい複体」全体からなる部分圏——\textbf{完全複体の圏 $D^{\mathrm{perf}}(R)$} である。
+
+\begin{definition}[完全複体と $D^{\mathrm{perf}}(R)$]\label{c5:def:perf}
+可換環 $R$ 上の鎖複体 $X \in D(R)$ が、\textbf{有限生成射影 $R$-加群からなる有界な鎖複体} 
+\[
+P_\bullet = \bigl(0 \longrightarrow P_b \longrightarrow P_{b-1} \longrightarrow \cdots \longrightarrow P_a \longrightarrow 0\bigr)
+\]
+ （$a \le b \in \mathbb{Z}$、各 $P_n$ は有限生成射影 $R$-加群）と $D(R)$ において同型（すなわち擬同型の鎖で結ばれる）であるとき、$X$ を\textbf{完全複体（perfect complex）} という。
+
+完全複体全体がなす $D(R)$ の充満部分圏を\textbf{完全複体の導来圏}といい、\textbf{$D^{\mathrm{perf}}(R)$} と記す。有限生成射影 $R$-加群の有界複体のホモトピー圏 $K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ からの自然な関手は、三角圏の同値 
+\[
+K^b(\mathbf{Proj}^{\mathrm{fg}}_R) \xrightarrow{\;\simeq\;} D^{\mathrm{perf}}(R)
+\]
+ を与える（有界射影複体の間では $\mathrm{Hom}_{K(R)}(P, Q) \cong \mathrm{Hom}_{D(R)}(P, Q)$ であるため充満忠実かつ本質的全射）。
+
+\end{definition}
+
+\textbf{具体例}:
+
+\begin{enumerate}
+  \item 基礎環 $R$ 自身（$R[0]$）は次数 $0$ のみに自由加群 $R$ をもつので $R \in D^{\mathrm{perf}}(R)$ である。
+  \item 整数環 $R = \mathbb{Z}$ のとき、有限巡回群 $\mathbb{Z}/p\mathbb{Z}$ は射影加群ではないが、有限生成自由加群の有界複体 $0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0$ と擬同型なので、\textbf{$\mathbb{Z}/p\mathbb{Z} \in D^{\mathrm{perf}}(\mathbb{Z})$} である！第2章演習~\ref{c2:exer:zp-not-dual} で $\mathbb{Z}/p\mathbb{Z}$ は $\mathbf{Mod}_{\mathbb{Z}}$ において双対可能でなかったが、$D^{\mathrm{perf}}(\mathbb{Z})$ に移ることで双対可能対象に生まれ変わる（第6章で確認する）。
+  \item 一方、有理数体 $\mathbb{Q}$ は $D^{\mathrm{perf}}(\mathbb{Z})$ に\textbf{属さない}（演習~\ref{c5:exer:q-not-perf} で厳密に証明する）。
+\end{enumerate}
+これまでに登場した5つの圏の階層関係を整理したものが\textbf{図~\ref{c5:fig:cat-hierarchy}}であり、アーベル圏と三角圏の対照表が\textbf{表~\ref{c5:tab:ab-tri}}である。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5.5pt, minimum width=2.8cm, minimum height=1.15cm}
+]
+  \node[box] (Mod) at (0.0, 2.3) {$\mathbf{Mod}_R$\\[-1pt]{\scriptsize（アーベル圏）}};
+  \node[box] (Ch)  at (5.2, 2.3) {$\mathrm{Ch}(R)$\\[-1pt]{\scriptsize（鎖複体の圏）}};
+  \node[box] (K)   at (10.4, 2.3) {$K(R)$\\[-1pt]{\scriptsize（ホモトピー圏・三角圏）}};
+  \node[box] (D)   at (15.6, 2.3) {$D(R)$\\[-1pt]{\scriptsize（導来圏・大きな三角圏）}};
+  \node[box, minimum width=4.8cm] (Dperf) at (15.6, 0.0) {$D^{\mathrm{perf}}(R) \simeq K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$\\[-1pt]{\scriptsize（完全複体の圏・小さな三角圏）}};
+
+  \draw[->, thick, primary] (Mod) -- node[above=3pt, font=\scriptsize, align=center] {$M \mapsto M[0]$\\埋め込み} (Ch);
+  \draw[->, thick, primary] (Ch)  -- node[above=3pt, font=\scriptsize, align=center] {鎖ホモトピーで割る\\($f \sim g$ を同一視)} (K);
+  \draw[->, thick, primary] (K)   -- node[above=3pt, font=\scriptsize, align=center] {擬同型 $\mathrm{Qis}$ を逆転\\（圏の局所化）} (D);
+  \draw[{Hooks[right]}->, thick, primary] (Dperf) -- node[right=3pt, font=\scriptsize] {充満部分圏（厚部分圏）} (D);
+\end{tikzpicture}%
+}
+\caption{加群の圏 $\mathbf{Mod}_R$ から鎖複体の圏 $\mathrm{Ch}(R)$、ホモトピー圏 $K(R)$、導来圏 $D(R)$、および完全複体の圏 $D^{\mathrm{perf}}(R)$ に至る階層構造。}\label{c5:fig:cat-hierarchy}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X}
+\toprule
+\textbf{アーベル圏 $\mathcal{A}$（例：$\mathbf{Mod}_R$）} & \textbf{三角圏 $\mathcal{T}$（例：$K(R), D(R), D^{\mathrm{perf}}(R)$）} \\
+\midrule
+短完全列 $0 \to A \to B \to C \to 0$ & 完全三角 $X \to Y \to Z \to \Sigma X$ \\
+核 $\ker(f)$・余核 $\mathrm{coker}(f)$ & 写像錐 $\mathrm{Cone}(f)$ とそのシフト \\
+右完全関手・左完全関手（例：$-\otimes_R N$） & 三角関手（例：$-\otimes_R^{\mathbf{L}} Y$） \\
+部分対象・商対象で閉じた部分圏 & 三角部分圏・\textbf{厚部分圏（thick subcategory）} \\
+ホモロジーの計算対象（$M$ 自身） & ホモロジー関手 $H_n: D(R) \to \mathbf{Mod}_R$ が長完全列へ送る \\
+\bottomrule
+\end{tabularx}
+\caption{アーベル圏と三角圏の構造対応表。}\label{c5:tab:ab-tri}
+\end{table}
+最後に、第6章で Balmer スペクトルの「点（素 $\otimes$-イデアル）」を定義するための最重要概念——\textbf{三角部分圏}と\textbf{厚部分圏}——を導入しよう。
+
+\begin{definition}[三角部分圏・厚部分圏]\label{c5:def:thick}
+$\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない充満部分圏（同型で閉じていると約束する）とする。
+
+\begin{enumerate}
+  \item $\mathcal{S}$ が次の2条件を満たすとき、$\mathcal{S}$ を\textbf{三角部分圏（triangulated subcategory）} という：
+  \begin{itemize}
+    \item \textbf{（シフト閉性）}: $X \in \mathcal{S} \iff \Sigma X \in \mathcal{S}$（すなわち $\Sigma$ と $\Sigma^{-1}$ で閉じている）。
+    \item \textbf{（2-out-of-3 / 錐閉性）}: $\mathcal{T}$ の任意の完全三角 $X \to Y \to Z \to \Sigma X$ において、$X, Y, Z$ のうちいずれか2つが $\mathcal{S}$ に属すれば、残りの1つも $\mathcal{S}$ に属する（シフト閉性と回転公理 TR2 より、「$X, Y \in \mathcal{S} \implies Z \in \mathcal{S}$」と同値である）。
+  \end{itemize}
+  \item 三角部分圏 $\mathcal{S} \subseteq \mathcal{T}$ がさらに次の条件を満たすとき、$\mathcal{S}$ を\textbf{厚部分圏（thick subcategory）} という：
+  \begin{itemize}
+    \item \textbf{（直和因子閉性）}: $X \oplus Y \in \mathcal{S} \implies X \in \mathcal{S}$ かつ $Y \in \mathcal{S}$。
+  \end{itemize}
+\end{enumerate}
+\end{definition}
+
+\textbf{なぜ「直和因子閉性」が必要なのか？} たとえば $X \in \mathcal{S}$ なら $0 \in \mathcal{S}$ であり（$X \xrightarrow{\mathrm{id}} X \to 0 \to \Sigma X$ より）、$X, Y \in \mathcal{S}$ なら $X \oplus Y \in \mathcal{S}$ である（$X \to X \oplus Y \to Y \xrightarrow{0} \Sigma X$ は完全三角）。しかし逆に $X \oplus Y \in \mathcal{S}$ から $X \in \mathcal{S}$ が従うとは限らない！直和因子で閉じる条件を課すことで、「可換環 $R$ のイデアル $I$」と完全に並行な良い性質（特に Balmer の分類定理における根基イデアルとの対応）が初めて成立するのである。実際、$D^{\mathrm{perf}}(R)$ 自身も $D(R)$ の厚部分圏をなす（有限生成射影加群の直和因子は再び有限生成射影加群だからである）。
+
+次章では、この厚部分圏にテンソル積による吸収性（$X \in \mathcal{K},\; Y \in \mathcal{J} \implies X \otimes Y \in \mathcal{J}$）を加えた\textbf{厚 $\otimes$-イデアル}を定義し、いよいよ \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構築する。
+
+
+\section{章末演習問題}\label{c5:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[完全三角における隣接射の合成は $0$]\label{c5:exer:comp-zero} 三角圏 $(\mathcal{T}, \Sigma, \Delta)$ の任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ において、$v \circ u = 0$、$w \circ v = 0$、および $(\Sigma u) \circ w = 0$ が成り立つことを、公理 TR1〜TR3 のみから証明せよ。
+
+\end{exercise}
+
+\begin{exercise}[$\mathbb{Z}/m\mathbb{Z} \in D^{\mathrm{perf}}(\mathbb{Z})$ と生成の確認]\label{c5:exer:zm-perf}
+
+\begin{enumerate}
+  \item 任意の正整数 $m \in \mathbb{Z}_{>0}$ に対し、$\mathbb{Z}/m\mathbb{Z}[0]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に属することを示せ。
+  \item $D^{\mathrm{perf}}(\mathbb{Z})$ において、完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}[1]$ が存在することを確認せよ（ここで $\mathbb{Z} = \mathbb{Z}[0]$ 等と略記している）。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[$\mathrm{Hom}_{\mathcal{T}}(A, -)$ のコホモロジー的関手性]\label{c5:exer:hom-cohom} 三角圏 $(\mathcal{T}, \Sigma, \Delta)$ の任意の対象 $A \in \mathcal{T}$ と任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ に対し、誘導されるアーベル群の列 
+\[
+\cdots \longrightarrow \mathrm{Hom}_{\mathcal{T}}(A, X) \xrightarrow{\;u_*\;} \mathrm{Hom}_{\mathcal{T}}(A, Y) \xrightarrow{\;v_*\;} \mathrm{Hom}_{\mathcal{T}}(A, Z) \xrightarrow{\;w_*\;} \mathrm{Hom}_{\mathcal{T}}(A, \Sigma X) \longrightarrow \cdots
+\]
+ が長完全列をなすことを、公理 TR1〜TR3 と演習~\ref{c5:exer:comp-zero} のみから証明せよ（ここで $u_*(f) := u \circ f$）。
+
+\end{exercise}
+
+\begin{exercise}[三角圏における5項補題]\label{c5:exer:five-lemma} 三角圏の完全三角の射（TR3 の図式）において、$f: X \to X'$ と $g: Y \to Y'$ がともに同型射ならば、第3の射 $h: Z \to Z'$ も同型射であることを、演習~\ref{c5:exer:hom-cohom} と米田の補題（第2章補題~\ref{c2:lem:yoneda}）およびアーベル群の5項補題を用いて証明せよ。
+
+
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[$\mathbb{Q} \notin D^{\mathrm{perf}}(\mathbb{Z})$ の直接証明]\label{c5:exer:q-not-perf} 有理数体 $\mathbb{Q}$（を次数 $0$ に置いた鎖複体 $\mathbb{Q}[0]$）は、完全複体の圏 $D^{\mathrm{perf}}(\mathbb{Z})$ に\textbf{属さない}ことを証明せよ（ヒント：もし有限生成射影 $\mathbb{Z}$-加群の有界複体 $P_\bullet$ と擬同型ならば、$H_0(P_\bullet) \cong \mathbb{Q}$ が有限生成アーベル群になることと矛盾することを導け）。
+
+\end{exercise}
+
+\begin{exercise}[完全複体と導来テンソル積の閉性]\label{c5:exer:perf-tensor} 可換環 $R$ の2つの完全複体 $P_\bullet, Q_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ に対し、第4章定義~\ref{c4:def:total-tensor} の全テンソル積 $P_\bullet \otimes_R Q_\bullet$ が再び $K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ に属することを証明せよ（ヒント：有限生成射影 $R$-加群のテンソル積および有限直和が再び有限生成射影 $R$-加群になることを第1章定義~\ref{c1:def:free-proj-flat} (2) と命題~\ref{c1:prop:tensor-props} から直接確かめよ）。
+
+
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c5:sol:comp-zero} TR1 より $X \xrightarrow{\mathrm{id}_X} X \to 0 \to \Sigma X$ は完全三角である。TR3 をこの自明三角と与えられた完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ に適用する（縦の射として $f = \mathrm{id}_X: X \to X$、$g = u: X \to Y$ をとると、$g \circ \mathrm{id}_X = u = u \circ f$ より左四角形は可換）。すると中央の四角形を可換にする射 $h: 0 \to Z$ が存在し、$v \circ u = h \circ 0 = 0$ が従う。次に TR2 で1回回転した完全三角 $Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X \xrightarrow{-\Sigma u} \Sigma Y$ に同じ結果を用いれば $w \circ v = 0$ が得られ、さらにもう1回回転すれば $(-\Sigma u) \circ w = 0$ すなわち $(\Sigma u) \circ w = 0$ が従う。
+
+\end{solution}
+
+\begin{solution}\label{c5:sol:zm-perf}
+
+\begin{enumerate}
+  \item $m \in \mathbb{Z}_{>0}$ に対し、有限生成自由（よって射影）$\mathbb{Z}$-加群からなる有界複体 $P_\bullet := (0 \to \mathbb{Z} \xrightarrow{\times m} \mathbb{Z} \to 0)$（次数 $1$ と $0$）を考える。自然な射影 $\varepsilon: \mathbb{Z} \twoheadrightarrow \mathbb{Z}/m\mathbb{Z}$ は鎖写像 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/m\mathbb{Z})[0]$ を定め、$H_0(P_\bullet) = \mathbb{Z}/m\mathbb{Z}$、$H_n(P_\bullet) = 0$（$n \neq 0$）より $\varepsilon_\bullet$ は擬同型である。よって $D(\mathbb{Z})$ で $P_\bullet \simeq (\mathbb{Z}/m\mathbb{Z})[0]$ であり、$\mathbb{Z}/m\mathbb{Z} \in D^{\mathrm{perf}}(\mathbb{Z})$ である。
+  \item 鎖写像 $f = (\times p): \mathbb{Z}[0] \to \mathbb{Z}[0]$ の写像錐 $\mathrm{Cone}(\times p)$ を定義~\ref{c5:def:homotopy-cat} (3) に従って計算すると、次数 $1$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、次数 $0$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、他の次数は $0$ であり、微分 $d_1^{\mathrm{Cone}(\times p)}: \mathbb{Z} \to \mathbb{Z}$ は $(x, 0) \mapsto (0, px)$ すなわち $\times p$ である。よって $\mathrm{Cone}(\times p)$ はちょうど上の複体 $P_\bullet$ に一致し、$D(\mathbb{Z})$ 内で $\mathbb{Z}/p\mathbb{Z}[0]$ と同型である。したがって標準完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathrm{Cone}(\times p) \to \mathbb{Z}[1]$ と同型な完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}[1]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に存在する。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c5:sol:hom-cohom} TR2（回転公理）により、任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ について中央の $\mathrm{Hom}_{\mathcal{T}}(A, Y)$ での完全性（$\mathrm{Im}(u_*) = \ker(v_*)$）のみを示せば、回転を繰り返すことで長完全列全体の完全性が従う。
+
+\begin{itemize}
+  \item \textbf{$\mathrm{Im}(u_*) \subseteq \ker(v_*)$}: 演習~\ref{c5:exer:comp-zero} より $v \circ u = 0$ なので、任意の $f \in \mathrm{Hom}_{\mathcal{T}}(A, X)$ に対し $v_*(u_*(f)) = v \circ u \circ f = 0$。
+  \item \textbf{$\ker(v_*) \subseteq \mathrm{Im}(u_*)$}: $g \in \mathrm{Hom}_{\mathcal{T}}(A, Y)$ が $v \circ g = 0$ を満たすとする。TR1 の自明三角 $A \xrightarrow{\mathrm{id}_A} A \to 0 \to \Sigma A$ を TR2 で1回回転して得られる完全三角 $A \xrightarrow{0} 0 \to \Sigma A \xrightarrow{-\mathrm{id}_{\Sigma A}} \Sigma A$ を上段に、与えられた完全三角を TR2 で1回回転した $Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X \xrightarrow{-\Sigma u} \Sigma Y$ を下段に並べる。縦射として $g: A \to Y$ と $0: 0 \to Z$ をとると、$v \circ g = 0 = 0 \circ 0$ より左四角形は可換である。よって TR3 により射 $h: \Sigma A \to \Sigma X$ が存在し、右四角形の可換性 $(-\Sigma u) \circ h = (\Sigma g) \circ (-\mathrm{id}_{\Sigma A}) = -\Sigma g$、すなわち $(\Sigma u) \circ h = \Sigma g$ を満たす。$\Sigma$ は圏同値なので $h = \Sigma f$ となる射 $f: A \to X$ が存在し、$\Sigma(u \circ f) = \Sigma g$ から $u \circ f = g$、すなわち $g = u_*(f) \in \mathrm{Im}(u_*)$ が従う。
+\end{itemize}
+なお、双対な議論により、任意の対象 $B \in \mathcal{T}$ に対して反変関手 $\mathrm{Hom}_{\mathcal{T}}(-, B)$ も完全三角を長完全列
+\[
+\cdots \longrightarrow \mathrm{Hom}_{\mathcal{T}}(\Sigma X, B) \xrightarrow{\;w^*\;} \mathrm{Hom}_{\mathcal{T}}(Z, B) \xrightarrow{\;v^*\;} \mathrm{Hom}_{\mathcal{T}}(Y, B) \xrightarrow{\;u^*\;} \mathrm{Hom}_{\mathcal{T}}(X, B) \longrightarrow \cdots
+\]
+へ送ることが同様に証明される（第7章の議論で活用する）。
+\end{solution}
+
+\begin{solution}\label{c5:sol:five-lemma} 任意の対象 $A \in \mathcal{T}$ をとる。演習~\ref{c5:exer:hom-cohom} を上段・下段の完全三角に適用すると、アーベル群の完全列からなる5項の可換図式 
+\[
+\begin{array}{ccccccccc} \mathrm{Hom}(A, X) & \to & \mathrm{Hom}(A, Y) & \to & \mathrm{Hom}(A, Z) & \to & \mathrm{Hom}(A, \Sigma X) & \to & \mathrm{Hom}(A, \Sigma Y) \\ \downarrow\scriptstyle f_* & & \downarrow\scriptstyle g_* & & \downarrow\scriptstyle h_* & & \downarrow\scriptstyle (\Sigma f)_* & & \downarrow\scriptstyle (\Sigma g)_* \\ \mathrm{Hom}(A, X') & \to & \mathrm{Hom}(A, Y') & \to & \mathrm{Hom}(A, Z') & \to & \mathrm{Hom}(A, \Sigma X') & \to & \mathrm{Hom}(A, \Sigma Y') \end{array}
+\]
+ が得られる。仮定より $f, g$ は同型射なので、$f_*, g_*, (\Sigma f)_*, (\Sigma g)_*$ はすべてアーベル群の同型（全単射）である。アーベル群の5項補題（図式追跡により両端4本が同型なら中央も同型；実際 $h_*$ の単射性は左2本と右1本の同型から、全射性は左1本と右2本の同型から従う）により、任意の $A \in \mathcal{T}$ に対して $h_*: \mathrm{Hom}_{\mathcal{T}}(A, Z) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{T}}(A, Z')$ は全単射である。すなわち $h$ が誘導する自然変換 $\mathrm{Hom}_{\mathcal{T}}(-, Z) \Rightarrow \mathrm{Hom}_{\mathcal{T}}(-, Z')$ は自然同型である。よって米田の補題の系（第2章系~\ref{c2:cor:rep-unique} の反変版）により、$h: Z \to Z'$ は $\mathcal{T}$ の同型射である。
+
+\end{solution}
+
+\begin{solution}\label{c5:sol:q-not-perf} 背理法による。$\mathbb{Q}[0] \in D^{\mathrm{perf}}(\mathbb{Z})$ と仮定する。定義~\ref{c5:def:perf} より、有限生成射影 $\mathbb{Z}$-加群からなる有界複体 $P_\bullet$ が存在して $D(\mathbb{Z})$ で $P_\bullet \simeq \mathbb{Q}[0]$ である。特に第 $0$ 次ホモロジーが同型となる： 
+\[
+H_0(P_\bullet) = Z_0(P_\bullet) / B_0(P_\bullet) \cong H_0(\mathbb{Q}[0]) = \mathbb{Q}.
+\]
+ ところが、$P_0$ は有限生成射影 $\mathbb{Z}$-加群なので、ある $r \in \mathbb{N}$ に対し自由加群 $\mathbb{Z}^r$ の直和因子（特に有限生成アーベル群）である。$\mathbb{Z}$ はネーター環（第3章定義~\ref{c3:def:dvr-dedekind} (2)）なので有限生成 $\mathbb{Z}$-加群 $P_0$ の部分加群 $Z_0(P_\bullet)$ も有限生成であり、その商加群 $H_0(P_\bullet) = Z_0(P_\bullet)/B_0(P_\bullet)$ も有限生成 $\mathbb{Z}$-加群でなければならない。
+
+しかし $\mathbb{Q}$ は有限生成 $\mathbb{Z}$-加群ではない！なぜなら、もし $\mathbb{Q}$ が有限個の有理数 $\frac{a_1}{b_1}, \dots, \frac{a_k}{b_k}$（$b_i \in \mathbb{Z}_{>0}$）で $\mathbb{Z}$-生成されるなら、共通分母 $B := b_1 \cdots b_k$ をとるとすべての生成元の $\mathbb{Z}$-線形結合は $\frac{1}{B}\mathbb{Z}$ に含まれることになり、たとえば $\frac{1}{2B} \in \mathbb{Q}$ が表せず矛盾するからである。ゆえに $\mathbb{Q} \notin D^{\mathrm{perf}}(\mathbb{Z})$ である。
+
+\end{solution}
+
+\begin{solution}\label{c5:sol:perf-tensor} $P_\bullet, Q_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ とする。有界性よりある整数 $a \le b$ と $c \le d$ が存在して、$P_i = 0$（$i \notin [a, b]$）かつ $Q_j = 0$（$j \notin [c, d]$）である。すると $(P_\bullet \otimes_R Q_\bullet)_n = \bigoplus_{i+j=n} P_i \otimes_R Q_j$ は $n \notin [a+c, b+d]$ で $0$ となるため有界であり、各次数 $n$ における直和は有限個の直和である。
+
+残るは、各 $P_i \otimes_R Q_j$ が有限生成射影 $R$-加群であること（有限生成射影加群の有限直和は再び有限生成射影加群）を示すことである。第1章定義~\ref{c1:def:free-proj-flat} (2) より、有限生成射影 $R$-加群 $P, Q$ に対してある $R$-加群 $P', Q'$ と自然数 $m, n \in \mathbb{N}$ が存在して $P \oplus P' \cong R^m$ かつ $Q \oplus Q' \cong R^n$ である。第1章命題~\ref{c1:prop:tensor-props} の分配律と単位律（$R \otimes_R R \cong R$）を用いると、 
+\[
+(P \otimes_R Q) \oplus (P \otimes_R Q') \oplus (P' \otimes_R Q) \oplus (P' \otimes_R Q') \cong (P \oplus P') \otimes_R (Q \oplus Q') \cong R^m \otimes_R R^n \cong R^{mn}.
+\]
+ よって $P \otimes_R Q$ は有限階数自由加群 $R^{mn}$ の直和因子（したがって全射 $R^{mn} \twoheadrightarrow P \otimes_R Q$ をもつので有限生成、かつ自由加群の直和因子なので射影）である。ゆえに各 $(P_\bullet \otimes_R Q_\bullet)_n$ は有限生成射影 $R$-加群であり、$P_\bullet \otimes_R Q_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ である。
+
+
+\end{solution}
+
+\end{document}

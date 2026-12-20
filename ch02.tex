@@ -1,0 +1,796 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第2章 圏・関手・自然変換とモノイド圏}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第2章 圏・関手・自然変換とモノイド圏}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter-2 Numbering Scheme ---
+\renewcommand{\thesection}{2.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{2.\arabic{figure}}
+\renewcommand{\thetable}{2.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{2.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{2.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{2.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{2.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{2.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第2章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 圏・関手・自然変換とモノイド圏}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第1章では、可換環 $R$ 上の加群のテンソル積 $M \otimes_R N$ を「双線形写像を線形写像へ分解する普遍性」によって定義し、その存在・一意性・基本代数法則（交換律・単位律・結合律・直和分配律）および右完全性を一つひとつ手で証明した。
+
+しかし第1章の証明を振り返ると、「普遍性から一意な同型が出る」「$-\otimes_R N$ の右完全性が成り立つ」「$\mathbb{Z}/p\mathbb{Z}$ は射影加群ではない」といった現象の背後には、加群に特有の計算を超えた\textbf{普遍的な構造の法則}が隠れていることに気づく。その法則を統一的に記述する言語こそが\textbf{圏論（category theory）}である。
+
+本章では、現代数学の共通言語である圏・関手・自然変換・米田の補題・随伴関手を必要最小限かつ厳密に導入する。そして第1章の主役であったテンソル積を、\textbf{テンソル-Hom 随伴}および\textbf{対称モノイド圏}の枠組みへと昇格させ、さらに「双対可能対象（剛性）」が $\mathbf{Mod}_R$ において有限生成射影加群と完全に一致することを証明する。最後に、第4章以降のホモロジー代数の舞台となる\textbf{アーベル圏}の公理を導入して本章を締めくくる。
+
+\takeaway{本章の前提知識}{第1章（\ref{c1:sec:ring-module}〜\ref{c1:sec:exact} 節：可換環・体・イデアル・商環、$R$-加群、$R$-線形写像、テンソル積 $M \otimes_R N$、命題~\ref{c1:prop:tensor-props} の基本性質、短完全列、自由・射影・平坦加群）。}
+
+% ============================================================
+\section{圏・関手・自然変換と圏同値}\label{c2:sec:cat}
+
+数学のさまざまな分野には「対象（ベクトル空間、$R$-加群、群、環、集合など）」と、それらの間の構造を保つ「写像（線形写像、準同型など）」の組が繰り返し現れる。対象の中身を一度忘れ、「対象と射の合成の規則」だけを抽出したものが\textbf{圏}である。
+
+\begin{definition}[圏・局所小圏・同型射・反対圏・直積圏]\label{c2:def:cat}
+\textbf{圏（category）} $\mathcal{C}$ とは、以下のデータと公理の組をいう。
+\begin{itemize}
+  \item \textbf{対象（object）}の集まり $\mathrm{Ob}(\mathcal{C})$（慣例として $X \in \mathcal{C}$ と略記する）。
+  \item 任意の対象の組 $X, Y \in \mathcal{C}$ に対する、$X$ から $Y$ への\textbf{射（morphism）}の集まり $\mathrm{Hom}_{\mathcal{C}}(X, Y)$（$f \in \mathrm{Hom}_{\mathcal{C}}(X, Y)$ を $f: X \to Y$ とも記す）。
+  \item 任意の3対象 $X, Y, Z \in \mathcal{C}$ に対する\textbf{合成（composition）}と呼ばれる演算
+  \[
+    \circ : \mathrm{Hom}_{\mathcal{C}}(Y, Z) \times \mathrm{Hom}_{\mathcal{C}}(X, Y) \to \mathrm{Hom}_{\mathcal{C}}(X, Z), \qquad (g, f) \mapsto g \circ f.
+  \]
+  \item 各対象 $X \in \mathcal{C}$ に対する\textbf{恒等射（identity morphism）} $\mathrm{id}_X \in \mathrm{Hom}_{\mathcal{C}}(X, X)$。
+\end{itemize}
+これらは次の2公理を満たす：
+\begin{enumerate}
+  \item \textbf{（結合律）} 任意の $f: X \to Y$, $g: Y \to Z$, $h: Z \to W$ に対し、$(h \circ g) \circ f = h \circ (g \circ f)$。
+  \item \textbf{（単位律）} 任意の $f: X \to Y$ に対し、$\mathrm{id}_Y \circ f = f = f \circ \mathrm{id}_X$。
+\end{enumerate}
+
+任意の対象 $X, Y \in \mathcal{C}$ に対し $\mathrm{Hom}_{\mathcal{C}}(X, Y)$ が集合（すべての集合の集まりのように大きすぎて集合にならない「真のクラス」ではない；集合論的基礎は付録Aを参照）であるとき、$\mathcal{C}$ を\textbf{局所小圏（locally small category）}という（本書で扱う圏はすべて局所小圏とする）。また、射 $f: X \to Y$ に対して $g \circ f = \mathrm{id}_X$ かつ $f \circ g = \mathrm{id}_Y$ を満たす射 $g: Y \to X$ が存在するとき、$f$ を\textbf{同型射（isomorphism）}といい、$X \cong Y$ と書く。
+
+さらに、次の2つの基本的な構成を導入しておく。
+\begin{itemize}
+  \item \textbf{反対圏（opposite category）} $\mathcal{C}^{\mathrm{op}}$：$\mathcal{C}$ と同じ対象をもち、すべての射の向きを逆転させた圏。すなわち $\mathrm{Hom}_{\mathcal{C}^{\mathrm{op}}}(X, Y) := \mathrm{Hom}_{\mathcal{C}}(Y, X)$ とし、$\mathcal{C}^{\mathrm{op}}$ における射 $g: X \to Y$（$\mathcal{C}$ では $g: Y \to X$）と $f: Y \to Z$（$\mathcal{C}$ では $f: Z \to Y$）の合成を $f \circ_{\mathrm{op}} g := g \circ f \in \mathrm{Hom}_{\mathcal{C}}(Z, X) = \mathrm{Hom}_{\mathcal{C}^{\mathrm{op}}}(X, Z)$ で定める（恒等射は $\mathcal{C}$ と同じ $\mathrm{id}_X$）。
+  \item \textbf{直積圏（product category）} $\mathcal{C} \times \mathcal{D}$：2つの圏 $\mathcal{C}, \mathcal{D}$ に対し、対象を対 $(X, Y)$（$X \in \mathcal{C}, Y \in \mathcal{D}$）、射を対 $(f, g): (X, Y) \to (X', Y')$（$f \in \mathrm{Hom}_{\mathcal{C}}(X, X'),\; g \in \mathrm{Hom}_{\mathcal{D}}(Y, Y')$）とし、合成と恒等射を成分ごとに $(f', g') \circ (f, g) := (f' \circ f, g' \circ g)$、$\mathrm{id}_{(X, Y)} := (\mathrm{id}_X, \mathrm{id}_Y)$ で定めた圏。
+\end{itemize}
+\end{definition}
+
+\begin{example}[代表的な圏]\label{c2:ex:cats}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{集合の圏 $\mathbf{Set}$}：対象はすべての集合、射は集合間の写像、合成は通常の写像の合成。
+  \item \textbf{$R$-加群の圏 $\mathbf{Mod}_R$}：対象は可換環 $R$ 上の $R$-加群、射は $R$-線形写像（$\mathrm{Hom}_{\mathbf{Mod}_R}(M, N) = \mathrm{Hom}_R(M, N)$）。特に $R = k$ が体のとき、$k$-ベクトル空間の圏を $\mathbf{Vect}_k$ と記す。また $R = \mathbb{Z}$ のとき $\mathbf{Mod}_{\mathbb{Z}}$ はアーベル群の圏と一致する。
+  \item \textbf{可換環の圏 $\mathbf{CRing}$}：対象は乗法単位元をもつ可換環、射は $1$ を $1$ に送る環準同型。
+  \item \textbf{群の表現圏 $\mathrm{Rep}_k(G)$}：群 $G$ と体 $k$ に対し、対象は $G$ の $k$-表現（すなわち $k$-ベクトル空間 $V$ と群準同型 $\rho_V: G \to \mathrm{GL}(V)$ の組；ここで $\mathrm{GL}(V)$ は $V$ 上の可逆な $k$-線形変換全体がなす群）、射は $G$-同変 $k$-線形写像（すべての $g \in G, v \in V$ に対し $f(\rho_V(g)v) = \rho_W(g)f(v)$ を満たす $k$-線形写像 $f: V \to W$）。
+  \item \textbf{群を圏とみなす例}：1つの群 $G$ に対し、対象の集合を1点集合 $\mathrm{Ob}(BG) := \{*\}$（唯一の対象を $*$）とし、$\mathrm{Hom}_{BG}(*, *) := G$、合成を群の乗法、恒等射を単位元 $e_G$ と定めると、圏 $BG$ が得られる。この圏ではすべての射が同型射である。
+\end{enumerate}
+\end{example}
+
+圏と圏の間の「構造を保つ対応」を\textbf{関手}といい、さらに2つの関手の間の「整合的な対応」を\textbf{自然変換}という。
+
+\begin{definition}[関手・双関手・自然変換・圏同値]\label{c2:def:functor}
+$\mathcal{C}, \mathcal{D}, \mathcal{E}$ を圏とする。
+\begin{enumerate}
+  \item \textbf{共変関手（covariant functor）} $F: \mathcal{C} \to \mathcal{D}$ とは、各対象 $X \in \mathcal{C}$ に対象 $F(X) \in \mathcal{D}$ を、各射 $f: X \to Y$ に射 $F(f): F(X) \to F(Y)$ を対応させ、
+  \[
+    F(\mathrm{id}_X) = \mathrm{id}_{F(X)}, \qquad F(g \circ f) = F(g) \circ F(f)
+  \]
+  を満たす対応をいう。単に\textbf{関手}というときは共変関手を指す。また、反対圏からの共変関手 $F: \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$（すなわち $f: X \to Y$ を逆向きの射 $F(f): F(Y) \to F(X)$ に送り $F(g \circ f) = F(f) \circ F(g)$ を満たす対応）を\textbf{反変関手（contravariant functor）}といい、直積圏からの共変関手 $F: \mathcal{C} \times \mathcal{D} \to \mathcal{E}$ を\textbf{双関手（bifunctor / 2変数共変関手）}という。
+
+  なお、各対象と射をそのまま自身に送る関手を\textbf{恒等関手（identity functor）} $\mathrm{Id}_{\mathcal{C}}: \mathcal{C} \to \mathcal{C}$ といい、2つの関手 $F: \mathcal{C} \to \mathcal{D}$ と $G: \mathcal{D} \to \mathcal{E}$ に対し、対象と射を順に送る対応 $X \mapsto G(F(X))$, $f \mapsto G(F(f))$ を\textbf{関手の合成} $G \circ F: \mathcal{C} \to \mathcal{E}$ という。
+  \item 2つの共変関手 $F, G: \mathcal{C} \to \mathcal{D}$ の間の\textbf{自然変換（natural transformation）} $\eta: F \Rightarrow G$ とは、各対象 $X \in \mathcal{C}$ に対する $\mathcal{D}$ の射 $\eta_X: F(X) \to G(X)$ の族 $\{\eta_X\}_{X \in \mathcal{C}}$ であって、$\mathcal{C}$ の任意の射 $f: X \to Y$ に対して
+  \[
+    G(f) \circ \eta_X = \eta_Y \circ F(f)
+  \]
+  を満たすものをいう（\textbf{図~\ref{c2:fig:nat}}）。すべての $X \in \mathcal{C}$ について $\eta_X$ が同型射であるとき、$\eta$ を\textbf{自然同型（natural isomorphism）}といい、$F \cong G$ と書く。 同様に、2つの反変関手 $F, G: \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$ の間の自然変換 $\eta: F \Rightarrow G$ は、$\mathcal{C}$ の任意の射 $f: X \to Y$ に対して自然性条件 $G(f) \circ \eta_Y = \eta_X \circ F(f)$ を満たす射の族 $\{\eta_X: F(X) \to G(X)\}_{X \in \mathcal{C}}$ として定義される（これは反対圏 $\mathcal{C}^{\mathrm{op}}$ 上の共変関手間の自然変換にほかならない）。
+  \item 2つの関手 $F: \mathcal{C} \to \mathcal{D}$ と $G: \mathcal{D} \to \mathcal{C}$ の組が、恒等関手との自然同型 $G \circ F \cong \mathrm{Id}_{\mathcal{C}}$ および $F \circ G \cong \mathrm{Id}_{\mathcal{D}}$ を満たすとき、$F$（および $G$）を\textbf{圏同値（equivalence of categories）}といい、$\mathcal{C} \simeq \mathcal{D}$ と書く。
+\end{enumerate}
+\end{definition}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.8cm and 3.0cm,
+    arr/.style={-{Stealth[length=2.3mm]}, thick}
+  ]
+    \node (FX) {$F(X)$};
+    \node (GX) [right=of FX] {$G(X)$};
+    \node (FY) [below=of FX] {$F(Y)$};
+    \node (GY) [below=of GX] {$G(Y)$};
+
+    \draw[arr, primary] (FX) -- node[above, font=\small] {$\eta_X$} (GX);
+    \draw[arr] (FX) -- node[left, font=\small] {$F(f)$} (FY);
+    \draw[arr] (GX) -- node[right, font=\small] {$G(f)$} (GY);
+    \draw[arr, primary] (FY) -- node[below, font=\small] {$\eta_Y$} (GY);
+  \end{tikzpicture}
+  \caption{自然変換 $\eta: F \Rightarrow G$ の自然性四角形。$\mathcal{C}$ の任意の射 $f: X \to Y$ に対し、右上経路 $G(f) \circ \eta_X$ と左下経路 $\eta_Y \circ F(f)$ が常に一致する（可換になる）。}\label{c2:fig:nat}
+\end{figure}
+
+\textbf{図~\ref{c2:fig:nat} の読み方}：「自然性」とは、「写像 $f: X \to Y$ で先に変換してから $\eta$ を施しても、先に $\eta$ を施してから $f$ で変換しても結果が完全に一致する」という整合条件である。基底の選び方など恣意的な選択に依存せず定義された写像は、ほとんど常にこの四角形を可換にする。
+
+また、圏の「同じさ」を測る際に $G \circ F = \mathrm{Id}_{\mathcal{C}}$（厳密な等号）ではなく自然同型 $G \circ F \cong \mathrm{Id}_{\mathcal{C}}$（圏同値）を採用するのは、数学では同型な対象を区別しないからである。たとえば、有限次元 $k$-ベクトル空間すべての圏は、対象を $\{k^n \mid n \in \mathbb{N}\}$・射を行列に限った小さな圏と対象の個数はまったく異なるが、各空間が自身の次元 $n$ に対して $V \cong k^n$ となるため両者は圏同値になる。
+
+\begin{example}[第1章に現れた関手と自然同型]\label{c2:ex:functors}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{テンソル関手}：$R$-加群 $N$ を固定すると、各 $M \in \mathbf{Mod}_R$ に $M \otimes_R N$ を、各 $R$-線形写像 $f: M \to M'$ に $f \otimes \mathrm{id}_N: M \otimes_R N \to M' \otimes_R N$ を対応させる操作は、第1章命題~\ref{c1:prop:tensor-props} (1) の等式 $\mathrm{id}_M \otimes \mathrm{id}_N = \mathrm{id}_{M \otimes_R N}$ および $(f' \circ f) \otimes \mathrm{id}_N = (f' \otimes \mathrm{id}_N) \circ (f \otimes \mathrm{id}_N)$ より共変関手
+  \[
+    -\otimes_R N : \mathbf{Mod}_R \longrightarrow \mathbf{Mod}_R
+  \]
+  を定める。さらに2変数としても、命題~\ref{c1:prop:tensor-props} (1) より $(M, N) \mapsto M \otimes_R N$、$(f, g) \mapsto f \otimes g$ は双関手 $\otimes_R: \mathbf{Mod}_R \times \mathbf{Mod}_R \to \mathbf{Mod}_R$ を定める。
+  \item \textbf{Hom 関手}：任意の局所小圏 $\mathcal{C}$ と対象 $A \in \mathcal{C}$ に対し、$X \mapsto \mathrm{Hom}_{\mathcal{C}}(A, X)$、$(f: X \to Y) \mapsto (f_* : h \mapsto f \circ h)$ は共変関手 $\mathrm{Hom}_{\mathcal{C}}(A, -): \mathcal{C} \to \mathbf{Set}$ を定める。特に $\mathbf{Mod}_R$ では、$\mathrm{Hom}_R(N, P)$ は値ごとの和とスカラー倍で $R$-加群となるため、共変関手 $\mathrm{Hom}_R(N, -): \mathbf{Mod}_R \to \mathbf{Mod}_R$ が得られる。逆に $B \in \mathcal{C}$ を固定し $X \mapsto \mathrm{Hom}_{\mathcal{C}}(X, B)$、$(f: X \to Y) \mapsto (f^* : h \mapsto h \circ f)$ とすると反変関手 $\mathrm{Hom}_{\mathcal{C}}(-, B): \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ が得られる。
+  \item \textbf{交換律の自然性}：第1章命題~\ref{c1:prop:tensor-props} (2) の同型 $\tau_M: M \otimes_R N \xrightarrow{\;\cong\;} N \otimes_R M$ は、任意の $f: M \to M'$ に対し $(\mathrm{id}_N \otimes f) \circ \tau_M = \tau_{M'} \circ (f \otimes \mathrm{id}_N)$ を満たす（実際、生成元 $m \otimes n$ で両辺とも $n \otimes f(m)$ になる）。すなわち $\tau$ は関手 $-\otimes_R N$ から $N \otimes_R -$ への\textbf{自然同型}である。
+\end{enumerate}
+\end{example}
+
+% ============================================================
+\section{普遍性と米田の補題}\label{c2:sec:yoneda}
+
+第1章では、テンソル積の一意性（定理~\ref{c1:thm:tensor-exist}）を普遍性から直接証明した。本節では、圏論の最も強力な基本定理である\textbf{米田の補題}を導入し、あらゆる普遍的構成の一意性がただ一つの統一原理から自動的に導かれることを見る。
+
+\begin{definition}[表現可能関手]\label{c2:def:rep}
+$\mathcal{C}$ を局所小圏とする。共変関手 $F: \mathcal{C} \to \mathbf{Set}$ に対し、ある対象 $A \in \mathcal{C}$ と自然同型 $\eta: \mathrm{Hom}_{\mathcal{C}}(A, -) \xrightarrow{\;\cong\;} F$ が存在するとき、$F$ は $A$ によって\textbf{表現可能（representable）}であるといい、$A$ を $F$ の\textbf{表現対象（representing object）}という。
+\end{definition}
+
+たとえば、第1章で固定した $R$-加群 $M, N$ に対して関手 $F: \mathbf{Mod}_R \to \mathbf{Set}$ を $F(P) := \mathrm{Bil}_R(M, N; P)$（射 $g: P \to P'$ に対しては $b \mapsto g \circ b$）と定めると、テンソル積 $M \otimes_R N$ の普遍性（定義~\ref{c1:def:tensor}）とは、まさに「$\mathrm{Hom}_R(M \otimes_R N, -) \cong \mathrm{Bil}_R(M, N; -)$」、すなわち\textbf{テンソル積 $M \otimes_R N$ が双線形写像関手 $\mathrm{Bil}_R(M, N; -)$ の表現対象であること}にほかならない。
+
+米田の補題の直観的な意味は明快である。「ある対象 $A$ からの射全体 $\mathrm{Hom}_{\mathcal{C}}(A, -)$ から別の関手 $F$ への自然な対応 $\eta$ は、実は『$A$ 自身の恒等射 $\mathrm{id}_A$ が $F(A)$ のどの元へ送られるか』というたった1つのデータ $\eta_A(\mathrm{id}_A) \in F(A)$ によって完全に決まる」という主張である。テンソル積の例でいえば、自然同型 $\Phi: \mathrm{Hom}_R(M \otimes_R N, -) \xrightarrow{\cong} \mathrm{Bil}_R(M, N; -)$ に対して恒等写像 $\mathrm{id}_{M \otimes_R N}$ が送られる先 $\Phi_{M \otimes_R N}(\mathrm{id}_{M \otimes_R N}) \in \mathrm{Bil}_R(M, N; M \otimes_R N)$ こそが、標準双線形写像 $\iota: M \times N \to M \otimes_R N$ にほかならない。
+
+\begin{lemma}[米田の補題 / Yoneda Lemma]\label{c2:lem:yoneda}
+$\mathcal{C}$ を局所小圏、$A \in \mathcal{C}$ を対象、$F: \mathcal{C} \to \mathbf{Set}$ を共変関手とする。$\mathrm{Hom}_{\mathcal{C}}(A, -)$ から $F$ への自然変換全体の集まりを $\mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F)$ と記すとき、写像
+\[
+  \Phi : \mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F) \longrightarrow F(A), \qquad \eta \longmapsto \eta_A(\mathrm{id}_A)
+\]
+は全単射である（したがって $\mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F)$ は集合をなす）。
+\end{lemma}
+
+\begin{proof}
+逆写像 $\Psi: F(A) \to \mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F)$ を具体的に構成する。任意の元 $x \in F(A)$ を固定し、各対象 $X \in \mathcal{C}$ に対する写像 $\Psi(x)_X: \mathrm{Hom}_{\mathcal{C}}(A, X) \to F(X)$ を
+\[
+  \Psi(x)_X(f) := F(f)(x) \qquad \bigl(f \in \mathrm{Hom}_{\mathcal{C}}(A, X)\bigr)
+\]
+と定める。
+
+まず、族 $\Psi(x) = \{\Psi(x)_X\}_{X \in \mathcal{C}}$ が実際に自然変換であることを検証する。任意の射 $g: X \to Y$ と任意の $f \in \mathrm{Hom}_{\mathcal{C}}(A, X)$ に対して、$F$ の関手性より
+\[
+  (F(g) \circ \Psi(x)_X)(f) = F(g)(F(f)(x)) = F(g \circ f)(x) = \Psi(x)_Y(g \circ f) = (\Psi(x)_Y \circ g_*)(f)
+\]
+が成り立つ（ここで $g_*: \mathrm{Hom}_{\mathcal{C}}(A, X) \to \mathrm{Hom}_{\mathcal{C}}(A, Y)$ は $f \mapsto g \circ f$）。ゆえに自然性四角形が可換となり、$\Psi(x) \in \mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F)$ である。
+
+次に、$\Phi \circ \Psi = \mathrm{id}_{F(A)}$ を示す。任意の $x \in F(A)$ に対し、
+\[
+  (\Phi \circ \Psi)(x) = \Psi(x)_A(\mathrm{id}_A) = F(\mathrm{id}_A)(x) = \mathrm{id}_{F(A)}(x) = x.
+\]
+
+最後に、$\Psi \circ \Phi = \mathrm{id}$ を示す。任意の自然変換 $\eta: \mathrm{Hom}_{\mathcal{C}}(A, -) \Rightarrow F$ をとり、$x := \Phi(\eta) = \eta_A(\mathrm{id}_A) \in F(A)$ とおく。任意の対象 $X \in \mathcal{C}$ と任意の射 $f: A \to X$ に対し、$\eta$ の自然性四角形を射 $f: A \to X$ に適用すると $F(f) \circ \eta_A = \eta_X \circ f_*$ が成り立つ。この両辺を $\mathrm{id}_A \in \mathrm{Hom}_{\mathcal{C}}(A, A)$ に施すと、
+\[
+  \Psi(\Phi(\eta))_X(f) = F(f)(\eta_A(\mathrm{id}_A)) = \eta_X(f_*(\mathrm{id}_A)) = \eta_X(f \circ \mathrm{id}_A) = \eta_X(f)
+\]
+となる。これがすべての $X$ と $f$ で成り立つため $\Psi(\Phi(\eta)) = \eta$ である。以上で $\Phi$ と $\Psi$ は互いに逆の全単射であることが証明された。
+\end{proof}
+
+米田の補題から、表現対象の一意性が次のように導かれる。
+
+\begin{corollary}[表現対象の一意性]\label{c2:cor:rep-unique}
+局所小圏 $\mathcal{C}$ の対象 $A, B$ に対し、自然同型 $\eta: \mathrm{Hom}_{\mathcal{C}}(A, -) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{C}}(B, -)$ が存在するならば、同型射 $\varphi: B \xrightarrow{\;\cong\;} A$ がただ一つ存在して、すべての $X \in \mathcal{C}$ と $f: A \to X$ に対し $\eta_X(f) = f \circ \varphi$ となる。
+\end{corollary}
+
+\begin{proof}
+補題~\ref{c2:lem:yoneda} を $F = \mathrm{Hom}_{\mathcal{C}}(B, -)$ に適用すると、$\varphi := \eta_A(\mathrm{id}_A) \in \mathrm{Hom}_{\mathcal{C}}(B, A)$ に対して $\eta_X(f) = F(f)(\varphi) = f \circ \varphi$ が成り立つ（また $\eta_X(f) = f \circ \varphi'$ ならば $X=A, f=\mathrm{id}_A$ を代入して $\varphi' = \eta_A(\mathrm{id}_A) = \varphi$ となり一意性も従う）。同様に、逆自然同型 $\eta^{-1}: \mathrm{Hom}_{\mathcal{C}}(B, -) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{C}}(A, -)$ に対しても $\psi := (\eta^{-1})_B(\mathrm{id}_B) \in \mathrm{Hom}_{\mathcal{C}}(A, B)$ が存在して $(\eta^{-1})_X(g) = g \circ \psi$ となる。このとき
+\[
+  \psi \circ \varphi = \eta_B(\psi) = \eta_B\bigl((\eta^{-1})_B(\mathrm{id}_B)\bigr) = \mathrm{id}_B, \qquad \varphi \circ \psi = (\eta^{-1})_A(\varphi) = (\eta^{-1})_A\bigl(\eta_A(\mathrm{id}_A)\bigr) = \mathrm{id}_A
+\]
+となるから、$\varphi: B \xrightarrow{\;\cong\;} A$ は同型射である。
+\end{proof}
+
+系~\ref{c2:cor:rep-unique} により、第1章のテンソル積の一意性（定理~\ref{c1:thm:tensor-exist}）は「同じ関手 $\mathrm{Bil}_R(M, N; -)$ を表現する2つの対象は一意な同型で結ばれる」という一般事実の特殊例として再確認されたことになる。
+
+また、反対圏 $\mathcal{C}^{\mathrm{op}}$ に対して補題~\ref{c2:lem:yoneda} および系~\ref{c2:cor:rep-unique} を適用することで、任意の反変関手 $F: \mathcal{C}^{\mathrm{op}} \to \mathbf{Set}$ に対する\textbf{反変版米田の補題} $\mathrm{Nat}\bigl(\mathrm{Hom}_{\mathcal{C}}(-, A), F\bigr) \cong F(A)$（$\eta \mapsto \eta_A(\mathrm{id}_A)$）および反変表現可能関手の表現対象の一意性（$\mathrm{Hom}_{\mathcal{C}}(-, A) \cong \mathrm{Hom}_{\mathcal{C}}(-, B) \implies A \cong B$）も直ちに得られる。
+
+% ============================================================
+\section{随伴関手とテンソル-Hom 随伴}\label{c2:sec:adjoint}
+
+関手の組が「逆向き」に働きつつ、Hom 集合のレベルで完全に釣り合っている関係を\textbf{随伴}という。本節では随伴関手対を定義し、第1章のテンソル積と Hom 関手の間に成り立つ\textbf{テンソル-Hom 随伴}、およびそれを用いた右完全性の圏論的な見方を確立する。
+
+\begin{definition}[随伴関手対]\label{c2:def:adjoint}
+$\mathcal{C}, \mathcal{D}$ を局所小圏とし、$F: \mathcal{C} \to \mathcal{D}$ および $G: \mathcal{D} \to \mathcal{C}$ を共変関手とする。任意の対象 $X \in \mathcal{C}, Y \in \mathcal{D}$ に対して全単射
+\[
+  \Phi_{X, Y} : \mathrm{Hom}_{\mathcal{D}}(F(X), Y) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{C}}(X, G(Y))
+\]
+が与えられ、これが $X$ および $Y$ に関して自然であるとき（すなわち、$\mathcal{C}$ の任意の射 $u: X' \to X$ と $\mathcal{D}$ の任意の射 $v: Y \to Y'$ に対し、任意の $h \in \mathrm{Hom}_{\mathcal{D}}(F(X), Y)$ について
+\[
+  \Phi_{X', Y'}(v \circ h \circ F(u)) = G(v) \circ \Phi_{X, Y}(h) \circ u
+\]
+が成り立つとき）、$F$ を $G$ の\textbf{左随伴（left adjoint）}、$G$ を $F$ の\textbf{右随伴（right adjoint）}といい、
+\[
+  F \dashv G
+\]
+と記す。
+\end{definition}
+
+この概念の最も重要かつ具体的な実例が、テンソル積関手と Hom 関手を結ぶ\textbf{テンソル-Hom 随伴}である。直観的には、2変数の線形化写像 $f: M \otimes_R N \to P$ を「まず $m \in M$ を1つ受け取り、残りの変数 $n \in N$ に対する線形写像 $n \mapsto f(m \otimes n)$ を返す写像」へ読み替える操作（計算機科学でいう\textbf{カリー化}に相当する）が、完全な1対1対応を与えるという定理である。
+
+\begin{theorem}[テンソル-Hom 随伴]\label{c2:thm:tensor-hom}
+$R$ を可換環、$N$ を任意の $R$-加群とする。このとき、2つの共変関手
+\[
+  -\otimes_R N : \mathbf{Mod}_R \longrightarrow \mathbf{Mod}_R, \qquad \mathrm{Hom}_R(N, -) : \mathbf{Mod}_R \longrightarrow \mathbf{Mod}_R
+\]
+は随伴関手対をなす：
+\[
+  (-\otimes_R N) \dashv \mathrm{Hom}_R(N, -).
+\]
+すなわち、任意の $R$-加群 $M, P$ に対して $M$ と $P$ に自然な $R$-加群同型
+\[
+  \Phi_{M, P} : \mathrm{Hom}_R(M \otimes_R N, P) \xrightarrow{\;\cong\;} \mathrm{Hom}_R\bigl(M,\, \mathrm{Hom}_R(N, P)\bigr)
+\]
+が存在する。
+\end{theorem}
+
+\begin{proof}
+まず写像 $\Phi_{M, P}$ とその逆写像 $\Psi_{M, P}$ を構成する。
+\begin{enumerate}
+  \item \textbf{$\Phi_{M, P}$ の構成}：任意の $R$-線形写像 $f \in \mathrm{Hom}_R(M \otimes_R N, P)$ を与える。各 $m \in M$ を固定するごとに、写像 $\phi_f(m): N \to P$ を $\phi_f(m)(n) := f(m \otimes n)$ と定める。$n \mapsto m \otimes n$ と $f$ の $R$-線形性により、$\phi_f(m) \in \mathrm{Hom}_R(N, P)$ である。さらに $m \mapsto \phi_f(m)$ も $M \to \mathrm{Hom}_R(N, P)$ の $R$-線形写像である。実際、任意の $m_1, m_2 \in M$, $r \in R$, $n \in N$ に対し
+  \begin{align*}
+    \phi_f(m_1 + m_2)(n) &= f((m_1 + m_2) \otimes n) = f(m_1 \otimes n) + f(m_2 \otimes n) = (\phi_f(m_1) + \phi_f(m_2))(n), \\
+    \phi_f(rm_1)(n) &= f((rm_1) \otimes n) = r f(m_1 \otimes n) = (r \phi_f(m_1))(n).
+  \end{align*}
+  よって $\Phi_{M, P}(f) := \phi_f$ により写像 $\Phi_{M, P}: \mathrm{Hom}_R(M \otimes_R N, P) \to \mathrm{Hom}_R(M, \mathrm{Hom}_R(N, P))$ が定まる。これは $f$ についても和とスカラー倍を保つ（$(\Phi_{M, P}(f_1+f_2)(m))(n) = f_1(m \otimes n) + f_2(m \otimes n)$、$(\Phi_{M, P}(rf)(m))(n) = r f(m \otimes n)$）ので $R$-線形写像である。
+  \item \textbf{$\Psi_{M, P}$ の構成}：逆に任意の $g \in \mathrm{Hom}_R(M, \mathrm{Hom}_R(N, P))$ を与える。写像 $b_g: M \times N \to P$ を $b_g(m, n) := g(m)(n)$ と定める。$g$ の $R$-線形性と各 $g(m): N \to P$ の $R$-線形性から、
+  \begin{align*}
+    b_g(m_1 + m_2, n) &= g(m_1 + m_2)(n) = g(m_1)(n) + g(m_2)(n) = b_g(m_1, n) + b_g(m_2, n), \\
+    b_g(m, n_1 + n_2) &= g(m)(n_1 + n_2) = g(m)(n_1) + g(m)(n_2) = b_g(m, n_1) + b_g(m, n_2), \\
+    b_g(rm, n) &= g(rm)(n) = (r g(m))(n) = r(g(m)(n)) = g(m)(rn) = b_g(m, rn)
+  \end{align*}
+  となり $b_g$ は $R$-双線形写像である。ゆえにテンソル積の普遍性（第1章定義~\ref{c1:def:tensor}）により、$\tilde{b}_g(m \otimes n) = g(m)(n)$ を満たす $R$-線形写像 $\tilde{b}_g \in \mathrm{Hom}_R(M \otimes_R N, P)$ がただ一つ存在する。そこで $\Psi_{M, P}(g) := \tilde{b}_g$ と定める。
+  \item \textbf{互いに逆であることの確認}：任意の $f \in \mathrm{Hom}_R(M \otimes_R N, P)$ と生成元 $m \otimes n \in M \otimes_R N$ に対し、
+  \[
+    (\Psi_{M, P}(\Phi_{M, P}(f)))(m \otimes n) = (\Phi_{M, P}(f)(m))(n) = f(m \otimes n)
+  \]
+  より $\Psi_{M, P} \circ \Phi_{M, P} = \mathrm{id}$ である。逆に任意の $g \in \mathrm{Hom}_R(M, \mathrm{Hom}_R(N, P))$、$m \in M$、$n \in N$ に対し、
+  \[
+    (\Phi_{M, P}(\Psi_{M, P}(g))(m))(n) = \Psi_{M, P}(g)(m \otimes n) = g(m)(n)
+  \]
+  より $\Phi_{M, P} \circ \Psi_{M, P} = \mathrm{id}$ である。ゆえに $\Phi_{M, P}$ は $R$-加群同型である。
+  \item \textbf{自然性の検証}：任意の $R$-線形写像 $u: M' \to M$ と $v: P \to P'$、および $f \in \mathrm{Hom}_R(M \otimes_R N, P)$ をとる。任意の $m' \in M'$ と $n \in N$ に対して、
+  \begin{align*}
+    \Bigl(\Phi_{M', P'}\bigl(v \circ f \circ (u \otimes \mathrm{id}_N)\bigr)(m')\Bigr)(n)
+    &= \bigl(v \circ f \circ (u \otimes \mathrm{id}_N)\bigr)(m' \otimes n) = v\bigl(f(u(m') \otimes n)\bigr) \\
+    &= v\bigl((\Phi_{M, P}(f)(u(m')))(n)\bigr) = \Bigl(\bigl(v_* \circ \Phi_{M, P}(f) \circ u\bigr)(m')\Bigr)(n)
+  \end{align*}
+  が成り立つ（ここで $v_* = \mathrm{Hom}_R(N, v): \mathrm{Hom}_R(N, P) \to \mathrm{Hom}_R(N, P')$ は $h \mapsto v \circ h$）。したがって $\Phi_{M', P'}(v \circ f \circ (u \otimes \mathrm{id}_N)) = v_* \circ \Phi_{M, P}(f) \circ u$ であり、定義~\ref{c2:def:adjoint} の自然性が完全に満たされる。
+\end{enumerate}
+\end{proof}
+
+定理~\ref{c2:thm:tensor-hom} の威力を見るため、第1章で長大な構成を要した「テンソル積の右完全性（定理~\ref{c1:thm:right-exact}）」が、テンソル-Hom 随伴を使うとどれほど見通しよく理解できるかを確かめよう（具体的な別証明は演習~\ref{c2:exer:right-exact} で実行する）。
+
+\begin{proposition}[$\mathrm{Hom}_R(-, P)$ による右完全性の特徴付け]\label{c2:prop:hom-exact}
+$R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;} C \longrightarrow 0$ が完全列であるための必要十分条件は、任意の $R$-加群 $P$ に対して反変 Hom 関手 $\mathrm{Hom}_R(-, P)$ で誘導される列
+\[
+  0 \longrightarrow \mathrm{Hom}_R(C, P) \xrightarrow{\;g^*\;} \mathrm{Hom}_R(B, P) \xrightarrow{\;f^*\;} \mathrm{Hom}_R(A, P)
+\]
+が完全列であることである（ここで $g^*(\alpha) := \alpha \circ g$, $f^*(\beta) := \beta \circ f$）。
+\end{proposition}
+
+\begin{proof}
+\textbf{（$\Rightarrow$）}：$A \xrightarrow{f} B \xrightarrow{g} C \to 0$ が完全列とする。
+\begin{enumerate}
+  \item $g^*$ の単射性：$\alpha \in \mathrm{Hom}_R(C, P)$ が $g^*(\alpha) = \alpha \circ g = 0$ を満たすとする。$g$ は全射なので任意の $c \in C$ に対し $c = g(b)$ となる $b \in B$ があり、$\alpha(c) = \alpha(g(b)) = 0$。よって $\alpha = 0$。
+  \item $\mathrm{Im}(g^*) \subseteq \ker(f^*)$：任意の $\alpha \in \mathrm{Hom}_R(C, P)$ に対し $f^*(g^*(\alpha)) = \alpha \circ g \circ f = \alpha \circ 0 = 0$。
+  \item $\ker(f^*) \subseteq \mathrm{Im}(g^*)$：$\beta \in \mathrm{Hom}_R(B, P)$ が $f^*(\beta) = \beta \circ f = 0$ を満たすとする。すると $\ker(g) = \mathrm{Im}(f) \subseteq \ker(\beta)$ である。$g$ は全射なので、各 $c \in C$ に対して $g(b) = c$ なる $b \in B$ を選び $\alpha(c) := \beta(b)$ とおく。$g(b_1) = g(b_2) \implies b_1 - b_2 \in \ker(g) \subseteq \ker(\beta) \implies \beta(b_1) = \beta(b_2)$ より $\alpha: C \to P$ は well-defined である。また $c_1 = g(b_1), c_2 = g(b_2)$ とすれば $g(b_1 + b_2) = c_1 + c_2$ かつ $g(rb_1) = rc_1$ より $\alpha(c_1 + c_2) = \beta(b_1 + b_2) = \alpha(c_1) + \alpha(c_2)$ および $\alpha(rc_1) = \beta(rb_1) = r\alpha(c_1)$ なので $\alpha$ は $R$-線形写像であり、$\beta = \alpha \circ g = g^*(\alpha) \in \mathrm{Im}(g^*)$ を満たす。
+\end{enumerate}
+
+\textbf{（$\Leftarrow$）}：任意の $P$ に対して $0 \to \mathrm{Hom}_R(C, P) \xrightarrow{g^*} \mathrm{Hom}_R(B, P) \xrightarrow{f^*} \mathrm{Hom}_R(A, P)$ が完全列とする。
+\begin{enumerate}
+  \item $g$ の全射性：$P := C/\mathrm{Im}(g)$ とし、自然な商写像 $\pi: C \to P$ をとる。すると $g^*(\pi) = \pi \circ g = 0$ なので $g^*$ の単射性より $\pi = 0$、ゆえに $C/\mathrm{Im}(g) = 0$ すなわち $\mathrm{Im}(g) = C$（$g$ は全射）。
+  \item $\mathrm{Im}(f) \subseteq \ker(g)$：$P := C$ として $\mathrm{id}_C \in \mathrm{Hom}_R(C, C)$ に $f^* \circ g^* = 0$ を適用すると、$0 = (f^* \circ g^*)(\mathrm{id}_C) = \mathrm{id}_C \circ g \circ f = g \circ f$。よって $\mathrm{Im}(f) \subseteq \ker(g)$。
+  \item $\ker(g) \subseteq \mathrm{Im}(f)$：$P := B/\mathrm{Im}(f)$ とし、自然な商写像 $q: B \to P$ をとる。すると $f^*(q) = q \circ f = 0$ なので $q \in \ker(f^*) = \mathrm{Im}(g^*)$ となり、ある $\alpha: C \to P$ が存在して $q = \alpha \circ g$ となる。したがって任意の $b \in \ker(g)$ に対し $q(b) = \alpha(g(b)) = \alpha(0) = 0$、すなわち $b \in \ker(q) = \mathrm{Im}(f)$ である。ゆえに $\ker(g) = \mathrm{Im}(f)$。
+\end{enumerate}
+\end{proof}
+
+命題~\ref{c2:prop:hom-exact} とテンソル-Hom 随伴（定理~\ref{c2:thm:tensor-hom}）を合わせると、「任意の短完全列 $0 \to M' \to M \to M'' \to 0$ に $-\otimes_R N$ を施した列が右完全であること」は、「任意の $P$ に対し $\mathrm{Hom}_R(-, \mathrm{Hom}_R(N, P))$ を施した列が左完全であること」と完全に同値になり、第1章の定理~\ref{c1:thm:right-exact} が圏論的な一般原理（\textbf{左随伴関手は右完全性を保つ}）の直接の帰結として理解できる。
+
+% ============================================================
+\section{対称モノイド圏と剛性（双対可能対象）}\label{c2:sec:monoidal}
+
+第1章命題~\ref{c1:prop:tensor-props} で証明したテンソル積の「結合律・単位律・交換律」を、一般の圏の上の公理として抽象化したものが\textbf{対称モノイド圏}である。本書の第6章で定義する「テンソル三角圏」も、第10章で定義する「淡中圏」も、すべてこの対称モノイド圏を土台としている。
+
+\begin{definition}[対称モノイド圏]\label{c2:def:smc}
+\textbf{対称モノイド圏（symmetric monoidal category）}とは、圏 $\mathcal{C}$、双関手（2変数共変関手）$\otimes: \mathcal{C} \times \mathcal{C} \to \mathcal{C}$、\textbf{単位対象（unit object）} $\mathbf{1} \in \mathcal{C}$、および次の4つの自然同型
+\begin{itemize}
+  \item \textbf{結合律子（associator）}：$\alpha_{X, Y, Z} : (X \otimes Y) \otimes Z \xrightarrow{\;\cong\;} X \otimes (Y \otimes Z)$
+  \item \textbf{左・右単位律子（unitors）}：$\lambda_X : \mathbf{1} \otimes X \xrightarrow{\;\cong\;} X$, $\quad \rho_X : X \otimes \mathbf{1} \xrightarrow{\;\cong\;} X$
+  \item \textbf{対称律子（braiding / symmetry）}：$\tau_{X, Y} : X \otimes Y \xrightarrow{\;\cong\;} Y \otimes X$
+\end{itemize}
+の組 $(\mathcal{C}, \otimes, \mathbf{1}, \alpha, \lambda, \rho, \tau)$ であって、すべての対象 $W, X, Y, Z \in \mathcal{C}$ に対して次の4条件を満たすものをいう：
+\begin{enumerate}
+  \item \textbf{（五角形公理）} 4つの対象のテンソル積 $((W \otimes X) \otimes Y) \otimes Z$ から $W \otimes (X \otimes (Y \otimes Z))$ への2通りの括弧付け替え経路が一致する（\textbf{図~\ref{c2:fig:coherence} (a)}）。
+  \item \textbf{（三角形公理）} $(\mathrm{id}_X \otimes \lambda_Y) \circ \alpha_{X, \mathbf{1}, Y} = \rho_X \otimes \mathrm{id}_Y : (X \otimes \mathbf{1}) \otimes Y \to X \otimes Y$。
+  \item \textbf{（六角形公理）} 3つの対象の積で $X$ を $Y \otimes Z$ の右へ運ぶ2通りの経路が一致する（\textbf{図~\ref{c2:fig:coherence} (b)}）。
+  \item \textbf{（対称性）} $\tau_{Y, X} \circ \tau_{X, Y} = \mathrm{id}_{X \otimes Y}$。
+\end{enumerate}
+
+なお、$\otimes$ が双関手 $\mathcal{C} \times \mathcal{C} \to \mathcal{C}$ であることから、合成可能な射 $u_2: X \to X',\; u_1: X' \to X''$ と $v_2: Y \to Y',\; v_1: Y' \to Y''$ に対して\textbf{交換法則（関手性）}
+\[
+  (u_1 \otimes v_1) \circ (u_2 \otimes v_2) = (u_1 \circ u_2) \otimes (v_1 \circ v_2), \qquad \mathrm{id}_X \otimes \mathrm{id}_Y = \mathrm{id}_{X \otimes Y}
+\]
+が自動的に成り立つ。
+\end{definition}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    arr/.style={-{Stealth[length=2.1mm]}, thick, primary},
+    lbl/.style={font=\scriptsize},
+    nd/.style={font=\small}
+  ]
+    % (a) Pentagon
+    \node[font=\small\bfseries\color{primary}] at (0, 2.3) {(a) 五角形公理（結合律子の整合性）};
+    \node[nd] (P1) at (0, 1.5) {$((W \otimes X) \otimes Y) \otimes Z$};
+    \node[nd] (P2) at (4.4, 0.3) {$(W \otimes X) \otimes (Y \otimes Z)$};
+    \node[nd] (P3) at (2.8, -1.5) {$W \otimes (X \otimes (Y \otimes Z))$};
+    \node[nd] (P4) at (-4.4, 0.3) {$(W \otimes (X \otimes Y)) \otimes Z$};
+    \node[nd] (P5) at (-2.8, -1.5) {$W \otimes ((X \otimes Y) \otimes Z)$};
+
+    \draw[arr] (P1) -- node[above right, lbl] {$\alpha_{W \otimes X, Y, Z}$} (P2);
+    \draw[arr] (P2) -- node[right, lbl] {$\alpha_{W, X, Y \otimes Z}$} (P3);
+    \draw[arr] (P1) -- node[above left, lbl] {$\alpha_{W, X, Y} \otimes \mathrm{id}_Z$} (P4);
+    \draw[arr] (P4) -- node[left, lbl] {$\alpha_{W, X \otimes Y, Z}$} (P5);
+    \draw[arr] (P5) -- node[below, lbl] {$\mathrm{id}_W \otimes \alpha_{X, Y, Z}$} (P3);
+  \end{tikzpicture}
+
+  \vspace{10pt}
+
+  \begin{tikzpicture}[
+    arr/.style={-{Stealth[length=2.1mm]}, thick, primary},
+    lbl/.style={font=\scriptsize},
+    nd/.style={font=\small}
+  ]
+    % (b) Hexagon
+    \node[font=\small\bfseries\color{primary}] at (0, 2.1) {(b) 六角形公理（対称律子と結合律子の整合性）};
+    \node[nd] (H1) at (-4.8, 0) {$(X \otimes Y) \otimes Z$};
+    \node[nd] (H2) at (-1.6, 1.2) {$X \otimes (Y \otimes Z)$};
+    \node[nd] (H3) at (1.8, 1.2) {$(Y \otimes Z) \otimes X$};
+    \node[nd] (H4) at (4.8, 0) {$Y \otimes (Z \otimes X)$};
+    \node[nd] (H5) at (-1.6, -1.2) {$(Y \otimes X) \otimes Z$};
+    \node[nd] (H6) at (1.8, -1.2) {$Y \otimes (X \otimes Z)$};
+
+    \draw[arr] (H1) -- node[above left, lbl] {$\alpha_{X, Y, Z}$} (H2);
+    \draw[arr] (H2) -- node[above, lbl] {$\tau_{X, Y \otimes Z}$} (H3);
+    \draw[arr] (H3) -- node[above right, lbl] {$\alpha_{Y, Z, X}$} (H4);
+    \draw[arr] (H1) -- node[below left, lbl] {$\tau_{X, Y} \otimes \mathrm{id}_Z$} (H5);
+    \draw[arr] (H5) -- node[below, lbl] {$\alpha_{Y, X, Z}$} (H6);
+    \draw[arr] (H6) -- node[below right, lbl] {$\mathrm{id}_Y \otimes \tau_{X, Z}$} (H4);
+  \end{tikzpicture}
+  \caption{対称モノイド圏の五角形公理 (a) と六角形公理 (b)。いずれの図式においても、2つの経路の合成が一致することが要求される。}\label{c2:fig:coherence}
+\end{figure}
+
+\textbf{図~\ref{c2:fig:coherence} の読み方}：五角形公理と六角形公理は、「3個以上の対象をテンソル積で掛け合わせたり並べ替えたりするとき、どの順番で結合律子や対称律子を適用しても最終的な同型射がただ一つに決まる」という整合性（Mac Lane の整合定理）を保証するための最小限の条件である。
+
+\begin{example}[対称モノイド圏の基本例]\label{c2:ex:smc}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{$(\mathbf{Set}, \times, \{*\})$}：直積集合をテンソル積、1点集合 $\{*\}$ を単位対象とする対称モノイド圏。
+  \item \textbf{$(\mathbf{Mod}_R, \otimes_R, R)$}：第1章命題~\ref{c1:prop:tensor-props} の同型たち（$\alpha, \lambda, \rho, \tau$）により対称モノイド圏をなす（五角形・三角形・六角形公理は純粋テンソル $((w \otimes x) \otimes y) \otimes z$ 等の上で両辺の像を直接比較することで確認できる）。特に $R = k$ で $(\mathbf{Vect}_k, \otimes_k, k)$ を得る。
+  \item \textbf{$(\mathrm{Rep}_k(G), \otimes_k, k)$}：2つの表現 $(V, \rho_V), (W, \rho_W)$ に対し、テンソル積空間 $V \otimes_k W$ に $\rho_{V \otimes W}(g)(v \otimes w) := \rho_V(g)v \otimes \rho_W(g)w$ で $G$-作用を入れ、単位対象を自明表現 $\mathbf{1} = k$（$\rho_k(g) = \mathrm{id}_k$）とすると対称モノイド圏をなす。
+\end{enumerate}
+\end{example}
+
+次に、対称モノイド圏の中で「有限次元ベクトル空間の双対空間 $\mathrm{Hom}_k(V, k)$」の性質を圏論的に抽出した\textbf{双対可能対象}と\textbf{剛性}を定義する。本書では前合成による反変作用 $f^*$ との混同を避けて、双対対象を\textbf{$X^\vee$}と書く。
+
+\begin{definition}[双対可能対象と剛な対称モノイド圏]\label{c2:def:dualizable}
+$(\mathcal{C}, \otimes, \mathbf{1})$ を対称モノイド圏とする。対象 $X \in \mathcal{C}$ が\textbf{双対可能（dualizable / rigid）}であるとは、ある対象 $X^\vee \in \mathcal{C}$ と2つの射
+\begin{itemize}
+  \item \textbf{評価射（evaluation）}：$\mathrm{ev}_X : X^\vee \otimes X \longrightarrow \mathbf{1}$
+  \item \textbf{余評価射（coevaluation）}：$\mathrm{coev}_X : \mathbf{1} \longrightarrow X \otimes X^\vee$
+\end{itemize}
+が存在して、次の2つの\textbf{ジグザグ恒等式（snake identities / triangle identities）}を満たすことをいう（単位律子・結合律子の自然な同一視のもとで記述する；\textbf{図~\ref{c2:fig:zigzag}}）：
+\begin{enumerate}
+  \item $(\mathrm{id}_X \otimes \mathrm{ev}_X) \circ (\mathrm{coev}_X \otimes \mathrm{id}_X) = \mathrm{id}_X : X \longrightarrow X$
+  \item $(\mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X) = \mathrm{id}_{X^\vee} : X^\vee \longrightarrow X^\vee$
+\end{enumerate}
+$\mathcal{C}$ のすべての対象が双対可能であるとき、$\mathcal{C}$ を\textbf{剛な対称モノイド圏（rigid symmetric monoidal category）}という。
+\end{definition}
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    arr/.style={-{Stealth[length=2.1mm]}, thick},
+    lbl/.style={font=\scriptsize},
+    nd/.style={font=\small}
+  ]
+    % Zigzag 1
+    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.0, 1.35) {(1) ジグザグ恒等式 1（$X$ の恒等射）};
+    \node[nd] (A1) at (-4.8, 0.5) {$X \cong \mathbf{1} \otimes X$};
+    \node[nd] (A2) at (0, 0.5) {$(X \otimes X^\vee) \otimes X \cong X \otimes (X^\vee \otimes X)$};
+    \node[nd] (A3) at (4.8, 0.5) {$X \otimes \mathbf{1} \cong X$};
+
+    \draw[arr, primary] (A1) -- node[above, lbl] {$\mathrm{coev}_X \otimes \mathrm{id}_X$} (A2);
+    \draw[arr, primary] (A2) -- node[above, lbl] {$\mathrm{id}_X \otimes \mathrm{ev}_X$} (A3);
+    \draw[arr, dashed] (A1.south) to[bend right=14] node[below, lbl] {$= \mathrm{id}_X$} (A3.south);
+
+    % Zigzag 2
+    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.0, -1.25) {(2) ジグザグ恒等式 2（$X^\vee$ の恒等射）};
+    \node[nd] (B1) at (-4.8, -2.1) {$X^\vee \cong X^\vee \otimes \mathbf{1}$};
+    \node[nd] (B2) at (0, -2.1) {$X^\vee \otimes (X \otimes X^\vee) \cong (X^\vee \otimes X) \otimes X^\vee$};
+    \node[nd] (B3) at (4.8, -2.1) {$\mathbf{1} \otimes X^\vee \cong X^\vee$};
+
+    \draw[arr, primary] (B1) -- node[above, lbl] {$\mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X$} (B2);
+    \draw[arr, primary] (B2) -- node[above, lbl] {$\mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}$} (B3);
+    \draw[arr, dashed] (B1.south) to[bend right=14] node[below, lbl] {$= \mathrm{id}_{X^\vee}$} (B3.south);
+  \end{tikzpicture}
+  \caption{双対可能対象 $(X, X^\vee, \mathrm{ev}_X, \mathrm{coev}_X)$ が満たすべき2つのジグザグ恒等式。実線経路の合成が点線の恒等射に一致する。}\label{c2:fig:zigzag}
+\end{figure}
+
+\textbf{図~\ref{c2:fig:zigzag} の直観的意味}：$V$ が有限次元 $k$-ベクトル空間で基底 $\{e_1, \dots, e_n\}$ をもつとき、双対空間 $V^\vee := \mathrm{Hom}_k(V, k)$ の元 $e_i^* \in V^\vee$（$i = 1, \dots, n$）を $e_i^*(e_j) := \delta_{ij}$（第 $i$ 座標を取り出す線形汎関数）で定めると、$\{e_1^*, \dots, e_n^*\}$ は $V^\vee$ の基底をなす（\textbf{双対基底}と呼ぶ）。このとき評価射を $\mathrm{ev}_V(f \otimes v) = f(v)$、余評価射を $\mathrm{coev}_V(1) = \sum_{i=1}^n e_i \otimes e_i^*$ で与えると、ジグザグ恒等式 1 は、任意の $v \in V$ に対し
+\[
+  v \longmapsto 1 \otimes v \longmapsto \sum_{i=1}^n e_i \otimes e_i^* \otimes v \longmapsto \sum_{i=1}^n e_i \cdot e_i^*(v) = v
+\]
+という、線形代数でおなじみの「双対基底による展開公式」そのものになっている！
+
+一般の可換環 $R$ 上の加群圏 $\mathbf{Mod}_R$ では、どのような加群が双対可能対象になるのだろうか。次の命題はその完璧な特徴付けを与える。
+
+\begin{proposition}[$\mathbf{Mod}_R$ の双対可能対象の特徴付け]\label{c2:prop:dualizable-mod}
+可換環 $R$ 上の加群 $M \in \mathbf{Mod}_R$ について、次は同値である。
+\begin{enumerate}
+  \item $M$ は対称モノイド圏 $(\mathbf{Mod}_R, \otimes_R, R)$ の双対可能対象である。
+  \item $M$ は\textbf{有限生成射影 $R$-加群}である（すなわち、ある $n \in \mathbb{N}$ と $R$-加群 $M'$ が存在して $M \oplus M' \cong R^n$ となる；$R^n$ からの全射像なので有限生成であり、自由加群 $R^n$ の直和因子なので射影的である）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1) $\implies$ (2)}：$M$ が双対可能対象であるとし、$(M^\vee, \mathrm{ev}_M, \mathrm{coev}_M)$ をその双対データとする。余評価射 $\mathrm{coev}_M: R \to M \otimes_R M^\vee$ による単位元 $1_R \in R$ の像は、$M \otimes_R M^\vee$ の元なので純粋テンソルの有限和として
+\[
+  \mathrm{coev}_M(1_R) = \sum_{i=1}^n x_i \otimes y_i \qquad \bigl(n \in \mathbb{N},\; x_i \in M,\; y_i \in M^\vee\bigr)
+\]
+と表される（$\mathrm{coev}_M(1_R) = 0$ なら $n = 0$ とし、以下では $R^0 := \{0\}$ および空和は $0$ と規約する）。各 $i \in \{1, \dots, n\}$ に対し、$R$-線形写像 $f_i: M \to R$ を $f_i(m) := \mathrm{ev}_M(y_i \otimes m)$ と定める。すると単位律子 $M \cong R \otimes_R M$ および $M \otimes_R R \cong M$（第1章命題~\ref{c1:prop:tensor-props} (3)）を通じたジグザグ恒等式 1 により、任意の $m \in M$ に対して
+\[
+  m = (\mathrm{id}_M \otimes \mathrm{ev}_M)\bigl(\mathrm{coev}_M(1_R) \otimes m\bigr) = (\mathrm{id}_M \otimes \mathrm{ev}_M)\!\left(\sum_{i=1}^n x_i \otimes y_i \otimes m\right) = \sum_{i=1}^n \mathrm{ev}_M(y_i \otimes m)\,x_i = \sum_{i=1}^n f_i(m)\,x_i
+\]
+が成り立つ。そこで2つの $R$-線形写像 $p: R^n \to M$ と $s: M \to R^n$ を
+\[
+  p(r_1, \dots, r_n) := \sum_{i=1}^n r_i x_i, \qquad s(m) := \bigl(f_1(m), \dots, f_n(m)\bigr)
+\]
+と定めると、上の等式より $(p \circ s)(m) = \sum_{i=1}^n f_i(m) x_i = m$、すなわち $p \circ s = \mathrm{id}_M$ が成り立つ。
+
+このとき $R^n = \mathrm{Im}(s) \oplus \ker(p)$ が成り立つことを確かめよう。任意の $v \in R^n$ に対し $v = s(p(v)) + (v - s(p(v)))$ と分解でき、$s(p(v)) \in \mathrm{Im}(s)$、かつ $p(v - s(p(v))) = p(v) - (p \circ s)(p(v)) = p(v) - p(v) = 0$ より $v - s(p(v)) \in \ker(p)$ である。さらに $w \in \mathrm{Im}(s) \cap \ker(p)$ なら $w = s(m)$ かつ $0 = p(w) = p(s(m)) = m$ ゆえ $w = s(0) = 0$ である。また $p \circ s = \mathrm{id}_M$ より $s$ は単射なので $\mathrm{Im}(s) \cong M$ である。よって $M \oplus \ker(p) \cong R^n$ となり、$M$ は有限生成射影 $R$-加群である。
+
+\textbf{(2) $\implies$ (1)}：$M$ が有限生成射影 $R$-加群であるとする。ある $n \in \mathbb{N}$ と $R$-加群 $M'$ が存在して $M \oplus M' \cong R^n$ となる。この同型を通じて、標準包含 $s: M \hookrightarrow R^n$ と射影 $p: R^n \twoheadrightarrow M$ が存在して $p \circ s = \mathrm{id}_M$ を満たす。
+
+$R^n$ の標準基底を $\{e_1, \dots, e_n\}$（$n = 0$ のときは空集合とし、以下の和はすべて空和 $0$ と規約する）、各 $i = 1, \dots, n$ に対する第 $i$ 座標射影を $e_i^* \in \mathrm{Hom}_R(R^n, R)$（$e_i^*(e_j) = \delta_{ij}$）とおく。ここで $M^\vee := \mathrm{Hom}_R(M, R)$ とおき、$x_i := p(e_i) \in M$ および $f_i := e_i^* \circ s \in M^\vee$（$i = 1, \dots, n$）を定める。任意の $m \in M$ に対し $s(m) = \sum_{i=1}^n e_i^*(s(m)) e_i = \sum_{i=1}^n f_i(m) e_i$ であるから、両辺に $p$ を施して
+\[
+  m = p(s(m)) = \sum_{i=1}^n f_i(m)\,p(e_i) = \sum_{i=1}^n f_i(m)\,x_i \qquad (\forall m \in M)
+\]
+を得る。そこで評価射と余評価射を次のように定義する：
+\begin{itemize}
+  \item $\mathrm{ev}_M : M^\vee \otimes_R M \to R$ は双線形写像 $(f, m) \mapsto f(m)$ から普遍性で誘導される $R$-線形写像。
+  \item $\mathrm{coev}_M : R \to M \otimes_R M^\vee$ は $\mathrm{coev}_M(r) := r \sum_{i=1}^n x_i \otimes f_i$ で定める $R$-線形写像。
+\end{itemize}
+2つのジグザグ恒等式を直接計算して検証しよう。
+\begin{enumerate}
+  \item 任意の $m \in M$ に対し、
+  \[
+    (\mathrm{id}_M \otimes \mathrm{ev}_M)\bigl(\mathrm{coev}_M(1_R) \otimes m\bigr) = \sum_{i=1}^n x_i \cdot \mathrm{ev}_M(f_i \otimes m) = \sum_{i=1}^n f_i(m) x_i = m.
+  \]
+  \item 任意の $f \in M^\vee = \mathrm{Hom}_R(M, R)$ に対し、$(\mathrm{ev}_M \otimes \mathrm{id}_{M^\vee})\bigl(f \otimes \mathrm{coev}_M(1_R)\bigr) = \sum_{i=1}^n f(x_i) f_i \in M^\vee$ である。これを任意の $m \in M$ に作用させると、$f$ の $R$-線形性より
+  \[
+    \left(\sum_{i=1}^n f(x_i) f_i\right)(m) = \sum_{i=1}^n f(x_i) f_i(m) = f\!\left(\sum_{i=1}^n f_i(m) x_i\right) = f(m)
+  \]
+  となる。すべての $m \in M$ で値が一致するため $\sum_{i=1}^n f(x_i) f_i = f$ である。
+\end{enumerate}
+以上で両方のジグザグ恒等式が成り立ち、$M$ は双対可能対象である。
+\end{proof}
+
+代表的な対称モノイド圏と、その中の双対可能対象をまとめたものが\textbf{表~\ref{c2:tab:smc}}である。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{代表的な対称モノイド圏の構造と双対可能対象の一覧。（注：$\mathbf{Set}$ では余評価射 $\mathrm{coev}_X: \{*\} \to X \times X^\vee$ がただ1つの対 $(x_0, y_0)$ を選ぶため、ジグザグ恒等式 1 により任意の $x \in X$ が $x = x_0$ に強制され、1点集合のみが双対可能となる。）}\label{c2:tab:smc}
+  \begin{tabularx}{\linewidth}{lccX}
+    \toprule
+    \textbf{対称モノイド圏 $\mathcal{C}$} & \textbf{テンソル積 $\otimes$} & \textbf{単位対象 $\mathbf{1}$} & \textbf{双対可能対象 $X$} \\
+    \midrule
+    $\mathbf{Set}$（集合の圏） & 直積 $\times$ & $\{*\}$ & 1点集合のみ（任意の $X \cong \{*\}$） \\
+    $\mathbf{Vect}_k$（$k$-ベクトル空間） & $\otimes_k$ & $k$ & 有限次元 $k$-ベクトル空間（演習~\ref{c2:exer:vect-dual}） \\
+    $\mathbf{Mod}_R$（$R$-加群） & $\otimes_R$ & $R$ & 有限生成射影 $R$-加群（命題~\ref{c2:prop:dualizable-mod}） \\
+    $\mathrm{Rep}_k(G)$（群 $G$ の $k$-表現） & $\otimes_k$（対角作用） & 自明表現 $k$ & 有限次元 $k$-表現 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{remark}[$\mathbb{Z}/p\mathbb{Z}$ は $\mathbf{Mod}_{\mathbb{Z}}$ では双対可能でない]\label{c2:rem:zp-not-dual}
+命題~\ref{c2:prop:dualizable-mod} により、$\mathbb{Z}$-加群 $\mathbb{Z}/p\mathbb{Z}$ は射影加群ではない（第1章演習~\ref{c1:exer:torsion-flat} (1) より平坦ですらないため、命題~\ref{c1:prop:hierarchy} の対偶から射影でもない）ので、$\mathbf{Mod}_{\mathbb{Z}}$ において\textbf{双対可能ではない}（直接の証明は演習~\ref{c2:exer:zp-not-dual}）。同様に、有理数体 $\mathbb{Q}$ も射影 $\mathbb{Z}$-加群ではない（第1章演習~\ref{c1:exer:q-not-proj}）ため双対可能ではない。
+\end{remark}
+
+\takeaway{先への展望（第5〜6章への伏線）}{「素数 $p$ の情報を担う $\mathbb{Z}/p\mathbb{Z}$ が $\mathbf{Mod}_{\mathbb{Z}}$ で双対可能でない」という事実は、加群の圏のままでは剛なテンソル幾何学を展開できないことを意味している。ところが第5章で\textbf{導来圏} $D(\mathbb{Z})$ へ移行し、$\mathbb{Z}/p\mathbb{Z}$ をその自由分解 $0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0$（第5章で厳密に定義する「完全複体」）とみなした瞬間、$\mathbb{Z}/p\mathbb{Z}$ は $D^{\mathrm{perf}}(\mathbb{Z})$ において見事に\textbf{双対可能対象へと生まれ変わる}！ これこそが導来圏・テンソル三角幾何学へ進む最大の動機である。}
+
+% ============================================================
+\section{加法圏とアーベル圏の公理}\label{c2:sec:abelian}
+
+第1章 \ref{c1:sec:exact} 節で定義した「完全列」や、第4章で導入する「鎖複体とホモロジー」は、実は $\mathbf{Mod}_R$ だけでなく、核（$\ker$）や余核（$\mathrm{coker}$）がうまく振る舞う一般の圏の上でそのまま展開できる。それが\textbf{アーベル圏}である。本節では、まず射の足し算ができる「加法圏」を定義し、その上で元を一切使わずに核・余核を普遍性で定式化してアーベル圏の公理を導入する。
+
+\begin{definition}[零対象・加法圏・加法関手]\label{c2:def:additive}
+\mbox{}
+\begin{enumerate}
+  \item 圏 $\mathcal{C}$ の対象 $0 \in \mathcal{C}$ が、任意の対象 $X \in \mathcal{C}$ に対して $\mathrm{Hom}_{\mathcal{C}}(0, X)$ と $\mathrm{Hom}_{\mathcal{C}}(X, 0)$ の両方がただ1つの元からなるとき、$0$ を\textbf{零対象（zero object）}という。このとき任意の対象 $X, Y$ に対し、$0$ を経由する一意な射 $X \to 0 \to Y$ を\textbf{零射（zero morphism）}といい $0: X \to Y$ と記す。
+  \item 局所小圏 $\mathcal{A}$ が次の3条件を満たすとき、$\mathcal{A}$ を\textbf{加法圏（additive category）}という：
+  \begin{itemize}
+    \item 各 Hom 集合 $\mathrm{Hom}_{\mathcal{A}}(X, Y)$ にアーベル群構造が与えられており、射の合成が両側で分配律を満たす（すなわち $(g_1 + g_2) \circ f = g_1 \circ f + g_2 \circ f$ かつ $g \circ (f_1 + f_2) = g \circ f_1 + g \circ f_2$）。
+    \item 零対象 $0 \in \mathcal{A}$ が存在する。（なお $\mathrm{Hom}_{\mathcal{A}}(0, 0)$ は1元集合なので $\mathrm{id}_0$ がその加法零元 $0_{\mathrm{Hom}(0, 0)}$ と一致し、分配律から零射 $X \to 0 \to Y$ はアーベル群 $\mathrm{Hom}_{\mathcal{A}}(X, Y)$ の零元と自動的に一致する。）
+    \item 任意の2対象 $X_1, X_2 \in \mathcal{A}$ に対し、直和（二積）$X_1 \oplus X_2$ が存在する（すなわち射 $\iota_k: X_k \to X_1 \oplus X_2$ と $\pi_k: X_1 \oplus X_2 \to X_k$（$k = 1, 2$）が存在し、$\pi_k \circ \iota_k = \mathrm{id}_{X_k}$、$\pi_1 \circ \iota_2 = 0$、$\pi_2 \circ \iota_1 = 0$、および $\iota_1 \circ \pi_1 + \iota_2 \circ \pi_2 = \mathrm{id}_{X_1 \oplus X_2}$ を満たす）。
+  \end{itemize}
+  \item 加法圏 $\mathcal{A}, \mathcal{B}$ の間の関手 $F: \mathcal{A} \to \mathcal{B}$ が、任意の対象 $X, Y \in \mathcal{A}$ に対し各 Hom 集合上の誘導写像 $\mathrm{Hom}_{\mathcal{A}}(X, Y) \to \mathrm{Hom}_{\mathcal{B}}(F(X), F(Y))$（$f \mapsto F(f)$）がアーベル群準同型（すなわち $F(f_1 + f_2) = F(f_1) + F(f_2)$）となるとき、$F$ を\textbf{加法関手（additive functor）}という。
+\end{enumerate}
+\end{definition}
+
+次に、加法圏の中で「$f$ で潰れる最大の対象（核）」と「$f$ の像を潰した最小の商（余核）」を、元を使わずに矢印の普遍性だけで定義し、アーベル圏を定式化する。
+
+\begin{definition}[核・余核とアーベル圏]\label{c2:def:abelian}
+$\mathcal{A}$ を加法圏、$f: X \to Y$ を $\mathcal{A}$ の射とする。
+\begin{enumerate}
+  \item \textbf{核（kernel）}：射 $k: K \to X$ が $f \circ k = 0$ を満たし、さらに「$f \circ u = 0$ を満たす任意の射 $u: Z \to X$ に対し、$k \circ \tilde{u} = u$ となる射 $\tilde{u}: Z \to K$ がただ一つ存在する」という普遍性を満たすとき、$(K, k)$ を $f$ の\textbf{核}といい $\ker(f)$ と記す。
+  \item \textbf{余核（cokernel）}：射 $c: Y \to C$ が $c \circ f = 0$ を満たし、さらに「$v \circ f = 0$ を満たす任意の射 $v: Y \to W$ に対し、$\tilde{v} \circ c = v$ となる射 $\tilde{v}: C \to W$ がただ一つ存在する」という普遍性を満たすとき、$(C, c)$ を $f$ の\textbf{余核}といい $\mathrm{coker}(f)$ と記す。
+  \item \textbf{モノ射（単射の一般化）・エピ射（全射の一般化）}：任意の射 $u_1, u_2: Z \to X$ に対し $f \circ u_1 = f \circ u_2 \implies u_1 = u_2$ となるとき $f$ を\textbf{モノ射（monomorphism）}といい、任意の射 $v_1, v_2: Y \to W$ に対し $v_1 \circ f = v_2 \circ f \implies v_1 = v_2$ となるとき $f$ を\textbf{エピ射（epimorphism）}という。
+  \item \textbf{アーベル圏（abelian category）}：加法圏 $\mathcal{A}$ が次の2公理を満たすとき、$\mathcal{A}$ を\textbf{アーベル圏}という：
+  \begin{itemize}
+    \item (AB1) すべての射が核および余核をもつ。
+    \item (AB2) すべてのモノ射は（ある射の）核であり、すべてのエピ射は（ある射の）余核である。
+  \end{itemize}
+  （注：加法圏では (AB1) と (AB2) から、任意の射 $f: X \to Y$ に対して余像 $\mathrm{coim}(f) := \mathrm{coker}(\ker(f))$ から圏論的像 $\mathrm{im}(f) := \ker(\mathrm{coker}(f))$ への標準射 $\mathrm{coim}(f) \xrightarrow{\;\cong\;} \mathrm{im}(f)$ が同型になることが従い、準同型定理が圏論的に成り立つ。$\mathbf{Mod}_R$ では $\mathrm{im}(f)$ は通常の像 $\mathrm{Im}(f)$ と一致する。）
+\end{enumerate}
+\end{definition}
+
+\begin{example}[アーベル圏の基本例]\label{c2:ex:abelian}
+$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、公理 (AB2) も満たされる。
+\end{example}
+
+\begin{remark}[アーベル圏ではない例]\label{c2:rem:not-abelian}
+\mbox{}
+\begin{itemize}
+  \item \textbf{アーベル圏ではない例 1（$\mathbf{CRing}$）}：可換環の圏 $\mathbf{CRing}$ はそもそも零対象をもたない（零環 $\{0\}$ への環準同型は一意に存在するが、$1 = 0$ を満たす零環から $1 \neq 0$ の環 $R$ への単位的環準同型は存在しないため）。よって加法圏ですらない。
+  \item \textbf{アーベル圏ではない例 2（自由 $\mathbb{Z}$-加群の圏 $\mathbf{Free}_{\mathbb{Z}}$）}：自由 $\mathbb{Z}$-加群のみを対象とし $\mathbb{Z}$-線形写像を射とする圏 $\mathbf{Free}_{\mathbb{Z}}$ は加法圏であるが、\textbf{アーベル圏ではない}。実際、2倍写像 $f = (\times 2): \mathbb{Z} \to \mathbb{Z}$ を考えると、任意の自由 $\mathbb{Z}$-加群 $W \cong \bigoplus_{i \in I} \mathbb{Z}$ と $\mathbb{Z}$-線形写像 $v: \mathbb{Z} \to W$ が $v \circ (\times 2) = 0$ を満たすならば $2 v(1) = 0$ となり、各成分の $\mathbb{Z}$ には非零のねじれ元が存在しないので $v(1) = 0$ すなわち $v = 0$ である。よって $\mathbf{Free}_{\mathbb{Z}}$ における $f$ の余核は $0$ であり、同様に $\ker(0: \mathbb{Z} \to 0) = \mathrm{id}_{\mathbb{Z}}$ となる。したがって $f$ はモノ射（$2u_1 = 2u_2 \implies u_1 = u_2$）かつエピ射（$v_1 \circ (\times 2) = v_2 \circ (\times 2) \implies 2(v_1 - v_2) = 0 \implies v_1 = v_2$）であるにもかかわらず同型射ではないため、(AB2) を満たさない（もしモノ射 $f$ がある射 $g: \mathbb{Z} \to W$ の核なら $g \circ f = 0 \implies g = 0$ となるが、$\mathrm{id}_{\mathbb{Z}}$ も $g = 0$ の核であるため、核の普遍性から $f$ は同型射でなければならず、$1 \notin 2\mathbb{Z}$ に矛盾する）。
+\end{itemize}
+\end{remark}
+
+このように、アーベル圏の公理は「ねじれ（商対象）」をきちんと圏の内部に収めるための精密な条件であり、第4章でホモロジーと導来関手を定義するための理想的な舞台を提供する。
+
+% ============================================================
+\section{章末演習問題}\label{c2:sec:exercises}
+
+\subsection*{基礎問題}
+
+\begin{exercise}[群の表現としての関手]\label{c2:exer:rep-functor}
+群 $G$ を唯一の対象 $*$ をもつ圏 $BG$ とみなす（具体例~\ref{c2:ex:cats} (5)）。
+\begin{enumerate}
+  \item 共変関手 $F: BG \to \mathbf{Vect}_k$ は、$G$ の $k$-表現 $(V, \rho_V)$ と1対1に対応することを示せ。
+  \item 2つの関手 $F_1, F_2: BG \to \mathbf{Vect}_k$ の間の自然変換 $\eta: F_1 \Rightarrow F_2$ は、対応する表現間の $G$-同変 $k$-線形写像と1対1に対応することを示せ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[$\mathbf{Vect}_k$ の双対可能対象]\label{c2:exer:vect-dual}
+体 $k$ 上のベクトル空間 $V \in \mathbf{Vect}_k$ に対し、$V$ が $(\mathbf{Vect}_k, \otimes_k, k)$ の双対可能対象であるための必要十分条件が $\dim_k V < \infty$ であることを、命題~\ref{c2:prop:dualizable-mod} を使わずに定義~\ref{c2:def:dualizable} から直接証明せよ。
+\end{exercise}
+
+\subsection*{標準問題}
+
+\begin{exercise}[テンソル-Hom 随伴による右完全性の別証明]\label{c2:exer:right-exact}
+定理~\ref{c2:thm:tensor-hom}（テンソル-Hom 随伴）と命題~\ref{c2:prop:hom-exact}（$\mathrm{Hom}_R(-, P)$ による右完全性の特徴付け）を用いて、任意の短完全列 $0 \to M' \xrightarrow{i} M \xrightarrow{p} M'' \to 0$ と任意の $R$-加群 $N$ に対して列
+\[
+  M' \otimes_R N \xrightarrow{\;i \otimes \mathrm{id}_N\;} M \otimes_R N \xrightarrow{\;p \otimes \mathrm{id}_N\;} M'' \otimes_R N \longrightarrow 0
+\]
+が完全列であること（第1章定理~\ref{c1:thm:right-exact}）を証明せよ。
+\end{exercise}
+
+\begin{exercise}[二重双対への自然同型]\label{c2:exer:double-dual}
+有限次元 $k$-ベクトル空間と $k$-線形写像からなる圏 $\mathbf{Vect}_k^{\mathrm{fd}}$ 上の恒等関手 $\mathrm{Id}$ から、二重双対関手 $(-)^{\vee\vee}$（対象 $V \mapsto (V^\vee)^\vee = \mathrm{Hom}_k(\mathrm{Hom}_k(V, k), k)$、射 $f: V \to W$ に対し $(f^{\vee\vee}(\Lambda))(\varphi) := \Lambda(\varphi \circ f)$）への写像族
+\[
+  \eta_V : V \longrightarrow (V^\vee)^\vee, \qquad \eta_V(v)(\varphi) := \varphi(v) \quad (\varphi \in V^\vee)
+\]
+が自然同型であることを証明せよ。
+\end{exercise}
+
+\subsection*{発展問題}
+
+\begin{exercise}[$\mathbb{Z}/p\mathbb{Z}$ は $\mathbf{Mod}_{\mathbb{Z}}$ で双対可能ではない — 直接証明]\label{c2:exer:zp-not-dual}
+素数 $p$ に対し、$\mathbb{Z}$-加群 $X = \mathbb{Z}/p\mathbb{Z}$ が対称モノイド圏 $(\mathbf{Mod}_{\mathbb{Z}}, \otimes_{\mathbb{Z}}, \mathbb{Z})$ の双対可能対象ではないことを、命題~\ref{c2:prop:dualizable-mod} を用いずに定義~\ref{c2:def:dualizable}（$\mathrm{ev}_X, \mathrm{coev}_X$ とジグザグ恒等式）から直接証明せよ。
+\end{exercise}
+
+\begin{exercise}[双対可能対象による随伴関手]\label{c2:exer:dual-adjoint}
+$(\mathcal{C}, \otimes, \mathbf{1})$ を任意の対称モノイド圏とし、$X \in \mathcal{C}$ を双対可能対象（双対データ $(X^\vee, \mathrm{ev}_X, \mathrm{coev}_X)$）とする。このとき、関手 $-\otimes X: \mathcal{C} \to \mathcal{C}$ は $-\otimes X^\vee: \mathcal{C} \to \mathcal{C}$ を右随伴にもつこと、すなわち任意の $A, B \in \mathcal{C}$ に対して自然な全単射
+\[
+  \mathrm{Hom}_{\mathcal{C}}(A \otimes X, B) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{C}}(A, B \otimes X^\vee)
+\]
+が存在することを、ジグザグ恒等式を用いて証明せよ。
+\end{exercise}
+
+\subsection*{演習問題の解答・ヒント}
+
+\begin{solution}
+\mbox{}
+\begin{enumerate}
+  \item 関手 $F: BG \to \mathbf{Vect}_k$ は、唯一の対象 $*$ に $k$-ベクトル空間 $V := F(*)$ を対応させ、各射 $g \in G = \mathrm{Hom}_{BG}(*, *)$ に $k$-線形写像 $\rho_V(g) := F(g): V \to V$ を対応させる。関手の公理より $\rho_V(e_G) = F(\mathrm{id}_*) = \mathrm{id}_V$ かつ $\rho_V(gh) = F(gh) = F(g) \circ F(h) = \rho_V(g) \circ \rho_V(h)$ である。特に $\rho_V(g)\rho_V(g^{-1}) = \rho_V(e_G) = \mathrm{id}_V = \rho_V(g^{-1})\rho_V(g)$ なので $\rho_V(g) \in \mathrm{GL}(V)$ であり、$\rho_V: G \to \mathrm{GL}(V)$ は群準同型（すなわち $G$ の $k$-表現）である。逆に任意の $G$-表現 $(V, \rho_V)$ は同じ式で関手 $BG \to \mathbf{Vect}_k$ を一意に定める。
+  \item 対象が $*$ のみなので、自然変換 $\eta: F_1 \Rightarrow F_2$ はただ1つの $k$-線形写像 $\eta_*: V_1 \to V_2$ のデータである。任意の射 $g \in G$ に対する自然性四角形（図~\ref{c2:fig:nat}）は $F_2(g) \circ \eta_* = \eta_* \circ F_1(g)$、すなわち $\rho_{V_2}(g) \circ \eta_* = \eta_* \circ \rho_{V_1}(g)$ であり、これは $\eta_*$ が $G$-同変 $k$-線形写像である条件そのものである。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}
+\mbox{}
+\begin{itemize}
+  \item \textbf{（$\Rightarrow$）}：$V$ が双対可能対象であるとし、$(V^\vee, \mathrm{ev}_V, \mathrm{coev}_V)$ を双対データとする。$\mathrm{coev}_V(1) \in V \otimes_k V^\vee$ は純粋テンソルの有限和 $\sum_{i=1}^n v_i \otimes y_i$（$v_i \in V, y_i \in V^\vee$）と書ける。任意の $v \in V$ に対し、ジグザグ恒等式 1 より
+  \[
+    v = (\mathrm{id}_V \otimes \mathrm{ev}_V)\bigl(\mathrm{coev}_V(1) \otimes v\bigr) = \sum_{i=1}^n \mathrm{ev}_V(y_i \otimes v)\,v_i
+  \]
+  となる。ここで $\mathrm{ev}_V(y_i \otimes v) \in k$ はスカラーなので、$V$ は有限個の元 $\{v_1, \dots, v_n\}$ によって張られる。よって $\dim_k V \le n < \infty$。
+  \item \textbf{（$\Leftarrow$）}：$\dim_k V = n < \infty$ とし、基底 $\{e_1, \dots, e_n\}$ と双対基底 $\{e_1^*, \dots, e_n^*\} \subseteq V^\vee := \mathrm{Hom}_k(V, k)$（$e_i^*(e_j) = \delta_{ij}$）をとる。$\mathrm{ev}_V(f \otimes v) := f(v)$、$\mathrm{coev}_V(1) := \sum_{i=1}^n e_i \otimes e_i^*$ と定めると、任意の $v = \sum_{j=1}^n c_j e_j \in V$ に対し
+  \[
+    (\mathrm{id}_V \otimes \mathrm{ev}_V)\bigl(\mathrm{coev}_V(1) \otimes v\bigr) = \sum_{i=1}^n e_i^*(v) e_i = \sum_{i=1}^n c_i e_i = v
+  \]
+  であり、任意の $f \in V^\vee$ と $v \in V$ に対し
+  \[
+    \Bigl((\mathrm{ev}_V \otimes \mathrm{id}_{V^\vee})\bigl(f \otimes \mathrm{coev}_V(1)\bigr)\Bigr)(v) = \sum_{i=1}^n f(e_i) e_i^*(v) = f\!\left(\sum_{i=1}^n e_i^*(v) e_i\right) = f(v)
+  \]
+  となる。よって両ジグザグ恒等式が成り立ち、$V$ は双対可能対象である。
+\end{itemize}
+\end{solution}
+
+\begin{solution}
+命題~\ref{c2:prop:hom-exact} より、任意の $R$-加群 $P$ に対して列
+\[
+  0 \longrightarrow \mathrm{Hom}_R(M'' \otimes_R N, P) \xrightarrow{\;(p \otimes \mathrm{id}_N)^*\;} \mathrm{Hom}_R(M \otimes_R N, P) \xrightarrow{\;(i \otimes \mathrm{id}_N)^*\;} \mathrm{Hom}_R(M' \otimes_R N, P)
+\]
+が完全列であることを示せば十分である。定理~\ref{c2:thm:tensor-hom}（テンソル-Hom 随伴）の自然同型 $\Phi_{-, P}$ を用いると、この列は $Q := \mathrm{Hom}_R(N, P)$ とおいた列
+\[
+  0 \longrightarrow \mathrm{Hom}_R(M'', Q) \xrightarrow{\;p^*\;} \mathrm{Hom}_R(M, Q) \xrightarrow{\;i^*\;} \mathrm{Hom}_R(M', Q)
+\]
+と可換図式を通じて同型である（実際、定理~\ref{c2:thm:tensor-hom} の自然性より $\Phi_{M, P} \circ (p \otimes \mathrm{id}_N)^* = p^* \circ \Phi_{M'', P}$ および $\Phi_{M', P} \circ (i \otimes \mathrm{id}_N)^* = i^* \circ \Phi_{M, P}$）。ところが元の列 $0 \to M' \xrightarrow{i} M \xrightarrow{p} M'' \to 0$ は短完全列（特に $M' \xrightarrow{i} M \xrightarrow{p} M'' \to 0$ は完全列）なので、命題~\ref{c2:prop:hom-exact}（$\Rightarrow$）を $Q$ に適用すると下の列は完全列である。可換図式の縦の写像がすべて同型なので、単射性・核・像がそのまま保たれ上の列も完全列となる。よって命題~\ref{c2:prop:hom-exact}（$\Leftarrow$）より $M' \otimes_R N \to M \otimes_R N \to M'' \otimes_R N \to 0$ の完全性が従う。
+\end{solution}
+
+\begin{solution}
+まず各 $V \in \mathbf{Vect}_k^{\mathrm{fd}}$ に対し $\eta_V: V \to (V^\vee)^\vee$ が $k$-線形同型であることを確かめる。$\eta_V(v_1 + v_2)(\varphi) = \varphi(v_1 + v_2) = \varphi(v_1) + \varphi(v_2) = (\eta_V(v_1) + \eta_V(v_2))(\varphi)$ および $\eta_V(cv)(\varphi) = c\varphi(v)$ より $\eta_V$ は $k$-線形である。$V$ の基底 $\{e_1, \dots, e_n\}$ と双対基底 $\{e_1^*, \dots, e_n^*\}$ をとると、$\eta_V(v) = 0 \implies \forall i,\; e_i^*(v) = 0 \implies v = \sum_i e_i^*(v) e_i = 0$ より $\eta_V$ は単射である。さらに $\dim_k (V^\vee)^\vee = \dim_k V^\vee = \dim_k V = n < \infty$ なので、単射な線形写像 $\eta_V$ は全単射すなわち同型である。
+
+次に自然性を検証する。任意の $k$-線形写像 $f: V \to W$、$v \in V$、$\psi \in W^\vee$ に対して、
+\[
+  \bigl((f^{\vee\vee} \circ \eta_V)(v)\bigr)(\psi) = \eta_V(v)(\psi \circ f) = (\psi \circ f)(v) = \psi(f(v)) = \eta_W(f(v))(\psi) = \bigl((\eta_W \circ f)(v)\bigr)(\psi).
+\]
+すべての $v \in V$ と $\psi \in W^\vee$ で一致するため $f^{\vee\vee} \circ \eta_V = \eta_W \circ f$ が成り立ち、$\eta$ は自然同型である。
+\end{solution}
+
+\begin{solution}
+背理法を用いる。$X = \mathbb{Z}/p\mathbb{Z}$ が双対可能対象であると仮定し、双対データ $(X^\vee, \mathrm{ev}_X, \mathrm{coev}_X)$ をとる。ここで $\mathrm{ev}_X: X^\vee \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}$ は $\mathbb{Z}$-線形写像である。任意の元 $y \in X^\vee$ と $\bar{x} \in \mathbb{Z}/p\mathbb{Z}$ に対して、$p \bar{x} = 0$ なので
+\[
+  p \cdot \mathrm{ev}_X(y \otimes \bar{x}) = \mathrm{ev}_X(y \otimes (p\bar{x})) = \mathrm{ev}_X(y \otimes 0) = 0
+\]
+が $\mathbb{Z}$ の中で成り立つ。ところが整数環 $\mathbb{Z}$ には非零のねじれ元が存在せず（$p \neq 0$）、任意の整数 $a \in \mathbb{Z}$ について $pa = 0 \implies a = 0$ であるから、$\mathrm{ev}_X(y \otimes \bar{x}) = 0$ である。生成元すべてが $0$ に送られるので、\textbf{$\mathrm{ev}_X = 0$（零写像）}である。
+
+するとジグザグ恒等式 1 により、
+\[
+  \mathrm{id}_X = (\mathrm{id}_X \otimes \mathrm{ev}_X) \circ (\mathrm{coev}_X \otimes \mathrm{id}_X) = (\mathrm{id}_X \otimes 0) \circ (\mathrm{coev}_X \otimes \mathrm{id}_X) = 0
+\]
+となり、$\mathbb{Z}/p\mathbb{Z}$ において $\bar{1} = \mathrm{id}_X(\bar{1}) = \bar{0}$ を得るが、これは $p \ge 2$ より $\mathbb{Z}/p\mathbb{Z} \neq 0$ であることに矛盾する。ゆえに $\mathbb{Z}/p\mathbb{Z}$ は双対可能対象ではない。
+\end{solution}
+
+\begin{solution}
+単位律子・結合律子の自然な同一視のもとで、2つの写像
+\[
+  \Phi_{A, B} : \mathrm{Hom}_{\mathcal{C}}(A \otimes X, B) \longrightarrow \mathrm{Hom}_{\mathcal{C}}(A, B \otimes X^\vee), \qquad \Psi_{A, B} : \mathrm{Hom}_{\mathcal{C}}(A, B \otimes X^\vee) \longrightarrow \mathrm{Hom}_{\mathcal{C}}(A \otimes X, B)
+\]
+を次のように定義する：
+\begin{itemize}
+  \item $f: A \otimes X \to B$ に対し、$\Phi_{A, B}(f) := (f \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X) : A \cong A \otimes \mathbf{1} \to A \otimes X \otimes X^\vee \to B \otimes X^\vee$。
+  \item $g: A \to B \otimes X^\vee$ に対し、$\Psi_{A, B}(g) := (\mathrm{id}_B \otimes \mathrm{ev}_X) \circ (g \otimes \mathrm{id}_X) : A \otimes X \to B \otimes X^\vee \otimes X \to B \otimes \mathbf{1} \cong B$。
+\end{itemize}
+互いに逆であることをジグザグ恒等式と双関手 $\otimes$ の交換法則（定義~\ref{c2:def:smc}：$(u_1 \otimes v_1) \circ (u_2 \otimes v_2) = (u_1 \circ u_2) \otimes (v_1 \circ v_2)$）を用いて検証する：
+\begin{enumerate}
+  \item 任意の $f: A \otimes X \to B$ に対し、
+  \begin{align*}
+    \Psi_{A, B}(\Phi_{A, B}(f))
+    &= (\mathrm{id}_B \otimes \mathrm{ev}_X) \circ \Bigl(\bigl((f \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X)\bigr) \otimes \mathrm{id}_X\Bigr) \\
+    &= (\mathrm{id}_B \otimes \mathrm{ev}_X) \circ (f \otimes \mathrm{id}_{X^\vee} \otimes \mathrm{id}_X) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X \otimes \mathrm{id}_X) \\
+    &= f \circ \bigl(\mathrm{id}_A \otimes \bigl((\mathrm{id}_X \otimes \mathrm{ev}_X) \circ (\mathrm{coev}_X \otimes \mathrm{id}_X)\bigr)\bigr) \\
+    &= f \circ (\mathrm{id}_A \otimes \mathrm{id}_X) = f.
+  \end{align*}
+  （第3等号では、$f: A \otimes X \to B$ と $\mathrm{ev}_X: X^\vee \otimes X \to \mathbf{1}$ が独立なテンソル因子に作用するため $(\mathrm{id}_B \otimes \mathrm{ev}_X) \circ (f \otimes \mathrm{id}_{X^\vee \otimes X}) = f \otimes \mathrm{ev}_X = f \circ (\mathrm{id}_A \otimes \mathrm{id}_X \otimes \mathrm{ev}_X)$ となること、および最後の等号でジグザグ恒等式 1 を用いた。）
+  \item 同様に任意の $g: A \to B \otimes X^\vee$ に対し、
+  \begin{align*}
+    \Phi_{A, B}(\Psi_{A, B}(g))
+    &= \Bigl(\bigl((\mathrm{id}_B \otimes \mathrm{ev}_X) \circ (g \otimes \mathrm{id}_X)\bigr) \otimes \mathrm{id}_{X^\vee}\Bigr) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X) \\
+    &= (\mathrm{id}_B \otimes \mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}) \circ (g \otimes \mathrm{id}_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X) \\
+    &= (\mathrm{id}_B \otimes \mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_B \otimes \mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X) \circ g \\
+    &= \bigl(\mathrm{id}_B \otimes \bigl((\mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X)\bigr)\bigr) \circ g \\
+    &= (\mathrm{id}_B \otimes \mathrm{id}_{X^\vee}) \circ g = g.
+  \end{align*}
+  （第3等号では $(g \otimes \mathrm{id}_{X \otimes X^\vee}) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X) = g \otimes \mathrm{coev}_X = (\mathrm{id}_{B \otimes X^\vee} \otimes \mathrm{coev}_X) \circ g$ となること、最後の等号でジグザグ恒等式 2 を用いた。）
+\end{enumerate}
+
+最後に自然性を確かめる。任意の射 $u: A' \to A$ と $v: B \to B'$、および $f: A \otimes X \to B$ に対し、
+\begin{align*}
+  \Phi_{A', B'}(v \circ f \circ (u \otimes \mathrm{id}_X))
+  &= \bigl((v \circ f \circ (u \otimes \mathrm{id}_X)) \otimes \mathrm{id}_{X^\vee}\bigr) \circ (\mathrm{id}_{A'} \otimes \mathrm{coev}_X) \\
+  &= (v \otimes \mathrm{id}_{X^\vee}) \circ (f \otimes \mathrm{id}_{X^\vee}) \circ (u \otimes \mathrm{id}_X \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_{A'} \otimes \mathrm{coev}_X) \\
+  &= (v \otimes \mathrm{id}_{X^\vee}) \circ (f \otimes \mathrm{id}_{X^\vee}) \circ (\mathrm{id}_A \otimes \mathrm{coev}_X) \circ u \\
+  &= (v \otimes \mathrm{id}_{X^\vee}) \circ \Phi_{A, B}(f) \circ u.
+\end{align*}
+ゆえに $\Phi_{A, B}$ は $A, B$ に関して自然な全単射であり、$(-\otimes X) \dashv (-\otimes X^\vee)$ が証明された。
+\end{solution}
+
+\end{document}

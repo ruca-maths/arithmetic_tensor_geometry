@@ -1,0 +1,1040 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第1章 テンソル積の直観と多重線形代数}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第1章 テンソル積の直観と多重線形代数}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter-1 Numbering Scheme ---
+\renewcommand{\thesection}{1.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{1.\arabic{figure}}
+\renewcommand{\thetable}{1.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{1.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{1.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{1.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{1.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{1.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第1章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries テンソル積の直観と多重線形代数}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+本書の目標は、整数の世界を「テンソル構造をもつ幾何学」として読み解く\textbf{算術的テンソル幾何学（Arithmetic Tensor Geometry）}の体系を、基礎的な集合・線形代数・群論の知識だけから一歩ずつ築き上げることである。
+
+その出発点となる本章では、現代代数学および数論幾何学のあらゆる場面に現れる\textbf{テンソル積（tensor product）}をゼロから導入する。まず線形代数の「双線形写像」という親しみやすい対象から出発し、一般の可換環・体・イデアル・商環および $R$-加群の基礎を厳密に整備したうえで、$R$-加群のテンソル積 $M \otimes_R N$ を普遍性によって定義する。次に、基礎環を整数環 $\mathbb{Z}$ にとったとき、テンソル積が $\mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/\gcd(m, n)\mathbb{Z}$ のように素数や公約数、ねじれといった数論的情報を鮮やかに検出する様子を具体的に計算して確かめる。最後に、テンソル積が短完全列に対して「右完全」である一方で「左完全」ではないことを見出し、その欠落を測るための\textbf{平坦加群}という概念へ到達する。
+
+\takeaway{本章の前提知識}{基礎論理・集合（写像・同値関係・商集合・数学的帰納法）、入門的な微積分、線形代数（主に $\mathbb{R}, \mathbb{C}$ 上のベクトル空間、基底と次元、線形写像、行列、内積）、および群論の入門的内容（群・部分群・正規部分群・商群・準同型定理）。可換環・体・イデアル・商環・$R$-加群・テンソル積はすべて本章内でゼロから定義する。}
+
+\takeaway{本書全体を通じた規約}{自然数の集合 $\mathbb{N}$ は $0$ を含む（$\mathbb{N} = \{0, 1, 2, \dots\}$）とし、正の整数の集合は $\mathbb{Z}_{>0}$ で表す。また、\ref{c1:sec:ring-module} 節で可換環を定義したのち、本書では特に断らない限り「環」とは乗法単位元 $1_R$ をもつ\textbf{可換環}を指すものとする。}
+
+% ============================================================
+\section{線形代数から多重線形代数へ}\label{c1:sec:intro}
+
+大学初年級の線形代数で主役となるのは、1つのベクトル空間から別のベクトル空間への\textbf{線形写像} $f: V \to W$ である。線形写像は「和とスカラー倍を保つ」という明快な性質をもち、有限次元であれば基底を固定して行列によって完全に記述できる。
+
+しかし、数学や物理学、情報科学、そして数論に現れる自然な演算の多くは、引数を\textbf{2つ以上}とり、それぞれの引数について独立に線形である。たとえば、次のような例がすぐに思い浮かぶ。
+
+\begin{enumerate}
+  \item \textbf{実ベクトル空間の内積}：$\langle \cdot, \cdot \rangle: \mathbb{R}^n \times \mathbb{R}^n \to \mathbb{R}$ は、第1引数を固定すれば第2引数について線形であり、第2引数を固定すれば第1引数について線形である。
+  \item \textbf{行列の積}：$n \times n$ 実行列の空間 $M_n(\mathbb{R})$ における乗算 $(A, B) \mapsto AB$ は、$A$ について線形かつ $B$ について線形である。
+  \item \textbf{剰余類どうしの乗算}：正の整数 $m, n \in \mathbb{Z}_{>0}$ の正の最大公約数を $d = \gcd(m, n)$ とする（$d$ は $m$ と $n$ をともに割り切る最大の正の整数である）。加法群 $\mathbb{Z}$ の商群 $\mathbb{Z}/m\mathbb{Z}$ と $\mathbb{Z}/n\mathbb{Z}$ の直積から $\mathbb{Z}/d\mathbb{Z}$ への対応
+  \[
+    b: \mathbb{Z}/m\mathbb{Z} \times \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/d\mathbb{Z}, \qquad (a + m\mathbb{Z},\, c + n\mathbb{Z}) \mapsto ac + d\mathbb{Z}
+  \]
+  を考えよう。$a - a' \in m\mathbb{Z}$ かつ $c - c' \in n\mathbb{Z}$ とすると、$m, n$ はともに $d$ の倍数なので $a - a' \in d\mathbb{Z}$ かつ $c - c' \in d\mathbb{Z}$ であり、$ac - a'c' = (a - a')c + a'(c - c') \in d\mathbb{Z}$ となる。したがって $b$ は代表元の選び方によらない（well-defined な）写像であり、各引数について加法（および整数倍）を保つ。
+\end{enumerate}
+
+これらの写像は「\textbf{双線形写像（bilinear map）}」と呼ばれる。注意すべきことに、直積集合 $V \times W$ に成分ごとの和とスカラー倍を入れてベクトル空間（直和 $V \oplus W$）とみなしたとき、双線形写像 $b: V \times W \to U$ は\textbf{（零写像でない限り）線形写像ではない}。実際、スカラー $r \in \mathbb{R}$ に対して直積空間のスカラー倍は $r(v, w) = (rv, rw)$ であるが、双線形写像は
+\[
+  b(rv, rw) = r \cdot b(v, rw) = r^2 b(v, w)
+\]
+を満たす。たとえば $r = 2$ とすると $b(2v, 2w) = 4\,b(v, w)$ となり、$b(v, w) \neq 0$ である限り線形写像が満たすべき $2\,b(v, w)$ とは一致しない。
+
+ここで一つの自然な問いが生じる。
+
+\takeaway{中心的問い}{「2つの引数について双線形な写像 $V \times W \to U$ を、ある新しい空間 $V \otimes W$ からの\textbf{ただの線形写像} $V \otimes W \to U$ に完全に言い換えることはできないか？」}
+
+この問いに対する完璧な答えが、\ref{c1:sec:universal} 節で厳密に構成する\textbf{テンソル積}である。テンソル積を使うと、2変数の双線形写像だけでなく、3変数以上の多重線形写像（たとえば3者間の関係を表す3階テンソル）もすべて線形写像の枠組みで統一的に扱えるようになる。さらに驚くべきことに、係数を実数や複素数から整数全体 $\mathbb{Z}$ や次節で定義する一般の可換環 $R$ に置き換えた瞬間、テンソル積は単なる多重線形代数の道具を超え、素数とイデアルの幾何学を映し出す強力な探針へと変貌する。
+
+% ============================================================
+\section{可換環・体・イデアルと $R$-加群}\label{c1:sec:ring-module}
+
+係数を実数 $\mathbb{R}$ や複素数 $\mathbb{C}$ から整数全体 $\mathbb{Z}$ へ一般化するためには、まず係数となる代数系（可換環・体）と、その上で線形代数を展開するための舞台（$R$-加群）を厳密に定義しておく必要がある。本節では、第1章以降すべての土台となるこれらの基本概念と双線形写像を順に導入する。
+
+\subsection{可換環・体・イデアル・商環}\label{c1:subsec:rings}
+
+加法と乗法の2つの演算をもつ最も基本的な代数系が環である。
+
+\begin{definition}[可換環・整域・体・イデアル・商環・環準同型]\label{c1:def:ring}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{可換環（commutative ring with unity）}：集合 $R$ に加法 $+: R \times R \to R$ と乗法 $\cdot: R \times R \to R$（$(r, s) \mapsto rs$ と略記する）の2つの二項演算が定まり、次の3条件を満たすとき、$(R, +, \cdot)$（単に $R$）を\textbf{可換環}という。
+  \begin{itemize}
+    \item $(R, +)$ は零元 $0 = 0_R$ をもつアーベル群（可換群）である。
+    \item 乗法は結合律 $(rs)t = r(st)$ および交換律 $rs = sr$ を満たし、乗法単位元 $1 = 1_R \in R$（すべての $r \in R$ に対し $1_R r = r 1_R = r$）をもつ。
+    \item 分配律 $r(s + t) = rs + rt$ がすべての $r, s, t \in R$ に対して成り立つ。
+  \end{itemize}
+  なお、$1_R = 0_R$ となるのは $R = \{0\}$（\textbf{零環}）の場合に限られる（実際、任意の $r \in R$ に対し $r = 1_R r = 0_R r = 0_R$ となる；ここで $0_R r = (0_R + 0_R)r = 0_R r + 0_R r$ より $0_R r = 0_R$ である）。
+  \item \textbf{単元・整域・体}：可換環 $R$ の元 $u \in R$ に対し、$uv = 1_R$ を満たす $v \in R$ が存在するとき、$u$ を $R$ の\textbf{単元（可逆元 / unit）}という。また、$1_R \neq 0_R$ であって「任意の $r, s \in R$ に対し $rs = 0 \implies r = 0$ または $s = 0$」を満たす可換環を\textbf{整域（integral domain）}という（$r \neq 0, s \neq 0$ かつ $rs = 0$ を満たす元 $r$ を\textbf{零因子}と呼ぶ）。さらに、$1_R \neq 0_R$ であって $0$ 以外のすべての元が単元である可換環を\textbf{体（field）}という。
+  \item \textbf{イデアル（ideal）と商環（quotient ring）}：可換環 $R$ の空でない部分集合 $I \subseteq R$ が、任意の $a, b \in I$ と $r \in R$ に対して $a + b \in I$ および $ra \in I$ を満たすとき、$I$ を $R$ の\textbf{イデアル}という（$r = 0_R$ とすれば $0_R = 0_R a \in I$、$r = -1_R$ とすれば $-a = (-1_R)a \in I$ となるため、$I$ は $(R, +)$ の部分群、よって正規部分群である）。商加法群 $R/I = \{r + I \mid r \in R\}$ には、乗法
+  \[
+    (r + I)(s + I) := rs + I
+  \]
+  が代表元の選び方によらず well-defined に定まる（実際、$r - r' \in I$ かつ $s - s' \in I$ ならば $rs - r's' = (r - r')s + r'(s - s') \in I$ である）。この加法と乗法によって $R/I$ は単位元 $1_R + I$ をもつ可換環となり、これを $I$ による\textbf{商環（剰余環）}という。特に元 $a \in R$ に対して $aR := \{ar \mid r \in R\}$ はイデアルをなす（単項イデアル $(a)$ とも書く）。
+  \item \textbf{環準同型・環同型}：2つの可換環 $R, S$ の間の写像 $\varphi: R \to S$ が、すべての $r, s \in R$ に対して
+  \[
+    \varphi(r + s) = \varphi(r) + \varphi(s), \qquad \varphi(rs) = \varphi(r)\varphi(s), \qquad \varphi(1_R) = 1_S
+  \]
+  を満たすとき、$\varphi$ を\textbf{環準同型（ring homomorphism）}という。全単射な環準同型を\textbf{環同型（ring isomorphism）}という。
+\end{enumerate}
+\end{definition}
+
+\begin{example}[可換環・体・イデアル・商環の基本例]\label{c1:ex:rings}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{整数環 $\mathbb{Z}$}：通常の加法と乗法のもとで $\mathbb{Z}$ は整域（特に可換環）をなす。単元は $+1, -1$ のみなので体ではない。
+  \item \textbf{有理数体 $\mathbb{Q}$・実数体 $\mathbb{R}$・複素数体 $\mathbb{C}$}：通常の加法と乗法のもとで、いずれも体（特に整域・可換環）である。
+  \item \textbf{剰余環 $\mathbb{Z}/n\mathbb{Z}$}：正の整数 $n \in \mathbb{Z}_{>0}$ に対し、$n\mathbb{Z} = \{nk \mid k \in \mathbb{Z}\}$ は $\mathbb{Z}$ のイデアルであり、商環 $\mathbb{Z}/n\mathbb{Z}$ は位数 $n$ の有限可換環となる。たとえば $\mathbb{Z}/6\mathbb{Z}$ では $\bar{2} \cdot \bar{3} = \bar{0}$ なので零因子が存在し整域ではない。一方、素数 $p$ に対しては $\mathbb{Z}/p\mathbb{Z}$ は体となる（素数 $p$ に対して $\mathbb{Z}/p\mathbb{Z}$ が体となることは、\ref{c1:sec:z-tensor} 節の補題~\ref{c1:lem:bezout} の直後に証明する）。
+\end{enumerate}
+\end{example}
+
+\subsection{$R$-加群と準同型定理}\label{c1:subsec:modules}
+
+体上のベクトル空間において、スカラーの集合を一般の可換環 $R$ に置き換えたものが\textbf{$R$-加群}である。
+
+\begin{definition}[$R$-加群・$R$-線形写像・部分加群・商加群・直和]\label{c1:def:module}
+$R$ を可換環とする。
+\begin{enumerate}
+  \item \textbf{$R$-加群（$R$-module）}：アーベル群 $(M, +)$ と、スカラー乗法と呼ばれる写像
+  \[
+    R \times M \to M, \qquad (r, m) \mapsto rm
+  \]
+  の組が、すべての $r, s \in R$ および $m, m' \in M$ に対して次の4公理を満たすとき、$M$ を\textbf{$R$-加群}という。
+  \begin{itemize}
+    \item $r(m + m') = rm + rm'$（$M$ の和に関する分配律）
+    \item $(r + s)m = rm + sm$（$R$ の和に関する分配律）
+    \item $(rs)m = r(sm)$（スカラー乗法の結合律）
+    \item $1_R m = m$（単位元の作用）
+  \end{itemize}
+  公理から $0_R m = 0_M$、$r 0_M = 0_M$、および $(-1_R)m = -m$ が従う（実際、$0_R m = (0_R + 0_R)m = 0_R m + 0_R m$ より $0_R m = 0_M$、$r 0_M = r(0_M + 0_M) = r 0_M + r 0_M$ より $r 0_M = 0_M$、また $m + (-1_R)m = (1_R + (-1_R))m = 0_R m = 0_M$ より $(-1_R)m = -m$ である）。
+  \item \textbf{$R$-線形写像・核・像・同型}：2つの $R$-加群 $M, N$ の間の写像 $f: M \to N$ が、すべての $r \in R$ と $m, m' \in M$ に対して
+  \[
+    f(m + m') = f(m) + f(m'), \qquad f(rm) = r f(m)
+  \]
+  を満たすとき、$f$ を\textbf{$R$-線形写像（$R$-linear map）}または\textbf{$R$-加群準同型（$R$-module homomorphism）}という。$M$ から $N$ への $R$-線形写像全体の集合を $\mathrm{Hom}_R(M, N)$ と記す。$f$ の\textbf{核（kernel）}と\textbf{像（image）}をそれぞれ
+  \[
+    \ker(f) := \{m \in M \mid f(m) = 0_N\}, \qquad \mathrm{Im}(f) := \{f(m) \mid m \in M\}
+  \]
+  と定める。特に、全単射な $R$-線形写像を\textbf{$R$-加群同型（$R$-module isomorphism）}という（逆写像 $f^{-1}: N \to M$ も自動的に $R$-線形となる：実際、任意の $n, n' \in N$ と $r \in R$ に対し $f(f^{-1}(n) + f^{-1}(n')) = n + n'$ と $f(r f^{-1}(n)) = r n$ の両辺に $f^{-1}$ を施せば、$f^{-1}(n + n') = f^{-1}(n) + f^{-1}(n')$ および $f^{-1}(rn) = r f^{-1}(n)$ が従う）。$M$ と $N$ の間に $R$-加群同型が存在するとき $M \cong N$ と書く。
+  \item \textbf{部分加群と商加群}：$R$-加群 $M$ の空でない部分集合 $L \subseteq M$ が $M$ の加法およびスカラー乗法で閉じているとき、$L$ を $M$ の\textbf{部分加群（submodule）}という（任意の $l \in L$ に対し $0_M = 0_R l \in L$、$-l = (-1_R)l \in L$ なので、$L$ は $(M, +)$ の部分群である）。たとえば、任意の $R$-線形写像 $f: M \to N$ に対して $\ker(f) \subseteq M$ と $\mathrm{Im}(f) \subseteq N$ はそれぞれ部分加群をなす。
+  部分加群 $L \subseteq M$ に対し、商加法群 $M/L = \{m + L \mid m \in M\}$ にスカラー倍
+  \[
+    r(m + L) := rm + L
+  \]
+  を定める。これは $m - m' \in L \implies r(m - m') \in L \implies rm + L = rm' + L$ より代表元の選び方によらず well-defined であり、$M/L$ は $R$-加群となる。これを\textbf{商加群（quotient module）}という。
+  \item \textbf{直和（direct sum）}：添字集合 $I$ で添字付けられた $R$-加群の族 $\{M_i\}_{i \in I}$ に対し、直積集合 $\prod_{i \in I} M_i$ の元 $(m_i)_{i \in I}$ のうち「$m_i \neq 0$ となる添字 $i \in I$ が高々有限個であるもの」全体がなす部分加群を\textbf{直和}といい、$\bigoplus_{i \in I} M_i$ と表す（和とスカラー倍は成分ごとに行う）。$I$ が有限集合のときは $\bigoplus_{i \in I} M_i = \prod_{i \in I} M_i$ であり、2つの加群の場合は $M_1 \oplus M_2$ と書く。
+  特に、すべての $i \in I$ について $M_i = R$ とした直和 $\bigoplus_{i \in I} R$ では、第 $j$ 成分のみが $1_R$ で他が $0_R$ である元 $e_j$ たちを考えると、任意の元が有限和 $\sum_{k=1}^s r_k e_{j_k}$（$s = 0$ のときは空和として $0$ を表す；$j_1, \dots, j_s \in I$ は相異なり、$r_k \in R \setminus \{0\}$）として項の順序を除いて一意に表される（ただし零環 $R = \{0\}$ では $\bigoplus_{i \in I} R = \{0\}$ である）。
+\end{enumerate}
+\end{definition}
+
+また、$R$-加群 $M$ の部分集合 $S \subseteq M$ に対し、$S$ の元の有限 $R$-線形結合 $\sum_{k=1}^n r_k s_k$（$n \in \mathbb{N},\; r_k \in R,\; s_k \in S$）全体が $M$ に一致するとき $S$ を $M$ の\textbf{生成系}といい、さらに「任意の相異なる有限個の元 $s_1, \dots, s_n \in S$ と $r_1, \dots, r_n \in R$ に対し $\sum_{k=1}^n r_k s_k = 0 \implies r_1 = \cdots = r_n = 0$」を満たすとき $S$ は $R$ 上\textbf{線形独立}であるという。線形独立な生成系を $M$ の\textbf{基底（basis）}という。
+
+ここで、任意の $R$-加群 $N$ に対して「$N$ が添字集合 $I$ で添字付けられた基底 $\{e_i\}_{i \in I}$ をもつこと」と「$N$ が直和 $\bigoplus_{i \in I} R$ に $R$-加群として同型であること（\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} (1) で定義する\textbf{自由 $R$-加群}であること）」は完全に同値である。実際、$R = \{0\}$ のときは $N = \{0\} = \bigoplus_{i \in \emptyset} R$ であり空集合 $\emptyset$ が基底をなす。$R \neq \{0\}$ のとき、まず $N$ が基底 $\{e_i\}_{i \in I}$ をもてば、写像 $\psi: \bigoplus_{i \in I} R \to N$ を $\psi\bigl((r_i)_{i \in I}\bigr) := \sum_{i \in I} r_i e_i$（非零成分が高々有限個なので有限和として well-defined）で定めると、$\psi$ は $R$-線形であり、生成系であることから全射、線形独立性から $\ker(\psi) = \{0\}$（単射）となるため同型 $\bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ を与える。逆に同型 $\varphi: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ が存在すれば、第 $i$ 成分のみが $1_R$ で他が $0_R$ の標準元 $\delta_i \in \bigoplus_{i \in I} R$ の像 $e_i := \varphi(\delta_i)$ は $N$ の基底をなす（任意の元 $(r_i)_{i \in I} = \sum_{i \in I} r_i \delta_i$ の像として $N$ を生成し、$\sum_{k=1}^n r_k e_{i_k} = 0$ ならば $\varphi$ の単射性より $\sum_{k=1}^n r_k \delta_{i_k} = 0$ すなわち $r_1 = \cdots = r_n = 0$ が従い、$1_R \neq 0_R$ より $i \neq j \implies e_i \neq e_j$ である）。
+
+群論の準同型定理は、そのまま $R$-加群にも拡張される。今後の商加群からの写像構成で繰り返し用いるため、補題として明示しておこう。
+
+\begin{lemma}[$R$-加群の準同型定理と商からの誘導写像]\label{c1:lem:iso-thm}
+$f: M \to N$ を $R$-線形写像、$K \subseteq M$ を部分加群とする。もし $K \subseteq \ker(f)$ であれば、
+\[
+  \bar{f}: M/K \to N, \qquad m + K \mapsto f(m)
+\]
+は well-defined な $R$-線形写像であり、$\mathrm{Im}(\bar{f}) = \mathrm{Im}(f)$、$\ker(\bar{f}) = \ker(f)/K$ を満たす。特に $K = \ker(f)$ のとき、$\bar{f}$ は $R$-加群同型 $M/\ker(f) \xrightarrow{\;\cong\;} \mathrm{Im}(f)$ を与える。
+\end{lemma}
+
+\begin{proof}
+$m + K = m' + K$ とすると $m - m' \in K \subseteq \ker(f)$ なので $f(m) - f(m') = f(m - m') = 0$ すなわち $f(m) = f(m')$ となり、$\bar{f}$ は well-defined である。和とスカラー倍については $\bar{f}((m+K)+(m'+K)) = f(m+m') = f(m)+f(m') = \bar{f}(m+K)+\bar{f}(m'+K)$ および $\bar{f}(r(m+K)) = f(rm) = r f(m) = r\bar{f}(m+K)$ より $R$-線形である。$\mathrm{Im}(\bar{f}) = \mathrm{Im}(f)$ と $\ker(\bar{f}) = \{m+K \mid f(m)=0\} = \ker(f)/K$ は定義から従い、$K = \ker(f)$ ならば $\ker(\bar{f}) = \{0 + K\}$ ゆえ $\bar{f}$ は単射となり、像 $\mathrm{Im}(f)$ への全単射すなわち同型を与える。
+\end{proof}
+
+\begin{example}[$R$-加群の基本例]\label{c1:ex:modules}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{ベクトル空間}：$R = k$ が体であるとき、$k$-加群とは $k$ 上のベクトル空間にほかならない。
+  \item \textbf{アーベル群と $\mathbb{Z}$-加群の一致}：$R = \mathbb{Z}$ のとき、任意のアーベル群 $A$ は、正の整数 $n \in \mathbb{Z}_{>0}$ に対し $n \cdot a := \underbrace{a + \cdots + a}_{n\text{回}}$、$0 \cdot a := 0$、$(-n)\cdot a := -(n \cdot a)$ と定めることで $\mathbb{Z}$-加群の4公理を満たし、しかも $1 \cdot a = a$ と分配律からこのスカラー乗法は一意に定まる。逆に任意の $\mathbb{Z}$-加群はアーベル群である。したがって\textbf{「$\mathbb{Z}$-加群」と「アーベル群」は完全に同じ概念}である。
+  \item \textbf{イデアルと商環}：可換環 $R$ 自身は環の乗法をスカラー倍とみて $R$-加群をなす。$R$ の部分加群とは $R$ のイデアル $I \subseteq R$ のことであり、商環 $R/I$ は商加群として自然な $R$-加群構造をもつ。たとえば $\mathbb{Z}/n\mathbb{Z}$ は重要な $\mathbb{Z}$-加群である。
+  \item \textbf{有理数体 $\mathbb{Q}$}：$\mathbb{Q}$ は加法と通常の整数倍によって $\mathbb{Z}$-加群をなす。
+\end{enumerate}
+\end{example}
+
+ベクトル空間と $R$-加群の最大の違いは、\textbf{一般の $R$-加群には基底（線形独立な生成系）が存在するとは限らない}点にある。たとえば $\mathbb{Z}$-加群 $\mathbb{Z}/2\mathbb{Z}$ では、任意の元 $x \in \mathbb{Z}/2\mathbb{Z}$ が $2 \cdot x = 0$（$2 \neq 0$）という非自明な線形関係を満たすため、空でない線形独立な部分集合すら存在しない。この「ねじれ（torsion）」の存在こそが、数論的な現象の源泉である。
+
+\subsection{$R$-双線形写像}\label{c1:subsec:bilinear}
+
+続いて、\ref{c1:sec:intro} 節で直観的に触れた双線形写像を、一般の $R$-加群に対して厳密に定義する。
+
+\begin{definition}[$R$-双線形写像]\label{c1:def:bilinear}
+$M, N, P$ を $R$-加群とする。写像 $b: M \times N \to P$ がすべての $m, m' \in M$、$n, n' \in N$、$r \in R$ に対して次の3条件を満たすとき、$b$ を\textbf{$R$-双線形写像（$R$-bilinear map）}という。
+\begin{enumerate}
+  \item $b(m + m', n) = b(m, n) + b(m', n)$
+  \item $b(m, n + n') = b(m, n) + b(m, n')$
+  \item $b(rm, n) = r\,b(m, n) = b(m, rn)$
+\end{enumerate}
+$M \times N$ から $P$ への $R$-双線形写像全体の集合を $\mathrm{Bil}_R(M, N; P)$ と記す。
+\end{definition}
+
+条件 3 にある等式 $b(rm, n) = b(m, rn)$ は極めて重要である。これは「スカラー $r \in R$ を第1引数から第2引数へ自由に受け渡せる」ことを意味している。
+
+\begin{remark}[直和上の線形写像との違いと双線形写像の消滅]\label{c1:rem:bilinear-vanish}
+直和加群 $M \oplus N$（集合としては $M \times N$）上の $R$-線形写像 $f: M \oplus N \to P$ と、$R$-双線形写像 $b: M \times N \to P$ はまったく別物である。たとえば $R = \mathbb{Z}$、$M = N = P = \mathbb{Z}$ に対し、
+\begin{itemize}
+  \item 和 $f(x, y) = x + y$ は $\mathbb{Z}$-線形写像だが双線形ではない（$f(2x, y) = 2x + y \neq 2(x + y)$）。
+  \item 積 $b(x, y) = xy$ は $\mathbb{Z}$-双線形写像だが線形ではない（$b(x_1 + x_2, y_1 + y_2) = x_1 y_1 + x_1 y_2 + x_2 y_1 + x_2 y_2 \neq x_1 y_1 + x_2 y_2$）。
+\end{itemize}
+また、$\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ から任意の $\mathbb{Z}$-加群 $P$ への $\mathbb{Z}$-双線形写像 $b$ を考えてみよう。任意の $(x, y) \in \mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ に対し、$\mathbb{Z}$ 上の双線形性（条件 3）から
+\[
+  b(x, y) = b((3 - 2)x, y) = b(3x, y) - b(2x, y) = b(x, 3y) - b(2x, y)
+\]
+が成り立つ。ここで $x \in \mathbb{Z}/2\mathbb{Z}$ より $2x = 0$、$y \in \mathbb{Z}/3\mathbb{Z}$ より $3y = 0$ なので、
+\[
+  b(x, y) = b(x, 0) - b(0, y) = 0 - 0 = 0
+\]
+となる（最後の等号は $b(x, 0) = b(x, 0 \cdot 0) = 0 \cdot b(x, 0) = 0$ および $b(0, y) = b(0 \cdot 0, y) = 0 \cdot b(0, y) = 0$ による）。つまり、$\mathbb{Z}/2\mathbb{Z} \times \mathbb{Z}/3\mathbb{Z}$ からは\textbf{零写像以外の $\mathbb{Z}$-双線形写像が存在しない}。この驚くべき現象が、次節で導入するテンソル積の消滅 $\mathbb{Z}/2\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/3\mathbb{Z} = 0$ の正体である。
+\end{remark}
+
+% ============================================================
+\section{普遍性によるテンソル積 $M \otimes_R N$ の定義と存在・一意性}\label{c1:sec:universal}
+
+現代数学では、対象を「具体的な作り方（元の中身や座標表示）」ではなく、「他のすべての対象とどのような写像で関係しているか」という\textbf{普遍性（universal property）}によって特徴づけることが多い。たとえるなら、普遍性は「その対象が満たすべき\textbf{仕様書}」であり、具体的な構成はその仕様を満たす「\textbf{実装}」である。仕様書（普遍性）から出発すれば、以後の計算や証明のほとんどは煩雑な商加群の代表元計算に立ち戻らずに明快に進めることができる。テンソル積はその最も美しい成功例である。
+
+\begin{definition}[テンソル積の普遍性]\label{c1:def:tensor}
+$M, N$ を $R$-加群とする。$R$-加群 $T$ と $R$-双線形写像 $\iota: M \times N \to T$ の組 $(T, \iota)$ が次の\textbf{普遍性}を満たすとき、$(T, \iota)$ を $M$ と $N$ の\textbf{$R$ 上のテンソル積（tensor product over $R$）}という：
+
+任意の $R$-加群 $P$ と任意の $R$-双線形写像 $b: M \times N \to P$ に対して、
+\[
+  \tilde{b} \circ \iota = b
+\]
+を満たす\textbf{$R$-線形写像} $\tilde{b}: T \to P$ が\textbf{ただ一つ}存在する。
+\end{definition}
+
+この普遍性を図式で表したものが\textbf{図~\ref{c1:fig:universal}}である。
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=2.2cm and 3.8cm,
+    every node/.style={font=\normalsize},
+    arr/.style={-{Stealth[length=2.4mm]}, thick}
+  ]
+    \node (MN) {$M \times N$};
+    \node (T) [right=of MN] {$M \otimes_R N$};
+    \node (P) [below=2.0cm of T] {$P$};
+
+    \draw[arr] (MN) -- node[above, font=\small] {$\iota$（$R$-双線形）} (T);
+    \draw[arr] (MN) -- node[below left, font=\small] {$b$（任意の $R$-双線形）} (P);
+    \draw[arr, dashed, primary] (T) -- node[right, font=\small, text=primary] {$\exists!\,\tilde{b}$（$R$-線形）} (P);
+  \end{tikzpicture}
+  \caption{テンソル積の普遍性を表す可換図式。実線矢印 $\iota: M \times N \to M \otimes_R N$ は標準双線形写像であり、任意の双線形写像 $b: M \times N \to P$ に対し、点線矢印で示す一意な $R$-線形写像 $\tilde{b}: M \otimes_R N \to P$ が存在して $\tilde{b} \circ \iota = b$ を満たす。}\label{c1:fig:universal}
+\end{figure}
+
+\textbf{図~\ref{c1:fig:universal} の読み方}：どんな $R$-双線形写像 $b: M \times N \to P$ を持ってきても、それは必ず「まず標準双線形写像 $\iota$ で $M \otimes_R N$ に送り、そのあと一意な $R$-線形写像 $\tilde{b}$ で $P$ に送る」という2段階に分解される。換言すれば、写像
+\[
+  \Phi: \mathrm{Hom}_R(T, P) \to \mathrm{Bil}_R(M, N; P), \qquad f \mapsto f \circ \iota
+\]
+が任意の $R$-加群 $P$ に対して\textbf{全単射}であることと、$(T, \iota)$ がテンソル積であることは完全に同値である。
+
+では、このような仕様を満たす組 $(T, \iota)$ は本当に存在し、一意に定まるのだろうか。次の定理がそれを完全に保証する。
+
+\begin{theorem}[テンソル積の存在と一意性]\label{c1:thm:tensor-exist}
+任意の可換環 $R$ と任意の $R$-加群 $M, N$ に対して、テンソル積 $(T, \iota)$ が存在する。さらに、$(T, \iota)$ と $(T', \iota')$ がともに $M$ と $N$ の $R$ 上のテンソル積であれば、$\varphi \circ \iota = \iota'$ を満たす $R$-加群同型 $\varphi: T \xrightarrow{\;\cong\;} T'$ がただ一つ存在する。
+\end{theorem}
+
+\begin{proof}
+まず\textbf{一意性}を示し、次に\textbf{存在}を構成的に証明する。
+
+\textbf{(1) 一意性の証明}：$(T, \iota)$ と $(T', \iota')$ がともに定義~\ref{c1:def:tensor} の普遍性を満たすとする。
+\begin{itemize}
+  \item $\iota': M \times N \to T'$ は $R$-双線形写像なので、$(T, \iota)$ の普遍性により $\varphi \circ \iota = \iota'$ を満たす $R$-線形写像 $\varphi: T \to T'$ がただ一つ存在する。
+  \item 同様に、$\iota: M \times N \to T$ は $R$-双線形写像なので、$(T', \iota')$ の普遍性により $\psi \circ \iota' = \iota$ を満たす $R$-線形写像 $\psi: T' \to T$ がただ一つ存在する。
+\end{itemize}
+このとき、合成 $\psi \circ \varphi: T \to T$ は $R$-線形写像であり、
+\[
+  (\psi \circ \varphi) \circ \iota = \psi \circ (\varphi \circ \iota) = \psi \circ \iota' = \iota
+\]
+を満たす。一方、恒等写像 $\mathrm{id}_T: T \to T$ も $R$-線形写像であって $\mathrm{id}_T \circ \iota = \iota$ を満たす。したがって $(T, \iota)$ の普遍性の\textbf{一意性部分}（$P = T, b = \iota$ と適用したもの）により、$\psi \circ \varphi = \mathrm{id}_T$ が従う。役割を入れ替えて $(T', \iota')$ に同じ議論を適用すれば $\varphi \circ \psi = \mathrm{id}_{T'}$ も得られる。ゆえに $\varphi$ は逆写像 $\psi$ をもつ $R$-加群同型であり、$\varphi \circ \iota = \iota'$ を満たす写像としてただ一つである。
+
+\textbf{(2) 存在の証明}：集合 $M \times N$ を添字集合とする直和 $F := \bigoplus_{(m, n) \in M \times N} R$ を考える（\ref{c1:subsec:modules} 項で導入した直和であり、\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} で「自由 $R$-加群」と呼ぶ対象である）。すなわち $F$ の元は、$r_{(m,n)} \neq 0_R$ となる対 $(m, n) \in M \times N$ が高々有限個であるような族（有限台族）$(r_{(m,n)})_{(m,n) \in M \times N}$ である。各 $(m, n) \in M \times N$ に対し、$(m, n)$ 成分のみが $1_R$ で他が $0_R$ である元を $e_{(m, n)} \in F$ と記す（零環 $R = \{0\}$ では $F = \{0\}$ かつすべての $e_{(m, n)} = 0$ である）。
+
+次に、$F$ の部分加群 $K \subseteq F$ を、すべての $m, m' \in M$、$n, n' \in N$、$r \in R$ にわたる次の4種類の元全体で生成される部分加群として定義する：
+\begin{enumerate}
+  \item $e_{(m + m',\, n)} - e_{(m,\, n)} - e_{(m',\, n)}$
+  \item $e_{(m,\, n + n')} - e_{(m,\, n)} - e_{(m,\, n')}$
+  \item $e_{(rm,\, n)} - r\,e_{(m,\, n)}$
+  \item $e_{(m,\, rn)} - r\,e_{(m,\, n)}$
+\end{enumerate}
+商加群 $T := F / K$ をとり、写像 $\iota: M \times N \to T$ を $\iota(m, n) := e_{(m, n)} + K$ と定める。$K$ の生成元 1〜4 により、$T$ の中では
+\begin{itemize}
+  \item $\iota(m + m', n) = \iota(m, n) + \iota(m', n)$
+  \item $\iota(m, n + n') = \iota(m, n) + \iota(m, n')$
+  \item $\iota(rm, n) = r\,\iota(m, n) = \iota(m, rn)$
+\end{itemize}
+が成り立つので、$\iota$ は $R$-双線形写像である。
+
+最後に $(T, \iota)$ の普遍性を検証する。任意の $R$-加群 $P$ と任意の $R$-双線形写像 $b: M \times N \to P$ を与える。$F$ の各元は有限台族 $(r_{(m,n)})_{(m,n) \in M \times N}$ そのものであるから、写像 $\hat{b}: F \to P$ を
+\[
+  \hat{b}\bigl((r_{(m,n)})_{(m,n) \in M \times N}\bigr) := \sum_{(m,n) \in M \times N} r_{(m,n)}\, b(m,n)
+\]
+と定義する（右辺は $r_{(m,n)} \neq 0_R$ となる高々有限個の添字にわたる有限和であり、すべて $0_R$ のときは $0_P$ とする）。この定義は表示の選び方に一切依存しないため、零環 $R = \{0\}$ の場合（このとき $F = \{0\}$, $P = \{0\}$ であり $\hat{b}(0) = 0$）を含めて完全に well-defined である。さらに、成分ごとの和とスカラー倍に対して
+\begin{align*}
+  \hat{b}\bigl((r_{(m,n)}) + (r'_{(m,n)})\bigr) &= \sum_{(m,n)} (r_{(m,n)} + r'_{(m,n)})\, b(m,n) = \hat{b}\bigl((r_{(m,n)})\bigr) + \hat{b}\bigl((r'_{(m,n)})\bigr), \\
+  \hat{b}\bigl(c(r_{(m,n)})\bigr) &= \sum_{(m,n)} (c r_{(m,n)})\, b(m,n) = c\,\hat{b}\bigl((r_{(m,n)})\bigr)
+\end{align*}
+が成り立つので $\hat{b}$ は $R$-線形写像であり、任意の $(m, n) \in M \times N$ に対して $\hat{b}(e_{(m,n)}) = 1_R\,b(m,n) = b(m,n)$ を満たす。
+
+ここで $b$ が $R$-双線形であることから、$K$ の4種類の生成元はすべて $\hat{b}$ によって $0 \in P$ に送られる：
+\begin{itemize}
+  \item $\hat{b}\bigl(e_{(m+m', n)} - e_{(m, n)} - e_{(m', n)}\bigr) = b(m+m', n) - b(m, n) - b(m', n) = 0$
+  \item $\hat{b}\bigl(e_{(m, n+n')} - e_{(m, n)} - e_{(m, n')}\bigr) = b(m, n+n') - b(m, n) - b(m, n') = 0$
+  \item $\hat{b}\bigl(e_{(rm, n)} - r\,e_{(m, n)}\bigr) = b(rm, n) - r\,b(m, n) = 0$
+  \item $\hat{b}\bigl(e_{(m, rn)} - r\,e_{(m, n)}\bigr) = b(m, rn) - r\,b(m, n) = 0$
+\end{itemize}
+ゆえに $K \subseteq \ker(\hat{b})$ である。したがって補題~\ref{c1:lem:iso-thm}（商からの誘導写像）により、$R$-線形写像 $\tilde{b}: T = F/K \to P$ が $\tilde{b}(x + K) := \hat{b}(x)$ によって well-defined に定まる。また任意の $(m, n) \in M \times N$ に対して
+\[
+  (\tilde{b} \circ \iota)(m, n) = \tilde{b}(e_{(m, n)} + K) = \hat{b}(e_{(m, n)}) = b(m, n)
+\]
+より $\tilde{b} \circ \iota = b$ が成り立つ。
+
+最後に $\tilde{b}$ の一意性を示す。$g: T \to P$ が $g \circ \iota = b$ を満たす別の $R$-線形写像だとする。$T = F/K$ の任意の元は有限和 $\sum_{k=1}^s r_k \iota(m_k, n_k)$ の形で表されるから、$g$ と $\tilde{b}$ の $R$-線形性より
+\[
+  g\!\left(\sum_{k=1}^s r_k \iota(m_k, n_k)\right) = \sum_{k=1}^s r_k g(\iota(m_k, n_k)) = \sum_{k=1}^s r_k b(m_k, n_k) = \tilde{b}\!\left(\sum_{k=1}^s r_k \iota(m_k, n_k)\right)
+\]
+となり $g = \tilde{b}$ である。以上で存在と一意性が完全に証明された。
+\end{proof}
+
+定理~\ref{c1:thm:tensor-exist} により、$M$ と $N$ の $R$ 上のテンソル積は一意な同型を除いて定まるので、これを
+\[
+  M \otimes_R N
+\]
+と記し、標準双線形写像の像 $\iota(m, n)$ を\textbf{$m \otimes n$}（基礎環を強調したいときは $m \otimes_R n$）と書く。$m \otimes n$ の形の元を\textbf{純粋テンソル（pure tensor / elementary tensor）}と呼ぶ。構成から、$M \otimes_R N$ の任意の元は純粋テンソルの有限和 $\sum_{k=1}^s m_k \otimes n_k$ として表され（係数 $r_k$ は $r_k(m_k \otimes n_k) = (r_k m_k) \otimes n_k$ として吸収できる）、次の基本計算規則を満たす：
+\begin{align*}
+  (m + m') \otimes n &= m \otimes n + m' \otimes n, & m \otimes (n + n') &= m \otimes n + m \otimes n', \\
+  (rm) \otimes n &= r(m \otimes n) = m \otimes (rn), & 0 \otimes n &= m \otimes 0 = 0.
+\end{align*}
+
+\begin{remark}[すべてのテンソルが純粋テンソルとは限らない]\label{c1:rem:pure-tensor}
+初学者が最も陥りやすい誤解は、「$M \otimes_R N$ の元はすべて $m \otimes n$ の形をしている」と思い込むことである。これは\textbf{誤り}である。
+
+具体例として、$R = \mathbb{R}$、$M = N = \mathbb{R}^2$（標準基底 $e_1 = (1, 0)^\top, e_2 = (0, 1)^\top$）をとろう。元
+\[
+  t = e_1 \otimes e_2 + e_2 \otimes e_1 \in \mathbb{R}^2 \otimes_{\mathbb{R}} \mathbb{R}^2
+\]
+が単一の純粋テンソル $u \otimes v$（ただし $u = a_1 e_1 + a_2 e_2$、$v = b_1 e_1 + b_2 e_2$）で書けたと仮定する。双線形性で展開すると
+\[
+  u \otimes v = a_1 b_1 (e_1 \otimes e_1) + a_1 b_2 (e_1 \otimes e_2) + a_2 b_1 (e_2 \otimes e_1) + a_2 b_2 (e_2 \otimes e_2)
+\]
+となる。ここで、クロネッカーのデルタ $\delta_{ip}$（$i = p$ のとき $1$、$i \neq p$ のとき $0$）を用いて、各 $(i, j) \in \{1, 2\}^2$ に対し $\mathbb{R}$-双線形写像 $b_{ij}: \mathbb{R}^2 \times \mathbb{R}^2 \to \mathbb{R}$ を $b_{ij}((x_1, x_2)^\top, (y_1, y_2)^\top) := x_i y_j$ と定める。すると普遍性により $\tilde{b}_{ij}(e_p \otimes e_q) = \delta_{ip}\delta_{jq}$ を満たす $\mathbb{R}$-線形写像 $\tilde{b}_{ij}: \mathbb{R}^2 \otimes_{\mathbb{R}} \mathbb{R}^2 \to \mathbb{R}$ が誘導される。よって $u \otimes v = t$ の両辺に $\tilde{b}_{11}, \tilde{b}_{12}, \tilde{b}_{21}, \tilde{b}_{22}$ を施すことで
+\[
+  a_1 b_1 = 0, \qquad a_1 b_2 = 1, \qquad a_2 b_1 = 1, \qquad a_2 b_2 = 0
+\]
+が得られる。第2式と第3式から $a_1 \neq 0$ かつ $b_1 \neq 0$ となるが、これは第1式 $a_1 b_1 = 0$ に矛盾する。ゆえに $e_1 \otimes e_2 + e_2 \otimes e_1$ は純粋テンソルではない。
+\end{remark}
+
+\subsection{テンソル積の基本代数法則と写像のテンソル積}\label{c1:subsec:tensor-props}
+
+テンソル積は、数の乗法に非常によく似た代数法則（交換律・単位律・結合律・分配律）を、\textbf{自然な同型}として満たす。
+
+\begin{proposition}[テンソル積の基本性質]\label{c1:prop:tensor-props}
+$R$ を可換環とし、$L, M, N, M', N'$ および $\{M_i\}_{i \in I}$ を $R$-加群とする。このとき以下が成り立つ。
+\begin{enumerate}
+  \item \textbf{（線形写像のテンソル積）} 2つの $R$-線形写像 $f: M \to M'$ と $g: N \to N'$ に対して、
+  \[
+    (f \otimes g)(m \otimes n) = f(m) \otimes g(n)
+  \]
+  を満たす $R$-線形写像 $f \otimes g: M \otimes_R N \to M' \otimes_R N'$ がただ一つ存在する。さらに $\mathrm{id}_M \otimes \mathrm{id}_N = \mathrm{id}_{M \otimes_R N}$ であり、合成可能な写像に対し $(f' \circ f) \otimes (g' \circ g) = (f' \otimes g') \circ (f \otimes g)$ を満たす。
+  \item \textbf{（交換律）} $M \otimes_R N \cong N \otimes_R M$（$m \otimes n \mapsto n \otimes m$）。
+  \item \textbf{（単位律）} $R \otimes_R M \cong M$（$r \otimes m \mapsto rm$）および $M \otimes_R R \cong M$（$m \otimes r \mapsto rm$）。
+  \item \textbf{（結合律）} $(L \otimes_R M) \otimes_R N \cong L \otimes_R (M \otimes_R N)$（$(l \otimes m) \otimes n \mapsto l \otimes (m \otimes n)$）。
+  \item \textbf{（直和との分配律）} $\left(\bigoplus_{i \in I} M_i\right) \otimes_R N \cong \bigoplus_{i \in I} (M_i \otimes_R N)$（$(m_i)_{i \in I} \otimes n \mapsto (m_i \otimes n)_{i \in I}$）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+すべてテンソル積の普遍性（定義~\ref{c1:def:tensor}）から直接に従う。
+
+\textbf{(1)} 写像 $b: M \times N \to M' \otimes_R N'$ を $b(m, n) := f(m) \otimes g(n)$ と定める。任意の $m, m_1, m_2 \in M$、$n, n_1, n_2 \in N$、$r \in R$ に対し、$f, g$ の $R$-線形性と $\otimes$ の $R$-双線形性から
+\begin{align*}
+  b(m_1 + m_2, n) &= (f(m_1) + f(m_2)) \otimes g(n) = b(m_1, n) + b(m_2, n), \\
+  b(m, n_1 + n_2) &= f(m) \otimes (g(n_1) + g(n_2)) = b(m, n_1) + b(m, n_2), \\
+  b(rm, n) &= (r f(m)) \otimes g(n) = r(f(m) \otimes g(n)) = f(m) \otimes (r g(n)) = b(m, rn)
+\end{align*}
+が成り立つので、$b$ は $R$-双線形である。よって普遍性により $(f \otimes g)(m \otimes n) = f(m) \otimes g(n)$ を満たす $R$-線形写像 $f \otimes g$ がただ一つ存在する。恒等写像と合成に関する等式は、$M \otimes_R N$ の生成元 $m \otimes n$ 上で両辺の値が一致することから従う（実際、$(\mathrm{id}_M \otimes \mathrm{id}_N)(m \otimes n) = m \otimes n$ かつ $((f' \otimes g') \circ (f \otimes g))(m \otimes n) = f'(f(m)) \otimes g'(g(n)) = ((f' \circ f) \otimes (g' \circ g))(m \otimes n)$ である）。
+
+\textbf{(2)} 写像 $b: M \times N \to N \otimes_R M$, $(m, n) \mapsto n \otimes m$ は $R$-双線形なので、普遍性より $R$-線形写像 $\tau: M \otimes_R N \to N \otimes_R M$, $m \otimes n \mapsto n \otimes m$ が誘導される。同じ構成を $M$ と $N$ を入れ替えて適用することで、$R$-線形写像 $\tau': N \otimes_R M \to M \otimes_R N$, $n \otimes m \mapsto m \otimes n$ も得られる。生成元上で $(\tau' \circ \tau)(m \otimes n) = m \otimes n$ および $(\tau \circ \tau')(n \otimes m) = n \otimes m$ なので $\tau' \circ \tau = \mathrm{id}_{M \otimes_R N}$ かつ $\tau \circ \tau' = \mathrm{id}_{N \otimes_R M}$ であり、$\tau$ は同型である。
+
+\textbf{(3)} 写像 $b: R \times M \to M$, $(r, m) \mapsto rm$ は $R$-加群の公理より $R$-双線形であるから、$R$-線形写像 $\mu: R \otimes_R M \to M$, $r \otimes m \mapsto rm$ が誘導される。一方、写像 $\nu: M \to R \otimes_R M$ を $\nu(m) := 1_R \otimes m$ と定めると、$\nu(m + m') = 1_R \otimes (m + m') = 1_R \otimes m + 1_R \otimes m'$、$\nu(rm) = 1_R \otimes rm = r(1_R \otimes m) = r\nu(m)$ より $\nu$ は $R$-線形である。そして $(\mu \circ \nu)(m) = \mu(1_R \otimes m) = 1_R m = m$ であり、生成元 $r \otimes m$ に対し
+\[
+  (\nu \circ \mu)(r \otimes m) = \nu(rm) = 1_R \otimes rm = (1_R r) \otimes m = r \otimes m
+\]
+となるので $\nu \circ \mu = \mathrm{id}_{R \otimes_R M}$ である。ゆえに $\mu$ は同型である。$M \otimes_R R \cong M$ も交換律 (2) と合成して $m \otimes r \mapsto r \otimes m \mapsto rm$ により得られる。
+
+\textbf{(4)} 各 $n \in N$ を固定するごとに、写像 $b_n: L \times M \to L \otimes_R (M \otimes_R N)$ を $b_n(l, m) := l \otimes (m \otimes n)$ と定める。これは $R$-双線形なので、普遍性により $R$-線形写像 $\tilde{b}_n: L \otimes_R M \to L \otimes_R (M \otimes_R N)$（$l \otimes m \mapsto l \otimes (m \otimes n)$）がただ一つ存在する。次に写像
+\[
+  B: (L \otimes_R M) \times N \to L \otimes_R (M \otimes_R N), \qquad (x, n) \mapsto \tilde{b}_n(x)
+\]
+を考える。$x$ についての $R$-線形性は $\tilde{b}_n$ の線形性から従う。第2引数 $n$ については、任意の元 $x = \sum_{k=1}^s l_k \otimes m_k \in L \otimes_R M$ に対し、
+\[
+  \tilde{b}_{n+n'}(x) = \sum_{k=1}^s l_k \otimes (m_k \otimes (n + n')) = \sum_{k=1}^s l_k \otimes (m_k \otimes n) + \sum_{k=1}^s l_k \otimes (m_k \otimes n') = \tilde{b}_n(x) + \tilde{b}_{n'}(x)
+\]
+および $\tilde{b}_{rn}(x) = \sum_{k=1}^s l_k \otimes (m_k \otimes rn) = r \sum_{k=1}^s l_k \otimes (m_k \otimes n) = r\,\tilde{b}_n(x)$ が成り立つから、$B$ は第2引数でも $R$-線形である。よって $B$ は $R$-双線形であり、普遍性から $R$-線形写像
+\[
+  \alpha: (L \otimes_R M) \otimes_R N \to L \otimes_R (M \otimes_R N), \qquad (l \otimes m) \otimes n \mapsto l \otimes (m \otimes n)
+\]
+が得られる。対称に、各 $l \in L$ を固定して $c_l: M \times N \to (L \otimes_R M) \otimes_R N$, $(m, n) \mapsto (l \otimes m) \otimes n$ を考えることで $R$-線形写像 $\beta: L \otimes_R (M \otimes_R N) \to (L \otimes_R M) \otimes_R N$, $l \otimes (m \otimes n) \mapsto (l \otimes m) \otimes n$ が得られる。生成元 $(l \otimes m) \otimes n$ および $l \otimes (m \otimes n)$ 上で $\beta \circ \alpha = \mathrm{id}$ かつ $\alpha \circ \beta = \mathrm{id}$ が成り立つため、$\alpha$ は同型である。
+
+\textbf{(5)} 写像 $b: \left(\bigoplus_{i \in I} M_i\right) \times N \to \bigoplus_{i \in I} (M_i \otimes_R N)$ を $((m_i)_{i \in I}, n) \mapsto (m_i \otimes n)_{i \in I}$ と定める。$m_i \neq 0$ となる $i$ が高々有限個なので $m_i \otimes n \neq 0$ となる $i$ も高々有限個であり、値域に正しく入る。各成分での双線形性より $b$ は $R$-双線形なので、$R$-線形写像 $\Phi: \left(\bigoplus_{i \in I} M_i\right) \otimes_R N \to \bigoplus_{i \in I} (M_i \otimes_R N)$ が誘導される。逆に、各 $j \in I$ に対し標準包含 $\iota_j: M_j \hookrightarrow \bigoplus_{i \in I} M_i$ を用いて (1) より $R$-線形写像 $\iota_j \otimes \mathrm{id}_N: M_j \otimes_R N \to \left(\bigoplus_{i \in I} M_i\right) \otimes_R N$ を作り、直和上で総和をとる写像 $\Psi((x_i)_{i \in I}) := \sum_{i \in I} (\iota_i \otimes \mathrm{id}_N)(x_i)$（非零成分が有限個なので有限和として well-defined）を定める。
+
+$\left(\bigoplus_{i \in I} M_i\right) \otimes_R N$ の生成元 $(m_i)_{i \in I} \otimes n$ に対し、
+\[
+  \Psi(\Phi((m_i)_{i \in I} \otimes n)) = \sum_{i \in I} (\iota_i \otimes \mathrm{id}_N)(m_i \otimes n) = \sum_{i \in I} (\iota_i(m_i) \otimes n) = \left(\sum_{i \in I} \iota_i(m_i)\right) \otimes n = (m_i)_{i \in I} \otimes n.
+\]
+また、$\bigoplus_{i \in I} (M_i \otimes_R N)$ は、ある1つの添字 $j \in I$ の成分のみが純粋テンソル $m_j \otimes n \in M_j \otimes_R N$ で他の成分がすべて $0$ である元 $\epsilon_j(m_j \otimes n)$ たちによって生成される。この生成元に対して
+\[
+  \Phi(\Psi(\epsilon_j(m_j \otimes n))) = \Phi(\iota_j(m_j) \otimes n) = \epsilon_j(m_j \otimes n)
+\]
+が成り立つ。よって $\Psi \circ \Phi = \mathrm{id}$ かつ $\Phi \circ \Psi = \mathrm{id}$ であり、$\Phi$ と $\Psi$ は互いに逆の同型である。
+\end{proof}
+
+\begin{corollary}[自由加群のテンソル積と基底公式]\label{c1:cor:free-tensor-basis}
+$R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}_{i \in I}$）および $N \cong \bigoplus_{j \in J} R$（基底 $\{f_j\}_{j \in J}$）を自由 $R$-加群とする。このとき
+\[
+  M \otimes_R N \cong \bigoplus_{(i, j) \in I \times J} R
+\]
+が成り立ち、純粋テンソルの族 $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底をなす。特に、$R = k$ が体で $V, W$ が有限次元 $k$-ベクトル空間であるとき、
+\[
+  \dim_k(V \otimes_k W) = (\dim_k V)(\dim_k W)
+\]
+が成り立つ。
+\end{corollary}
+
+\begin{proof}
+\ref{c1:subsec:modules} 項で示した同値性により、基底に対応する同型 $\varphi_M: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} M$（$\delta_i \mapsto e_i$）と $\varphi_N: \bigoplus_{j \in J} R \xrightarrow{\;\cong\;} N$（$\delta_j \mapsto f_j$）が存在する。命題~\ref{c1:prop:tensor-props} の (1)（同型のテンソル積）、(5)（分配律）、(2)（交換律）、および (3)（単位律）を順に適用すると、次の合成同型が得られる：
+\[
+  M \otimes_R N \xleftarrow{\;\cong\;} \left(\bigoplus_{i \in I} R\right) \otimes_R \left(\bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \left(R \otimes_R \bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \bigoplus_{j \in J} (R \otimes_R R) \xrightarrow{\;\cong\;} \bigoplus_{(i, j) \in I \times J} R.
+\]
+各段階の明示的な対応を追うと、純粋テンソル $e_i \otimes f_j$ はまさに $\bigoplus_{(i, j) \in I \times J} R$ の第 $(i, j)$ 成分のみが $1_R$ の標準元 $\delta_{(i, j)}$ に対応する。したがって \ref{c1:subsec:modules} 項の同値性より $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底である。特に $V, W$ が有限次元 $k$-ベクトル空間であれば $|I| = \dim_k V$、$|J| = \dim_k W$ より $|I \times J| = (\dim_k V)(\dim_k W)$ となり、次元公式が従う。
+\end{proof}
+
+\subsection{（発展コラム）3階テンソルとスライス表示 — 第12章への布石}\label{c1:subsec:3-tensor}
+
+（本項は第12章への見通しを与える発展コラムであり、初回通読時は読み飛ばして \ref{c1:sec:z-tensor} 節へ進んでもよい。）
+
+命題~\ref{c1:prop:tensor-props} (4) の結合律により、3つの加群のテンソル積 $L \otimes_R M \otimes_R N$ は括弧の付け方によらず同型を除いて一意に定まる。特に、$R = k$ を体（たとえば $k = \mathbb{R}$）とし、2次元ベクトル空間 $V = k^2$（標準基底 $e_0 = (1, 0)^\top, e_1 = (0, 1)^\top$）の3重テンソル積 $V \otimes_k V \otimes_k V$ を考えよう。
+
+系~\ref{c1:cor:free-tensor-basis} を2回適用すれば $\{e_i \otimes e_j \otimes e_k\}_{i, j, k \in \{0, 1\}}$ が $V \otimes_k V \otimes_k V$ の基底（次元 $2^3 = 8$）をなすことが厳密に保証されるため、この空間の任意の元は3つの添字 $i, j, k \in \{0, 1\}$ をもつ係数の表 $Y_{ijk} \in k$ によって
+\[
+  Y = \sum_{i, j, k \in \{0, 1\}} Y_{ijk}\,e_i \otimes e_j \otimes e_k
+\]
+と一意に表される。これは「2つの添字 $(i, j)$ で表される $2 \times 2$ 行列を、第3の添字 $k \in \{0, 1\}$ で積み重ねたもの（\textbf{3階テンソル}）」とみなすことができる。
+
+具体例として、3者（Alice, Bob, Carol）が共通の1ビット $0$ または $1$ を共有するときだけ $1$、それ以外は $0$ となる指示テンソル
+\[
+  Y = e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_1 \qquad \bigl(Y_{ijk} = \mathbf{1}_{i = j = k}\bigr)
+\]
+を考えよう（ここで $\mathbf{1}_{i=j=k}$ は条件 $i = j = k$ が成り立つとき $1$、それ以外は $0$ をとる指示記号であり、同じ元の3重テンソル積を $e_0^{\otimes 3} := e_0 \otimes e_0 \otimes e_0$ のように略記する）。Carol のビット $k$ を $0$ に固定すると $2 \times 2$ 行列 $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ が得られ、$k = 1$ に固定すると $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$ が得られる。この積層構造を視覚化したものが\textbf{図~\ref{c1:fig:3tensor}}である。
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, inner sep=7pt, font=\small},
+    sbox/.style={draw=primary!70, rounded corners=3pt, fill=white, align=center, inner sep=8pt, font=\small},
+    arr/.style={-{Stealth[length=2.3mm]}, thick, primary}
+  ]
+    \node[box] (Y) {\textbf{3階テンソル} $Y = e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_1$};
+    \node[sbox, below left=1.2cm and 0.4cm of Y] (S0) {%
+      \textbf{スライス $k = 0$（Carol $= 0$）}\\[4pt]
+      $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$
+    };
+    \node[sbox, below right=1.2cm and 0.4cm of Y] (S1) {%
+      \textbf{スライス $k = 1$（Carol $= 1$）}\\[4pt]
+      $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$
+    };
+    \draw[arr] (Y.south west) ++(1.2,0) -- (S0.north);
+    \draw[arr] (Y.south east) ++(-1.2,0) -- (S1.north);
+  \end{tikzpicture}
+  \caption{3階テンソル $Y_{ijk} = \mathbf{1}_{i=j=k}$ のスライス表示。第3添字 $k \in \{0, 1\}$ を固定するごとに $2 \times 2$ 行列（スライス）が現れ、2枚の行列を積層することで3階の表が構成される。}\label{c1:fig:3tensor}
+\end{figure}
+
+\textbf{図~\ref{c1:fig:3tensor} の読み方と展望}：2階のテンソル（行列）では行と列の2方向しか存在しないが、3階テンソルでは3つの添字が対称に絡み合う。この単純なテンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ に対し、局所線形変換と数論的積公式を用いて「情報共有コスト」を幾何学的に評価する視点が、第12章で紹介する現代の新たな算術的テンソル幾何学へと直結している。
+
+% ============================================================
+\section{整数環 $\mathbb{Z}$ 上のテンソル積計算と「ねじれ」の消滅}\label{c1:sec:z-tensor}
+
+ここからがいよいよ本書の数論的ハイライトである。基礎環を $R = \mathbb{Z}$ にとり、剰余環 $\mathbb{Z}/m\mathbb{Z}$ や有理数体 $\mathbb{Q}$ の間のテンソル積を厳密に計算してみよう。
+
+まず、任意の可換環 $R$ とそのイデアル $I \subseteq R$ に対して成り立つ、非常に便利な一般公式を用意する。
+
+\begin{lemma}[商環とのテンソル積]\label{c1:lem:quotient-tensor}
+$R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする。
+\[
+  IM := \left\{\sum_{k=1}^s a_k m_k \;\middle|\; s \in \mathbb{N},\; a_k \in I,\; m_k \in M\right\}
+\]
+を $I$ と $M$ の元たちの積で生成される部分加群とするとき、次の $R$-加群同型が成り立つ：
+\[
+  (R/I) \otimes_R M \cong M / IM, \qquad (r + I) \otimes m \mapsto rm + IM.
+\]
+\end{lemma}
+
+\begin{proof}
+写像 $b: (R/I) \times M \to M/IM$ を $b(r + I, m) := rm + IM$ と定める。まず well-defined 性を確かめる。$r + I = r' + I$ とすると $r - r' \in I$ なので、$(r - r')m \in IM$ となり、$rm + IM = r'm + IM$ である。次に $b$ の $R$-双線形性は、$R$-加群の分配律・結合律から確かめられる（実際、$b((r+I)+(r'+I), m) = (r+r')m + IM = b(r+I, m) + b(r'+I, m)$、$b(r+I, m+m') = r(m+m') + IM = b(r+I, m) + b(r+I, m')$、$b(s(r+I), m) = srm + IM = s(rm + IM) = b(r+I, sm)$ である）。したがってテンソル積の普遍性により、$R$-線形写像
+\[
+  \Phi: (R/I) \otimes_R M \to M / IM, \qquad (r + I) \otimes m \mapsto rm + IM
+\]
+がただ一つ定まる。
+
+逆写像を構成しよう。写像 $\psi_0: M \to (R/I) \otimes_R M$ を $\psi_0(m) := (1_R + I) \otimes m$ と定めると、これは $R$-線形である。任意の $a \in I$ と $m \in M$ に対して
+\[
+  \psi_0(am) = (1_R + I) \otimes (am) = (a \cdot 1_R + I) \otimes m = (a + I) \otimes m = (0 + I) \otimes m = 0
+\]
+が成り立つから、$IM \subseteq \ker(\psi_0)$ である。よって補題~\ref{c1:lem:iso-thm} により、商加群からの $R$-線形写像
+\[
+  \Psi: M / IM \to (R/I) \otimes_R M, \qquad m + IM \mapsto (1_R + I) \otimes m
+\]
+が well-defined に定まる。
+
+最後に両方向の合成を計算する。任意の $m + IM \in M/IM$ に対し
+\[
+  (\Phi \circ \Psi)(m + IM) = \Phi((1_R + I) \otimes m) = 1_R m + IM = m + IM.
+\]
+また、生成元 $(r + I) \otimes m \in (R/I) \otimes_R M$ に対し
+\[
+  (\Psi \circ \Phi)((r + I) \otimes m) = \Psi(rm + IM) = (1_R + I) \otimes rm = (r + I) \otimes m.
+\]
+ゆえに $\Phi \circ \Psi = \mathrm{id}_{M/IM}$ かつ $\Psi \circ \Phi = \mathrm{id}_{(R/I) \otimes_R M}$ であり、$\Phi$ は $R$-加群同型である。
+\end{proof}
+
+次に、整数環 $\mathbb{Z}$ における最大公約数とイデアルの基本関係を、自己完結的に証明しておこう。整数 $a, b \in \mathbb{Z}$ に対し、ある $q \in \mathbb{Z}$ が存在して $b = aq$ となるとき「$a$ は $b$ を割り切る」といい、$a \mid b$ と記す。
+
+\begin{lemma}[Bézout の等式と $\mathbb{Z}$ のイデアルの和]\label{c1:lem:bezout}
+任意の正の整数 $m, n \in \mathbb{Z}_{>0}$ とその最大公約数 $d := \gcd(m, n)$ に対し、$am + bn = d$ を満たす整数 $a, b \in \mathbb{Z}$ が存在する。したがって、$\mathbb{Z}$ のイデアルとして
+\[
+  m\mathbb{Z} + n\mathbb{Z} := \{xm + yn \mid x, y \in \mathbb{Z}\} = d\mathbb{Z}
+\]
+が成り立つ。
+\end{lemma}
+
+\begin{proof}
+集合 $J := m\mathbb{Z} + n\mathbb{Z}$ は $m \in J$ より正の整数を含む。正の整数の整列性により、$J$ に含まれる最小の正の整数 $d_0 \in J \cap \mathbb{Z}_{>0}$ が存在し、ある $a, b \in \mathbb{Z}$ に対して $d_0 = am + bn$ と書ける。
+
+まず $d_0 \mid m$ を示す。$m$ を $d_0$ で割った商 $q \in \mathbb{Z}$ と余り $r \in \mathbb{Z}$ を $m = q d_0 + r$（$0 \le r < d_0$）ととると、$r = m - q d_0 = (1 - qa)m + (-qb)n \in J$ となる。もし $r > 0$ であれば $d_0$ の最小性に矛盾するため $r = 0$、すなわち $d_0 \mid m$ である。まったく同じ議論を $n$ に適用すると $d_0 \mid n$ も得られる。よって $d_0$ は $m, n$ の公約数であり、最大公約数の定義より $d_0 \le d$ である。
+
+他方、$d \mid m$ かつ $d \mid n$ なので $d \mid (am + bn) = d_0$ であり、$d, d_0 > 0$ より $d \le d_0$ を得る。したがって $d_0 = d$ となり、$am + bn = d$ が成り立つ。これにより $d\mathbb{Z} \subseteq m\mathbb{Z} + n\mathbb{Z}$ であり、逆に $d \mid m, d \mid n$ から $m\mathbb{Z} + n\mathbb{Z} \subseteq d\mathbb{Z}$ も成り立つため、$m\mathbb{Z} + n\mathbb{Z} = d\mathbb{Z}$ が従う。
+\end{proof}
+
+ここで、具体例~\ref{c1:ex:rings} (3) で予告した「素数 $p$ に対して $\mathbb{Z}/p\mathbb{Z}$ が体となること」を直ちに確認しておこう。$\bar{a} \in \mathbb{Z}/p\mathbb{Z}$ が $\bar{a} \neq \bar{0}$ ならば $p \nmid a$ より $\gcd(|a|, p) = 1$（$a \neq 0$）であり、補題~\ref{c1:lem:bezout} より $xa + yp = 1$ を満たす $x, y \in \mathbb{Z}$ が存在する（$a < 0$ のときは $x$ の符号を反転すればよい）。剰余環 $\mathbb{Z}/p\mathbb{Z}$ で読めば $\bar{x}\bar{a} = \bar{1}$ となるので、すべての非零元が乗法逆元をもち $\mathbb{Z}/p\mathbb{Z}$ は体である。
+
+補題~\ref{c1:lem:quotient-tensor} と補題~\ref{c1:lem:bezout} を組み合わせると、最大公約数がテンソル積から自動的に現れる。
+
+\begin{theorem}[巡回群のテンソル積]\label{c1:thm:cyclic-tensor}
+任意の正の整数 $m, n \in \mathbb{Z}_{>0}$ に対し、$d := \gcd(m, n)$ とおくと、次の $\mathbb{Z}$-加群同型が成り立つ：
+\[
+  \mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/d\mathbb{Z}.
+\]
+特に、$m$ と $n$ が互いに素（$\gcd(m, n) = 1$）であれば $\mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} = 0$ である。
+\end{theorem}
+
+\begin{proof}
+補題~\ref{c1:lem:quotient-tensor} において $R = \mathbb{Z}$、$I = m\mathbb{Z}$、$M = \mathbb{Z}/n\mathbb{Z}$ とおくと、
+\[
+  \mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong (\mathbb{Z}/n\mathbb{Z}) \big/ m(\mathbb{Z}/n\mathbb{Z})
+\]
+が得られる。ここで自然な全射 $\pi: \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ と商写像 $\rho: \mathbb{Z}/n\mathbb{Z} \to (\mathbb{Z}/n\mathbb{Z})/m(\mathbb{Z}/n\mathbb{Z})$ の合成全射 $\tilde{\pi} := \rho \circ \pi$ の核を計算しよう。任意の $x \in \mathbb{Z}$ に対し、
+\begin{align*}
+  x \in \ker(\tilde{\pi}) &\iff \pi(x) \in m(\mathbb{Z}/n\mathbb{Z}) \\
+  &\iff \exists a \in \mathbb{Z},\; x + n\mathbb{Z} = am + n\mathbb{Z} \\
+  &\iff \exists a, b \in \mathbb{Z},\; x = am + bn \iff x \in m\mathbb{Z} + n\mathbb{Z}.
+\end{align*}
+補題~\ref{c1:lem:bezout} より $m\mathbb{Z} + n\mathbb{Z} = d\mathbb{Z}$ であるから、$\ker(\tilde{\pi}) = d\mathbb{Z}$ となる。補題~\ref{c1:lem:iso-thm}（準同型定理）により
+\[
+  (\mathbb{Z}/n\mathbb{Z}) \big/ m(\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}
+\]
+が成り立ち、先の同型と合成して $\mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/d\mathbb{Z}$ を得る。特に $d = 1$ のとき $\mathbb{Z}/1\mathbb{Z} = \{0\} = 0$ である。
+\end{proof}
+
+たとえば合成数どうしの場合、$\mathbb{Z}/6\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/10\mathbb{Z} \cong \mathbb{Z}/\gcd(6, 10)\mathbb{Z} = \mathbb{Z}/2\mathbb{Z}$ となり、素因数 $3$ と $5$ の成分は消滅して共通素因数 $2$ の成分だけが生き残る。
+
+定理~\ref{c1:thm:cyclic-tensor} の幾何学的・数論的な意味を噛みしめておこう。異なる2つの素数 $p \neq q$ に対して、
+\[
+  \mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0, \qquad \mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}
+\]
+となる。第3章で厳密に導入する「素イデアル全体がなす幾何学的空間 $\mathrm{Spec}(\mathbb{Z})$」（および第7章のテンソル三角幾何学）の言葉で言えば、素数 $p$ と $q$ はこの空間上の\textbf{異なる2点}に対応している。「異なる点に支えられた2つの加群のテンソル積は消滅し、同じ点に支えられた加群同士のテンソル積だけが生き残る」という現象は、幾何学における「2つの図形の共通部分をとる操作」にほかならない。テンソル積はすでに第1章の段階で、算術的幾何学の心臓部を覗かせているのである。
+
+次に、有理数体 $\mathbb{Q}$ とのテンソル積を計算しよう。整域 $R$（ここでは特に $R = \mathbb{Z}$）上の加群 $M$ の元 $m \in M$ に対し、ある非零元 $r \in R \setminus \{0\}$ が存在して $rm = 0$ となるとき、$m$ を\textbf{ねじれ元（torsion element）}という（注：零因子をもつ一般の環では、非零因子に制限して定義しないとねじれ元全体が部分加群にならないことがあるため、整域上で考えるのが標準である）。すべての元がねじれ元である $\mathbb{Z}$-加群を\textbf{ねじれ $\mathbb{Z}$-加群（torsion $\mathbb{Z}$-module）}と呼ぶ（たとえば $\mathbb{Z}/n\mathbb{Z}$ はねじれ $\mathbb{Z}$-加群である）。
+
+\begin{proposition}[$\mathbb{Q}$ とのテンソル積によるねじれの消滅]\label{c1:prop:q-tensor}
+\mbox{}
+\begin{enumerate}
+  \item 任意のねじれ $\mathbb{Z}$-加群 $T$ に対して、$\mathbb{Q} \otimes_{\mathbb{Z}} T = 0$ である。特に任意の $n \in \mathbb{Z}_{>0}$ に対し $\mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} = 0$。
+  \item $\mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Q} \cong \mathbb{Q}$（乗算 $x \otimes y \mapsto xy$ による同型）。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} $\mathbb{Q} \otimes_{\mathbb{Z}} T$ の任意の生成元 $q \otimes t$（$q \in \mathbb{Q}$, $t \in T$）が $0$ であることを示せばよい。$T$ はねじれ加群なので、ある非零整数 $n \in \mathbb{Z} \setminus \{0\}$ が存在して $nt = 0$ となる。$\mathbb{Q}$ では $n$ で割ることができるから、$q = n \cdot (q/n)$ と書ける。よって双線形性により
+\[
+  q \otimes t = \left(n \cdot \frac{q}{n}\right) \otimes t = \frac{q}{n} \otimes (nt) = \frac{q}{n} \otimes 0 = 0
+\]
+である。すべての生成元が $0$ なので $\mathbb{Q} \otimes_{\mathbb{Z}} T = 0$。
+
+\textbf{(2)} 通常の乗算 $b: \mathbb{Q} \times \mathbb{Q} \to \mathbb{Q}$, $(x, y) \mapsto xy$ は $\mathbb{Z}$-双線形なので、普遍性より $\mathbb{Z}$-線形写像 $\mu: \mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Q} \to \mathbb{Q}$, $x \otimes y \mapsto xy$ が定まる。逆に $\nu: \mathbb{Q} \to \mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Q}$ を $\nu(x) := x \otimes 1$ と定めると、これは $\mathbb{Z}$-線形であり、$(\mu \circ \nu)(x) = x \cdot 1 = x$ を満たす。他方、任意の生成元 $x \otimes (a/b)$（$x \in \mathbb{Q}$, $a \in \mathbb{Z}$, $b \in \mathbb{Z}_{>0}$）に対して、$b \in \mathbb{Z}$ を右へ移してから $a \in \mathbb{Z}$ を左へ移すことで（$\mathbb{Z}$-双線形性で動かせるスカラーは整数のみであることに注意）、
+\[
+  x \otimes \frac{a}{b} = \left(b \cdot \frac{x}{b}\right) \otimes \frac{a}{b} = \frac{x}{b} \otimes \left(b \cdot \frac{a}{b}\right) = \frac{x}{b} \otimes a = \left(\frac{ax}{b}\right) \otimes 1 = \nu\!\left(x \cdot \frac{a}{b}\right) = (\nu \circ \mu)\!\left(x \otimes \frac{a}{b}\right)
+\]
+となる。よって $\nu \circ \mu = \mathrm{id}_{\mathbb{Q} \otimes_{\mathbb{Z}} \mathbb{Q}}$ であり、$\mu$ は同型である。
+\end{proof}
+
+ここまでの結果を一覧表にまとめたものが\textbf{表~\ref{c1:tab:z-tensor}}である（ただし $p, q$ は相異なる素数とする）。
+
+\begin{table}[!htbp]
+  \centering
+  \caption{基本的な $\mathbb{Z}$-加群のテンソル積 $M \otimes_{\mathbb{Z}} N$ 計算早見表（$p, q$ は異なる素数）。}\label{c1:tab:z-tensor}
+  \begin{tabularx}{0.88\linewidth}{lCCCC}
+    \toprule
+    $M \backslash N$ & $\mathbb{Z}$ & $\mathbb{Z}/p\mathbb{Z}$ & $\mathbb{Z}/q\mathbb{Z}$ & $\mathbb{Q}$ \\
+    \midrule
+    $\mathbb{Z}$ & $\mathbb{Z}$ & $\mathbb{Z}/p\mathbb{Z}$ & $\mathbb{Z}/q\mathbb{Z}$ & $\mathbb{Q}$ \\
+    $\mathbb{Z}/p\mathbb{Z}$ & $\mathbb{Z}/p\mathbb{Z}$ & $\mathbb{Z}/p\mathbb{Z}$ & $0$ & $0$ \\
+    $\mathbb{Z}/q\mathbb{Z}$ & $\mathbb{Z}/q\mathbb{Z}$ & $0$ & $\mathbb{Z}/q\mathbb{Z}$ & $0$ \\
+    $\mathbb{Q}$ & $\mathbb{Q}$ & $0$ & $0$ & $\mathbb{Q}$ \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{表~\ref{c1:tab:z-tensor} の読み解き}：
+\begin{itemize}
+  \item 第1行・第1列は単位律（命題~\ref{c1:prop:tensor-props} (3)）により元の加群をそのまま返す。すなわち $\mathbb{Z}$ はテンソル積の「単位元」である。
+  \item 対角成分はすべて自分自身と同型（$M \otimes_{\mathbb{Z}} M \cong M$）になっている。
+  \item 非対角成分のうち、$\mathbb{Z}$ を含まない組み合わせ（異なる素数同士、または素数と $\mathbb{Q}$）はすべて $0$ に潰れる。これは、$\mathbb{Z}/p\mathbb{Z}$ が「素数 $p$ の情報」、$\mathbb{Q}$ が「すべての素数で割れる（ねじれのない）大域的情報」を担っており、互いに直交していることを表している。
+\end{itemize}
+
+\textbf{係数拡大（底変換）の視点}：一般の環準同型 $\varphi: R \to S$ が与えられると、$S$ は $r \cdot s := \varphi(r)s$ によって $R$-加群とみなせる。このとき任意の $R$-加群 $M$ とのテンソル積 $S \otimes_R M$ には、各 $s' \in S$ を固定した $R$-双線形写像 $(s, m) \mapsto (s's) \otimes m$ から誘導されるスカラー乗法
+\[
+  s' \cdot (s \otimes m) := (s's) \otimes m
+\]
+により自然な\textbf{$S$-加群構造}が入る（結合律や分配律は生成元 $s \otimes m$ 上で直ちに確かめられる）。この操作 $M \mapsto S \otimes_R M$ を\textbf{係数拡大（extension of scalars）}または\textbf{底変換（base change）}と呼ぶ。本節の補題~\ref{c1:lem:quotient-tensor} は標準射影 $R \twoheadrightarrow R/I$ に伴う係数拡大 $R/I \otimes_R M \cong M/IM$（「法 $I$ での還元」）、命題~\ref{c1:prop:q-tensor} は包含写像 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ に伴う係数拡大 $\mathbb{Q} \otimes_{\mathbb{Z}} M$（「ねじれを消して $\mathbb{Q}$-ベクトル空間化する操作」）の代表例であり、次章以降ではこの操作が関手・随伴として一般化される。
+
+% ============================================================
+\section{完全列・右完全性・自由加群・射影加群・平坦加群の入口}\label{c1:sec:exact}
+
+加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する。
+
+\begin{definition}[完全列と短完全列]\label{c1:def:exact}
+$R$-加群と $R$-線形写像の列
+\[
+  \cdots \longrightarrow M_{k-1} \xrightarrow{\;f_{k-1}\;} M_k \xrightarrow{\;f_k\;} M_{k+1} \longrightarrow \cdots
+\]
+において、各 $k$ に対し $\mathrm{Im}(f_{k-1}) = \ker(f_k)$ が成り立つとき、この列を\textbf{完全列（exact sequence）}という。特に、両端に零加群 $0 = \{0\}$（および一意な零写像）を置いた3つの $R$-加群からなる完全列
+\[
+  0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightarrow 0
+\]
+を\textbf{短完全列（short exact sequence）}という。
+\end{definition}
+
+定義を展開すると、$0 \to M' \xrightarrow{i} M \xrightarrow{p} M'' \to 0$ が短完全列であることは、次の3条件が同時に成り立つことと同値である：
+\begin{enumerate}
+  \item $M'$ での完全性：$\ker(i) = \mathrm{Im}(0 \to M') = \{0\}$、すなわち $i$ は\textbf{単射}である。
+  \item $M$ での完全性：$\mathrm{Im}(i) = \ker(p)$。
+  \item $M''$ での完全性：$\mathrm{Im}(p) = \ker(M'' \to 0) = M''$、すなわち $p$ は\textbf{全射}である。
+\end{enumerate}
+
+たとえば、任意の正の整数 $n \in \mathbb{Z}_{>0}$ に対し、$n$ 倍写像と自然な商写像からなる列
+\[
+  0 \longrightarrow \mathbb{Z} \xrightarrow{\;\times n\;} \mathbb{Z} \xrightarrow{\;\pi\;} \mathbb{Z}/n\mathbb{Z} \longrightarrow 0
+\]
+は典型的な短完全列である。
+
+さて、任意の $R$-加群 $N$ を固定し、短完全列に「$-\otimes_R N$」を施すとどうなるだろうか。次の定理が基本事実を与える。
+
+\begin{theorem}[テンソル積の右完全性]\label{c1:thm:right-exact}
+$0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightarrow 0$ を $R$-加群の短完全列とし、$N$ を任意の $R$-加群とする。このとき、命題~\ref{c1:prop:tensor-props} (1) で誘導される列
+\[
+  M' \otimes_R N \xrightarrow{\;i \otimes \mathrm{id}_N\;} M \otimes_R N \xrightarrow{\;p \otimes \mathrm{id}_N\;} M'' \otimes_R N \longrightarrow 0
+\]
+は完全列である。
+\end{theorem}
+
+\begin{proof}
+示すべきことは、(a) $p \otimes \mathrm{id}_N$ が全射であること、および (b) $\mathrm{Im}(i \otimes \mathrm{id}_N) = \ker(p \otimes \mathrm{id}_N)$ の2点である。
+
+\textbf{(a) 全射性の証明}：$M'' \otimes_R N$ の任意の元は純粋テンソルの有限和 $\sum_{k=1}^s m_k'' \otimes n_k$ と書ける。$p: M \to M''$ は全射なので、各 $m_k'' \in M''$ に対して $p(m_k) = m_k''$ を満たす $m_k \in M$ が存在する。このとき
+\[
+  (p \otimes \mathrm{id}_N)\!\left(\sum_{k=1}^s m_k \otimes n_k\right) = \sum_{k=1}^s p(m_k) \otimes n_k = \sum_{k=1}^s m_k'' \otimes n_k
+\]
+となるから、$p \otimes \mathrm{id}_N$ は全射である。
+
+\textbf{(b) $\mathrm{Im}(i \otimes \mathrm{id}_N) = \ker(p \otimes \mathrm{id}_N)$ の証明}：まず、$p \circ i = 0$ より、命題~\ref{c1:prop:tensor-props} (1) を用いて
+\[
+  (p \otimes \mathrm{id}_N) \circ (i \otimes \mathrm{id}_N) = (p \circ i) \otimes \mathrm{id}_N = 0 \otimes \mathrm{id}_N = 0
+\]
+であるから、包含 $\mathrm{Im}(i \otimes \mathrm{id}_N) \subseteq \ker(p \otimes \mathrm{id}_N)$ が成り立つ。
+
+逆の包含 $\ker(p \otimes \mathrm{id}_N) \subseteq \mathrm{Im}(i \otimes \mathrm{id}_N)$ を示すため、$J := \mathrm{Im}(i \otimes \mathrm{id}_N) \subseteq M \otimes_R N$ とおき、商加群 $Q := (M \otimes_R N)/J$ を考える。$J \subseteq \ker(p \otimes \mathrm{id}_N)$ なので、補題~\ref{c1:lem:iso-thm} により準同型 $p \otimes \mathrm{id}_N$ は商加群を経由して $R$-線形写像
+\[
+  \overline{p}: Q = (M \otimes_R N)/J \longrightarrow M'' \otimes_R N, \qquad (x + J) \mapsto (p \otimes \mathrm{id}_N)(x)
+\]
+を誘導する。もし $\overline{p}$ が\textbf{単射}（さらには同型）であることを示せれば、任意の $x \in \ker(p \otimes \mathrm{id}_N)$ に対し $\overline{p}(x + J) = 0 \implies x + J = 0 \implies x \in J = \mathrm{Im}(i \otimes \mathrm{id}_N)$ となって証明が完了する。
+
+そこで、$\overline{p}$ の逆写像 $\psi: M'' \otimes_R N \to Q$ をテンソル積の普遍性によって直接構成しよう。写像 $b: M'' \times N \to Q$ を次のように定める：任意の $(m'', n) \in M'' \times N$ に対し、$p$ の全射性より $p(m) = m''$ となる $m \in M$ を1つ選び、
+\[
+  b(m'', n) := (m \otimes n) + J \in Q
+\]
+とおく。これが $m$ の選び方によらない（well-defined である）ことを確かめる。もし $p(m_1) = p(m_2) = m''$ ならば、$p(m_1 - m_2) = 0$ より $m_1 - m_2 \in \ker(p) = \mathrm{Im}(i)$ である。ゆえにある $m' \in M'$ が存在して $m_1 - m_2 = i(m')$ となる。したがって
+\[
+  (m_1 \otimes n) - (m_2 \otimes n) = (m_1 - m_2) \otimes n = i(m') \otimes n = (i \otimes \mathrm{id}_N)(m' \otimes n) \in J
+\]
+となり、$(m_1 \otimes n) + J = (m_2 \otimes n) + J$ が成り立つ。よって $b$ は well-defined である。
+
+さらに $b$ は $R$-双線形である。$m_1'' = p(m_1), m_2'' = p(m_2)$ とすれば $p(m_1 + m_2) = m_1'' + m_2''$ なので
+\[
+  b(m_1'' + m_2'', n) = ((m_1 + m_2) \otimes n) + J = (m_1 \otimes n + J) + (m_2 \otimes n + J) = b(m_1'', n) + b(m_2'', n)
+\]
+であり、$b(m'', n_1 + n_2) = (m \otimes (n_1 + n_2)) + J = b(m'', n_1) + b(m'', n_2)$、および $p(rm) = r p(m) = r m''$ より $b(r m'', n) = (rm \otimes n) + J = r(m \otimes n + J) = b(m'', rn)$ も成り立つ。
+
+ゆえにテンソル積の普遍性により、$R$-線形写像 $\psi: M'' \otimes_R N \to Q$ で $\psi(m'' \otimes n) = b(m'', n)$ を満たすものがただ一つ存在する。この $\psi$ に対し、$Q$ の任意の生成元 $(m \otimes n) + J$ について
+\[
+  (\psi \circ \overline{p})((m \otimes n) + J) = \psi(p(m) \otimes n) = b(p(m), n) = (m \otimes n) + J
+\]
+が成り立つから、$\psi \circ \overline{p} = \mathrm{id}_Q$ である。したがって $\overline{p}$ は単射であり（さらに $M'' \otimes_R N$ の生成元 $m'' \otimes n$ と $p(m) = m''$ に対し $(\overline{p} \circ \psi)(m'' \otimes n) = \overline{p}((m \otimes n) + J) = p(m) \otimes n = m'' \otimes n$ より $\overline{p} \circ \psi = \mathrm{id}_{M'' \otimes_R N}$ となるので同型でもある）、$\ker(p \otimes \mathrm{id}_N) = J = \mathrm{Im}(i \otimes \mathrm{id}_N)$ が証明された。
+\end{proof}
+
+\begin{remark}[左完全性の破れ]\label{c1:rem:left-exact-fail}
+定理~\ref{c1:thm:right-exact} では、左端に「$0 \to$」を\textbf{付け加えていない}ことに強く注意されたい。実際、単射 $i: M' \hookrightarrow M$ に対して $i \otimes \mathrm{id}_N: M' \otimes_R N \to M \otimes_R N$ は\textbf{一般には単射にならない}。
+
+最も象徴的な反例を $R = \mathbb{Z}$ で確認しよう。短完全列
+\[
+  0 \longrightarrow \mathbb{Z} \xrightarrow{\;\times 2\;} \mathbb{Z} \xrightarrow{\;\pi\;} \mathbb{Z}/2\mathbb{Z} \longrightarrow 0
+\]
+に $N = \mathbb{Z}/2\mathbb{Z}$ をテンソルする。単位律（命題~\ref{c1:prop:tensor-props} (3)）より $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/2\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z}$、定理~\ref{c1:thm:cyclic-tensor} より $\mathbb{Z}/2\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/2\mathbb{Z} \cong \mathbb{Z}/2\mathbb{Z}$ である。この同一視のもとで写像 $(\times 2) \otimes \mathrm{id}_{\mathbb{Z}/2\mathbb{Z}}$ がどのようになるかを計算すると、任意の $a \in \mathbb{Z}$ と $\bar{x} \in \mathbb{Z}/2\mathbb{Z}$ に対し
+\[
+  ((\times 2) \otimes \mathrm{id}_{\mathbb{Z}/2\mathbb{Z}})(a \otimes \bar{x}) = (2a) \otimes \bar{x} = a \otimes (2\bar{x}) = a \otimes 0 = 0
+\]
+となる。つまり誘導される列は
+\[
+  \mathbb{Z}/2\mathbb{Z} \xrightarrow{\;0\;} \mathbb{Z}/2\mathbb{Z} \xrightarrow{\;\mathrm{id}\;} \mathbb{Z}/2\mathbb{Z} \longrightarrow 0
+\]
+となり、左側の写像は\textbf{零写像}であって単射ではない（核として $\mathbb{Z}/2\mathbb{Z}$ 全体が丸ごと潰れてしまう）。
+\end{remark}
+
+\takeaway{先への展望（第4章への伏線）}{この「左端で失われた核 $\mathbb{Z}/2\mathbb{Z}$」は単なる不都合ではなく、$\mathbb{Z}/2\mathbb{Z}$ の数論的ねじれを測る新しい不変量 $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/2\mathbb{Z}, \mathbb{Z}/2\mathbb{Z}) \cong \mathbb{Z}/2\mathbb{Z}$ として第4章で復活する。そしてこの導来テンソル積 $\otimes^{\mathbf{L}}$（第4〜5章で厳密に定義する）こそが、第5〜7章のテンソル三角幾何学の土台となる。}
+
+一方、どのような加群 $N$ をテンソルすれば単射性が常に保たれるのだろうか。この問いに答えるため、最後に3つの重要な加群のクラスを定義する。
+
+\begin{definition}[自由加群・射影加群・平坦加群]\label{c1:def:free-proj-flat}
+$R$ を可換環、$N$ を $R$-加群とする。
+\begin{enumerate}
+  \item \textbf{自由加群（free module）}：ある添字集合 $I$ に対して $N \cong \bigoplus_{i \in I} R$ であるとき、$N$ を\textbf{自由 $R$-加群}という（\ref{c1:subsec:modules} 項で示した通り、これは $N$ が基底をもつことと同値である）。
+  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。（注：射影加群は「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する。）
+  \item \textbf{平坦加群（flat module）}：任意の単射 $R$-線形写像 $i: M' \hookrightarrow M$ に対して $i \otimes \mathrm{id}_N: M' \otimes_R N \to M \otimes_R N$ も単射になるとき（定理~\ref{c1:thm:right-exact} と合わせれば、任意の短完全列に対して $-\otimes_R N$ が短完全列を保つとき）、$N$ を\textbf{平坦 $R$-加群}という。なお、交換律（命題~\ref{c1:prop:tensor-props} (2)）による同型 $\tau_M: M \otimes_R N \xrightarrow{\;\cong\;} N \otimes_R M$ は $(\mathrm{id}_N \otimes i) \circ \tau_{M'} = \tau_M \circ (i \otimes \mathrm{id}_N)$ を満たすので、$i \otimes \mathrm{id}_N$ が単射であることと $\mathrm{id}_N \otimes i$ が単射であることは完全に同値である。
+\end{enumerate}
+\end{definition}
+
+これら3つのクラスの間には、次の明確な包含関係が成り立つ。
+
+\begin{proposition}[自由 $\implies$ 射影 $\implies$ 平坦]\label{c1:prop:hierarchy}
+任意の可換環 $R$ に対し、自由 $R$-加群は射影 $R$-加群であり、射影 $R$-加群は平坦 $R$-加群である。
+\end{proposition}
+
+\begin{proof}
+\textbf{(1) 自由 $\implies$ 射影}：$N$ が自由ならば $N' = 0$ とおけば $N \oplus 0 \cong N$ が自由なので射影である。
+
+\textbf{(2) 自由 $\implies$ 平坦}：まず $N \cong \bigoplus_{j \in J} R$ が自由加群であるとする。任意の単射 $i: M' \hookrightarrow M$ をとる。命題~\ref{c1:prop:tensor-props} (2), (3), (5) の自然な同型（交換律・単位律・分配律から従う右分配律）を用いると、次の合成同型が得られる：
+\[
+  M' \otimes_R \left(\bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{j \in J} (M' \otimes_R R) \xrightarrow{\;\cong\;} \bigoplus_{j \in J} M'
+\]
+および $M$ に対する同じ合成同型のもとで、写像 $i \otimes \mathrm{id}_N$ は直和の各成分に $i$ を適用する写像 $\bigoplus_{j \in J} i: \bigoplus_{j \in J} M' \to \bigoplus_{j \in J} M$ に対応する。実際、純粋テンソル $m' \otimes (r_j)_{j \in J} \in M' \otimes_R \left(\bigoplus_{j \in J} R\right)$ は $i \otimes \mathrm{id}_N$ で $i(m') \otimes (r_j)_{j \in J}$ に送られ、上記の合成同型を通すと $(r_j i(m'))_{j \in J} = (i(r_j m'))_{j \in J}$ となるから、生成元上で両辺の写像が一致する。$i$ が単射なので、$(i(m'_j))_j = 0 \implies$ すべての $j$ で $i(m'_j) = 0 \implies$ すべての $j$ で $m'_j = 0$ である。よって $\bigoplus_{j \in J} i$ は単射であり、したがって $i \otimes \mathrm{id}_N$ も単射である。
+
+\textbf{(3) 射影 $\implies$ 平坦}：$N$ を射影 $R$-加群とする。定義により、ある $R$-加群 $N'$ が存在して $F := N \oplus N'$ は自由 $R$-加群である。任意の単射 $i: M' \hookrightarrow M$ に対し、交換律と分配律（命題~\ref{c1:prop:tensor-props} (2), (5)）から定まる自然な同型写像
+\[
+  \Phi_{M'}: M' \otimes_R F \xrightarrow{\;\cong\;} (M' \otimes_R N) \oplus (M' \otimes_R N'), \qquad \Phi_{M}: M \otimes_R F \xrightarrow{\;\cong\;} (M \otimes_R N) \oplus (M \otimes_R N')
+\]
+（それぞれ純粋テンソル $y \otimes (n, n')$ を $(y \otimes n,\, y \otimes n')$ に送る）を考える。任意の純粋テンソル $m' \otimes (n, n') \in M' \otimes_R F$ に対し、
+\begin{align*}
+  \bigl(\Phi_M \circ (i \otimes \mathrm{id}_F)\bigr)\bigl(m' \otimes (n, n')\bigr) &= \Phi_M\bigl(i(m') \otimes (n, n')\bigr) = \bigl(i(m') \otimes n,\; i(m') \otimes n'\bigr) \\
+  &= \bigl((i \otimes \mathrm{id}_N) \oplus (i \otimes \mathrm{id}_{N'})\bigr)\bigl(\Phi_{M'}(m' \otimes (n, n'))\bigr)
+\end{align*}
+となるため、生成元上で一致して可換関係
+\[
+  \Phi_M \circ (i \otimes \mathrm{id}_F) = \bigl((i \otimes \mathrm{id}_N) \oplus (i \otimes \mathrm{id}_{N'})\bigr) \circ \Phi_{M'}
+\]
+が成り立つ。(2) より自由加群 $F$ は平坦なので $i \otimes \mathrm{id}_F$ は単射であり、同型 $\Phi_M, \Phi_{M'}$ と合成した $(i \otimes \mathrm{id}_N) \oplus (i \otimes \mathrm{id}_{N'}) = \Phi_M \circ (i \otimes \mathrm{id}_F) \circ \Phi_{M'}^{-1}$ も単射である。したがって、任意の $x \in M' \otimes_R N$ に対し $(i \otimes \mathrm{id}_N)(x) = 0$ ならば
+\[
+  \bigl((i \otimes \mathrm{id}_N) \oplus (i \otimes \mathrm{id}_{N'})\bigr)(x, 0) = \bigl((i \otimes \mathrm{id}_N)(x),\, 0\bigr) = (0, 0)
+\]
+より $(x, 0) = (0, 0)$ すなわち $x = 0$ が従う。ゆえに $i \otimes \mathrm{id}_N$ は単射であり、$N$ は平坦である。
+\end{proof}
+
+これら3つのクラスと一般の $R$-加群の包含関係を整理したものが\textbf{図~\ref{c1:fig:hierarchy}}である。
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.85cm,
+    cls/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, inner sep=6pt, minimum width=2.85cm, font=\footnotesize},
+    arr/.style={-{Stealth[length=2.1mm]}, thick, primary}
+  ]
+    \node[cls] (Free) {\textbf{自由加群}\\[2pt]例：$\mathbb{Z}^n,\; R$};
+    \node[cls, right=of Free] (Proj) {\textbf{射影加群}\\[2pt]例：$\mathbb{Z}/6\mathbb{Z}$ 上の $3R$};
+    \node[cls, right=of Proj] (Flat) {\textbf{平坦加群}\\[2pt]例：$\mathbb{Z}$ 上の $\mathbb{Q}$};
+    \node[cls, right=of Flat] (All) {\textbf{一般の $R$-加群}\\[2pt]例：$\mathbb{Z}$ 上の $\mathbb{Z}/2\mathbb{Z}$};
+
+    \draw[arr] (Free) -- node[above, font=\scriptsize] {$\subsetneq$} (Proj);
+    \draw[arr] (Proj) -- node[above, font=\scriptsize] {$\subsetneq$} (Flat);
+    \draw[arr] (Flat) -- node[above, font=\scriptsize] {$\subsetneq$} (All);
+  \end{tikzpicture}
+  \caption{$R$-加群の4つのクラスの厳密な包含関係（左から右へ真に含まれる）。各クラスを区別する具体的な反例をノード内に併記した。}\label{c1:fig:hierarchy}
+\end{figure}
+
+\textbf{図~\ref{c1:fig:hierarchy} の読み方}：すべての自由加群は射影的であり、すべての射影加群は平坦であるが、各矢印の逆向きは一般には成り立たない。これらの反例を次に確認しよう。
+
+\begin{remark}[逆の包含は成り立たない]\label{c1:rem:converse-fail}
+命題~\ref{c1:prop:hierarchy} の逆は一般には成り立たない。
+\begin{itemize}
+  \item \textbf{平坦だが射影でない例}：有理数体 $\mathbb{Q}$ は $\mathbb{Z}$-加群として\textbf{平坦}であるが（演習~\ref{c1:exer:q-flat}）、\textbf{射影ではない}（演習~\ref{c1:exer:q-not-proj}）。第3章で導入する「局所化」が一般に平坦加群を与えることから、数論幾何学では平坦性が極めて中心的な役割を果たす。
+  \item \textbf{射影だが自由でない例}：可換環 $R = \mathbb{Z}/6\mathbb{Z}$ 上で、2つの部分加群 $N := 3R = \{\bar{0}, \bar{3}\}$（位数 $2$）と $N' := 2R = \{\bar{0}, \bar{2}, \bar{4}\}$（位数 $3$）を考える。$R$-線形写像 $\sigma: N \oplus N' \to R$, $(x, y) \mapsto x + y$ は全単射である。実際、$N \cap N' = \{\bar{0}\}$ より $x + y = \bar{0} \implies x = -y \in N \cap N' = \{\bar{0}\} \implies (x, y) = (\bar{0}, \bar{0})$ ゆえ単射であり、任意の $\bar{a} \in R$ は $\bar{a} = \bar{3}a + \bar{4}a = \bar{3}a + \bar{2}(2a) \in N + N'$（$\bar{3} + \bar{4} = \bar{7} = \bar{1}$）と書けるため全射である。よって $N \oplus N' \cong R$ であり、$N$ は自由 $R$-加群 $R$ の直和因子なので\textbf{射影 $R$-加群}である。
+
+  一方、任意の自由 $R$-加群 $\bigoplus_{i \in I} R$ の元の個数は、$I = \emptyset$ のとき $6^0 = 1$、$I$ が有限集合 $|I| = k \ge 1$ のとき $6^k$、$I$ が無限集合のとき無限個であり、いずれも $|N| = 2$ と一致しない。よって $N$ は自由 $R$-加群ではない。
+\end{itemize}
+\end{remark}
+
+% ============================================================
+\section{章末演習問題}\label{c1:sec:exercises}
+
+\subsection*{基礎問題}
+
+\begin{exercise}[有限生成アーベル群のテンソル積]\label{c1:exer:fin-abel}
+次の $\mathbb{Z}$-加群のテンソル積を計算し、巡回群の直和で表せ。
+\[
+  (\mathbb{Z}^2 \oplus \mathbb{Z}/6\mathbb{Z}) \otimes_{\mathbb{Z}} (\mathbb{Z}/4\mathbb{Z} \oplus \mathbb{Z}/9\mathbb{Z}).
+\]
+\end{exercise}
+
+\begin{exercise}[複素数体の $\mathbb{R}$ 上のテンソル積]\label{c1:exer:c-tensor}
+複素数体 $\mathbb{C}$ を $\mathbb{R}$-ベクトル空間とみなすとき、$\mathbb{R}$-ベクトル空間としての同型
+\[
+  \mathbb{C} \otimes_{\mathbb{R}} \mathbb{C} \cong \mathbb{C} \times \mathbb{C}
+\]
+を具体的に構成して証明せよ（ただし $\mathbb{C} \times \mathbb{C}$ は成分ごとの和と実数倍により $\mathbb{R}$-ベクトル空間とみなす）。
+\end{exercise}
+
+\subsection*{標準問題}
+
+\begin{exercise}[短完全列へのテンソルと核の計算]\label{c1:exer:tor-kernel}
+$p$ を素数、$m \in \mathbb{Z}_{>0}$ を正の整数とする。短完全列
+\[
+  0 \longrightarrow \mathbb{Z} \xrightarrow{\;\times p\;} \mathbb{Z} \xrightarrow{\;\pi\;} \mathbb{Z}/p\mathbb{Z} \longrightarrow 0
+\]
+に $-\otimes_{\mathbb{Z}} \mathbb{Z}/m\mathbb{Z}$ を施して得られる右完全列の左側の写像
+\[
+  (\times p) \otimes \mathrm{id}_{\mathbb{Z}/m\mathbb{Z}} : \mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/m\mathbb{Z} \longrightarrow \mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/m\mathbb{Z}
+\]
+の核（kernel）を、$p \mid m$ の場合と $\gcd(p, m) = 1$ の場合に分けて計算せよ。
+\end{exercise}
+
+\begin{exercise}[ねじれ加群と平坦性の破れ]\label{c1:exer:torsion-flat}
+\mbox{}
+\begin{enumerate}
+  \item 任意の $n \ge 2$ に対して、$\mathbb{Z}/n\mathbb{Z}$ は平坦 $\mathbb{Z}$-加群ではないことを示せ。
+  \item 任意の $\mathbb{Z}$-加群 $M$ に対し、そのねじれ元全体 $M_{\mathrm{tors}} := \{m \in M \mid \exists n \in \mathbb{Z}_{>0},\; nm = 0\}$ は部分加群をなし、$\mathbb{Q} \otimes_{\mathbb{Z}} M \cong \mathbb{Q} \otimes_{\mathbb{Z}} (M / M_{\mathrm{tors}})$ が成り立つことを示せ（なお、\ref{c1:sec:z-tensor} 節のねじれ元の定義では非零整数 $r \in \mathbb{Z} \setminus \{0\}$ をとったが、$r < 0$ のとき $(-r)m = -(rm) = 0$ なので $n \in \mathbb{Z}_{>0}$ に制限した本演習の定義と符号反転により同値である）。
+\end{enumerate}
+\end{exercise}
+
+\subsection*{発展問題}
+
+\begin{exercise}[$\mathbb{Q}$ の平坦性の直接証明]\label{c1:exer:q-flat}
+有理数体 $\mathbb{Q}$ は $\mathbb{Z}$-加群として\textbf{平坦}であることを、次の手順で厳密に証明せよ。
+\begin{enumerate}
+  \item 任意の $\mathbb{Z}$-加群 $M$ に対し、$\mathbb{Q} \otimes_{\mathbb{Z}} M$ の任意の元は「単一の純粋テンソル $\frac{1}{d} \otimes m$（$d \in \mathbb{Z}_{>0}, m \in M$）」の形に書き直せることを示せ。
+  \item $\mathbb{Q} \otimes_{\mathbb{Z}} M$ において $\frac{1}{d} \otimes m = 0$ であるための必要十分条件が「ある $k \in \mathbb{Z}_{>0}$ が存在して $km = 0$」であることを示せ。
+  \item これを用いて、任意の単射 $i: M' \hookrightarrow M$ に対し $\mathrm{id}_{\mathbb{Q}} \otimes i$（したがって定義~\ref{c1:def:free-proj-flat} (3) の注意より $i \otimes \mathrm{id}_{\mathbb{Q}}$）が単射であることを導け。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[$\mathbb{Q}$ は射影 $\mathbb{Z}$-加群ではない]\label{c1:exer:q-not-proj}
+\mbox{}
+\begin{enumerate}
+  \item $\mathrm{Hom}_{\mathbb{Z}}(\mathbb{Q}, \mathbb{Z}) = \{0\}$（零写像しか存在しないこと）を証明せよ。
+  \item (1) を用いて、$\mathbb{Q}$ は自由 $\mathbb{Z}$-加群の直和因子になれないこと、すなわち\textbf{射影 $\mathbb{Z}$-加群ではない}ことを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection*{演習問題の解答・ヒント}
+
+\begin{solution}
+分配律（命題~\ref{c1:prop:tensor-props} (5)）、交換律（命題~\ref{c1:prop:tensor-props} (2)）、単位律（命題~\ref{c1:prop:tensor-props} (3)）、および定理~\ref{c1:thm:cyclic-tensor} を順に用いる。
+\begin{align*}
+  (\mathbb{Z}^2 \oplus \mathbb{Z}/6\mathbb{Z}) \otimes_{\mathbb{Z}} (\mathbb{Z}/4\mathbb{Z} \oplus \mathbb{Z}/9\mathbb{Z}) &\cong (\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/4\mathbb{Z})^2 \oplus (\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/9\mathbb{Z})^2 \\
+  &\quad \oplus (\mathbb{Z}/6\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/4\mathbb{Z}) \oplus (\mathbb{Z}/6\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/9\mathbb{Z}) \\
+  &\cong (\mathbb{Z}/4\mathbb{Z})^2 \oplus (\mathbb{Z}/9\mathbb{Z})^2 \oplus \mathbb{Z}/\gcd(6,4)\mathbb{Z} \oplus \mathbb{Z}/\gcd(6,9)\mathbb{Z} \\
+  &\cong (\mathbb{Z}/4\mathbb{Z})^2 \oplus (\mathbb{Z}/9\mathbb{Z})^2 \oplus \mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}.
+\end{align*}
+（なお、互いに素な $a, b$ に対する自然な写像 $\mathbb{Z}/ab\mathbb{Z} \to \mathbb{Z}/a\mathbb{Z} \oplus \mathbb{Z}/b\mathbb{Z}$, $x + ab\mathbb{Z} \mapsto (x + a\mathbb{Z}, x + b\mathbb{Z})$ は、核が $a\mathbb{Z} \cap b\mathbb{Z} = ab\mathbb{Z}$（実際、補題~\ref{c1:lem:bezout} より $ua + vb = 1$ と書けるので、$a \mid x$ かつ $b \mid x$ なら $x = uax + vbx$ より $ab \mid x$）ゆえ単射であり、両辺の位数がともに $ab$ なので同型となる。これを用いれば $(\mathbb{Z}/36\mathbb{Z})^2 \oplus \mathbb{Z}/6\mathbb{Z}$ とまとめることもできる。）
+\end{solution}
+
+\begin{solution}
+写像 $b: \mathbb{C} \times \mathbb{C} \to \mathbb{C} \times \mathbb{C}$ を
+\[
+  b(z, w) := (zw,\, z\overline{w})
+\]
+と定める（$\overline{w}$ は複素共役）。複素共役は $\mathbb{R}$-線形なので、$b$ は $\mathbb{R}$-双線形写像である。よって普遍性より $\mathbb{R}$-線形写像 $\Phi: \mathbb{C} \otimes_{\mathbb{R}} \mathbb{C} \to \mathbb{C} \times \mathbb{C}$ で $\Phi(z \otimes w) = (zw, z\overline{w})$ を満たすものがただ一つ定まる。
+
+次に逆写像 $\Psi: \mathbb{C} \times \mathbb{C} \to \mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$ を直接構成する。任意の $(u, v) \in \mathbb{C} \times \mathbb{C}$ に対し
+\[
+  \Psi(u, v) := \frac{u + v}{2} \otimes 1 + \frac{u - v}{2i} \otimes i
+\]
+と定める。これは $u, v$ について $\mathbb{R}$-線形である。両方向の合成を計算しよう。まず任意の $(u, v) \in \mathbb{C} \times \mathbb{C}$ に対し、$\overline{1} = 1, \overline{i} = -i$ より
+\[
+  (\Phi \circ \Psi)(u, v) = \left(\frac{u+v}{2} \cdot 1 + \frac{u-v}{2i} \cdot i,\; \frac{u+v}{2} \cdot 1 + \frac{u-v}{2i} \cdot (-i)\right) = \left(\frac{u+v}{2} + \frac{u-v}{2},\; \frac{u+v}{2} - \frac{u-v}{2}\right) = (u, v).
+\]
+次に、$\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}$ の任意の純粋テンソル $z \otimes w$ に対し、$w = a + bi$（$a, b \in \mathbb{R}$）と書くと $\overline{w} = a - bi$ なので、
+\begin{align*}
+  (\Psi \circ \Phi)(z \otimes w) &= \Psi(z(a+bi),\, z(a-bi)) \\
+  &= \frac{z(a+bi) + z(a-bi)}{2} \otimes 1 + \frac{z(a+bi) - z(a-bi)}{2i} \otimes i \\
+  &= (az) \otimes 1 + (bz) \otimes i = z \otimes a + z \otimes (bi) = z \otimes (a + bi) = z \otimes w
+\end{align*}
+となる（最後の変形は $a, b \in \mathbb{R}$ なので $\mathbb{R}$-双線形性によりスカラー $a, b$ を右へ移せることを用いた）。よって $\Phi \circ \Psi = \mathrm{id}_{\mathbb{C} \times \mathbb{C}}$ かつ $\Psi \circ \Phi = \mathrm{id}_{\mathbb{C} \otimes_{\mathbb{R}} \mathbb{C}}$ であり、$\Phi$ は $\mathbb{R}$-ベクトル空間の同型である。
+\end{solution}
+
+\begin{solution}
+単位律（命題~\ref{c1:prop:tensor-props} (3)）の同型 $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/m\mathbb{Z} \cong \mathbb{Z}/m\mathbb{Z}$（$a \otimes \bar{x} \mapsto a\bar{x}$）のもとで、写像 $(\times p) \otimes \mathrm{id}_{\mathbb{Z}/m\mathbb{Z}}$ は $p$ 倍写像
+\[
+  \mu_p: \mathbb{Z}/m\mathbb{Z} \to \mathbb{Z}/m\mathbb{Z}, \qquad \bar{x} \mapsto p\bar{x}
+\]
+と一致する。$\bar{x} \in \ker(\mu_p) \iff m \mid px$ である。
+\begin{itemize}
+  \item \textbf{場合1：$\gcd(p, m) = 1$ のとき}。補題~\ref{c1:lem:bezout} より $ap + bm = 1$ を満たす整数 $a, b \in \mathbb{Z}$ が存在する。両辺に $x$ を掛けて $x = a(px) + b(mx)$ となるから、$m \mid px$ ならば $m \mid x$ すなわち $\bar{x} = 0$ である。ゆえに $\ker(\mu_p) = \{0\} = 0$（単射）。
+  \item \textbf{場合2：$p \mid m$ のとき}。$m = pk$（$k \in \mathbb{Z}_{>0}$）とおくと、$m \mid px \iff pk \mid px \iff k \mid x$ である。したがって $\ker(\mu_p) = \{\bar{0}, \bar{k}, \overline{2k}, \dots, \overline{(p-1)k}\} \cong \mathbb{Z}/p\mathbb{Z}$。
+\end{itemize}
+\end{solution}
+
+\begin{solution}
+\mbox{}
+\begin{enumerate}
+  \item 短完全列 $0 \to \mathbb{Z} \xrightarrow{\times n} \mathbb{Z} \to \mathbb{Z}/n\mathbb{Z} \to 0$ に $-\otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z}$ を施すと、単位律のもとで $(\times n) \otimes \mathrm{id}_{\mathbb{Z}/n\mathbb{Z}}$ は $\mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z}$ の $n$ 倍写像、すなわち零写像になる。$n \ge 2$ より $\mathbb{Z}/n\mathbb{Z} \neq 0$ なのでこれは単射ではない。ゆえに $\mathbb{Z}/n\mathbb{Z}$ は平坦ではない。
+  \item $m_1, m_2 \in M_{\mathrm{tors}}$ に対し $n_1 m_1 = 0, n_2 m_2 = 0$（$n_1, n_2 \in \mathbb{Z}_{>0}$）とすれば $(n_1 n_2)(m_1 + m_2) = 0$、また任意の $r \in \mathbb{Z}$ に対し $n_1(rm_1) = 0$ であり、$0 \in M_{\mathrm{tors}}$（$1 \cdot 0 = 0$）なので $M_{\mathrm{tors}}$ は部分加群である。短完全列 $0 \to M_{\mathrm{tors}} \to M \to M/M_{\mathrm{tors}} \to 0$ に $\mathbb{Q} \otimes_{\mathbb{Z}} -$ を施すと、交換律（命題~\ref{c1:prop:tensor-props} (2)）と定理~\ref{c1:thm:right-exact}（右完全性）より完全列
+  \[
+    \mathbb{Q} \otimes_{\mathbb{Z}} M_{\mathrm{tors}} \longrightarrow \mathbb{Q} \otimes_{\mathbb{Z}} M \longrightarrow \mathbb{Q} \otimes_{\mathbb{Z}} (M/M_{\mathrm{tors}}) \longrightarrow 0
+  \]
+  を得る。ここで命題~\ref{c1:prop:q-tensor} (1) より $\mathbb{Q} \otimes_{\mathbb{Z}} M_{\mathrm{tors}} = 0$ なので、右側の写像は核が $0$ かつ全射、すなわち同型 $\mathbb{Q} \otimes_{\mathbb{Z}} M \cong \mathbb{Q} \otimes_{\mathbb{Z}} (M/M_{\mathrm{tors}})$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}
+\mbox{}
+\begin{enumerate}
+  \item \textbf{（単一テンソルへの通分）}：任意の元 $x = \sum_{j=1}^s \frac{a_j}{b_j} \otimes m_j \in \mathbb{Q} \otimes_{\mathbb{Z}} M$（$a_j \in \mathbb{Z}, b_j \in \mathbb{Z}_{>0}$）をとる（$s = 0$ のときは $0 = \frac{1}{1} \otimes 0$）。共通分母 $d := \prod_{j=1}^s b_j \in \mathbb{Z}_{>0}$ とおき、$c_j := a_j (d/b_j) \in \mathbb{Z}$ とすると $\frac{a_j}{b_j} = \frac{c_j}{d}$ なので、
+  \[
+    x = \sum_{j=1}^s \left(c_j \cdot \frac{1}{d}\right) \otimes m_j = \sum_{j=1}^s \frac{1}{d} \otimes (c_j m_j) = \frac{1}{d} \otimes \left(\sum_{j=1}^s c_j m_j\right)
+  \]
+  と単一の純粋テンソル $\frac{1}{d} \otimes m$（$m = \sum_{j=1}^s c_j m_j \in M$）に書ける。
+  \item \textbf{（消滅条件の特徴付け）}：
+  \begin{itemize}
+    \item （$\Leftarrow$）ある $k \in \mathbb{Z}_{>0}$ で $km = 0$ ならば、$\frac{1}{d} \otimes m = \left(k \cdot \frac{1}{kd}\right) \otimes m = \frac{1}{kd} \otimes (km) = \frac{1}{kd} \otimes 0 = 0$。
+    \item （$\Rightarrow$）逆を示すため、集合 $S := \mathbb{Z}_{>0} \times M$ 上に二項関係 $(d_1, m_1) \sim (d_2, m_2) \iff \exists k \in \mathbb{Z}_{>0},\; k(d_2 m_1 - d_1 m_2) = 0$ を導入する。これは同値関係である：反射律は $k = 1$ で $d_1 m_1 - d_1 m_1 = 0$、対称律は同じ $k$ で $k(d_1 m_2 - d_2 m_1) = -k(d_2 m_1 - d_1 m_2) = 0$、推移律は $k_1(d_2 m_1 - d_1 m_2) = 0$ かつ $k_2(d_3 m_2 - d_2 m_3) = 0$ に対し $k = k_1 k_2 d_2 \in \mathbb{Z}_{>0}$ をとれば $k(d_3 m_1 - d_1 m_3) = k_2 d_3 \cdot k_1(d_2 m_1 - d_1 m_2) + k_1 d_1 \cdot k_2(d_3 m_2 - d_2 m_3) = 0$ となることから従う。同値類を $\frac{m}{d}$ と書き、商集合 $Q_M := S/\!\sim$ に和 $\frac{m_1}{d_1} + \frac{m_2}{d_2} := \frac{d_2 m_1 + d_1 m_2}{d_1 d_2}$ と $\mathbb{Z}$-倍 $r \cdot \frac{m}{d} := \frac{rm}{d}$ を入れる。代表元の取り換え $(d_1, m_1) \sim (d_1', m_1')$（$k_1(d_1' m_1 - d_1 m_1') = 0$）に対し、$k_1((d_1' d_2)(d_2 m_1 + d_1 m_2) - (d_1 d_2)(d_2 m_1' + d_1' m_2)) = d_2^2 k_1(d_1' m_1 - d_1 m_1') = 0$ および $k_1(d_1' r m_1 - d_1 r m_1') = r k_1(d_1' m_1 - d_1 m_1') = 0$ が成り立ち、和の定義は $(d_1, m_1)$ と $(d_2, m_2)$ に関して対称なので第2引数の代表元取り換えについても well-defined である。これにより $Q_M$ は零元 $\frac{0}{1}$ をもつ $\mathbb{Z}$-加群をなす。
+    \item 次に写像 $b: \mathbb{Q} \times M \to Q_M$ を $b\!\left(\frac{a}{d}, m\right) := \frac{am}{d}$（$a \in \mathbb{Z}, d \in \mathbb{Z}_{>0}$）と定める。分数表示の変更 $\frac{a}{d} = \frac{a'}{d'}$（すなわち $a d' = a' d$）に対し $1 \cdot (d'(am) - d(a'm)) = (ad' - a'd)m = 0$ なので $b$ は well-defined である。また $b\!\left(\frac{a_1}{d_1} + \frac{a_2}{d_2}, m\right) = \frac{(a_1 d_2 + a_2 d_1)m}{d_1 d_2} = \frac{a_1 m}{d_1} + \frac{a_2 m}{d_2}$、$b\!\left(\frac{a}{d}, m_1 + m_2\right) = \frac{a(m_1 + m_2)}{d} = \frac{am_1}{d} + \frac{am_2}{d}$、および $b\!\left(r\frac{a}{d}, m\right) = \frac{ram}{d} = r \cdot \frac{am}{d} = b\!\left(\frac{a}{d}, rm\right)$ より $b$ は $\mathbb{Z}$-双線形である。
+    \item 普遍性により $\mathbb{Z}$-線形写像 $\tilde{b}: \mathbb{Q} \otimes_{\mathbb{Z}} M \to Q_M$ で $\tilde{b}\!\left(\frac{1}{d} \otimes m\right) = \frac{m}{d}$ となるものが誘導される。したがって $\mathbb{Q} \otimes_{\mathbb{Z}} M$ で $\frac{1}{d} \otimes m = 0$ ならば、$Q_M$ において $\frac{m}{d} = \frac{0}{1}$ となり、ある $k \in \mathbb{Z}_{>0}$ が存在して $k(1 \cdot m - d \cdot 0) = km = 0$ が従う。
+  \end{itemize}
+  \item \textbf{（単射性の証明）}：任意の単射 $i: M' \hookrightarrow M$ をとる。$\mathbb{Q} \otimes_{\mathbb{Z}} M'$ の元 $x$ が $(\mathrm{id}_{\mathbb{Q}} \otimes i)(x) = 0$ を満たすとする。(1) より $x = \frac{1}{d} \otimes m'$（$d \in \mathbb{Z}_{>0}, m' \in M'$）と書ける。すると $\mathbb{Q} \otimes_{\mathbb{Z}} M$ において $\frac{1}{d} \otimes i(m') = 0$ なので、(2) よりある $k \in \mathbb{Z}_{>0}$ が存在して $k i(m') = i(k m') = 0$ となる。$i$ は単射なので $k m' = 0$ である。再び (2)（$\Leftarrow$）より $x = \frac{1}{d} \otimes m' = 0$ が従う。ゆえに $\mathrm{id}_{\mathbb{Q}} \otimes i$ は単射であり、定義~\ref{c1:def:free-proj-flat} (3) の注意（交換律による左右同値性）より $i \otimes \mathrm{id}_{\mathbb{Q}}$ も単射となる。したがって $\mathbb{Q}$ は平坦 $\mathbb{Z}$-加群である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}
+\mbox{}
+\begin{enumerate}
+  \item 任意の $\mathbb{Z}$-線形写像 $f: \mathbb{Q} \to \mathbb{Z}$ をとり、任意の $q \in \mathbb{Q}$ に対し $a := f(q) \in \mathbb{Z}$ とおく。任意の正の整数 $n \in \mathbb{Z}_{>0}$ に対して $q = n \cdot \frac{q}{n}$ なので、$f$ の $\mathbb{Z}$-線形性より
+  \[
+    a = f(q) = f\!\left(n \cdot \frac{q}{n}\right) = n \cdot f\!\left(\frac{q}{n}\right).
+  \]
+  すなわち整数 $a$ はすべての正の整数 $n$ で割り切れる。そのような整数は $a = 0$ のみである（もし $a \neq 0$ なら $n = |a| + 1$ で割り切れない）。ゆえにすべての $q \in \mathbb{Q}$ について $f(q) = 0$ であり、$\mathrm{Hom}_{\mathbb{Z}}(\mathbb{Q}, \mathbb{Z}) = \{0\}$。
+  \item もし $\mathbb{Q}$ が射影 $\mathbb{Z}$-加群であれば、ある $\mathbb{Z}$-加群 $N'$ と添字集合 $I$ が存在して同型 $\theta: \mathbb{Q} \oplus N' \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \mathbb{Z}$ がある。標準包含 $q \mapsto (q, 0)$ と $\theta$ を合成することで、単射 $\mathbb{Z}$-線形写像 $\iota: \mathbb{Q} \hookrightarrow \bigoplus_{i \in I} \mathbb{Z}$ が得られる。各 $i \in I$ への射影 $\pi_i: \bigoplus_{j \in I} \mathbb{Z} \to \mathbb{Z}$ と合成すると、$\pi_i \circ \iota \in \mathrm{Hom}_{\mathbb{Z}}(\mathbb{Q}, \mathbb{Z})$ であるが、(1) よりすべての $i \in I$ に対して $\pi_i \circ \iota = 0$ である。したがって任意の $q \in \mathbb{Q}$ に対して $\iota(q)$ の全成分が $0$ すなわち $\iota(q) = 0$ となり、$\iota$ の単射性に矛盾する（$\mathbb{Q} \neq \{0\}$）。ゆえに $\mathbb{Q}$ は射影 $\mathbb{Z}$-加群ではない。
+\end{enumerate}
+\end{solution}
+
+\end{document}

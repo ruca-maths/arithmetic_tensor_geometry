@@ -1,0 +1,409 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第12章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第12章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{12.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{12.\arabic{figure}}
+\renewcommand{\thetable}{12.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{12.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{12.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{12.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{12.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{12.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第12章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 算術的テンソル幾何学の新展開 — 漸近スペクトルと積公式}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第1章の多重線形代数と $\mathbb{Z}$ 上のテンソル積から始まった本書の旅も、いよいよ最終章を迎えた。第6〜9章では Balmer のテンソル三角幾何学（TTG）、第10章では淡中圏、第11章ではアルティン・モチーフの tt-幾何を通じて、「テンソル積という乗法構造から\textbf{スペクトルや群}を取り出し、算術的問題を幾何学的に解く」視座を培ってきた。
+
+本章では視野をさらに広げ、圏論的スペクトルとは異なるもう1つの強力な「テンソルのスペクトル」——Volker Strassen による\textbf{漸近スペクトル（asymptotic spectrum）}——と、3階テンソルの凸幾何・情報共有コスト、さらに整数行列式の局所 $p$ 進可除性と大域サイズを結びつける\textbf{数論的積公式}による評価手法を紹介する。最後に、本書で学んだ4つのアプローチを総括し、現代数学の最先端へ踏み出すための読書ロードマップを掲げる。
+
+\takeaway{本章の前提知識}{第1章（3階テンソル・テンソル積・テンソルランク）、第6章（スペクトルによる普遍的分類の思想）、第7章（素数ごとの局所データと大域の対比）。}
+
+
+\section{もう一つの「テンソルのスペクトル」：Strassen の漸近スペクトルと半環双対性}\label{c12:sec:asymptotic}
+第1章で定義した3階テンソル $T \in U \otimes_k V \otimes_k W$（$U, V, W$ は体 $k$ 上の有限次元ベクトル空間）は、行列積の計算複雑性（行列積指数 $\omega$）や量子情報理論（多者間エンタングルメント変換）の中心的対象である。Volker Strassen (1988) は、テンソルたちの全体が直和とクロネッカー積によって\textbf{前順序付き半環}をなすことを見抜き、可換環の Zariski スペクトルや Balmer スペクトルとは異なる「実数値のスペクトル」を構成した。
+
+\begin{definition}[テンソルの前順序付き半環・制限順序・漸近ランク・漸近スペクトル]\label{c12:def:asymptotic}
+$k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル $T \in U \otimes_k V \otimes_k W$ の同型類全体を $\mathcal{R}$ とおく。
+\begin{enumerate}
+  \item \textbf{半環構造 $(\mathcal{R}, \oplus, \boxtimes)$}: 2つの3階テンソル $T_1 \in U_1 \otimes_k V_1 \otimes_k W_1$ と $T_2 \in U_2 \otimes_k V_2 \otimes_k W_2$ に対し、
+  \begin{itemize}
+    \item \textbf{直和（加法）}: $T_1 \oplus T_2 \in (U_1 \oplus U_2) \otimes_k (V_1 \oplus V_2) \otimes_k (W_1 \oplus W_2)$（零元は $0$）、
+    \item \textbf{クロネッカー積（乗法）}: $T_1 \boxtimes T_2 \in (U_1 \otimes_k U_2) \otimes_k (V_1 \otimes_k V_2) \otimes_k (W_1 \otimes_k W_2)$（単位元は $\langle 1 \rangle := e_1 \otimes e_1 \otimes e_1$）
+  \end{itemize}
+  によって、$\mathcal{R}$ は可換半環をなす。自然数 $n \in \mathbb{N}$ に対し、単位テンソル $\langle n \rangle := \sum_{i=1}^n e_i \otimes e_i \otimes e_i$ は $\langle m \rangle \oplus \langle n \rangle = \langle m+n \rangle$、$\langle m \rangle \boxtimes \langle n \rangle = \langle mn \rangle$ を満たす。
+  \item \textbf{制限順序（restriction preorder）$T \le S$}: $T \in U_1 \otimes_k V_1 \otimes_k W_1$ と $S \in U_2 \otimes_k V_2 \otimes_k W_2$ に対し、線形写像 $A: U_2 \to U_1$、$B: V_2 \to V_1$、$C: W_2 \to W_1$ が存在して $(A \otimes B \otimes C)(S) = T$ となるとき \textbf{$T \le S$} と記す（$S$ から局所的な線形変換だけで $T$ を作れることを意味する）。
+  \item \textbf{テンソルランク $R(T)$ と漸近ランク $\underset{\sim}{R}(T)$}:
+  \[
+    R(T) \;:=\; \min\bigl\{r \in \mathbb{N} \;\big|\; T \le \langle r \rangle\bigr\}, \qquad \underset{\sim}{R}(T) \;:=\; \lim_{n \to \infty} R\!\left(T^{\boxtimes n}\right)^{1/n} \;=\; \inf_{n \ge 1} R\!\left(T^{\boxtimes n}\right)^{1/n}.
+  \]
+  ここで $T = 0$ のときは $\underset{\sim}{R}(0) = 0$ であり、$T \neq 0$ のときは $R(T^{\boxtimes n}) \ge 1$ かつ $R(T^{\boxtimes(m+n)}) \le R(T^{\boxtimes m}) R(T^{\boxtimes n})$ より実数列 $a_n := \log R(T^{\boxtimes n})$ が劣加法的であるため、Fekete の補題（劣加法的実数列 $a_{m+n} \le a_m + a_n$ に対して $\lim_{n \to \infty} a_n/n = \inf_{n \ge 1} a_n/n$ が存在する）により極限が存在し下限に一致する。
+  \item \textbf{漸近制限順序 $T \lesssim S$}: 任意の $\varepsilon > 0$ に対し、ある $n_0 \in \mathbb{Z}_{>0}$ が存在してすべての $n \ge n_0$ で $T^{\boxtimes n} \le S^{\boxtimes n} \boxtimes \langle \lfloor 2^{\varepsilon n} \rfloor \rangle$ が成り立つとき \textbf{$T \lesssim S$} と記す。
+  \item \textbf{漸近スペクトル（asymptotic spectrum）$X(\mathcal{R})$}: $\mathcal{R}$ から非負実数 $\mathbb{R}_{\ge 0}$ への写像 $\phi: \mathcal{R} \to \mathbb{R}_{\ge 0}$ であって、
+  \begin{itemize}
+    \item \textbf{加法性}: $\phi(T_1 \oplus T_2) = \phi(T_1) + \phi(T_2)$、
+    \item \textbf{乗法性}: $\phi(T_1 \boxtimes T_2) = \phi(T_1)\phi(T_2)$ かつ $\phi(\langle 1 \rangle) = 1$、
+    \item \textbf{単調性}: $T_1 \le T_2 \implies \phi(T_1) \le \phi(T_2)$
+  \end{itemize}
+  をすべて満たすもの（\textbf{スペクトル点}）全体の集合を \textbf{$X(\mathcal{R})$} と記し、すべての評価写像 $\phi \mapsto \phi(T)$ が連続となる最弱の位相を入れる。
+\end{enumerate}
+\end{definition}
+
+この定義のもとで、Strassen は関数解析の Gelfand 双対や代数幾何の Nullstellensatz にも匹敵する双対定理を証明した。
+
+\begin{theorem}[Strassen の双対定理：Strassen 1988, Theorem 3.8]\label{c12:thm:strassen}
+3階テンソルの前順序付き半環 $(\mathcal{R}, \oplus, \boxtimes, \le)$ の漸近スペクトル $X := X(\mathcal{R})$ は\textbf{空でないコンパクト Hausdorff 空間}である。さらに、自然な評価写像 $\Phi: \mathcal{R} \to C(X, \mathbb{R}_{\ge 0})$（$\Phi(T)(\phi) := \phi(T)$）は漸近制限順序を完全に特徴付ける：
+\[
+  T \lesssim S \;\Longleftrightarrow\; \forall \phi \in X,\quad \phi(T) \le \phi(S).
+\]
+特に、任意のテンソル $T \in \mathcal{R}$ の漸近ランクはスペクトル上の最大値として与えられる：
+\[
+  \underset{\sim}{R}(T) \;=\; \max_{\phi \in X} \phi(T).
+\]
+\end{theorem}
+
+\emph{(最大値公式の確認)} 任意の $\phi \in X$ は加法性と $\phi(\langle 1 \rangle) = 1$ より $\phi(\langle r \rangle) = r$ を満たす（演習~\ref{c12:exer:unit-tensor}）。また任意の正整数 $p, q$ について、定義~\ref{c12:def:asymptotic} (3)(4) より、$\underset{\sim}{R}(T) < p^{1/q}$ ならば十分大きいすべての $n$ で $R(T^{\boxtimes qn}) < p^n$（すなわち $T^{\boxtimes qn} \le \langle p \rangle^{\boxtimes n}$）となって $T^{\boxtimes q} \lesssim \langle p \rangle$ が成り立ち、逆に $T^{\boxtimes q} \lesssim \langle p \rangle$ ならば任意の $\varepsilon > 0$ に対し十分大きい $n$ で $R(T^{\boxtimes qn}) \le p^n \cdot 2^{\varepsilon n}$ ゆえ $qn$ 乗根の極限と $\varepsilon \to 0$ から $\underset{\sim}{R}(T) \le p^{1/q}$ が従う（すなわち $\underset{\sim}{R}(T) < p^{1/q} \implies T^{\boxtimes q} \lesssim \langle p \rangle \implies \underset{\sim}{R}(T) \le p^{1/q}$）。一方、双対定理より $T^{\boxtimes q} \lesssim \langle p \rangle \iff \forall \phi \in X,\; \phi(T)^q \le p \iff \forall \phi \in X,\; \phi(T) \le p^{1/q}$ である。$p^{1/q}$ の形の数が正実数全体で稠密であることと $X$ のコンパクト性（ゆえに $\sup_{\phi \in X} \phi(T) = \max_{\phi \in X} \phi(T)$）から、$\underset{\sim}{R}(T) = \max_{\phi \in X} \phi(T)$ が従う。
+
+
+\section{3階テンソルと情報共有コスト：正三角形と凸包の周長}\label{c12:sec:triangle}
+漸近スペクトル $X(\mathcal{R})$ 上の不等式が、どのように具体的な凸幾何学（正三角形の周長や多面体）と結びつくのかを、3者間情報共有の基本テンソルで体験しよう。
+
+\begin{example}[3者間情報共有テンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ と単位正三角形の半周長 $3/2$]\label{c12:ex:ghz-triangle}
+3人の参加者 $A, B, C$ が共有する最も基本的な3階テンソルは、単位テンソル
+\[
+  Y \;:=\; \langle 2 \rangle \;=\; e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_1 \;\in\; k^2 \otimes_k k^2 \otimes_k k^2
+\]
+である（量子情報では 3-qubit GHZ 状態、通信複雑性では3者が同じ1ビットを共有する状態に対応する）。一方、2者間だけで1ビットを共有する3種類の「2者間通信テンソル」を
+\[
+  T_{AB} := e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_0, \quad T_{BC} := e_0 \otimes e_0 \otimes e_0 + e_0 \otimes e_1 \otimes e_1, \quad T_{CA} := e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_0 \otimes e_1
+\]
+と定める。
+\begin{enumerate}
+  \item \textbf{制限関係 $Y \le T_{AB} \boxtimes T_{BC}$ の確認}: $T_{AB} \boxtimes T_{BC} = \sum_{i, j \in \{0, 1\}} (e_i \otimes e_0) \otimes (e_i \otimes e_j) \otimes (e_0 \otimes e_j)$ において、$A$ 側の空間に線形写像 $e_i \otimes e_0 \mapsto \tilde{e}_i$（$e_i \otimes e_1 \mapsto 0$）、$B$ 側の空間に射影 $e_i \otimes e_j \mapsto \delta_{i, j} \tilde{e}_i$（$i \neq j$ を $0$ に潰す線形写像）、$C$ 側の空間に線形写像 $e_0 \otimes e_j \mapsto \tilde{e}_j$（$e_1 \otimes e_j \mapsto 0$）をそれぞれ適用すると、$\sum_{i=0}^1 \tilde{e}_i \otimes \tilde{e}_i \otimes \tilde{e}_i = Y$ が得られる。ゆえに \textbf{$Y \le T_{AB} \boxtimes T_{BC}$} である。3者の対称性から $Y \le T_{BC} \boxtimes T_{CA}$ および $Y \le T_{CA} \boxtimes T_{AB}$ も成り立つ。
+  \item \textbf{スペクトル座標と正三角形の半周長 $3/2$}: 任意のスペクトル点 $\phi \in X(\mathcal{R})$ に対し、$2 = \phi(Y) \le \phi(T_{AB})\phi(T_{BC})$（および巡回置換）より $\phi(T_{AB}), \phi(T_{BC}), \phi(T_{CA}) > 0$ が保証されるため、各2者間テンソルの対数値 $x_{AB} := \log_2 \phi(T_{AB})$、$x_{BC} := \log_2 \phi(T_{BC})$、$x_{CA} := \log_2 \phi(T_{CA})$ が定義できる。$\phi(Y) = \phi(\langle 2 \rangle) = 2$（ゆえに $\log_2 \phi(Y) = 1$）および $\phi$ の単調性・乗法性より、上の3つの制限関係は3つの線形不等式
+  \[
+    x_{AB} + x_{BC} \;\ge\; 1, \qquad x_{BC} + x_{CA} \;\ge\; 1, \qquad x_{CA} + x_{AB} \;\ge\; 1
+  \]
+  を強制する。これら3式をすべて足し合わせて $2$ で割ると、
+  \[
+    x_{AB} + x_{BC} + x_{CA} \;\ge\; \frac{3}{2}
+  \]
+  を得る！
+\end{enumerate}
+\end{example}
+
+この下界 \textbf{$3/2$} は美しい幾何学的意味をもつ（図~\ref{c12:fig:triangle-cost}）。3者 $A, B, C$ を\textbf{1辺の長さ $1$ の正三角形}の3頂点に配置すると、3辺の和（周長）は $3$ であり、3者が対称に最小コストで1単位の情報を共有するときの各辺の重み配分は $(x_{AB}, x_{BC}, x_{CA}) = (1/2, 1/2, 1/2)$、その総コストは正三角形の\textbf{半周長 $3/2$} にちょうど一致する。テンソルの制限順序という純粋に代数的な関係が、スペクトル点 $\phi$ を通じて凸多面体上の線形計画・幾何学的不等式へと姿を変えるのである。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  vtx/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small\bfseries, inner sep=6pt, minimum width=2.1cm, minimum height=0.8cm},
+  note/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=left, font=\small, inner sep=8pt, text width=6.4cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  % Equilateral triangle vertices A, B, C
+  \node[vtx] (A) at ( 0.0, 4.2) {参加者 $A$};
+  \node[vtx] (B) at (-2.8, 0.0) {参加者 $B$};
+  \node[vtx] (C) at ( 2.8, 0.0) {参加者 $C$};
+
+  \draw[thick, primary] (A) -- node[elbl, left=4pt]  {辺 $AB$：$x_{AB} = 1/2$\\（$T_{AB}$ の対数コスト）} (B);
+  \draw[thick, primary] (B) -- node[elbl, below=4pt] {辺 $BC$：$x_{BC} = 1/2$\\（$T_{BC}$ の対数コスト）} (C);
+  \draw[thick, primary] (C) -- node[elbl, right=4pt] {辺 $CA$：$x_{CA} = 1/2$\\（$T_{CA}$ の対数コスト）} (A);
+
+  % Right annotation box
+  \node[note] (Note) at (8.8, 2.1) {%
+    \textbf{\color{primary}3者間情報共有テンソル}\\
+    $Y = \langle 2 \rangle = e_0^{\otimes 3} + e_1^{\otimes 3}$\\[4pt]
+    \textbf{線形制約}:\\
+    $x_{AB} + x_{BC} \ge 1$（および巡回置換）\\[4pt]
+    \textbf{最小総コスト}:\\
+    $x_{AB} + x_{BC} + x_{CA} = \frac{1}{2} + \frac{1}{2} + \frac{1}{2} = \frac{3}{2}$\\
+    {\scriptsize （単位正三角形の半周長）}
+  };
+\end{tikzpicture}%
+}
+\caption{3者間情報共有テンソル $Y = \langle 2 \rangle$ と単位正三角形の辺重み配分。制約 $x_{AB} + x_{BC} \ge 1$（および巡回置換）のもとで、対称な最小総コストは単位正三角形の半周長 $3/2$ となる。}\label{c12:fig:triangle-cost}
+\end{figure}
+
+
+\section{局所可除性と大域サイズ：数論的積公式によるテンソル評価（2026年動向の入門）}\label{c12:sec:product-formula}
+前節までは体 $k$ 上のテンソルを扱ったが、係数を\textbf{整数環 $\mathbb{Z}$} に戻すと、第7章で学んだ「素数ごとの局所構造」と「実数（無限素点）での大域サイズ」を結ぶ数論の基本原理——\textbf{積公式（product formula）}——がテンソル評価に強力な武器をもたらす。
+
+任意の非零整数 $d \in \mathbb{Z} \setminus \{0\}$ は、実絶対値 $|d|_\infty$ とすべての素数 $p$ に対する $p$ 進絶対値 $|d|_p := p^{-v_p(d)}$（$v_p(d)$ は $d$ が $p$ で割り切れる最大回数）に関して
+\[
+  |d|_\infty \cdot \prod_{p \text{ 素数}} |d|_p \;=\; 1 \qquad\Longleftrightarrow\qquad |d|_\infty \;=\; \prod_{p \text{ 素数}} p^{v_p(d)}
+\]
+を満たす。特に、ある素数（例えば $p = 2$）での可除性 $2^k \mid d$ は $|d|_2 \le 2^{-k}$ を意味し、整数 $d$ に対してはすべての素数 $p$ で $|d|_p \le 1$ であるため、積公式 $|d|_\infty = \prod_p |d|_p^{-1} \ge |d|_2^{-1} \ge 2^k$ から大域的な下界 $|d|_\infty \ge 2^k$ が強制される。
+
+整数係数テンソルの分解や平坦化（flattening：3階テンソルを行列へ展開する操作）に現れる非特異整数行列 $M \in M_N(\mathbb{Z})$ にこの積公式と \textbf{Hadamard の不等式}（実 $N \times N$ 行列の行列式の絶対値は各列のユークリッドノルムの積を超えない：$|\det(M)|_\infty \le \prod_{j=1}^N \|m_j\|_2$）を組み合わせると、次のような明快な算術的下界のトイモデルが得られる。
+
+\begin{proposition}[整数行列式の局所 $2$-進可除性と大域サイズ評価による下界のトイモデル]\label{c12:prop:hadamard-2adic}
+$M \in M_N(\mathbb{Z})$ を非特異な整数行列（$\det(M) \neq 0$）とし、各列ベクトルを $m_1, \dots, m_N \in \mathbb{Z}^N$ とする。次の2条件が成り立つと仮定する：
+\begin{enumerate}
+  \item \textbf{局所 $2$-進可除性}: ある非負整数 $k \in \mathbb{N}$ に対して $2^k \mid \det(M)$（すなわち $|\det(M)|_2 \le 2^{-k}$）。
+  \item \textbf{大域サイズ上界}: ある実数 $L > 1$ に対して、すべての列 $j = 1, \dots, N$ で $\|m_j\|_2 \le L$。
+\end{enumerate}
+このとき、行列サイズ $N$ に関して
+\[
+  2^k \;\le\; |\det(M)|_\infty \;\le\; L^N \qquad\Longrightarrow\qquad N \;\ge\; \frac{k}{\log_2 L}
+\]
+が成り立つ。
+\end{proposition}
+
+\begin{proof}
+$\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\mathbb{Z}$ の素因数分解の一意性）より $|\det(M)|_\infty \ge 2^k$ である。一方、Hadamard の不等式（$M$ の列ベクトルが張る $N$ 次元平行体の体積は各辺の長さの積を超えないこと）により
+\[
+  |\det(M)|_\infty \;\le\; \prod_{j=1}^N \|m_j\|_2 \;\le\; L^N
+\]
+が成り立つ。両不等式を連結して $2^k \le L^N$ を得る。両辺の底 $2$ の対数をとり、$L > 1$ より $\log_2 L > 0$ で割ることで $N \ge k / \log_2 L$ が従う。
+\end{proof}
+
+このトイモデルは極めて簡潔だが、2026年現在の「算術的テンソル幾何学」の新たな潮流の核心を映し出している：
+\begin{itemize}
+  \item \textbf{局所情報（非アルキメデス的・$p$ 進的可除性）}: テンソルの対称性や標数 $p$ での退化構造から、対応する行列式や不変量が高い $p$ べきで割り切れることを検出する。
+  \item \textbf{大域情報（アルキメデス的・凸幾何的サイズ）}: テンソルランク $r$ や分解の複雑さの上界から、行列の成分・ノルム（大域サイズ）を上から抑える。
+  \item \textbf{積公式による橋渡し}: 両者を積公式で突き合わせることで、「低いランクや小さいサイズでは実現不可能である」という\textbf{算術的下界}を導き出す（演習~\ref{c12:exer:hadamard-eval} で具体的な数値検証を行う）。
+\end{itemize}
+
+
+\section{二つの「算術的テンソル幾何学」の対話}\label{c12:sec:dialogue}
+ここで本書全12章の歩みを振り返り、私たちが旅してきた4つのアプローチを\textbf{総括比較表（表~\ref{c12:tab:four-approaches}）} にまとめる。
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X X X}
+\toprule
+\textbf{アプローチ} & \textbf{扱う対象} & \textbf{乗法（テンソル積）} & \textbf{復元・構成されるスペクトル／群} & \textbf{数論的意味・代表的成果} \\
+\midrule
+\textbf{Balmer 流 TTG}（第6〜9章） & 剛な tt-圏 $D^{\mathrm{perf}}(\mathbb{Z}), D(\mathbb{Z})$ & 導来テンソル積 $\otimes_{\mathbb{Z}}^{\mathbf{L}}$ & Balmer スペクトル $\mathrm{Spc} \cong \mathrm{Spec}(\mathbb{Z})$（スペクトル空間） & 素数ごとの局所化・大域支持・層化による導来圏の完全分類 \\
+\textbf{淡中圏の理論}（第10章） & 剛なアーベル対称モノイド圏 $(\mathcal{C}, \otimes, \omega)$ & 表現のテンソル積 $\otimes_k$ & アフィン群スキーム $G = \mathrm{Aut}^\otimes(\omega)$ & ガロア群・エタール基本群・$p$ 進表現・動機的ガロア群の復元 \\
+\textbf{モチーフの TTG}（第11章） & モチーフ tt-圏 $\mathrm{DM}^{\mathrm{gm}}, \mathrm{DAM}^{\mathrm{gm}}$ & モチーフ積 $M(X \times Y)$ & $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})) \twoheadrightarrow \mathrm{Spec}(\mathbb{Z})$ & 標数 $0$（1点）と標数 $p$（$W_\infty^+$）の算術的ファイバー分解 \\
+\textbf{Strassen 漸近スペクトル × 積公式}（第12章） & 3階テンソルの前順序付き半環 $\mathcal{R}$ & クロネッカー積 $\boxtimes$ & 漸近スペクトル $X(\mathcal{R})$（コンパクト Hausdorff 空間） & 漸近ランク・行列積指数 $\omega$・局所 $p$ 進可除性と大域サイズの評価 \\
+\bottomrule
+\end{tabularx}
+\caption{本書で学んだ算術的テンソル幾何学の4つのアプローチの総括比較。}\label{c12:tab:four-approaches}
+\end{table}
+
+表~\ref{c12:tab:four-approaches} を俯瞰すると、圏論的な Balmer 流 TTG と解析・凸幾何的な Strassen 流漸近スペクトルが、まったく異なる領域に見えながら\textbf{深い構造的同型性}を共有していることに気づく：
+\begin{itemize}
+  \item Balmer の tt-圏 $\mathcal{K}$ の Grothendieck 群（あるいは対象全体の半環的構造）は直和 $\oplus$ とテンソル積 $\otimes$ をもち、素 $\otimes$-イデアルは「乗法を保つ $\{0, 1\}$-値の指示関数（$\mathcal{P}$ に属せば $0$、属さねば $1$）」とみなせる。
+  \item 一方、Strassen の漸近スペクトル点 $\phi: \mathcal{R} \to \mathbb{R}_{\ge 0}$ は、この $\{0, 1\}$-値判定を\textbf{実数値の測度}へと連続化したものと捉えることができる。
+  \item そして数論幾何学の舞台 $\mathrm{Spec}(\mathbb{Z})$ においては、すべての有限素点 $(p)$ と無限素点 $\infty$ を統合する「局所と大域の対話」こそが、双方の理論を貫く不変の指導原理となっている。
+\end{itemize}
+
+
+\section{さらに学ぶためのロードマップ（論文・専門書案内）}\label{c12:sec:roadmap}
+本書を読み終えた読者が、さらに専門的な原論文や教科書へ進むための道しるべを分野別に整理する。
+\begin{enumerate}
+  \item \textbf{テンソル三角幾何学（TTG）と層化理論を深める}:
+  \begin{itemize}
+    \item Paul Balmer, \emph{The spectrum of prime ideals in tensor triangulated categories}, J. Reine Angew. Math. \textbf{588} (2005), 149–168（第6〜7章の原点となった記念碑的論文）。
+    \item Paul Balmer, \emph{Spectra, spectra, spectra — Tensor triangular spectra versus Zariski spectra of endomorphism rings}, Algebr. Geom. Topol. \textbf{10} (2010), 1521–1563（第7章の比較写像 $\rho_{\mathcal{K}}$ の明快な解説）。
+    \item Tobias Barthel, Drew Heard, and Beren Sanders, \emph{Stratification in tensor triangular geometry with applications to spectral Mackey functors}, Camb. J. Math. \textbf{11} (2023), 829–915（第9章の層化理論の現代的決定版）。
+  \end{itemize}
+  \item \textbf{淡中圏・モチーフ・アルティン・モチーフの tt-幾何へ進む}:
+  \begin{itemize}
+    \item Pierre Deligne and James S. Milne, \emph{Tannakian Categories}, Lecture Notes in Math. \textbf{900} (1982), 101–228（第10章の標準的リファレンス）。
+    \item Carlo Mazza, Vladimir Voevodsky, and Charles Weibel, \emph{Lecture Notes on Motivic Cohomology}, Clay Math. Monogr. \textbf{2} (2006)（第11章のモチーフ圏 $\mathrm{DM}$ の入門講義録）。
+    \item Paul Balmer and Martin Gallauer, \emph{The spectrum of Artin motives}, Trans. Amer. Math. Soc. \textbf{378} (2025), 1733–1754（arXiv:2401.02722；第11章の主定理の原論文）。
+  \end{itemize}
+  \item \textbf{漸近スペクトルとテンソル計算複雑性を探求する}:
+  \begin{itemize}
+    \item Volker Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. \textbf{384} (1988), 102–152（第12章定理~\ref{c12:thm:strassen} の原論文）。
+    \item Avi Wigderson and Jeroen Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions} (2023 サーベイ講義録；漸近スペクトルを現代的視点から明快に解説した名著)。
+  \end{itemize}
+\end{enumerate}
+整数環 $\mathbb{Z}$ の素因数分解から出発し、$\mathrm{Spec}(\mathbb{Z})$ の位相、導来圏と Balmer スペクトル、層化理論、淡中圏によるガロア群の復元、アルティン・モチーフの算術的ファイバー分解、そして Strassen の漸近スペクトルと積公式まで——読者はすでに、現代の「算術的テンソル幾何学」の広大な地図を自らの手に収めている。この地図を携えて、ぜひ未踏の数論と幾何のフロンティアへ一歩を踏み出してほしい。
+
+
+\section{章末演習問題}\label{c12:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[単位テンソル $\langle n \rangle$ におけるスペクトル点の値と漸近ランク]\label{c12:exer:unit-tensor}
+定義~\ref{c12:def:asymptotic} の漸近スペクトル $X(\mathcal{R})$ の任意の元 $\phi \in X(\mathcal{R})$ に対し、次を証明せよ：
+\begin{enumerate}
+  \item 任意の自然数 $n \in \mathbb{N}$ に対して $\phi(\langle n \rangle) = n$（特に $\phi(0) = 0$）。
+  \item 任意の $n \in \mathbb{Z}_{>0}$ に対して $\underset{\sim}{R}(\langle n \rangle) = n$。
+\end{enumerate}
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[Strassen のアルゴリズムと $2 \times 2$ 行列積の漸近ランク]\label{c12:exer:strassen-alg}
+2つの $m \times n$ 行列と $n \times p$ 行列の積を表す3階テンソルを $\langle m, n, p \rangle \in k^{mn} \otimes_k k^{np} \otimes_k k^{pm}$ と記す。ブロック行列の積の公式から、クロネッカー積に関して
+\[
+  \langle m_1, n_1, p_1 \rangle \boxtimes \langle m_2, n_2, p_2 \rangle \;\cong\; \langle m_1 m_2,\; n_1 n_2,\; p_1 p_2 \rangle
+\]
+が成り立つ。Strassen のアルゴリズム（1969年）により $2 \times 2$ 行列積は $7$ 回のスカラー乗算で計算でき、すなわち $R(\langle 2, 2, 2 \rangle) \le 7$ が知られている。
+\begin{enumerate}
+  \item 任意の $k \in \mathbb{Z}_{>0}$ に対し、$R(\langle 2^k, 2^k, 2^k \rangle) \le 7^k$ を証明せよ。
+  \item 漸近ランクの定義から $\underset{\sim}{R}(\langle 2, 2, 2 \rangle) \le 7$ を導き、行列積指数 $\omega := \inf\{\tau \in \mathbb{R} \mid R(\langle n, n, n \rangle) = O(n^\tau)\}$ について $\omega \le \log_2 7 \approx 2.8074 < 3$ となる仕組みを説明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[局所可除性 $2^{q+b} \mid \det(M)$ と Hadamard 不等式による評価]\label{c12:exer:hadamard-eval}
+非特異な整数行列 $M = (m_{ij}) \in M_N(\mathbb{Z})$（$\det(M) \neq 0$）が、局所 $2$-進可除性 $2^{q+b} \mid \det(M)$（$q, b \in \mathbb{N}$）を満たし、さらにすべての成分が $|m_{ij}| \le B$（$B \ge 1$）を満たすとする。
+\begin{enumerate}
+  \item 各列ベクトル $m_j$ に対して $\|m_j\|_2 \le \sqrt{N} B$ を確認し、命題~\ref{c12:prop:hadamard-2adic}（および Hadamard 不等式）を用いて
+  \[
+    q + b \;\le\; N \log_2 B + \frac{N}{2} \log_2 N
+  \]
+  を証明せよ。
+  \item $N = 2$、$M = \begin{pmatrix} 2 & 0 \\ 2 & 4 \end{pmatrix}$ に対して、最大の $q + b$、最小の $B$、および上の不等式の両辺の具体的な数値を計算して検証せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c12:sol:unit-tensor}
+\begin{enumerate}
+  \item まず $0 \oplus 0 = 0$ より $\phi(0) + \phi(0) = \phi(0)$、ゆえに $\phi(0) = 0$ である（$\langle 0 \rangle = 0$）。次に $n \ge 1$ については $\langle n \rangle = \underbrace{\langle 1 \rangle \oplus \cdots \oplus \langle 1 \rangle}_{n \text{ 個}}$ なので、加法性と正規化条件 $\phi(\langle 1 \rangle) = 1$ から
+  \[
+    \phi(\langle n \rangle) \;=\; \underbrace{\phi(\langle 1 \rangle) + \cdots + \phi(\langle 1 \rangle)}_{n \text{ 個}} \;=\; n
+  \]
+  が成り立つ。
+  \item 定理~\ref{c12:thm:strassen} より $X(\mathcal{R})$ は空でなく、任意の $\phi \in X(\mathcal{R})$ で $\phi(\langle n \rangle) = n$ であるため、
+  \[
+    \underset{\sim}{R}(\langle n \rangle) \;=\; \max_{\phi \in X(\mathcal{R})} \phi(\langle n \rangle) \;=\; n
+  \]
+  である（直接の定義から見ても、$\langle n \rangle^{\boxtimes k} = \langle n^k \rangle$ のランクは常に $R(\langle n^k \rangle) = n^k$ なので $(n^k)^{1/k} = n$ となる）。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c12:sol:strassen-alg}
+\begin{enumerate}
+  \item ブロック行列積の同型を帰納的に $k$ 回適用すると $\langle 2, 2, 2 \rangle^{\boxtimes k} \cong \langle 2^k, 2^k, 2^k \rangle$ である。また、テンソルランクはクロネッカー積に関して劣乗法的（$T_1 \le \langle r_1 \rangle$ かつ $T_2 \le \langle r_2 \rangle \implies T_1 \boxtimes T_2 \le \langle r_1 \rangle \boxtimes \langle r_2 \rangle = \langle r_1 r_2 \rangle$ ゆえ $R(T_1 \boxtimes T_2) \le R(T_1) R(T_2)$）であるため、
+  \[
+    R(\langle 2^k, 2^k, 2^k \rangle) \;=\; R(\langle 2, 2, 2 \rangle^{\boxtimes k}) \;\le\; R(\langle 2, 2, 2 \rangle)^k \;\le\; 7^k
+  \]
+  を得る。
+  \item 漸近ランクの定義より $\underset{\sim}{R}(\langle 2, 2, 2 \rangle) = \inf_{k \ge 1} R(\langle 2, 2, 2 \rangle^{\boxtimes k})^{1/k} \le R(\langle 2, 2, 2 \rangle) \le 7$ である。ここで $N = 2^k$ とおけば $7^k = (2^{\log_2 7})^k = N^{\log_2 7}$ となる。一般の $n \in \mathbb{Z}_{>0}$ に対しても $2^{k-1} < n \le 2^k$ を満たす $k$ をとれば $\langle n, n, n \rangle \le \langle 2^k, 2^k, 2^k \rangle$（零パディングによる制限）ゆえ $R(\langle n, n, n \rangle) \le 7^k = 7 \cdot (2^{k-1})^{\log_2 7} < 7 n^{\log_2 7}$ となり、行列積指数について $\omega \le \log_2 7 \approx 2.8074 < 3$ が従う。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c12:sol:hadamard-eval}
+\begin{enumerate}
+  \item 各列 $m_j = (m_{1j}, \dots, m_{Nj})^T$ の成分は $|m_{ij}| \le B$ を満たすため、ユークリッドノルムは
+  \[
+    \|m_j\|_2 \;=\; \sqrt{\sum_{i=1}^N m_{ij}^2} \;\le\; \sqrt{N B^2} \;=\; \sqrt{N} B
+  \]
+  と評価される。$L := \sqrt{N} B$ とおくと、$N = 1$ かつ $B = 1$ のときは $|\det(M)| = 1$ より $q + b = 0$ となり両辺とも $0$ で不等式が成立する。それ以外の場合（$L > 1$）は命題~\ref{c12:prop:hadamard-2adic} より $2^{q+b} \le L^N = (\sqrt{N} B)^N = N^{N/2} B^N$ が成り立ち、両辺の底 $2$ の対数をとることで
+  \[
+    q + b \;\le\; N \log_2 B + \frac{N}{2} \log_2 N
+  \]
+  を得る。
+  \item $M = \begin{pmatrix} 2 & 0 \\ 2 & 4 \end{pmatrix}$ について、$\det(M) = 2 \cdot 4 - 0 \cdot 2 = 8 = 2^3$ なので、$2^{q+b} \mid \det(M)$ を満たす最大の指数は $q + b = 3$ である。一方、成分の絶対値の最大値は $B = 4$ であり、$N = 2$ と併せて右辺を計算すると
+  \[
+    N \log_2 B + \frac{N}{2} \log_2 N \;=\; 2 \log_2 4 + \frac{2}{2} \log_2 2 \;=\; 2 \cdot 2 + 1 \cdot 1 \;=\; 5
+  \]
+  となる。確かに $3 \le 5$ が成り立っている（なお、各列の正確なノルムは $\|m_1\|_2 = \sqrt{8}$、$\|m_2\|_2 = 4$ であり、Hadamard 不等式自体は $|\det(M)| = 8 \le 4\sqrt{8} \approx 11.31$ を与えている）。
+\end{enumerate}
+\end{solution}
+
+\end{document}

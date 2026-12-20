@@ -1,0 +1,457 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第10章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第10章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{10.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{10.\arabic{figure}}
+\renewcommand{\thetable}{10.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{10.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{10.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{10.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{10.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{10.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第10章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 淡中圏と数論幾何 — テンソル圏からガロア群を復元する}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第III部（第7〜9章）では、Balmer のテンソル三角幾何学（TTG）を通じて、「三角圏のテンソル構造から\textbf{位相空間（スペクトル）}を復元する」理論を築き上げた。本章から始まる\textbf{第IV部（具体例・応用・発展編）}では、もう1つの巨大な算術的テンソル幾何の柱——「アーベル圏のテンソル構造から\textbf{対称性（群スキーム・ガロア群）}を復元する」\textbf{淡中圏（Tannakian category）} の理論へ進む。
+
+なぜテンソル積を知れば群が復元できるのだろうか。その鍵は、表現空間の間の「テンソル積を保つ自己同型」にある。本章では、アフィン群スキームとホップ代数の言葉から出発し、ファイバー関手と中性淡中圏を厳密に定義したうえで、\textbf{淡中再構成定理（Deligne–Milne）} の構造を解明する。そして最後に、ガロア理論・エタール基本群・$p$ 進表現・モチーフという現代数論の主役たちが、すべて「淡中圏のテンソル自己同型群」として統一的に捉えられる見通しを得る。
+
+\takeaway{本章の前提知識}{第2章（剛な対称モノイド圏・双対可能対象・表現可能関手と米田の補題・アーベル圏）、第3章（アフィンスキーム）、第6〜9章（Balmer スペクトルとの比較）。}
+
+
+\section{テンソル構造から対称性（群）を復元する発想}\label{c10:sec:idea}
+
+\subsection{古典的淡中–Krein 双対の直観}
+群 $G$ が与えられたとき、その有限次元表現の全体 $\mathrm{Rep}_k(G)$ を考えることは標準的な操作である（なお第2章では無限次元表現も含めたが、本章では特に断らない限り $\mathrm{Rep}_k(G)$ は有限次元表現の圏を指す）。逆に、\textbf{表現の圏 $\mathcal{C} = \mathrm{Rep}_k(G)$ だけを手渡されたとき、元の群 $G$ を復元できるだろうか？}
+
+答えは「アーベル圏の構造だけでは不十分だが、\textbf{テンソル積 $\otimes$} と\textbf{忘却関手 $\omega: \mathrm{Rep}_k(G) \to \mathbf{Vect}_k^{\mathrm{fd}}$}（表現空間の基底ベクトル空間を取り出す関手）を併せて用いれば、$G$ を完全に復元できる」である。直観を最小の非自明な群 $\Gamma = \mathbb{Z}/2\mathbb{Z} = \{1, \sigma\}$（体 $k$ の標数は $2$ でないとする）で確かめよう。
+
+$\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} = k$（$\sigma$ が $1$ 倍で作用）と符号表現 $\chi = k$（$\sigma$ が $-1$ 倍で作用）の2つだけである。すべての表現 $V \in \mathrm{Rep}_k(\Gamma)$ に対して線形同型 $\lambda_V: V \xrightarrow{\cong} V$ を、任意の $\Gamma$-同変写像 $f: V \to W$ と可換になるように（すなわち $\lambda_W \circ f = f \circ \lambda_V$ となるように）選んだとする。
+\begin{itemize}
+  \item \textbf{テンソル積を無視した場合}: $\mathrm{char}(k) \neq 2$ より任意の有限次元表現は $\mathbf{1}$ と $\chi$ の直和に完全可約分解される（Maschke の定理）。よって $V = \mathbf{1} \oplus \chi$ 上の作用を $\lambda_{\mathbf{1}} = c_1 \cdot \mathrm{id}$、$\lambda_\chi = c_2 \cdot \mathrm{id}$ と定めることで、任意の非零スカラー $(c_1, c_2) \in k^\times \times k^\times$ が許容されてしまう。これでは群 $\mathbb{Z}/2\mathbb{Z}$ どころか連続的なスカラーの組が際限なく現れる。
+  \item \textbf{テンソル積の整合条件 $\lambda_{V \otimes W} = \lambda_V \otimes \lambda_W$ を課した場合}: まず $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ より $c_1^2 = c_1$ かつ $c_1 \neq 0$ ゆえ $c_1 = 1$ が強制される。次に符号表現のテンソル積は $\chi \otimes \chi \cong \mathbf{1}$ なので、
+  \[
+    \lambda_{\chi \otimes \chi} \;=\; \lambda_\chi \otimes \lambda_\chi \;=\; c_2^2 \cdot \mathrm{id} \;=\; \lambda_{\mathbf{1}} \;=\; 1 \cdot \mathrm{id}
+  \]
+  より \textbf{$c_2^2 = 1$}、すなわち $c_2 \in \{+1, -1\}$ の2通りしか残らない！こうして、テンソル積を保つ自然同型全体の群は $\{+1, -1\} \cong \mathbb{Z}/2\mathbb{Z}$ と完全に一致する。
+\end{itemize}
+このように、\textbf{「テンソル積の保存」は線形作用素の中から群の元（group-like element）だけを切り出す篩（ふるい）} として機能する。1938年に淡中忠郎がコンパクト群に対して示したこの原理（淡中–Krein 双対）を、Grothendieck・Saavedra Rivano・Deligne–Milne が代数幾何学と圏論の言葉へ昇華させたものが\textbf{淡中圏の理論}である。
+
+
+\subsection{テンソル三角幾何学（TTG）と淡中理論の対比}
+ここで、第III部で学んだ Balmer のテンソル三角幾何学と、本章で展開する淡中理論の位置づけを表~\ref{c10:tab:ttg-vs-tannaka} に整理しておこう。両者は「剛な対称モノイド圏から幾何的・代数的対象を再構成する」という共通の哲学をもちながら、アーベル圏と三角圏という土台の違いから、復元される対象が「群」と「空間」へと鮮やかに分岐する。
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X}
+\toprule
+\textbf{比較項目} & \textbf{Balmer のテンソル三角幾何学（第6〜9章）} & \textbf{淡中圏の理論（第10章）} \\
+\midrule
+入力となる圏 & 剛なテンソル三角圏 $(\mathcal{K}, \otimes, \mathbf{1})$ & 剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ \\
+追加データ & なし（圏の内部構造のみ） & ファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$（中性の場合） \\
+復元される対象 & 位相空間（Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$） & アフィン群スキーム $G = \mathrm{Aut}^\otimes(\omega)$ \\
+典型例（数論幾何） & $D^{\mathrm{perf}}(\mathbb{Z}) \leadsto \mathrm{Spec}(\mathbb{Z})$ & $\mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}}) \leadsto \mathrm{Gal}(\overline{K}/K)$ の代数包 \\
+再構成定理の核心 & 厚 $\otimes$-イデアル $\leftrightarrow$ トムソン部分集合 & 圏同値 $\mathcal{C} \simeq \mathrm{Rep}_k(\mathrm{Aut}^\otimes(\omega))$ \\
+\bottomrule
+\end{tabularx}
+\caption{Balmer のテンソル三角幾何学（空間の復元）と淡中理論（群の復元）の対比。}\label{c10:tab:ttg-vs-tannaka}
+\end{table}
+
+\section{アフィン群スキームと表現圏 $\mathrm{Rep}_k(G)$}\label{c10:sec:affine-grp}
+体 $k$ 上の「代数的な群」を一般の可換 $k$-代数 $R$ 上の点まで含めて統一的に扱うため、第2章~\ref{c2:sec:yoneda} 節で学んだ表現可能関手と米田の補題（第2章補題~\ref{c2:lem:yoneda}）を用いて\textbf{アフィン群スキーム}と\textbf{ホップ代数}を定義する。本節以降、$k$ は体とし、$\mathbf{Alg}_k$ を（単位元をもつ）可換 $k$-代数と $k$-代数準同型の圏、$\mathbf{Vect}_k^{\mathrm{fd}}$ を有限次元 $k$-ベクトル空間の圏とする。
+
+\begin{definition}[アフィン群スキーム・ホップ代数・表現圏 $\mathrm{Rep}_k(G)$]\label{c10:def:affine-grp}
+\begin{enumerate}
+  \item \textbf{アフィン群スキーム（affine group scheme）}: $k$ 上の\textbf{アフィン群スキーム}とは、関手 $G: \mathbf{Alg}_k \to \mathbf{Grp}$（群と群準同型の圏）であって、忘却関手 $\mathbf{Grp} \to \mathbf{Set}$ と合成した集合値関手 $G: \mathbf{Alg}_k \to \mathbf{Set}$ が可換 $k$-代数 $A$ によって表現可能であるもの、すなわち自然な全単射
+  \[
+    G(R) \;\cong\; \mathrm{Hom}_{\mathbf{Alg}_k}(A, R) \qquad (R \in \mathbf{Alg}_k)
+  \]
+  をもつものをいう。この $A$ を $G$ の\textbf{座標環（coordinate ring）} といい、$k[G]$ と記す。
+  \item \textbf{可換ホップ代数（commutative Hopf algebra）}: 米田の補題（第2章補題~\ref{c2:lem:yoneda}）により、各 $R \in \mathbf{Alg}_k$ 上の群演算 $G(R) \times G(R) \to G(R)$、単位元 $\{*\} \to G(R)$、逆元 $G(R) \to G(R)$ は、座標環 $A = k[G]$ 上の3つの $k$-代数準同型
+  \begin{itemize}
+    \item \textbf{余積（comultiplication）} $\Delta: A \to A \otimes_k A$（結合律に対応して余結合的：$(\Delta \otimes \mathrm{id}_A) \circ \Delta = (\mathrm{id}_A \otimes \Delta) \circ \Delta$）、
+    \item \textbf{余単位（counit）} $\varepsilon: A \to k$（単位元に対応して余単位的：$(\varepsilon \otimes \mathrm{id}_A) \circ \Delta = \mathrm{id}_A = (\mathrm{id}_A \otimes \varepsilon) \circ \Delta$）、
+    \item \textbf{対合射（antipode）} $S: A \to A$（逆元に対応して対合律を満たす：$m \circ (S \otimes \mathrm{id}_A) \circ \Delta = \eta \circ \varepsilon = m \circ (\mathrm{id}_A \otimes S) \circ \Delta$。ここで $m: A \otimes_k A \to A$ は積、$\eta: k \to A$ は単位射）
+  \end{itemize}
+  と1対1に対応する。この構造 $(A, m, \eta, \Delta, \varepsilon, S)$ を $k$ 上の\textbf{可換ホップ代数}という。したがって、\textbf{$k$ 上のアフィン群スキームの圏は、$k$ 上の可換ホップ代数の圏の双対圏（反圏）と圏同値である}。
+  \item \textbf{表現と余加群（representation / comodule）}: $G = \mathrm{Spec}(A)$ を $k$ 上のアフィン群スキーム、$V \in \mathbf{Vect}_k^{\mathrm{fd}}$ を有限次元 $k$-ベクトル空間とする。一般線形群スキーム $\mathrm{GL}_V: \mathbf{Alg}_k \to \mathbf{Grp}$ を $\mathrm{GL}_V(R) := \mathrm{Aut}_R(V \otimes_k R)$ で定める。$G$ の $V$ 上の\textbf{表現（representation）} とは、群関手の自然変換 $\rho: G \to \mathrm{GL}_V$ のことをいう。米田の補題を $R = A$ の普遍元 $\mathrm{id}_A \in G(A) = \mathrm{Hom}_{\mathbf{Alg}_k}(A, A)$ に適用することで、表現 $\rho: G \to \mathrm{GL}_V$ は、次の2条件を満たす $k$-線形写像（\textbf{右 $A$-余加群構造}）
+  \[
+    \Delta_V: V \longrightarrow V \otimes_k A
+  \]
+  と1対1に対応する（対応は $\Delta_V(v) := \rho_A(\mathrm{id}_A)(v \otimes 1)$ で与えられる）：
+  \begin{itemize}
+    \item \textbf{余結合律}: $(\Delta_V \otimes \mathrm{id}_A) \circ \Delta_V = (\mathrm{id}_V \otimes \Delta) \circ \Delta_V: V \to V \otimes_k A \otimes_k A$、
+    \item \textbf{余単位律}: $(\mathrm{id}_V \otimes \varepsilon) \circ \Delta_V = \mathrm{id}_V: V \to V$（ここで $V \otimes_k k \cong V$ と同一視する）。
+  \end{itemize}
+  \item \textbf{表現圏 $\mathrm{Rep}_k(G)$}: $G$ の有限次元表現（同値に有限次元右 $A$-余加群）を対象とし、余加群準同型（すなわち $\Delta_W \circ f = (f \otimes \mathrm{id}_A) \circ \Delta_V$ を満たす $k$-線形写像 $f: V \to W$）を射とする圏を \textbf{$\mathrm{Rep}_k(G)$}（または $\mathrm{Comod}^{\mathrm{fd}}(A)$）と記す。
+\end{enumerate}
+\end{definition}
+
+\begin{example}[基本的なアフィン群スキーム：$\mathbb{G}_a$, $\mathbb{G}_m$, $\mathrm{GL}_n$, 定数有限群スキーム $\underline{\Gamma}$]\label{c10:ex:basic-groups}
+\begin{enumerate}
+  \item \textbf{加法群 $\mathbb{G}_a$}: $\mathbb{G}_a(R) = (R, +)$。座標環は多項式環 $A = k[t]$ であり、$\Delta(t) = t \otimes 1 + 1 \otimes t$、$\varepsilon(t) = 0$、$S(t) = -t$。
+  \item \textbf{乗法群 $\mathbb{G}_m$}: $\mathbb{G}_m(R) = (R^\times, \times)$。座標環はローラン多項式環 $A = k[t, t^{-1}]$ であり、$\Delta(t) = t \otimes t$、$\varepsilon(t) = 1$、$S(t) = t^{-1}$。このとき右 $k[t, t^{-1}]$-余加群 $(V, \Delta_V)$ は、各 $n \in \mathbb{Z}$ に対して $V_n := \{v \in V \mid \Delta_V(v) = v \otimes t^n\}$ とおくことで直和分解 $V = \bigoplus_{n \in \mathbb{Z}} V_n$ を与え、\textbf{$\mathrm{Rep}_k(\mathbb{G}_m)$ は $\mathbb{Z}$-次数付き有限次元 $k$-ベクトル空間の圏 $\mathbf{Vect}_k^{\mathbb{Z}}$ と圏同値である}（演習~\ref{c10:exer:gm-reconst} で逆方向の復元を直接計算する）。
+  \item \textbf{一般線形群 $\mathrm{GL}_n$}: $\mathrm{GL}_n(R) = \mathrm{GL}_n(R)$。座標環は $A = k[x_{ij},\, \det(x_{ij})^{-1}]_{1 \le i,j \le n}$ であり、行列の積に対応して $\Delta(x_{ij}) = \sum_{\ell=1}^n x_{i\ell} \otimes x_{\ell j}$、$\varepsilon(x_{ij}) = \delta_{ij}$、$S(x_{ij}) = (\text{逆行列の }(i,j)\text{ 成分})$。
+  \item \textbf{定数有限群スキーム $\underline{\Gamma}$}: 有限群 $\Gamma$ に対し、座標環 $A = \mathrm{Map}(\Gamma, k)$（各元 $\gamma \in \Gamma$ での特性関数 $e_\gamma$ を基底にもつ可換 $k$-代数、すなわち群環 $k[\Gamma]$ の双対空間）は、$\Delta(e_\gamma) = \sum_{\alpha\beta = \gamma} e_\alpha \otimes e_\beta$、$\varepsilon(e_\gamma) = \delta_{\gamma, 1}$、$S(e_\gamma) = e_{\gamma^{-1}}$ によって可換ホップ代数をなす（演習~\ref{c10:exer:dual-hopf}）。このとき $\mathrm{Rep}_k(\underline{\Gamma})$ は通常の有限群表現圏 $\mathrm{Rep}_k(\Gamma)$ と一致する。
+\end{enumerate}
+\end{example}
+
+\paragraph{$\mathrm{Rep}_k(G)$ の対称モノイド構造と剛性}
+表現圏 $\mathrm{Rep}_k(G)$ は、$k$-線形アーベル圏であるだけでなく、次の構造によって\textbf{剛な $k$-線形アーベル対称モノイド圏}をなす：
+\begin{itemize}
+  \item \textbf{テンソル積}: $(V, \Delta_V)$ と $(W, \Delta_W)$ に対し、$V \otimes_k W$ 上の余加群構造を
+  \[
+    \Delta_{V \otimes W}: V \otimes_k W \xrightarrow{\Delta_V \otimes \Delta_W} V \otimes_k A \otimes_k W \otimes_k A \xrightarrow{\text{入替と積 } m} (V \otimes_k W) \otimes_k A
+  \]
+  で定める（群の元 $g \in G(R)$ の作用としては $\rho_{V \otimes W}(g) = \rho_V(g) \otimes_R \rho_W(g)$）。
+  \item \textbf{単位対象}: 自明表現 $\mathbf{1} = (k, \Delta_k)$（$\Delta_k(1) = 1 \otimes 1$）。ここで $\mathrm{End}_{\mathrm{Rep}_k(G)}(\mathbf{1}) \cong k$ である。
+  \item \textbf{双対対象}: $V^\vee = \mathrm{Hom}_k(V, k)$ 上の反傾表現 $\rho_{V^\vee}(g)(f) := f \circ \rho_V(g^{-1})$（ホップ代数の対合射 $S$ を使って余加群構造が定まる）。
+\end{itemize}
+
+
+\section{中性淡中圏とファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$}\label{c10:sec:tannakian}
+前節で見た表現圏 $\mathrm{Rep}_k(G)$ の公理的特徴を抜き出したものが\textbf{中性淡中圏}である。
+
+\begin{definition}[中性淡中圏・ファイバー関手・テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$]\label{c10:def:tannakian}
+$k$ を体とする。
+\begin{enumerate}
+  \item \textbf{ファイバー関手（fiber functor）}: $(\mathcal{C}, \otimes, \mathbf{1})$ を剛な $k$-線形アーベル対称モノイド圏で $\mathrm{End}_{\mathcal{C}}(\mathbf{1}) \cong k$ を満たすものとする。$k$-線形な対称モノイド関手
+  \[
+    \omega: \mathcal{C} \longrightarrow \mathbf{Vect}_k^{\mathrm{fd}}
+  \]
+  が\textbf{完全（exact）}（短完全列を短完全列へ移す）かつ\textbf{忠実（faithful）}（任意の $X, Y \in \mathcal{C}$ に対して $\mathrm{Hom}_{\mathcal{C}}(X, Y) \to \mathrm{Hom}_k(\omega(X), \omega(Y))$ が単射）であるとき、$\omega$ を $k$ 上の\textbf{ファイバー関手}という。
+  \item \textbf{中性淡中圏（neutral Tannakian category）}: 上記の条件を満たす剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ が、$k$ 上のファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ をもつとき、$(\mathcal{C}, \otimes)$（あるいはファイバー関手を明示して $(\mathcal{C}, \otimes, \omega)$）を $k$ 上の\textbf{中性淡中圏}という。（\emph{補足}：体 $k$ 自身の上にはファイバー関手が存在しないが、ある非空 $k$-スキーム $S$ 上の局所自由層圏へファイバー関手が存在する場合を一般の\textbf{淡中圏}という。）
+  \item \textbf{テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$}: 各可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対し、関手 $\omega_R: \mathcal{C} \to \mathbf{Mod}_R$ を $\omega_R(X) := \omega(X) \otimes_k R$ で定める。$\omega_R$ の\textbf{テンソル自然同型（tensor natural isomorphism）} $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ とは、各対象 $X \in \mathcal{C}$ ごとに $R$-線形自己同型 $\lambda_X: \omega(X) \otimes_k R \xrightarrow{\cong} \omega(X) \otimes_k R$ を与えた族 $\{\lambda_X\}_{X \in \mathcal{C}}$ であって、次の3条件を満たすものをいう：
+  \begin{itemize}
+    \item \textbf{自然性}: 任意の射 $f: X \to Y$ in $\mathcal{C}$ に対し、$\lambda_Y \circ (\omega(f) \otimes \mathrm{id}_R) = (\omega(f) \otimes \mathrm{id}_R) \circ \lambda_X$。
+    \item \textbf{テンソル整合性}: 任意の $X, Y \in \mathcal{C}$ に対し、モノイド関手の構造同型 $c_{X,Y}: \omega_R(X) \otimes_R \omega_R(Y) \xrightarrow{\cong} \omega_R(X \otimes Y)$ の下で $\lambda_{X \otimes Y} \circ c_{X,Y} = c_{X,Y} \circ (\lambda_X \otimes_R \lambda_Y)$（図~\ref{c10:fig:tensor-aut}）。
+    \item \textbf{単位整合性}: $\lambda_{\mathbf{1}} = \mathrm{id}_{\omega(\mathbf{1}) \otimes_k R}$。
+  \end{itemize}
+  $\lambda, \mu \in \mathrm{Aut}^\otimes(\omega)(R)$ の積を成分ごとの合成 $(\lambda \circ \mu)_X := \lambda_X \circ \mu_X$ で定めることで、関手 $\mathrm{Aut}^\otimes(\omega): \mathbf{Alg}_k \to \mathbf{Grp}$ が定まる。
+\end{enumerate}
+\end{definition}
+
+ここで、テンソル自然変換 $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ が満たすべき2つの可換図式（自然性とテンソル整合性）を図~\ref{c10:fig:tensor-aut} に示す。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5.5pt, minimum height=0.85cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center},
+  ctitle/.style={font=\small\bfseries\color{primary}, align=center}
+]
+  % Left: Naturality square
+  \node[ctitle] at (2.4, 3.8) {自然性};
+  \node[box, minimum width=2.8cm] (WX)  at (0.0, 2.8) {$\omega(X) \otimes_k R$};
+  \node[box, minimum width=2.8cm] (WY)  at (4.8, 2.8) {$\omega(Y) \otimes_k R$};
+  \node[box, minimum width=2.8cm] (WX2) at (0.0, 0.0) {$\omega(X) \otimes_k R$};
+  \node[box, minimum width=2.8cm] (WY2) at (4.8, 0.0) {$\omega(Y) \otimes_k R$};
+
+  \draw[->, thick, primary] (WX.east)  -- node[elbl, above=2pt] {$\omega(f) \otimes \mathrm{id}_R$} (WY.west);
+  \draw[->, thick, primary] (WX2.east) -- node[elbl, below=2pt] {$\omega(f) \otimes \mathrm{id}_R$} (WY2.west);
+  \draw[->, thick, primary] (WX.south) -- node[elbl, left=2pt]  {$\lambda_X$} (WX2.north);
+  \draw[->, thick, primary] (WY.south) -- node[elbl, right=2pt] {$\lambda_Y$} (WY2.north);
+
+  % Right: Tensor compatibility rectangle
+  \node[ctitle] at (12.1, 3.8) {テンソル整合性};
+  \node[box, minimum width=4.6cm] (WXY1) at (9.0,  2.8) {$(\omega(X) \otimes_k R) \otimes_R (\omega(Y) \otimes_k R)$};
+  \node[box, minimum width=3.4cm] (WXY2) at (15.2, 2.8) {$\omega(X \otimes Y) \otimes_k R$};
+  \node[box, minimum width=4.6cm] (WXY3) at (9.0,  0.0) {$(\omega(X) \otimes_k R) \otimes_R (\omega(Y) \otimes_k R)$};
+  \node[box, minimum width=3.4cm] (WXY4) at (15.2, 0.0) {$\omega(X \otimes Y) \otimes_k R$};
+
+  \draw[->, thick, primary] (WXY1.east)  -- node[elbl, above=2pt] {$c_{X,Y}\ (\cong)$} (WXY2.west);
+  \draw[->, thick, primary] (WXY3.east)  -- node[elbl, below=2pt] {$c_{X,Y}\ (\cong)$} (WXY4.west);
+  \draw[->, thick, primary] (WXY1.south) -- node[elbl, left=2pt]  {$\lambda_X \otimes_R \lambda_Y$} (WXY3.north);
+  \draw[->, thick, primary] (WXY2.south) -- node[elbl, right=2pt] {$\lambda_{X \otimes Y}$} (WXY4.north);
+\end{tikzpicture}%
+}
+\caption{テンソル自己同型 $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ が満たすべき自然性（左）とテンソル整合性（右）の可換図式。}\label{c10:fig:tensor-aut}
+\end{figure}
+
+\begin{lemma}[剛性による自動可逆性：$\mathrm{End}^\otimes(\omega) = \mathrm{Aut}^\otimes(\omega)$]\label{c10:lem:auto-inv}
+中性淡中圏 $(\mathcal{C}, \otimes, \omega)$ において、自然性・テンソル整合性・単位整合性を満たす任意の $R$-線形自己準同型の族 $\lambda = \{\lambda_X: \omega_R(X) \to \omega_R(X)\}$ は、\textbf{自動的に可逆（すなわち $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$）} である。
+\end{lemma}
+
+\begin{proof}
+任意の対象 $X \in \mathcal{C}$ に対し、$\mathcal{C}$ は剛なので双対対象 $X^\vee$ と評価射 $\mathrm{ev}_X: X^\vee \otimes X \to \mathbf{1}$、余評価射 $\mathrm{coev}_X: \mathbf{1} \to X \otimes X^\vee$ が存在し、三角恒等式（第2章定義~\ref{c2:def:dualizable}）を満たす。$\omega_R$ は対称モノイド関手なので $\omega_R(X^\vee) \cong \omega_R(X)^\vee$ は自由 $R$-加群 $\omega_R(X)$ の双対加群であり、$\lambda$ の自然性・テンソル整合性・単位整合性を $\mathrm{ev}_X$ に適用すると、
+\[
+  \mathrm{ev}_{\omega_R(X)} \circ (\lambda_{X^\vee} \otimes_R \lambda_X) \;=\; \lambda_{\mathbf{1}} \circ \mathrm{ev}_{\omega_R(X)} \;=\; \mathrm{ev}_{\omega_R(X)}
+\]
+が成り立つ。双対写像の転置 $(\lambda_{X^\vee})^\vee: \omega_R(X) \to \omega_R(X)$ について計算すると、任意の $v \in \omega_R(X)$ と $\alpha \in \omega_R(X)^\vee$ に対し
+\[
+  \langle \alpha,\, (\lambda_{X^\vee})^\vee(\lambda_X(v)) \rangle \;=\; \langle \lambda_{X^\vee}(\alpha),\, \lambda_X(v) \rangle \;=\; \mathrm{ev}_{\omega_R(X)}(\lambda_{X^\vee}(\alpha) \otimes \lambda_X(v)) \;=\; \mathrm{ev}_{\omega_R(X)}(\alpha \otimes v) \;=\; \langle \alpha,\, v \rangle
+\]
+となるため $(\lambda_{X^\vee})^\vee \circ \lambda_X = \mathrm{id}_{\omega_R(X)}$ を得る。ここで $\omega_R(X) = \omega(X) \otimes_k R$ は有限階数の自由 $R$-加群であり、可換環 $R$ 上の正方行列 $A, B$ が $BA = I$ を満たせば $\det(B)\det(A) = 1$ より $A$ は可逆かつ $AB = I$ となるため、$\lambda_X \circ (\lambda_{X^\vee})^\vee = \mathrm{id}_{\omega_R(X)}$ も成り立つ。よって $\lambda_X$ は両側逆射 $(\lambda_{X^\vee})^\vee$ をもち可逆である。
+\end{proof}
+
+
+\section{淡中再構成定理（Deligne–Milne）}\label{c10:sec:reconst}
+いよいよ本章の主定理である\textbf{淡中再構成定理}を述べ、その証明の骨格を3つのステップに分けて完全に追う。
+
+\begin{theorem}[淡中再構成定理：Saavedra Rivano 1972 / Deligne–Milne 1982, Theorem 2.11]\label{c10:thm:tannaka}
+$(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。このとき：
+\begin{enumerate}
+  \item テンソル自己同型群関手 $G := \mathrm{Aut}^\otimes(\omega): \mathbf{Alg}_k \to \mathbf{Grp}$ は、$k$ 上の\textbf{アフィン群スキームによって表現可能}である（すなわち、ある可換ホップ代数 $A = k[G]$ が存在して $\mathrm{Aut}^\otimes(\omega)(R) \cong \mathrm{Hom}_{\mathbf{Alg}_k}(A, R)$）。
+  \item 各対象 $X \in \mathcal{C}$ に対し、$\omega(X)$ 上への $G(R) = \mathrm{Aut}^\otimes(\omega)(R)$ の自然な作用 $\lambda \mapsto \lambda_X$ は $G$ の表現を定め、これによって誘導される対称モノイド関手
+  \[
+    \widetilde{\omega}: \mathcal{C} \;\xrightarrow{\;\simeq\;}\; \mathrm{Rep}_k(G)
+  \]
+  は \textbf{$k$-線形アーベル対称モノイド圏の圏同値}である（かつ忘却関手 $\omega_{\mathrm{for}}: \mathrm{Rep}_k(G) \to \mathbf{Vect}_k^{\mathrm{fd}}$ との合成は元の $\omega$ に一致する）。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+（証明の骨子：Deligne–Milne の3ステップ構成）
+\begin{enumerate}
+  \item \textbf{ステップ1（単一対象が生成する部分圏と有限次元代数による表現）}: まず任意の対象 $X \in \mathcal{C}$ を固定し、$X$ の有限直和 $X^{\oplus n}$ の部分商（部分対象の商対象）全体がなす充満アーベル部分圏を $\langle X \rangle_{\mathrm{ab}} \subseteq \mathcal{C}$ とおく。$\omega$ は忠実完全であり有限次元 $k$-ベクトル空間に値をとるため、$\langle X \rangle_{\mathrm{ab}}$ の各対象 $Y$ の真の減少列は $\dim_k \omega(Y)$ 以下の長さで必ず停止し、したがって $\langle X \rangle_{\mathrm{ab}}$ のすべての対象は有限長（組成列をもつ）である。制限関手 $\omega|_{\langle X \rangle_{\mathrm{ab}}}$ の自己準同型環 $E_X := \mathrm{End}(\omega|_{\langle X \rangle_{\mathrm{ab}}})$ を考えると、任意の $\alpha \in E_X$ は $X$ 上の値 $\alpha_X \in \mathrm{End}_k(\omega(X))$ によって一意に決まる（$\langle X \rangle_{\mathrm{ab}}$ の任意の対象が $X^{\oplus n}$ の部分商であり、$\omega$ が完全なので $\alpha_Y$ は $\alpha_X$ から完全に決まるため）。したがって $E_X \hookrightarrow \mathrm{End}_k(\omega(X))$ は\textbf{有限次元 $k$-代数}である。
+
+  ここで、$E_X$ の任意の有限次元左加群 $M$ に対し、$k$-線形圏 $\mathcal{C}$ の中でテンソル化操作（$P_X$ を構成する射影生成元の議論：具体的には $X \in \langle X \rangle_{\mathrm{ab}}$ に対して自然な評価写像により $E_X$ の右作用をもつ対象 $P_X \in \langle X \rangle_{\mathrm{ab}}$ を構成し、$\omega(P_X) \cong E_X$ を得る）を用いることで、制限関手 $\omega|_{\langle X \rangle_{\mathrm{ab}}}$ がアーベル圏の圏同値
+  \[
+    \langle X \rangle_{\mathrm{ab}} \;\xrightarrow{\;\simeq\;}\; \mathrm{Mod}^{\mathrm{fd}}(E_X)
+  \]
+  を誘導することが示される（Deligne–Milne 1982, Proposition 2.14）。さらに $E_X$ は有限次元なので、その双対空間 $C_X := E_X^\vee = \mathrm{Hom}_k(E_X, k)$ は自然な\textbf{余代数（coalgebra）} の構造をもち、有限次元左 $E_X$-加群の圏は有限次元右 $C_X$-余加群の圏と圏同値となる：
+  \[
+    \langle X \rangle_{\mathrm{ab}} \;\xrightarrow{\;\simeq\;}\; \mathrm{Comod}^{\mathrm{fd}}(C_X).
+  \]
+  \item \textbf{ステップ2（圏全体への帰納極限と余代数 $A$ の構成）}: $X \in \mathcal{C}$ を動かすと、2つの対象 $X, Y \in \mathcal{C}$ に対して $\langle X \rangle_{\mathrm{ab}}, \langle Y \rangle_{\mathrm{ab}} \subseteq \langle X \oplus Y \rangle_{\mathrm{ab}}$ となるため、包含関係はフィルタ付き（有向）順序集合をなす。包含 $\langle X \rangle_{\mathrm{ab}} \subseteq \langle Z \rangle_{\mathrm{ab}}$ は制限写像 $E_Z \twoheadrightarrow E_X$（全射）を誘導し、双対をとると単射余代数準同型 $C_X \hookrightarrow C_Z$ を得る。そこでフィルタ付き余極限
+  \[
+    A \;:=\; \varinjlim_{X \in \mathcal{C}} C_X
+  \]
+  をとると、$A$ は $k$ 上の余代数をなし、任意の有限次元 $A$-余加群はある $C_X$ を経由するため（余加群の局所有限性）、$\omega$ はアーベル圏の圏同値
+  \[
+    \mathcal{C} \;\xrightarrow{\;\simeq\;}\; \mathrm{Comod}^{\mathrm{fd}}(A)
+  \]
+  を誘導する。さらに任意の可換 $k$-代数 $R$ に対し、余代数の双対性から自然変換 $\mathrm{End}(\omega_R) \cong \mathrm{Hom}_k(A, R)$（$k$-線形写像全体）が成り立つ。
+  \item \textbf{ステップ3（モノイド構造と剛性による可換ホップ代数構造の付与）}: 最後に $\mathcal{C}$ の対称モノイド構造と剛性を $A$ へ翻訳する。$\omega$ が対称モノイド関手であることから、任意の $X, Y \in \mathcal{C}$ に対して $\mathrm{Comod}^{\mathrm{fd}}(A)$ 上のテンソル積が余代数準同型（すなわち積）$m: A \otimes_k A \to A$ と単位 $\eta: k \to A$ を誘導し、対称性により $m$ は可換となる。この積の下で、$\mathrm{End}(\omega_R) \cong \mathrm{Hom}_k(A, R)$ の元のうちテンソル整合性と単位整合性を満たすもの（すなわち $\mathrm{End}^\otimes(\omega)(R)$）は、ちょうど \textbf{$k$-代数準同型} $\mathrm{Hom}_{\mathbf{Alg}_k}(A, R)$ に一致する。
+
+  そして前節の補題~\ref{c10:lem:auto-inv}（剛性による自動可逆性）より $\mathrm{End}^\otimes(\omega)(R) = \mathrm{Aut}^\otimes(\omega)(R)$ であるから、$\mathrm{Aut}^\otimes(\omega)(R) \cong \mathrm{Hom}_{\mathbf{Alg}_k}(A, R)$ は群値関手であり、米田の補題から $A$ に対合射 $S: A \to A$ が一意に定まって $A$ は可換ホップ代数となる。以上より $G = \mathrm{Spec}(A)$ が $\mathrm{Aut}^\otimes(\omega)$ を表現し、$\widetilde{\omega}: \mathcal{C} \xrightarrow{\simeq} \mathrm{Comod}^{\mathrm{fd}}(A) = \mathrm{Rep}_k(G)$ が対称モノイド圏同値を与える。
+\end{enumerate}
+\end{proof}
+
+\begin{example}[$\mathrm{Rep}_k(\mathbb{Z}/2\mathbb{Z})$ からのホップ代数の復元]\label{c10:ex:z2-hopf}
+\ref{c10:sec:idea} 節で見た $\mathcal{C} = \mathrm{Rep}_k(\mathbb{Z}/2\mathbb{Z})$（$\mathrm{char}(k) \neq 2$）と忘却関手 $\omega$ に対し、上の3ステップを具体的に計算しよう。
+\begin{enumerate}
+  \item 生成対象 $X := \mathbf{1} \oplus \chi$ をとると、$\langle X \rangle_{\mathrm{ab}} = \mathcal{C}$ 全体である。$\mathrm{End}(\omega)$ の元は $\lambda_{\mathbf{1}} = c_1$、$\lambda_\chi = c_2$ で決まるので、$E_X \cong k \times k$（2次元 $k$-代数、単位元 $(1, 1)$）。
+  \item 双対余代数 $A = E_X^\vee$ は、双対基底 $\{u_1, u_\chi\}$（$u_1(c_1, c_2) = c_1$、$u_\chi(c_1, c_2) = c_2$）をもつ2次元 $k$-ベクトル空間で、余積は $\Delta(u_1) = u_1 \otimes u_1$、$\Delta(u_\chi) = u_\chi \otimes u_\chi$、余単位は $\varepsilon(u_1) = \varepsilon(u_\chi) = 1$ である。
+  \item テンソル積 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$、$\mathbf{1} \otimes \chi \cong \chi$、$\chi \otimes \chi \cong \mathbf{1}$ により誘導される積は $u_1 \cdot u_1 = u_1$、$u_1 \cdot u_\chi = u_\chi$、$u_\chi \cdot u_\chi = u_1$ となる。よって $u_1 = 1$、$t := u_\chi$ とおけば、
+  \[
+    A \;\cong\; k[t]/(t^2 - 1), \qquad \Delta(t) = t \otimes t, \qquad \varepsilon(t) = 1, \qquad S(t) = t
+  \]
+  を得る！さらに $\mathrm{char}(k) \neq 2$ より $2$ は $k$ で可逆なので $e_1 := \frac{1+t}{2}$、$e_\sigma := \frac{1-t}{2}$ と基底変換でき、$\mathrm{Map}(\mathbb{Z}/2\mathbb{Z}, k)$ の定数群スキームのホップ代数と完全に一致し、$\mathrm{Aut}^\otimes(\omega)(R) \cong \mathrm{Hom}_{\mathbf{Alg}_k}(k[t]/(t^2-1), R) = \{r \in R \mid r^2 = 1\} = \underline{\mathbb{Z}/2\mathbb{Z}}(R)$ が復元される。
+\end{enumerate}
+\end{example}
+
+
+\section{数論幾何への応用：ガロア理論の淡中化・エタール基本群・$p$ 進表現の展望}\label{c10:sec:arith-app}
+淡中再構成定理が数論幾何学で絶大な威力を発揮するのは、\textbf{「ガロア群が最初から与えられていない幾何的圏」から、対称性としてのガロア群や基本群を自力で生み出せる} からである。
+
+\begin{example}[有限ガロア拡大 $L/K$ における $K$-エタール代数と $\mathrm{Gal}(L/K)$ の復元]\label{c10:ex:galois-tannaka}
+$L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数体 $k$ は標数 $0$（例えば $k = \mathbb{Q}$）とする。
+\begin{enumerate}
+  \item \textbf{Grothendieck のガロア理論（集合レベル）}: $L$ で分解する有限エタール $K$-代数（すなわち $E \otimes_K L \cong L^n$ を満たす有限次元可換 $K$-代数 $E$）の圏の反圏 $\mathbf{FEt}_{L/K}^{\mathrm{op}}$ に対し、ファイバー関手 $F(E) := \mathrm{Hom}_{K\text{-alg}}(E, L)$ を考えると、$F$ の自己同型群 $\mathrm{Aut}(F)$ は $\mathrm{Gal}(L/K)$ と自然に同型になる。具体例として $K = \mathbb{Q}$、$L = \mathbb{Q}(\sqrt{2})$、$E = \mathbb{Q}[x]/(x^2 - 2) \cong \mathbb{Q}(\sqrt{2})$ をとると、$E \otimes_{\mathbb{Q}} L \cong L[x]/(x-\sqrt{2})(x+\sqrt{2}) \cong L \times L$ となり、$F(E) = \mathrm{Hom}_{\mathbb{Q}\text{-alg}}(E, L) = \{\iota_+, \iota_-\}$（$\iota_\pm(\sqrt{2}) = \pm\sqrt{2}$）は2点集合である。$F(E)$ の置換のうち $K$-代数準同型と整合するものが $\{\mathrm{id}, \sigma\}$（$\sigma(\sqrt{2}) = -\sqrt{2}$）すなわち $\mathrm{Gal}(\mathbb{Q}(\sqrt{2})/\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z}$ を復元する。
+  \item \textbf{淡中圏としての線形化（表現レベル）}: 上の幾何的対象を線形化し、$\mathrm{Spec}(K)_{\text{ét}}$ 上の有限次元 $k$-局所系であって $\mathrm{Spec}(L)$ 上で自明化されるもの全体の圏 $\mathcal{C} := \mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}})_{L}$ を考える（具体的には、有限次元 $k$-ベクトル空間 $V$ と、ファイバー積 $\mathrm{Spec}(L \otimes_K L)$ 上の定数層同型であってコサイクル条件を満たす降下データの組として純粋に幾何的に定義される。特に $k = K$ のときは、$V \otimes_K L$ 上の古典的なガロア降下データに一致する）。幾何点 $\overline{x}: \mathrm{Spec}(L) \to \mathrm{Spec}(K)$ での茎（ファイバー）をとる関手
+  \[
+    \omega_{\overline{x}}: \mathcal{C} \longrightarrow \mathbf{Vect}_k^{\mathrm{fd}}
+  \]
+  は忠実完全な $k$-線形対称モノイド関手（ファイバー関手）をなし、$(\mathcal{C}, \otimes, \omega_{\overline{x}})$ は $k$ 上の中性淡中圏となる。淡中再構成定理（定理~\ref{c10:thm:tannaka}）により、そのテンソル自己同型群スキームは定数有限群スキーム
+  \[
+    \mathrm{Aut}^\otimes(\omega_{\overline{x}}) \;\cong\; \underline{\mathrm{Gal}(L/K)}
+  \]
+  を復元し、圏同値 $\mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}})_{L} \simeq \mathrm{Rep}_k(\mathrm{Gal}(L/K))$ が成立する。
+\end{enumerate}
+\end{example}
+
+\paragraph{エタール基本群・$p$ 進表現・動機的ガロア群への展望}
+具体例~\ref{c10:ex:galois-tannaka} の発想をさらに押し広げると、現代数論幾何の3つの中心概念が一望できる：
+\begin{enumerate}
+  \item \textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$}: 連結なスキーム $X$（例えば整数環の開部分スキーム $\mathrm{Spec}(\mathbb{Z}[1/N])$ や代数曲線）と幾何点 $\overline{x} \to X$ に対し、$X$ 上の有限エタール被覆の圏のファイバー関手から得られる副有限群が\textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$} である。$X = \mathrm{Spec}(K)$ のとき $\pi_1^{\text{ét}}(\mathrm{Spec}(K), \overline{x}) \cong \mathrm{Gal}(\overline{K}/K)$ となり、ガロア理論と位相幾何学の基本群が完全に統一される。
+  \item \textbf{$p$ 進ガロア表現の淡中圏}: $p$ 進体 $\mathbb{Q}_p$ の絶対ガロア群 $G_{\mathbb{Q}_p} = \mathrm{Gal}(\overline{\mathbb{Q}}_p/\mathbb{Q}_p)$ の連続 $\mathbb{Q}_p$-線形表現のうち、良い幾何的性質をもつ部分圏（例えば\textbf{クリスタル表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{cris}}(G_{\mathbb{Q}_p})$ や \textbf{de Rham 表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{dR}}(G_{\mathbb{Q}_p})$）は中性淡中圏をなす。Fontaine の $p$ 進ホッジ理論では、これらの淡中圏が「許容フィルター付き $\varphi$-加群」などの純粋に線形代数的な淡中圏と同値であることが示され、テンソル自己同型群として $p$ 進的な対称性が精密に解析される。
+  \item \textbf{モチーフと動機的ガロア群（第11章への橋渡し）}: Grothendieck が夢見た「純モチーフの圏」や、現代数論で確立された「$\mathbb{Z}$ 上の\textbf{混合テイトモチーフ（mixed Tate motives）} の圏 $\mathrm{MTM}(\mathbb{Z})$」は、Betti コホモロジーや de Rham コホモロジーをファイバー関手とする中性淡中圏をなす。その淡中群 $G_{\mathrm{mot}} = \mathrm{Aut}^\otimes(\omega)$ こそが\textbf{動機的ガロア群（motivic Galois group）} であり、多重ゼータ値や $L$-関数の特殊値の背後に潜む隠れた対称性を支配している。次章（第11章）では、いよいよこの\textbf{アルティンモチーフと動機的ガロア群}の具体的な計算へ踏み込む。
+\end{enumerate}
+
+
+\section{章末演習問題}\label{c10:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[有限群の群環の双対が可換ホップ代数をなすことの検証]\label{c10:exer:dual-hopf}
+$\Gamma$ を有限群、$k$ を体とする。$\Gamma$ 上の $k$-値関数全体 $A := \mathrm{Map}(\Gamma, k)$（各 $\gamma \in \Gamma$ に対し $e_\gamma(\alpha) := \delta_{\gamma, \alpha}$ で定まる基底 $\{e_\gamma\}_{\gamma \in \Gamma}$ をもち、点ごとの積 $e_\alpha e_\beta = \delta_{\alpha, \beta} e_\alpha$、単位元 $1_A = \sum_{\gamma \in \Gamma} e_\gamma$ を備えた可換 $k$-代数）に対し、$k$-線形写像 $\Delta: A \to A \otimes_k A$、$\varepsilon: A \to k$、$S: A \to A$ を
+\[
+  \Delta(e_\gamma) := \sum_{\alpha\beta = \gamma} e_\alpha \otimes e_\beta, \qquad \varepsilon(e_\gamma) := \delta_{\gamma, 1}, \qquad S(e_\gamma) := e_{\gamma^{-1}}
+\]
+で定める。次を直接計算により検証せよ：
+\begin{enumerate}
+  \item $\Delta, \varepsilon, S$ はすべて $k$-代数準同型である。
+  \item $(A, \Delta, \varepsilon, S)$ は余結合律・余単位律・対合律を満たし、可換ホップ代数をなす。
+\end{enumerate}
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[$\mathbb{Z}$-次数付きベクトル空間の圏からの乗法群 $\mathbb{G}_m$ の復元]\label{c10:exer:gm-reconst}
+$\mathcal{C} := \mathbf{Vect}_k^{\mathbb{Z}}$ を $\mathbb{Z}$-次数付き有限次元 $k$-ベクトル空間 $V = \bigoplus_{n \in \mathbb{Z}} V_n$ の圏とし、テンソル積を $(V \otimes W)_n := \bigoplus_{i+j=n} V_i \otimes_k W_j$、単位対象を $\mathbf{1} = k$（次数 $0$ に集中）、ファイバー関手を忘却関手 $\omega(V) := \bigoplus_{n \in \mathbb{Z}} V_n$ と定める。任意の可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対して、群の同型
+\[
+  \mathrm{Aut}^\otimes(\omega)(R) \;\xrightarrow{\;\cong\;}\; R^\times \;=\; \mathbb{G}_m(R)
+\]
+を明示的に構成し、これが $R$ に関して自然な同型であることを証明せよ。（ヒント：次数 $1$ に集中した1次元空間 $k(1)$ 上での作用 $\lambda_{k(1)} \in R^\times$ に着目せよ。）
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[2つのファイバー関手の間の同型関手とトルサー構造]\label{c10:exer:torsor}
+$(\mathcal{C}, \otimes)$ を体 $k$ 上の剛な $k$-線形アーベル対称モノイド圏とし、$\omega_1, \omega_2: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ を2つのファイバー関手とする。$G_1 := \mathrm{Aut}^\otimes(\omega_1)$ とおき、各可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対して、$\omega_1 \otimes_k R$ から $\omega_2 \otimes_k R$ へのテンソル自然同型（自然性・テンソル整合性・単位整合性を満たす同型族）全体の集合を $P(R) := \mathrm{Isom}^\otimes(\omega_1 \otimes_k R,\; \omega_2 \otimes_k R)$ とおく。
+\begin{enumerate}
+  \item 各 $R \in \mathbf{Alg}_k$ に対し、合成 $(\phi, \lambda) \mapsto \phi \circ \lambda$（$(\phi \circ \lambda)_X := \phi_X \circ \lambda_X$）が $P(R)$ 上への $G_1(R)$ の右作用を定めることを示せ。
+  \item $P(R) \neq \emptyset$ を満たす任意の $R \in \mathbf{Alg}_k$ に対し、この右作用が\textbf{単純推移的}（任意の $\phi, \psi \in P(R)$ に対して $\psi = \phi \circ \lambda$ を満たす $\lambda \in G_1(R)$ がただ1つ存在すること）であることを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c10:sol:dual-hopf}
+\begin{enumerate}
+  \item \textbf{代数準同型性}:
+  \begin{itemize}
+    \item $\Delta$: $\Delta(e_\alpha)\Delta(e_\beta) = \sum_{\alpha_1 \alpha_2 = \alpha} \sum_{\beta_1 \beta_2 = \beta} (e_{\alpha_1} e_{\beta_1}) \otimes (e_{\alpha_2} e_{\beta_2})$。ここで $e_{\alpha_1} e_{\beta_1} \neq 0$ かつ $e_{\alpha_2} e_{\beta_2} \neq 0$ となるのは $\alpha_1 = \beta_1$ かつ $\alpha_2 = \beta_2$ のときに限り、そのとき $\alpha = \alpha_1 \alpha_2 = \beta_1 \beta_2 = \beta$ となる。よって $\Delta(e_\alpha)\Delta(e_\beta) = \delta_{\alpha, \beta} \sum_{\alpha_1 \alpha_2 = \alpha} e_{\alpha_1} \otimes e_{\alpha_2} = \Delta(e_\alpha e_\beta)$。単位元についても $\Delta(\sum_\gamma e_\gamma) = \sum_{\alpha, \beta \in \Gamma} e_\alpha \otimes e_\beta = 1_A \otimes 1_A$。
+    \item $\varepsilon$: $\varepsilon(e_\alpha)\varepsilon(e_\beta) = \delta_{\alpha, 1}\delta_{\beta, 1} = \delta_{\alpha, \beta}\delta_{\alpha, 1} = \varepsilon(e_\alpha e_\beta)$、かつ $\varepsilon(\sum_\gamma e_\gamma) = 1$。
+    \item $S$: $S(e_\alpha)S(e_\beta) = e_{\alpha^{-1}} e_{\beta^{-1}} = \delta_{\alpha^{-1}, \beta^{-1}} e_{\alpha^{-1}} = \delta_{\alpha, \beta} e_{\alpha^{-1}} = S(e_\alpha e_\beta)$、かつ $S(\sum_\gamma e_\gamma) = \sum_\gamma e_{\gamma^{-1}} = 1_A$。
+  \end{itemize}
+  \item \textbf{ホップ代数の公理}:
+  \begin{itemize}
+    \item \textbf{余結合律}: $((\Delta \otimes \mathrm{id}) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta = \gamma} \Delta(e_\alpha) \otimes e_\beta = \sum_{\alpha_1 \alpha_2 \beta = \gamma} e_{\alpha_1} \otimes e_{\alpha_2} \otimes e_\beta$。一方 $((\mathrm{id} \otimes \Delta) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta_1 \beta_2 = \gamma} e_\alpha \otimes e_{\beta_1} \otimes e_{\beta_2}$ であり、群 $\Gamma$ の結合律より両者は一致する。
+    \item \textbf{余単位律}: $((\varepsilon \otimes \mathrm{id}) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta = \gamma} \delta_{\alpha, 1} e_\beta = e_\gamma$。また $((\mathrm{id} \otimes \varepsilon) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta = \gamma} e_\alpha \delta_{\beta, 1} = e_\gamma$。
+    \item \textbf{対合律}: $(m \circ (S \otimes \mathrm{id}) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta = \gamma} e_{\alpha^{-1}} e_\beta$。ここで $e_{\alpha^{-1}} e_\beta \neq 0$ となるのは $\beta = \alpha^{-1}$ のときに限り、そのとき $\gamma = \alpha \beta = 1$ である。よって $\gamma \neq 1$ なら $0$、$\gamma = 1$ なら $\sum_{\beta \in \Gamma} e_\beta = 1_A$ となり、$\delta_{\gamma, 1} 1_A = (\eta \circ \varepsilon)(e_\gamma)$ に一致する。もう一方の $(m \circ (\mathrm{id} \otimes S) \circ \Delta)(e_\gamma) = \sum_{\alpha \beta = \gamma} e_\alpha e_{\beta^{-1}}$ についても、$e_\alpha e_{\beta^{-1}} \neq 0$ となるのは $\alpha = \beta^{-1}$（すなわち $\gamma = \alpha \beta = 1$）のときに限るため、$\delta_{\gamma, 1} \sum_{\alpha \in \Gamma} e_\alpha = \delta_{\gamma, 1} 1_A = (\eta \circ \varepsilon)(e_\gamma)$ に一致する。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c10:sol:gm-reconst}
+各整数 $n \in \mathbb{Z}$ に対し、次数 $n$ に集中した1次元空間 $k(n) \in \mathbf{Vect}_k^{\mathbb{Z}}$ を考える。$\omega(k(n)) = k$ なので、任意の $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ に対し $\lambda_{k(n)}: R \xrightarrow{\cong} R$ はある単元 $u_n \in R^\times$ の乗算である。
+\begin{itemize}
+  \item 写像 $\Phi_R: \mathrm{Aut}^\otimes(\omega)(R) \to R^\times$ を $\Phi_R(\lambda) := u_1$（すなわち $\lambda_{k(1)}(1) \in R^\times$）で定める。成分ごとの合成により $\Phi_R(\lambda \circ \mu) = \Phi_R(\lambda)\Phi_R(\mu)$ となるため、$\Phi_R$ は群準同型である。
+  \item \textbf{単射性}: 任意の $m, n \in \mathbb{Z}$ に対して $k(m) \otimes k(n) \cong k(m+n)$ であるから、テンソル整合性より $u_{m+n} = u_m u_n$、単位整合性より $u_0 = 1$ が成り立つ。したがって帰納法によりすべての $n \in \mathbb{Z}$ で $u_n = u_1^n$ が一意に決まる。さらに任意の $V = \bigoplus_{n \in \mathbb{Z}} V_n \in \mathbf{Vect}_k^{\mathbb{Z}}$ は $k(n)$ の有限直和に同型であり、$\lambda$ は直和の埋め込み・射影（$\mathbf{Vect}_k^{\mathbb{Z}}$ の射）と可換であるため、$\lambda_V$ は各次数成分 $V_n \otimes_k R$ 上で $u_1^n$ 倍として一意に決まる。よって $u_1 = 1$ ならばすべての $V$ で $\lambda_V = \mathrm{id}$ となり、$\Phi_R$ は単射である。
+  \item \textbf{全射性}: 逆に任意の $u \in R^\times$ に対し、各 $V = \bigoplus_n V_n$ 上で $V_n \otimes_k R$ に $u^n$ 倍で作用する $R$-線形自己同型 $\lambda^{(u)}_V$ を定める。次数を保つ射 $f: V \to W$ は $f(V_n) \subseteq W_n$ を満たすので自然性が成り立ち、$(V \otimes W)_n = \bigoplus_{i+j=n} V_i \otimes_k W_j$ 上で $u^i \cdot u^j = u^{i+j} = u^n$ ゆえテンソル整合性も成り立ち、次数 $0$ の $\mathbf{1}$ 上では $u^0 = 1$ ゆえ単位整合性も成り立つ。したがって $\lambda^{(u)} \in \mathrm{Aut}^\otimes(\omega)(R)$ かつ $\Phi_R(\lambda^{(u)}) = u$ となり全射である。
+  \item \textbf{自然性}: $k$-代数準同型 $\varphi: R \to R'$ に対し、$\Phi_{R'}(\varphi_*(\lambda)) = \varphi(\lambda_{k(1)}(1)) = \varphi(\Phi_R(\lambda))$ であるため、$\Phi: \mathrm{Aut}^\otimes(\omega) \xrightarrow{\cong} \mathbb{G}_m$ は群関手の自然同型である。
+\end{itemize}
+\end{solution}
+
+\begin{solution}\label{c10:sol:torsor}
+\begin{enumerate}
+  \item $\phi \in P(R)$、$\lambda \in G_1(R)$ とする。各 $X \in \mathcal{C}$ について $(\phi \circ \lambda)_X = \phi_X \circ \lambda_X$ は $R$-線形同型の合成ゆえ同型である。任意の射 $f: X \to Y$ に対して
+  \[
+    (\phi_Y \circ \lambda_Y) \circ (\omega_1(f) \otimes \mathrm{id}_R) \;=\; \phi_Y \circ (\omega_1(f) \otimes \mathrm{id}_R) \circ \lambda_X \;=\; (\omega_2(f) \otimes \mathrm{id}_R) \circ (\phi_X \circ \lambda_X)
+  \]
+  より自然性が成り立つ。テンソル積についても、モノイド構造同型 $c^{(i)}_{X,Y}$ に対して
+  \[
+    (\phi_{X \otimes Y} \circ \lambda_{X \otimes Y}) \circ c^{(1)}_{X,Y} \;=\; \phi_{X \otimes Y} \circ c^{(1)}_{X,Y} \circ (\lambda_X \otimes_R \lambda_Y) \;=\; c^{(2)}_{X,Y} \circ (\phi_X \otimes_R \phi_Y) \circ (\lambda_X \otimes_R \lambda_Y) \;=\; c^{(2)}_{X,Y} \circ ((\phi_X \circ \lambda_X) \otimes_R (\phi_Y \circ \lambda_Y))
+  \]
+  が成り立ち、単位対象上でも $\lambda_{\mathbf{1}} = \mathrm{id}_{\omega_1(\mathbf{1}) \otimes_k R}$ より $(\phi \circ \lambda)_{\mathbf{1}} = \phi_{\mathbf{1}} \circ \lambda_{\mathbf{1}} = \phi_{\mathbf{1}}$ となって単位同型 $\omega_1(\mathbf{1}) \otimes_k R \cong R \cong \omega_2(\mathbf{1}) \otimes_k R$ と整合する。したがって $\phi \circ \lambda \in P(R)$ であり、写像の合成の結合律と単位律から右作用をなす。
+  \item $P(R) \neq \emptyset$ とし、任意の2元 $\phi, \psi \in P(R)$ をとる。$\lambda := \phi^{-1} \circ \psi$（すなわち各 $X$ で $\lambda_X := \phi_X^{-1} \circ \psi_X: \omega_1(X) \otimes_k R \xrightarrow{\cong} \omega_1(X) \otimes_k R$）とおく。テンソル自然同型の逆と合成は再びテンソル自然同型であるため $\lambda \in \mathrm{Aut}^\otimes(\omega_1)(R) = G_1(R)$ であり、$\phi \circ \lambda = \phi \circ (\phi^{-1} \circ \psi) = \psi$ を満たす（推移性）。また、もし $\lambda' \in G_1(R)$ も $\phi \circ \lambda' = \psi$ を満たせば、各 $X$ で左から $\phi_X^{-1}$ を合成することで $\lambda'_X = \phi_X^{-1} \circ \psi_X = \lambda_X$ が得られ、一意性（自由性）も従う。以上より $G_1(R)$ の作用は単純推移的である。
+\end{enumerate}
+\end{solution}
+
+\end{document}

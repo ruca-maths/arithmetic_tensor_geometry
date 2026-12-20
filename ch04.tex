@@ -1,0 +1,778 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第4章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第4章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{4.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{4.\arabic{figure}}
+\renewcommand{\thetable}{4.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{4.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{4.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{4.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{4.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{4.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第4章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 鎖複体・ホモロジーと導来関手}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第1章では、テンソル積 $-\otimes_R N$ が短完全列の右側は保つ（右完全）一方で、左側の単射性を壊しうることを確認した。具体的には、短完全列 
+\[
+0 \longrightarrow \mathbb{Z} \xrightarrow{\;\times p\;} \mathbb{Z} \longrightarrow \mathbb{Z}/p\mathbb{Z} \longrightarrow 0
+\]
+ に $-\otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ を施すと、左端の写像が零写像 $\mathbb{Z}/p\mathbb{Z} \xrightarrow{\;0\;} \mathbb{Z}/p\mathbb{Z}$ に潰れ、核として $\mathbb{Z}/p\mathbb{Z}$ が「こぼれ落ちる」。
+
+このとき失われた情報は消滅したわけではない。単一の加群の世界 $\mathbf{Mod}_R$ から一歩抜け出し、加群の列と境界写像からなる\textbf{鎖複体（chain complex）} の世界で考えることで、失われた核は高次のホモロジー群（\textbf{導来関手 $\mathrm{Tor}_n^R$}）として寸分違わず回収される。本章は、第II部（基礎理論編）の最初の柱として、鎖複体・ホモロジー・射影分解・$\mathrm{Tor}$ 関手・複体のテンソル積をゼロから構成し、次章の\textbf{導来圏 $D(R)$} と\textbf{導来テンソル積 $\otimes_R^{\mathbf{L}}$} への確かな橋を架ける。
+
+\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、右完全性、自由・射影・平坦加群）、第2章（圏・関手・加法圏・アーベル圏）。}
+
+
+\section{鎖複体・鎖写像・ホモロジー群と蛇の補題}\label{c4:sec:chain}
+可換環 $R$ 上の加群の圏 $\mathbf{Mod}_R$（より一般にはアーベル圏 $\mathcal{A}$）において、対象を整数次数の列に並べ、隣接する項を「2回合成すると $0$ になる写像」で結んだものが鎖複体である。本章では初学者が具体的に元を追えるよう、特に断らない限り基礎圏を $\mathbf{Mod}_R$ として元による計算を明示する（以下の構成と証明はすべて一般のアーベル圏 $\mathcal{A}$ にも適用できる）。
+
+\begin{definition}[鎖複体・鎖写像・ホモロジー・コホモロジー]\label{c4:def:chain}
+$R$ を可換環とする。
+
+\begin{enumerate}
+  \item \textbf{鎖複体（chain complex）} $(X_\bullet, d_\bullet)$（単に $X_\bullet$ とも記す）とは、各整数 $n \in \mathbb{Z}$ に対する $R$-加群 $X_n$ と、$R$-線形写像（\textbf{境界写像 / 微分}）$d_n: X_n \to X_{n-1}$ の族 
+\[
+\cdots \longrightarrow X_{n+1} \xrightarrow{\;d_{n+1}\;} X_n \xrightarrow{\;d_n\;} X_{n-1} \longrightarrow \cdots
+\]
+ であって、すべての $n \in \mathbb{Z}$ に対して 
+\[
+d_n \circ d_{n+1} = 0
+\]
+ を満たすデータをいう。
+  \item 鎖複体 $X_\bullet$ の第 $n$ 次の\textbf{輪体（cycle）}、\textbf{境界（boundary）}、および\textbf{第 $n$ 次ホモロジー加群（$n$-th homology module）} をそれぞれ 
+\[
+Z_n(X_\bullet) := \ker(d_n), \qquad B_n(X_\bullet) := \mathrm{Im}(d_{n+1}), \qquad H_n(X_\bullet) := Z_n(X_\bullet) / B_n(X_\bullet) = \ker(d_n) / \mathrm{Im}(d_{n+1})
+\]
+ と定義する（$d_n \circ d_{n+1} = 0$ より $\mathrm{Im}(d_{n+1}) \subseteq \ker(d_n)$ なので商加群が定義できる）。すべての $n \in \mathbb{Z}$ で $H_n(X_\bullet) = 0$ であるとき、$X_\bullet$ は\textbf{完全（exact）} または\textbf{非輪状（acyclic）} であるという。
+  \item 2つの鎖複体 $(X_\bullet, d_\bullet^X)$ と $(Y_\bullet, d_\bullet^Y)$ の間の\textbf{鎖写像（chain map）} $f_\bullet: X_\bullet \to Y_\bullet$ とは、各 $n \in \mathbb{Z}$ の $R$-線形写像 $f_n: X_n \to Y_n$ の族であって、すべての $n \in \mathbb{Z}$ で 
+\[
+d_n^Y \circ f_n = f_{n-1} \circ d_n^X
+\]
+ （可換性）を満たすものをいう。鎖複体を対象、鎖写像を射とする圏を $\mathrm{Ch}(R) := \mathrm{Ch}(\mathbf{Mod}_R)$ と記す。
+  \item \textbf{余鎖複体（cochain complex）} $(X^\bullet, d^\bullet)$ とは、次数が $1$ 上がる微分 $d^n: X^n \to X^{n+1}$（$d^{n+1} \circ d^n = 0$）をもつ列をいい、その\textbf{第 $n$ 次コホモロジー} を $H^n(X^\bullet) := \ker(d^n)/\mathrm{Im}(d^{n-1})$ で定める。添字を $X^n := X_{-n}$ と反転させれば、鎖複体と余鎖複体は完全に同じ対象であり、$H^n(X^\bullet) = H_{-n}(X_\bullet)$ が成り立つ。
+\end{enumerate}
+\end{definition}
+
+基本性質を確認しよう。鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ に対して、$x \in \ker(d_n^X)$ ならば $d_n^Y(f_n(x)) = f_{n-1}(d_n^X(x)) = 0$ なので $f_n(Z_n(X_\bullet)) \subseteq Z_n(Y_\bullet)$ である。また $x = d_{n+1}^X(u) \in \mathrm{Im}(d_{n+1}^X)$ ならば $f_n(x) = f_n(d_{n+1}^X(u)) = d_{n+1}^Y(f_{n+1}(u)) \in \mathrm{Im}(d_{n+1}^Y)$ なので $f_n(B_n(X_\bullet)) \subseteq B_n(Y_\bullet)$ である。よって $f_\bullet$ は各次数 $n$ で well-defined な $R$-線形写像 
+\[
+H_n(f_\bullet): H_n(X_\bullet) \longrightarrow H_n(Y_\bullet), \qquad [x] \longmapsto [f_n(x)]
+\]
+ を誘導する。$H_n(\mathrm{id}_{X_\bullet}) = \mathrm{id}_{H_n(X_\bullet)}$ および $H_n(g_\bullet \circ f_\bullet) = H_n(g_\bullet) \circ H_n(f_\bullet)$ が直ちに成り立つため、\textbf{$H_n: \mathrm{Ch}(R) \to \mathbf{Mod}_R$ は共変関手}である。
+
+なお、単一の $R$-加群 $M$ は、第 $0$ 次のみに $M$ を置き他のすべての次数を $0$ とした鎖複体 $M[0]$（すなわち $(M[0])_0 = M$、$(M[0])_n = 0$ ($n \neq 0$)）とみなすことができる。この意味で $\mathbf{Mod}_R$ は $\mathrm{Ch}(R)$ の中に埋め込まれている。
+
+
+\paragraph{蛇の補題とホモロジー長完全列}
+ホモロジー代数の計算エンジンの核となるのが\textbf{蛇の補題（Snake Lemma）} である。
+
+\begin{lemma}[蛇の補題 / Snake Lemma]\label{c4:lem:snake}
+$R$-加群と $R$-線形写像からなる次の可換図式において、2つの横列はともに完全（上段は $\mathrm{Im}(i') = \ker(p')$ かつ右上の $p'$ が全射、下段は左下の $i$ が単射かつ $\mathrm{Im}(i) = \ker(p)$）であるとする： 
+\[
+\begin{array}{ccccccccc} & & A' & \xrightarrow{\;i'\;} & B' & \xrightarrow{\;p'\;} & C' & \longrightarrow & 0 \\ & & \downarrow\scriptstyle a & & \downarrow\scriptstyle b & & \downarrow\scriptstyle c & & \\ 0 & \longrightarrow & A & \xrightarrow{\;i\;} & B & \xrightarrow{\;p\;} & C & & \end{array}
+\]
+
+
+このとき、\textbf{連結準同型（connecting homomorphism）} と呼ばれる $R$-線形写像 $\delta: \ker(c) \to \mathrm{coker}(a)$ が存在し、次の6項完全列が得られる： 
+\[
+\ker(a) \xrightarrow{\;\bar{i}'\;} \ker(b) \xrightarrow{\;\bar{p}'\;} \ker(c) \xrightarrow{\;\delta\;} \mathrm{coker}(a) \xrightarrow{\;\bar{i}\;} \mathrm{coker}(b) \xrightarrow{\;\bar{p}\;} \mathrm{coker}(c).
+\]
+ さらに $i'$ が単射ならば $\bar{i}'$ も単射であり、$p$ が全射ならば $\bar{p}$ も全射である。
+
+\end{lemma}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  nodebox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=4pt, minimum width=1.65cm, minimum height=0.72cm},
+  znode/.style={font=\small, inner sep=3pt},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.2pt}
+]
+  % Row 1: kernels
+  \node[nodebox] (KA) at (2.8, 4.5) {$\ker(a)$};
+  \node[nodebox] (KB) at (5.8, 4.5) {$\ker(b)$};
+  \node[nodebox] (KC) at (8.8, 4.5) {$\ker(c)$};
+
+  % Row 2: A' -> B' -> C' -> 0
+  \node[nodebox] (Ap) at (2.8, 3.0) {$A'$};
+  \node[nodebox] (Bp) at (5.8, 3.0) {$B'$};
+  \node[nodebox] (Cp) at (8.8, 3.0) {$C'$};
+  \node[znode]   (Z1) at (11.1, 3.0) {$0$};
+
+  % Row 3: 0 -> A -> B -> C
+  \node[znode]   (Z2) at (0.5, 1.5) {$0$};
+  \node[nodebox] (A)  at (2.8, 1.5) {$A$};
+  \node[nodebox] (B)  at (5.8, 1.5) {$B$};
+  \node[nodebox] (C)  at (8.8, 1.5) {$C$};
+
+  % Row 4: cokernels
+  \node[nodebox] (CA) at (2.8, 0.0) {$\mathrm{coker}(a)$};
+  \node[nodebox] (CB) at (5.8, 0.0) {$\mathrm{coker}(b)$};
+  \node[nodebox] (CC) at (8.8, 0.0) {$\mathrm{coker}(c)$};
+
+  % Horizontal arrows
+  \draw[->, thick, primary] (KA) -- node[above, font=\scriptsize] {$\bar{i}'$} (KB);
+  \draw[->, thick, primary] (KB) -- node[above, font=\scriptsize] {$\bar{p}'$} (KC);
+  \draw[->, thick, primary] (Ap) -- node[above, font=\scriptsize] {$i'$} (Bp);
+  \draw[->, thick, primary] (Bp) -- node[above, font=\scriptsize] {$p'$} (Cp);
+  \draw[->, thick, primary] (Cp) -- (Z1);
+  \draw[->, thick, primary] (Z2) -- (A);
+  \draw[->, thick, primary] (A)  -- node[above, font=\scriptsize] {$i$} (B);
+  \draw[->, thick, primary] (B)  -- node[above, font=\scriptsize] {$p$} (C);
+  \draw[->, thick, primary] (CA) -- node[below, font=\scriptsize] {$\bar{i}$} (CB);
+  \draw[->, thick, primary] (CB) -- node[below, font=\scriptsize] {$\bar{p}$} (CC);
+
+  % Vertical arrows
+  \draw[->, thick, primary] (KA) -- (Ap);
+  \draw[->, thick, primary] (KB) -- (Bp);
+  \draw[->, thick, primary] (KC) -- (Cp);
+  \draw[->, thick, primary] (Ap) -- node[left, font=\scriptsize, pos=0.28] {$a$} (A);
+  \draw[->, thick, primary] (Bp) -- node[left, font=\scriptsize, pos=0.28] {$b$} (B);
+  \draw[->, thick, primary] (Cp) -- node[left, font=\scriptsize, pos=0.28] {$c$} (C);
+  \draw[->, thick, primary] (A)  -- (CA);
+  \draw[->, thick, primary] (B)  -- (CB);
+  \draw[->, thick, primary] (C)  -- (CC);
+
+  % Connecting homomorphism delta (S-shaped dashed arrow)
+  \draw[->, dashed, thick, primary, rounded corners=8pt]
+    (KC.east) -- (11.7, 4.5) -- (11.7, 2.15) -- node[elbl, pos=0.37] {連結準同型 $\delta$} (-0.2, 2.15) -- (-0.2, 0.0) -- (CA.west);
+\end{tikzpicture}%
+}
+\caption{蛇の補題の可換図式と連結準同型 $\delta: \ker(c) \to \mathrm{coker}(a)$ の流れ。破線の矢印が「蛇」のように右上の $\ker(c)$ から左下の $\mathrm{coker}(a)$ へS字に回り込む。}\label{c4:fig:snake}
+\end{figure}
+\textbf{図~\ref{c4:fig:snake} の読み方}: 連結準同型 $\delta$ は、$\ker(c) \subseteq C'$ の元 $c'$ から出発し、(1) 全射 $p'$ で左へ引き戻して $b' \in B'$ をとり、(2) $b$ で下へ落として $b(b') \in B$ を得て、(3) 下段の完全性により単射 $i$ で左へ引き戻して唯一の $a_0 \in A$ をとり、(4) 商 $\mathrm{coker}(a) = A/\mathrm{Im}(a)$ の類 $[a_0]$ を返す、という4段階の「図式追跡」で構成される。
+
+\begin{proof}
+まず $\bar{i}', \bar{p}', \bar{i}, \bar{p}$ の定義と左端・右端の完全性を確かめる。
+
+\begin{itemize}
+  \item 可換性 $b \circ i' = i \circ a$ より $x \in \ker(a) \implies b(i'(x)) = i(a(x)) = 0$ なので $i'$ は $\bar{i}': \ker(a) \to \ker(b)$ を誘導する。同様に $p'$ は $\bar{p}': \ker(b) \to \ker(c)$ を誘導する。
+  \item \textbf{$\ker(b)$ での完全性}: $\bar{p}' \circ \bar{i}' = 0$ は $p' \circ i' = 0$ から従う。逆に $y \in \ker(\bar{p}') \subseteq \ker(b)$ とすると $p'(y) = 0$ なので上段の完全性よりある $x \in A'$ で $i'(x) = y$ となる。すると $i(a(x)) = b(i'(x)) = b(y) = 0$ であるが、$i$ は単射なので $a(x) = 0$ すなわち $x \in \ker(a)$ であり $y = \bar{i}'(x)$。よって $\mathrm{Im}(\bar{i}') = \ker(\bar{p}')$。また $i'$ が単射ならその制限 $\bar{i}'$ も単射である。
+  \item 余核の側では、$i(\mathrm{Im}(a)) = \mathrm{Im}(i \circ a) = \mathrm{Im}(b \circ i') \subseteq \mathrm{Im}(b)$ より $i$ は商加群間の写像 $\bar{i}: \mathrm{coker}(a) \to \mathrm{coker}(b),\; [u] \mapsto [i(u)]$ を誘導し、同様に $p$ は $\bar{p}: \mathrm{coker}(b) \to \mathrm{coker}(c),\; [v] \mapsto [p(v)]$ を誘導する。
+  \item \textbf{$\mathrm{coker}(b)$ での完全性}: $\bar{p} \circ \bar{i} = 0$ は $p \circ i = 0$ から従う。逆に $[v] \in \ker(\bar{p})$（$v \in B$）とすると $p(v) \in \mathrm{Im}(c)$ なのである $c' \in C'$ で $p(v) = c(c')$ となる。$p'$ は全射なのである $b' \in B'$ で $p'(b') = c'$ ととれる。このとき $p(v - b(b')) = p(v) - c(p'(b')) = p(v) - c(c') = 0$ なので下段の完全性よりある $u \in A$ で $i(u) = v - b(b')$ となる。よって $\mathrm{coker}(b)$ 内で $[v] = [v - b(b')] = [i(u)] = \bar{i}([u])$ であり、$\mathrm{Im}(\bar{i}) = \ker(\bar{p})$。また $p$ が全射なら $\bar{p}$ も全射である。
+\end{itemize}
+次に\textbf{連結準同型 $\delta: \ker(c) \to \mathrm{coker}(a)$ の構成と well-defined 性}を示す。 $z \in \ker(c) \subseteq C'$ を任意にとる。$p'$ は全射なので $p'(b') = z$ なる $b' \in B'$ が存在する。すると可換性より $p(b(b')) = c(p'(b')) = c(z) = 0$ なので、下段の完全性から $b(b') \in \ker(p) = \mathrm{Im}(i)$ である。$i$ は単射なので $i(u) = b(b')$ を満たす $u \in A$ が\textbf{一意}に定まる。そこで 
+\[
+\delta(z) := u + \mathrm{Im}(a) \in \mathrm{coker}(a)
+\]
+ と定義する。これが $b'$ の選び方によらないことを確かめる：$p'(b_1') = p'(b_2') = z$ ならば $p'(b_1' - b_2') = 0$ なので、上段の完全性よりある $x \in A'$ で $i'(x) = b_1' - b_2'$ となる。対応する $u_1, u_2 \in A$ は $i(u_1 - u_2) = b(b_1' - b_2') = b(i'(x)) = i(a(x))$ を満たす。$i$ の単射性より $u_1 - u_2 = a(x) \in \mathrm{Im}(a)$、したがって $u_1 + \mathrm{Im}(a) = u_2 + \mathrm{Im}(a)$ となり well-defined である。和とスカラー倍についても、$p'(r b_1' + b_2') = r z_1 + z_2$ および $i(r u_1 + u_2) = b(r b_1' + b_2')$ から $\delta(r z_1 + z_2) = r \delta(z_1) + \delta(z_2)$ であり、$\delta$ は $R$-線形写像である。
+
+最後に\textbf{中央2箇所での完全性}を示す。
+
+\begin{itemize}
+  \item \textbf{$\ker(c)$ での完全性（$\mathrm{Im}(\bar{p}') = \ker(\delta)$）}:
+  \item （$\subseteq$）$y \in \ker(b)$ に対し $z = \bar{p}'(y) = p'(y)$ とする。引き戻しとして $b' = y$ を選べば $b(b') = b(y) = 0 = i(0)$ なので $u = 0$、よって $\delta(\bar{p}'(y)) = 0$。
+  \item （$\supseteq$）$z \in \ker(\delta)$ とし、$p'(b') = z$, $i(u) = b(b')$ ととる。$\delta(z) = 0$ は $u \in \mathrm{Im}(a)$ を意味するのである $x \in A'$ で $a(x) = u$ となる。そこで $y := b' - i'(x) \in B'$ とおくと、$b(y) = b(b') - b(i'(x)) = i(u) - i(a(x)) = 0$ すなわち $y \in \ker(b)$ であり、かつ $\bar{p}'(y) = p'(b') - p'(i'(x)) = z - 0 = z$ である。よって $z \in \mathrm{Im}(\bar{p}')$。
+  \item \textbf{$\mathrm{coker}(a)$ での完全性（$\mathrm{Im}(\delta) = \ker(\bar{i})$）}:
+  \item （$\subseteq$）$z \in \ker(c)$ に対し $i(u) = b(b')$ なので $\bar{i}(\delta(z)) = [i(u)] = [b(b')] = 0$ in $\mathrm{coker}(b)$。
+  \item （$\supseteq$）$[u] \in \ker(\bar{i})$（$u \in A$）とすると $i(u) \in \mathrm{Im}(b)$ なのである $b' \in B'$ で $b(b') = i(u)$ となる。そこで $z := p'(b') \in C'$ とおくと、$c(z) = c(p'(b')) = p(b(b')) = p(i(u)) = 0$ すなわち $z \in \ker(c)$ である。$\delta$ の定義より $\delta(z) = [u]$ であるから $[u] \in \mathrm{Im}(\delta)$。
+\end{itemize}
+以上ですべての箇所の完全性が証明された。
+
+\end{proof}
+蛇の補題から直ちに、鎖複体の短完全列が無限に続く\textbf{ホモロジー長完全列}を誘導することが従う。ここで鎖複体の列 $0 \to X_\bullet' \xrightarrow{f_\bullet} X_\bullet \xrightarrow{g_\bullet} X_\bullet'' \to 0$ が\textbf{短完全列}であるとは、すべての次数 $n \in \mathbb{Z}$ で $0 \to X_n' \xrightarrow{f_n} X_n \xrightarrow{g_n} X_n'' \to 0$ が $R$-加群の短完全列になることをいう。
+
+\begin{theorem}[ホモロジー長完全列]\label{c4:thm:les}
+$0 \to X_\bullet' \xrightarrow{f_\bullet} X_\bullet \xrightarrow{g_\bullet} X_\bullet'' \to 0$ を鎖複体の短完全列とする。このとき、各 $n \in \mathbb{Z}$ に対して連結準同型 $\partial_n: H_n(X_\bullet'') \to H_{n-1}(X_\bullet')$ が存在し、次の長完全列が得られる： 
+\[
+\cdots \longrightarrow H_n(X_\bullet') \xrightarrow{\;H_n(f_\bullet)\;} H_n(X_\bullet) \xrightarrow{\;H_n(g_\bullet)\;} H_n(X_\bullet'') \xrightarrow{\;\partial_n\;} H_{n-1}(X_\bullet') \xrightarrow{\;H_{n-1}(f_\bullet)\;} H_{n-1}(X_\bullet) \longrightarrow \cdots.
+\]
+
+
+\end{theorem}
+
+\begin{proof}
+各次数 $n \in \mathbb{Z}$ に対し、微分 $d_n: X_n \to X_{n-1}$ は $d_n \circ d_{n+1} = 0$ より商 $\mathrm{coker}(d_{n+1}) = X_n / B_n(X_\bullet)$ から $\ker(d_{n-1}) = Z_{n-1}(X_\bullet)$ への写像 $\bar{d}_n: X_n / B_n(X_\bullet) \to Z_{n-1}(X_\bullet)$ を誘導する（$X_\bullet', X_\bullet''$ も同様）。この写像の核と余核はちょうど 
+\[
+\ker(\bar{d}_n) = Z_n(X_\bullet)/B_n(X_\bullet) = H_n(X_\bullet), \qquad \mathrm{coker}(\bar{d}_n) = Z_{n-1}(X_\bullet)/B_{n-1}(X_\bullet) = H_{n-1}(X_\bullet)
+\]
+ に一致する。ここで次の可換図式を考える： 
+\[
+\begin{array}{ccccccccc} & & X_n'/B_n(X_\bullet') & \xrightarrow{\;\bar{f}_n\;} & X_n/B_n(X_\bullet) & \xrightarrow{\;\bar{g}_n\;} & X_n''/B_n(X_\bullet'') & \longrightarrow & 0 \\ & & \downarrow\scriptstyle \bar{d}_n' & & \downarrow\scriptstyle \bar{d}_n & & \downarrow\scriptstyle \bar{d}_n'' & & \\ 0 & \longrightarrow & Z{n-1}(X\bullet') & \xrightarrow{\;f_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet) & \xrightarrow{\;g_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet'') & & \end{array}
+\]
+ 上段と下段が完全であることを確認しよう：
+
+\begin{itemize}
+  \item \textbf{上段の完全性}: 短完全列 $0 \to X_{n+1}' \to X_{n+1} \to X_{n+1}'' \to 0$ と $0 \to X_n' \to X_n \to X_n'' \to 0$ の間に微分 $d_{n+1}', d_{n+1}, d_{n+1}''$ を縦に置いた図式に蛇の補題（補題~\ref{c4:lem:snake}）の余核の列を適用すれば、$X_n'/B_n(X_\bullet') \to X_n/B_n(X_\bullet) \to X_n''/B_n(X_\bullet'') \to 0$ が完全であることが直ちに従う（$g_n$ が全射なので右端に $0$ が付く）。
+  \item \textbf{下段の完全性}: 短完全列 $0 \to X_{n-1}' \to X_{n-1} \to X_{n-1}'' \to 0$ と $0 \to X_{n-2}' \to X_{n-2} \to X_{n-2}'' \to 0$ の間に微分 $d_{n-1}', d_{n-1}, d_{n-1}''$ を縦に置いた図式に蛇の補題の核の列を適用すれば、$0 \to Z_{n-1}(X_\bullet') \to Z_{n-1}(X_\bullet) \to Z_{n-1}(X_\bullet'')$ が完全であることが従う（$f_{n-1}$ が単射なので左端に $0$ が付く）。
+\end{itemize}
+ゆえに上の図式は蛇の補題（補題~\ref{c4:lem:snake}）の仮定をすべて満たす。蛇の補題を適用すると、各 $n \in \mathbb{Z}$ で連結準同型 $\partial_n: H_n(X_\bullet'') \to H_{n-1}(X_\bullet')$ を含む6項完全列 
+\[
+H_n(X_\bullet') \xrightarrow{\;H_n(f_\bullet)\;} H_n(X_\bullet) \xrightarrow{\;H_n(g_\bullet)\;} H_n(X_\bullet'') \xrightarrow{\;\partial_n\;} H_{n-1}(X_\bullet') \xrightarrow{\;H_{n-1}(f_\bullet)\;} H_{n-1}(X_\bullet) \xrightarrow{\;H_{n-1}(g_\bullet)\;} H_{n-1}(X_\bullet'')
+\]
+ が得られる。すべての $n \in \mathbb{Z}$ についてこれらを連結すれば、求める長完全列が完成する。
+
+\end{proof}
+
+\section{鎖ホモトピーと擬同型（Quasi-isomorphism）}\label{c4:sec:homotopy}
+2つの鎖複体を「同じ情報をもつ」とみなす基準には、厳密な同型（各次で同型）よりも柔らかく、しかし数学的に本質的な2つの概念がある：\textbf{ホモトピー同値}と\textbf{擬同型}である。
+
+\begin{definition}[鎖ホモトピー・ホモトピー同値・擬同型]\label{c4:def:homotopy}
+$f_\bullet, g_\bullet: X_\bullet \to Y_\bullet$ を $\mathrm{Ch}(R)$ の鎖写像とする。
+
+\begin{enumerate}
+  \item \textbf{鎖ホモトピー（chain homotopy）}: 各 $n \in \mathbb{Z}$ の $R$-線形写像 $s_n: X_n \to Y_{n+1}$ の族であって、すべての $n \in \mathbb{Z}$ に対して 
+\[
+f_n - g_n = d_{n+1}^Y \circ s_n + s_{n-1} \circ d_n^X
+\]
+ を満たすものが存在するとき、$f_\bullet$ と $g_\bullet$ は\textbf{鎖ホモトピック（chain homotopic）} であるといい、$f_\bullet \sim g_\bullet$ と書く。
+  \item \textbf{ホモトピー同値（chain homotopy equivalence）}: 鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ に対し、ある鎖写像 $h_\bullet: Y_\bullet \to X_\bullet$ が存在して $h_\bullet \circ f_\bullet \sim \mathrm{id}_{X_\bullet}$ かつ $f_\bullet \circ h_\bullet \sim \mathrm{id}_{Y_\bullet}$ となるとき、$f_\bullet$ を\textbf{ホモトピー同値}といい、$X_\bullet \simeq Y_\bullet$ と書く。
+  \item \textbf{擬同型（quasi-isomorphism）}: 鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ が、すべての次数 $n \in \mathbb{Z}$ でホモロジーの同型 
+\[
+H_n(f_\bullet): H_n(X_\bullet) \xrightarrow{\;\cong\;} H_n(Y_\bullet)
+\]
+ を誘導するとき、$f_\bullet$ を\textbf{擬同型}という。
+\end{enumerate}
+\end{definition}
+
+鎖ホモトピーの基本性質を確認しておこう。$f_\bullet \sim g_\bullet$（ホモトピー $s_\bullet$）のとき、任意の輪体 $x \in Z_n(X_\bullet) = \ker(d_n^X)$ に対して 
+\[
+f_n(x) - g_n(x) = d_{n+1}^Y(s_n(x)) + s_{n-1}(\underbrace{d_n^X(x)}_{=0}) = d_{n+1}^Y(s_n(x)) \in B_n(Y_\bullet)
+\]
+ となる。したがってホモロジー加群において $[f_n(x)] = [g_n(x)]$、すなわち 
+\[
+f_\bullet \sim g_\bullet \implies \forall n \in \mathbb{Z},\quad H_n(f_\bullet) = H_n(g_\bullet)
+\]
+ が成り立つ。この系として、\textbf{すべてのホモトピー同値は擬同型である}（$H_n(h_\bullet) \circ H_n(f_\bullet) = \mathrm{id}_{H_n(X_\bullet)}$ かつ $H_n(f_\bullet) \circ H_n(h_\bullet) = \mathrm{id}_{H_n(Y_\bullet)}$ より $H_n(f_\bullet)$ は同型）。
+
+さらに、任意の加法関手 $F: \mathbf{Mod}_R \to \mathbf{Mod}_S$（たとえば $-\otimes_R N$）は鎖ホモトピーを保つ：$f_n - g_n = d_{n+1}^Y \circ s_n + s_{n-1} \circ d_n^X$ の両辺に $F$ を施せば $F(f_n) - F(g_n) = F(d_{n+1}^Y) \circ F(s_n) + F(s_{n-1}) \circ F(d_n^X)$ となるからである。よって\textbf{加法関手はホモトピー同値を常にホモトピー同値（したがって擬同型）に送る}。
+
+
+\begin{remark}[擬同型だがホモトピー同値ではない例]\label{c4:rem:qis-not-htpy}
+逆は一般には成り立たない。すなわち、\textbf{擬同型であってもホモトピー同値とは限らない}。整数環 $R = \mathbb{Z}$ と素数 $p$ に対し、次の2つの鎖複体を考えよう：
+
+\begin{itemize}
+  \item $P_\bullet$: $\cdots \to 0 \to \mathbb{Z} \xrightarrow{\;\times p\;} \mathbb{Z} \to 0 \to \cdots$（次数 $1$ と $0$ に $\mathbb{Z}$、他は $0$）
+  \item $M[0]$: $\cdots \to 0 \to 0 \to \mathbb{Z}/p\mathbb{Z} \to 0 \to \cdots$（次数 $0$ に $\mathbb{Z}/p\mathbb{Z}$、他は $0$）
+\end{itemize}
+自然な射影 $\varepsilon_0: \mathbb{Z} \twoheadrightarrow \mathbb{Z}/p\mathbb{Z}$ は鎖写像 $\varepsilon_\bullet: P_\bullet \to M[0]$ を定める（次数 $1 \to 0$ の可換性は $\varepsilon_0(p \cdot k) = 0$ より成立）。$P_\bullet$ のホモロジーは 
+\[
+H_0(P_\bullet) = \mathbb{Z}/p\mathbb{Z}, \qquad H_1(P_\bullet) = \ker(\times p: \mathbb{Z} \to \mathbb{Z}) = 0, \qquad H_n(P_\bullet) = 0 \quad (n \neq 0)
+\]
+ なので、$\varepsilon_\bullet: P_\bullet \to M[0]$ は\textbf{擬同型}である。
+
+ところが $\varepsilon_\bullet$ は\textbf{ホモトピー同値ではない}！なぜなら、逆向きの鎖写像 $h_\bullet: M[0] \to P_\bullet$ を考えようとしても、次数 $0$ の $\mathbb{Z}$-線形写像 $h_0: \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}$ は $p \cdot h_0(\bar{1}) = h_0(\bar{p}) = 0$ かつ $\mathbb{Z}$ がねじれ元をもたないことから $h_0 = 0$ に限られるからである。したがって $H_0(\varepsilon_\bullet \circ h_\bullet) = 0 \neq \mathrm{id}_{\mathbb{Z}/p\mathbb{Z}}$ となり、ホモトピー逆写像は存在しない。
+
+そして決定的なことに、この擬同型 $\varepsilon_\bullet$ に非平坦な関手 $-\otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ を施すと：
+
+\begin{itemize}
+  \item $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ は $0 \to \mathbb{Z}/p\mathbb{Z} \xrightarrow{\;0\;} \mathbb{Z}/p\mathbb{Z} \to 0$ となり、$H_1 = \mathbb{Z}/p\mathbb{Z}, H_0 = \mathbb{Z}/p\mathbb{Z}$ をもつ。
+  \item $M[0] \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ は次数 $0$ にのみ $\mathbb{Z}/p\mathbb{Z}$ をもち、$H_1 = 0, H_0 = \mathbb{Z}/p\mathbb{Z}$ である。
+\end{itemize}
+つまり\textbf{非平坦な関手は一般の擬同型を保たない}。しかし「射影加群からなる複体 $P_\bullet$ に置き換えてからテンソルする」ことで、失われていた $H_1 \cong \mathbb{Z}/p\mathbb{Z}$ が姿を現した！これこそが次節で定式化する「射影分解と導来関手」の核心である。
+\end{remark}
+
+
+\section{射影分解・平坦分解の存在と比較定理}\label{c4:sec:resolution}
+上で見た $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0) \to \mathbb{Z}/p\mathbb{Z}$ のように、一般の $R$-加群 $M$ を「扱いやすい射影加群（または平坦加群）からなる鎖複体」で擬同型に近似したものが\textbf{分解（resolution）} である。
+
+\begin{definition}[射影分解・平坦分解]\label{c4:def:resolution}
+$M$ を $R$-加群とする。
+
+\begin{enumerate}
+  \item 非負次数に集中した鎖複体 $P_\bullet = (\cdots \to P_2 \xrightarrow{d_2} P_1 \xrightarrow{d_1} P_0 \to 0)$ と $R$-線形写像 $\varepsilon: P_0 \to M$ の組が、
+  \begin{itemize}
+    \item すべての $n \in \mathbb{N}$ について $P_n$ が\textbf{射影 $R$-加群}（第1章定義~\ref{c1:def:free-proj-flat} (2)）であり、
+    \item 増大列（augmented sequence）$\cdots \to P_2 \xrightarrow{d_2} P_1 \xrightarrow{d_1} P_0 \xrightarrow{\varepsilon} M \to 0$ が完全列である
+  \end{itemize}
+  とき、$(P_\bullet, \varepsilon)$（単に $P_\bullet \to M$ とも記す）を $M$ の\textbf{射影分解（projective resolution）} という。これは鎖写像 $\varepsilon_\bullet: P_\bullet \to M[0]$ が\textbf{擬同型}であることと同値である（$H_0(P_\bullet) = P_0/\mathrm{Im}(d_1) \cong M$、$H_n(P_\bullet) = 0$ for $n \ge 1$）。
+  \item 各 $P_n$ の条件を「平坦 $R$-加群」に緩めたものを\textbf{平坦分解（flat resolution）} という。第1章命題~\ref{c1:prop:hierarchy} より、すべての射影分解は自動的に平坦分解である。
+\end{enumerate}
+\end{definition}
+
+射影加群が分解の比較において万能である理由は、次の\textbf{持ち上げ性質（lifting property）} にある：
+
+\begin{quote}
+射影 $R$-加群 $P$ に対し、任意の全射 $g: N \twoheadrightarrow N''$ と任意の $R$-線形写像 $h: P \to N''$ が与えられたとき、$g \circ \tilde{h} = h$ を満たす $R$-線形写像 $\tilde{h}: P \to N$ が存在する。
+
+\end{quote}
+
+これを第1章定義~\ref{c1:def:free-proj-flat} (2)（$P \oplus Q \cong F = \bigoplus_{i \in I} R$ なる自由加群 $F$ の存在）から直接確かめておこう。標準基底 $\{e_i\}_{i \in I}$ に対し、全射性より $g(n_i) = (h \circ \pi_P)(e_i)$ なる元 $n_i \in N$ を各 $i \in I$ で選び（ここで $\pi_P: F \twoheadrightarrow P$ は射影、$\iota_P: P \hookrightarrow F$ は包含で $\pi_P \circ \iota_P = \mathrm{id}_P$）、自由加群の普遍性により $R$-線形写像 $\tilde{H}: F \to N,\; e_i \mapsto n_i$ を定める。すると $g(\tilde{H}(e_i)) = h(\pi_P(e_i))$ より $g \circ \tilde{H} = h \circ \pi_P$ である。よって $\tilde{h} := \tilde{H} \circ \iota_P: P \to N$ とおけば、$g \circ \tilde{h} = h \circ \pi_P \circ \iota_P = h$ が成り立つ。
+
+この持ち上げ性質を用いて、ホモロジー代数の大黒柱である次の定理を証明する。
+
+\begin{theorem}[射影分解の存在と比較定理]\label{c4:thm:comparison}
+$R$ を可換環とする。
+
+\begin{enumerate}
+  \item \textbf{（存在）} 任意の $R$-加群 $M$ は射影分解（さらには自由分解）をもつ。
+  \item \textbf{（比較定理 / Comparison Theorem）} $P_\bullet \xrightarrow{\varepsilon} M$ を $M$ の射影分解、$Q_\bullet \xrightarrow{\eta} N$ を $N$ の任意の分解（各 $Q_n$ は射影でなくともよく、増大列 $\cdots \to Q_1 \to Q_0 \xrightarrow{\eta} N \to 0$ が完全であればよい）とする。任意の $R$-線形写像 $f: M \to N$ に対し、次を満たす鎖写像 $f_\bullet: P_\bullet \to Q_\bullet$ が存在する： 
+\[
+\eta \circ f_0 = f \circ \varepsilon.
+\]
+ さらに、この条件を満たす任意の2つの鎖写像 $f_\bullet, g_\bullet: P_\bullet \to Q_\bullet$ は\textbf{鎖ホモトピック}（$f_\bullet \sim g_\bullet$）である。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{(1) 存在}: 任意の $R$-加群 $L$ に対し、$L$ の元を添字とする自由 $R$-加群 $F(L) := \bigoplus_{x \in L} R e_x$ から $L$ への全射 $e_x \mapsto x$ が存在する（各射影 $R$-加群は自由加群の特別例なのでこれで十分である）。これを用いて帰納的に構成する：
+
+\begin{itemize}
+  \item まず全射 $\varepsilon: P_0 \twoheadrightarrow M$ となる自由 $R$-加群 $P_0$ をとる。
+  \item $K_0 := \ker(\varepsilon) \subseteq P_0$ に対し、全射 $q_1: P_1 \twoheadrightarrow K_0$ となる自由 $R$-加群 $P_1$ をとり、合成 $d_1: P_1 \twoheadrightarrow K_0 \hookrightarrow P_0$ を定める。すると $\mathrm{Im}(d_1) = K_0 = \ker(\varepsilon)$。
+  \item 一般に $d_n: P_n \to P_{n-1}$ まで構成できたら、$K_n := \ker(d_n)$ に対して全射 $q_{n+1}: P_{n+1} \twoheadrightarrow K_n$ となる自由 $R$-加群 $P_{n+1}$ をとり、$d_{n+1}: P_{n+1} \twoheadrightarrow K_n \hookrightarrow P_n$ と定める。すると $\mathrm{Im}(d_{n+1}) = \ker(d_n)$ がすべての $n \ge 1$ で成り立つ。よって $P_\bullet \xrightarrow{\varepsilon} M$ は自由（特に射影）分解である。
+\end{itemize}
+\textbf{(2) 比較定理 — 持ち上げの存在}: 次数 $n \ge 0$ に関する帰納法で $f_n: P_n \to Q_n$ を構成する。
+
+\begin{itemize}
+  \item \textbf{$n = 0$}: $P_0$ は射影であり $\eta: Q_0 \twoheadrightarrow N$ は全射なので、$f \circ \varepsilon: P_0 \to N$ を持ち上げて $\eta \circ f_0 = f \circ \varepsilon$ を満たす $f_0: P_0 \to Q_0$ を得る。
+  \item \textbf{$n = 1$}: 合成 $f_0 \circ d_1^P: P_1 \to Q_0$ は $\eta \circ f_0 \circ d_1^P = f \circ \varepsilon \circ d_1^P = 0$ を満たすので、像が $\ker(\eta) = \mathrm{Im}(d_1^Q)$ に含まれる。よって $d_1^Q: Q_1 \twoheadrightarrow \mathrm{Im}(d_1^Q)$ に対して $P_1$ の持ち上げ性質を適用し、$d_1^Q \circ f_1 = f_0 \circ d_1^P$ なる $f_1: P_1 \to Q_1$ を得る。
+  \item \textbf{$n \ge 2$}: $f_{n-1}$ まで構成済みで $d_{n-1}^Q \circ f_{n-1} = f_{n-2} \circ d_{n-1}^P$ が成り立つとする。すると $d_{n-1}^Q \circ (f_{n-1} \circ d_n^P) = f_{n-2} \circ d_{n-1}^P \circ d_n^P = 0$ なので $\mathrm{Im}(f_{n-1} \circ d_n^P) \subseteq \ker(d_{n-1}^Q) = \mathrm{Im}(d_n^Q)$ である。よって $d_n^Q: Q_n \twoheadrightarrow \mathrm{Im}(d_n^Q)$ に対する $P_n$ の持ち上げ性質により、$d_n^Q \circ f_n = f_{n-1} \circ d_n^P$ を満たす $f_n: P_n \to Q_n$ が存在する。
+\end{itemize}
+\textbf{(2) 比較定理 — 鎖ホモトピー一意性}: $f_\bullet, g_\bullet: P_\bullet \to Q_\bullet$ がともに $\eta \circ f_0 = f \circ \varepsilon = \eta \circ g_0$ を満たすとする。差 $h_\bullet := f_\bullet - g_\bullet$ は $\eta \circ h_0 = 0$ を満たす鎖写像である。$h_\bullet \sim 0$ を示すため、帰納法で $s_n: P_n \to Q_{n+1}$（$n \ge 0$；なお非負次数複体ゆえ $P_{-1} = 0$, $d_0^P = 0$ であり、便宜上 $s_{-1} := 0: 0 \to Q_0$ とおく）を構成する。
+
+\begin{itemize}
+  \item \textbf{$n = 0$}: $\eta \circ h_0 = 0$ より $\mathrm{Im}(h_0) \subseteq \ker(\eta) = \mathrm{Im}(d_1^Q)$ である。$P_0$ の持ち上げ性質より $d_1^Q \circ s_0 = h_0 = h_0 - s_{-1} \circ d_0^P$ なる $s_0: P_0 \to Q_1$ が存在する。
+  \item \textbf{$n \ge 1$}: $s_{n-1}: P_{n-1} \to Q_n$ まで構成済みで $h_{n-1} = d_n^Q \circ s_{n-1} + s_{n-2} \circ d_{n-1}^P$ が成り立つとする。写像 $h_n - s_{n-1} \circ d_n^P: P_n \to Q_n$ の後に $d_n^Q$ を合成すると、 
+\[
+\begin{aligned} d_n^Q \circ (h_n - s_{n-1} \circ d_n^P) &= h_{n-1} \circ d_n^P - d_n^Q \circ s_{n-1} \circ d_n^P \\ &= (h_{n-1} - d_n^Q \circ s_{n-1}) \circ d_n^P \\ &= s_{n-2} \circ d_{n-1}^P \circ d_n^P = 0 \end{aligned}
+\]
+ となる。したがって $\mathrm{Im}(h_n - s_{n-1} \circ d_n^P) \subseteq \ker(d_n^Q) = \mathrm{Im}(d_{n+1}^Q)$ である。$P_n$ の持ち上げ性質を $d_{n+1}^Q: Q_{n+1} \twoheadrightarrow \mathrm{Im}(d_{n+1}^Q)$ に適用すれば、$d_{n+1}^Q \circ s_n = h_n - s_{n-1} \circ d_n^P$ すなわち $h_n = d_{n+1}^Q \circ s_n + s_{n-1} \circ d_n^P$ を満たす $s_n: P_n \to Q_{n+1}$ が得られる。
+\end{itemize}
+以上より $f_\bullet \sim g_\bullet$ が証明された。
+
+\end{proof}
+
+\section{$\mathrm{Tor}$ 関手の構成と整数環 $\mathbb{Z}$ 上の具体計算}\label{c4:sec:tor}
+比較定理（定理~\ref{c4:thm:comparison}）の最も重要な帰結は、同じ加群 $M$ の2つの射影分解 $P_\bullet \to M$ と $P_\bullet' \to M$ が\textbf{常に標準的なホモトピー同値 $P_\bullet \simeq P_\bullet'$ で結ばれる}ことである（$\mathrm{id}_M$ の持ち上げ $u_\bullet: P_\bullet \to P_\bullet'$ と $v_\bullet: P_\bullet' \to P_\bullet$ をとると、$v_\bullet \circ u_\bullet$ も $\mathrm{id}_{P_\bullet}$ も $\mathrm{id}_M$ の持ち上げゆえ比較定理より $v_\bullet \circ u_\bullet \sim \mathrm{id}_{P_\bullet}$、同様に $u_\bullet \circ v_\bullet \sim \mathrm{id}_{P_\bullet'}$）。
+
+さらに \ref{c4:sec:homotopy} 節で見た通り、加法関手 $-\otimes_R N$ はホモトピー同値をホモトピー同値に送るため、ホモロジー $H_n(P_\bullet \otimes_R N)$ は射影分解 $P_\bullet$ の選び方によらず標準的同型を除いて一意に定まる！これがテンソル積の\textbf{左導来関手 $\mathrm{Tor}$} である。
+
+\begin{definition}[$\mathrm{Tor}$ 関手]\label{c4:def:tor}
+$M, N$ を $R$-加群とし、$P_\bullet \xrightarrow{\varepsilon} M$ を $M$ の射影分解とする。各 $n \in \mathbb{N}$ に対し、鎖複体 $P_\bullet \otimes_R N$（各次が $P_n \otimes_R N$、微分が $d_n \otimes \mathrm{id}_N$）の第 $n$ 次ホモロジーを 
+\[
+\mathrm{Tor}_n^R(M, N) := H_n(P_\bullet \otimes_R N)
+\]
+ と定義する（名称は「ねじれ（torsion）」に由来する）。
+
+\end{definition}
+
+$\mathrm{Tor}$ の基本的な3つの性質を確認しよう：
+
+\begin{enumerate}
+  \item \textbf{$0$ 次は元のテンソル積に一致する}: $P_1 \xrightarrow{d_1} P_0 \xrightarrow{\varepsilon} M \to 0$ は右完全であり、テンソル積 $-\otimes_R N$ は右完全（第1章定理~\ref{c1:thm:right-exact}）なので、$P_1 \otimes_R N \xrightarrow{d_1 \otimes \mathrm{id}_N} P_0 \otimes_R N \xrightarrow{\varepsilon \otimes \mathrm{id}_N} M \otimes_R N \to 0$ も完全である。したがって 
+\[
+\mathrm{Tor}_0^R(M, N) = (P_0 \otimes_R N) / \mathrm{Im}(d_1 \otimes \mathrm{id}_N) \cong M \otimes_R N.
+\]
+
+  \item \textbf{第2変数の短完全列に対する $\mathrm{Tor}$ 長完全列}: $0 \to N' \xrightarrow{i} N \xrightarrow{p} N'' \to 0$ を $R$-加群の短完全列、$P_\bullet \to M$ を射影分解とする。各 $P_k$ は射影加群ゆえ第1章命題~\ref{c1:prop:hierarchy} より平坦加群である。したがって各次数 $k$ で $0 \to P_k \otimes_R N' \to P_k \otimes_R N \to P_k \otimes_R N'' \to 0$ は短完全列、すなわち $0 \to P_\bullet \otimes_R N' \to P_\bullet \otimes_R N \to P_\bullet \otimes_R N'' \to 0$ は鎖複体の短完全列である。定理~\ref{c4:thm:les} を適用すると、長完全列 
+\[
+\cdots \longrightarrow \mathrm{Tor}_1^R(M, N') \longrightarrow \mathrm{Tor}_1^R(M, N) \longrightarrow \mathrm{Tor}_1^R(M, N'') \xrightarrow{\;\partial_1\;} M \otimes_R N' \longrightarrow M \otimes_R N \longrightarrow M \otimes_R N'' \longrightarrow 0
+\]
+ が得られる！第1章で失われた $M \otimes_R N' \to M \otimes_R N$ の核は、まさに $\mathrm{Im}(\partial_1)$（$\mathrm{Tor}_1^R(M, N'')$ からの像）によって正確に記述されている。
+  \item \textbf{平坦加群では高次 $\mathrm{Tor}$ が消える}: $N$ が平坦 $R$-加群ならば、完全列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$ に平坦関手 $-\otimes_R N$ を施しても完全性が保たれるため、すべての $n \ge 1$ で $\mathrm{Tor}_n^R(M, N) = 0$ である。また $M$ が射影加群ならば $0 \to M \to 0$ 自身が射影分解なので、すべての $n \ge 1$ で $\mathrm{Tor}_n^R(M, N) = 0$ である。
+\end{enumerate}
+
+\paragraph{整数環 $\mathbb{Z}$ 上の $\mathrm{Tor}$ の具体計算}
+いよいよ整数環 $R = \mathbb{Z}$ 上で $\mathrm{Tor}$ を具体的に計算しよう。
+
+\begin{proposition}[整数環 $\mathbb{Z}$ 上の $\mathrm{Tor}$ 計算と高次 $\mathrm{Tor}$ の消滅]\label{c4:prop:tor-z}
+\begin{enumerate}
+  \item 任意の正整数 $m, n \in \mathbb{Z}_{>0}$ に対し、$d := \gcd(m, n)$ とおくと 
+\[
+\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}, \qquad \mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}, \qquad \mathrm{Tor}_k^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) = 0 \quad (k \ge 2).
+\]
+
+  \item より一般に、任意の $\mathbb{Z}$-加群 $M, N$ に対して、すべての $k \ge 2$ で $\mathrm{Tor}_k^{\mathbb{Z}}(M, N) = 0$ である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} $M = \mathbb{Z}/m\mathbb{Z}$ の射影（自由）分解として 
+\[
+0 \longrightarrow \mathbb{Z} \xrightarrow{\;\times m\;} \mathbb{Z} \xrightarrow{\;\varepsilon\;} \mathbb{Z}/m\mathbb{Z} \longrightarrow 0
+\]
+ をとる（$P_0 = \mathbb{Z}$, $P_1 = \mathbb{Z}$, $P_k = 0$ for $k \ge 2$、$d_1 = \times m$ は単射ゆえ完全）。これに $-\otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z}$ を施し、第1章命題~\ref{c1:prop:tensor-props} (3) の同型 $\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/n\mathbb{Z}$ で同一視すると、鎖複体 $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z}$ は 
+\[
+0 \longrightarrow \mathbb{Z}/n\mathbb{Z} \xrightarrow{\;\times m\;} \mathbb{Z}/n\mathbb{Z} \longrightarrow 0
+\]
+ となる（次数 $1$ と $0$ のみ非零）。よって直ちに $k \ge 2$ では $\mathrm{Tor}_k^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = 0$ である。
+
+次数 $0$ のホモロジーは $\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = (\mathbb{Z}/n\mathbb{Z}) / m(\mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/(m\mathbb{Z} + n\mathbb{Z}) = \mathbb{Z}/d\mathbb{Z}$ である（第1章定理~\ref{c1:thm:cyclic-tensor} と一致）。
+
+次数 $1$ のホモロジーは $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) = \ker(\times m: \mathbb{Z}/n\mathbb{Z} \to \mathbb{Z}/n\mathbb{Z})$ である。この核を計算する：$m = d m',\; n = d n'$（$\gcd(m', n') = 1$）とおくと、$x \in \mathbb{Z}$ に対して 
+\[
+mx \equiv 0 \pmod{n} \iff d m' x \equiv 0 \pmod{d n'} \iff m' x \equiv 0 \pmod{n'} \iff n' \mid x
+\]
+ である（最後の同値は $\gcd(m', n') = 1$ による）。よって $\ker(\times m)$ は $\bar{n}' = n' + n\mathbb{Z}$ で生成される巡回部分群 $\{0, \bar{n}', 2\bar{n}', \dots, (d-1)\bar{n}'\}$ であり、位数は $d$ である。ゆえに $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}$ である。
+
+\textbf{(2)} 任意の $\mathbb{Z}$-加群 $M$ に対し、自由 $\mathbb{Z}$-加群からの全射 $\varepsilon: F_0 \twoheadrightarrow M$ をとる。単項イデアル整域（特に $\mathbb{Z}$）の基本定理「自由 $\mathbb{Z}$-加群の任意の部分加群は再び自由 $\mathbb{Z}$-加群である」（Zorn の補題（付録 A）を用いて示される単項イデアル整域上の標準的事実；有限生成の場合は基本単因子論から初等的に従う）より、核 $F_1 := \ker(\varepsilon) \subseteq F_0$ は自由 $\mathbb{Z}$-加群である。したがって $M$ は長さ高々 $1$ の自由分解 $0 \to F_1 \hookrightarrow F_0 \xrightarrow{\varepsilon} M \to 0$（$F_k = 0$ for $k \ge 2$）をもつ。この分解に $-\otimes_{\mathbb{Z}} N$ を施した複体は次数 $k \ge 2$ で $0$ なので、すべての $k \ge 2$ で $\mathrm{Tor}_k^{\mathbb{Z}}(M, N) = 0$ である。
+
+\end{proof}
+命題~\ref{c4:prop:tor-z} (1) において $m = p, n = q$（素数）と置いた結果を振り返ろう：
+
+\begin{itemize}
+  \item $p \neq q$ のとき：$\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/p\mathbb{Z}, \mathbb{Z}/q\mathbb{Z}) = 0$ かつ $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/p\mathbb{Z}, \mathbb{Z}/q\mathbb{Z}) = 0$（全次数で消滅）。
+  \item $p = q$ のとき：$\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/p\mathbb{Z}, \mathbb{Z}/p\mathbb{Z}) \cong \mathbb{Z}/p\mathbb{Z}$ かつ \textbf{$\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/p\mathbb{Z}, \mathbb{Z}/p\mathbb{Z}) \cong \mathbb{Z}/p\mathbb{Z}$} が生き残る！
+\end{itemize}
+
+\section{複体のテンソル積と導来テンソル積 $\otimes_R^{\mathbf{L}}$ の予告}\label{c4:sec:total-tensor}
+これまでの計算では「一方の加群だけを射影分解 $P_\bullet$ に取り換えて、もう一方の加群 $N$ をテンソルする」ことを行った。しかし第5〜7章でテンソル三角圏 $D^{\mathrm{perf}}(R)$ を扱うには、\textbf{2つの鎖複体 $X_\bullet$ と $Y_\bullet$ 同士のテンソル積}を定義する必要がある。
+
+\begin{definition}[鎖複体の全テンソル積と Koszul 符号規約]\label{c4:def:total-tensor}
+$(X_\bullet, d_\bullet^X)$ と $(Y_\bullet, d_\bullet^Y)$ を $\mathrm{Ch}(R)$ の鎖複体とする。その\textbf{全テンソル積（total tensor product）} $X_\bullet \otimes_R Y_\bullet \in \mathrm{Ch}(R)$ を、各次数 $n \in \mathbb{Z}$ における加群 
+\[
+(X_\bullet \otimes_R Y_\bullet)_n := \bigoplus_{i+j=n} X_i \otimes_R Y_j
+\]
+ と、純粋テンソル $x \otimes y \in X_i \otimes_R Y_j$（$i + j = n$）に対する微分 
+\[
+d_n^{\mathrm{tot}}(x \otimes y) := d_i^X(x) \otimes y + (-1)^i\, x \otimes d_j^Y(y) \;\in\; (X_{i-1} \otimes_R Y_j) \oplus (X_i \otimes_R Y_{j-1}) \subseteq (X_\bullet \otimes_R Y_\bullet)_{n-1}
+\]
+ によって定義する（右辺は $(x, y) \in X_i \times Y_j$ に関して $R$-双線形であるため、テンソル積の普遍性［第1章定義~\ref{c1:def:tensor}］により $X_i \otimes_R Y_j$ 上の $R$-線形写像として well-defined に定まる。また $x \in X_i$ の次数 $i$ に応じて現れる符号 $(-1)^i$ を \textbf{Koszul 符号規約}という）。
+
+\end{definition}
+
+この符号 $(-1)^i$ がなぜ不可欠かを、$d_{n-1}^{\mathrm{tot}} \circ d_n^{\mathrm{tot}} = 0$ を直接計算して確かめよう。$x \in X_i$, $y \in Y_j$（$i + j = n$）に対し、 
+\[
+\begin{aligned} (d_{n-1}^{\mathrm{tot}} \circ d_n^{\mathrm{tot}})(x \otimes y) &= d_{n-1}^{\mathrm{tot}}\!\bigl(d_i^X(x) \otimes y + (-1)^i\, x \otimes d_j^Y(y)\bigr) \\ &= \underbrace{d_{i-1}^X(d_i^X(x))}_{=0} \otimes y + (-1)^{i-1}\, d_i^X(x) \otimes d_j^Y(y) \\ &\quad + (-1)^i\, d_i^X(x) \otimes d_j^Y(y) + (-1)^i (-1)^i\, x \otimes \underbrace{d_{j-1}^Y(d_j^Y(y))}_{=0} \\ &= \bigl((-1)^{i-1} + (-1)^i\bigr)\, d_i^X(x) \otimes d_j^Y(y) = 0. \end{aligned}
+\]
+ 符号 $(-1)^i$ のおかげで交差項 $(-1)^{i-1} + (-1)^i$ が見事に打ち消し合い、$X_\bullet \otimes_R Y_\bullet$ が確かに鎖複体になる！この二重複体から対角線方向（$i + j = n$）に直和をとって全複体を作る仕組みを示したのが\textbf{図~\ref{c4:fig:total-tensor}}である。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.2cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  \node[box] (X1Y1) at (0.0, 3.2) {$X_1 \otimes_R Y_1$\\[-1pt]{\scriptsize（全次数 $n = 2$）}};
+  \node[box] (X0Y1) at (6.2, 3.2) {$X_0 \otimes_R Y_1$\\[-1pt]{\scriptsize（全次数 $n = 1$）}};
+  \node[box] (X1Y0) at (0.0, 0.0) {$X_1 \otimes_R Y_0$\\[-1pt]{\scriptsize（全次数 $n = 1$）}};
+  \node[box] (X0Y0) at (6.2, 0.0) {$X_0 \otimes_R Y_0$\\[-1pt]{\scriptsize（全次数 $n = 0$）}};
+
+  \draw[->, thick, primary] (X1Y1) -- node[above, font=\scriptsize] {$d_1^X \otimes \mathrm{id}_{Y_1}$} (X0Y1);
+  \draw[->, thick, primary] (X1Y0) -- node[below, font=\scriptsize] {$d_1^X \otimes \mathrm{id}_{Y_0}$} (X0Y0);
+  \draw[->, thick, primary] (X1Y1) -- node[left, font=\scriptsize, align=right] {$-\mathrm{id}_{X_1} \otimes d_1^Y$\\($i=1$ で符号 $-1$)} (X1Y0);
+  \draw[->, thick, primary] (X0Y1) -- node[right, font=\scriptsize, align=left] {$+\mathrm{id}_{X_0} \otimes d_1^Y$\\($i=0$ で符号 $+1$)} (X0Y0);
+\end{tikzpicture}%
+}
+\caption{長さ $1$ の2つの鎖複体 $X_\bullet, Y_\bullet$ の全テンソル積 $X_\bullet \otimes_R Y_\bullet$。左上の $X_1 \otimes_R Y_1$（全次数 $2$）から右下の $X_0 \otimes_R Y_0$（全次数 $0$）へ向かう2通りの経路が、符号 $-1$ と $+1$ により互いに打ち消し合って $d^{\mathrm{tot}} \circ d^{\mathrm{tot}} = 0$ を保証する。}\label{c4:fig:total-tensor}
+\end{figure}
+
+\paragraph{具体計算：導来テンソル積 $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/p\mathbb{Z}$}
+ここで次章への予告として、2つの $R$-加群 $M, N$ の\textbf{導来テンソル積} $M \otimes_R^{\mathbf{L}} N$ を「$M$ を射影分解 $P_\bullet$ に取り換えて（あるいは $M, N$ 両方を射影分解 $P_\bullet, Q_\bullet$ に取り換えて）全テンソル積をとった鎖複体」として体験しよう。
+
+$R = \mathbb{Z}$、$M = N = \mathbb{Z}/p\mathbb{Z}$ とし、射影分解 $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\;\times p\;} \mathbb{Z} \to 0)$ をとる。両辺を射影分解に置き換えた全テンソル積 $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ を図~\ref{c4:fig:total-tensor} に従って計算しよう（$\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z} \cong \mathbb{Z}$ で同一視する）：
+
+\begin{itemize}
+  \item \textbf{全次数 $2$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_2 = P_1 \otimes_{\mathbb{Z}} P_1 \cong \mathbb{Z}$
+  \item \textbf{全次数 $1$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_1 = (P_1 \otimes_{\mathbb{Z}} P_0) \oplus (P_0 \otimes_{\mathbb{Z}} P_1) \cong \mathbb{Z} \oplus \mathbb{Z}$
+  \item \textbf{全次数 $0$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_0 = P_0 \otimes_{\mathbb{Z}} P_0 \cong \mathbb{Z}$
+\end{itemize}
+微分を定義~\ref{c4:def:total-tensor} の符号規約で書き下すと：
+
+\begin{itemize}
+  \item $d_2^{\mathrm{tot}}: \mathbb{Z} \to \mathbb{Z} \oplus \mathbb{Z}$ は $1 \mapsto (p, -p)$（$i = 1$ の項に符号 $(-1)^1 = -1$ が付く）。
+  \item $d_1^{\mathrm{tot}}: \mathbb{Z} \oplus \mathbb{Z} \to \mathbb{Z}$ は $(a, b) \mapsto pa + pb = p(a+b)$（$i = 0$ の項の符号は $(-1)^0 = +1$）。
+\end{itemize}
+実際に $d_1^{\mathrm{tot}}(d_2^{\mathrm{tot}}(1)) = p(p + (-p)) = 0$ となっている！各次数のホモロジーを計算しよう：
+
+\begin{itemize}
+  \item \textbf{$H_2$}: $d_2^{\mathrm{tot}}(k) = (pk, -pk) = (0, 0) \iff k = 0$ なので $H_2 = \ker(d_2^{\mathrm{tot}}) = 0$。
+  \item \textbf{$H_1$}: $\ker(d_1^{\mathrm{tot}}) = \{(a, b) \in \mathbb{Z}^2 \mid p(a+b) = 0\} = \{(a, -a) \mid a \in \mathbb{Z}\} = \mathbb{Z}(1, -1)$。一方 $\mathrm{Im}(d_2^{\mathrm{tot}}) = \mathbb{Z}(p, -p) = p \cdot \mathbb{Z}(1, -1)$。したがって 
+\[
+H_1(P_\bullet \otimes_{\mathbb{Z}} P_\bullet) = \mathbb{Z}(1, -1) / p\mathbb{Z}(1, -1) \cong \mathbb{Z}/p\mathbb{Z}!
+\]
+
+  \item \textbf{$H_0$}: $\mathrm{Im}(d_1^{\mathrm{tot}}) = p\mathbb{Z}$ なので 
+\[
+H_0(P_\bullet \otimes_{\mathbb{Z}} P_\bullet) = \mathbb{Z}/p\mathbb{Z}!
+\]
+
+\end{itemize}
+見事なことに、片方だけ分解した $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ のホモロジー（命題~\ref{c4:prop:tor-z}）と、両方分解した $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ のホモロジーは\textbf{全次数で完全に一致する}！結果をまとめたものが\textbf{表~\ref{c4:tab:derived-tensor}}である。
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X X}
+\toprule
+\textbf{次数 $n$} & \textbf{$H_n(\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/p\mathbb{Z})$} & \textbf{$H_n(\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/q\mathbb{Z})$ ($p \neq q$)} & \textbf{意味（$\mathrm{Tor}$ との対応）} \\
+\midrule
+$n = 0$ & $\mathbb{Z}/p\mathbb{Z}$ & $0$ & $\mathrm{Tor}_0^{\mathbb{Z}} \cong \mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z}$（通常のテンソル積） \\
+$n = 1$ & $\mathbb{Z}/p\mathbb{Z}$ & $0$ & $\mathrm{Tor}_1^{\mathbb{Z}}$（右完全性で失われた核の回収） \\
+$n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自由分解をもつこと（命題~\ref{c4:prop:tor-z} (2)） \\
+\bottomrule
+\end{tabularx}
+\caption{導来テンソル積 $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/q\mathbb{Z}$ の各次ホモロジー一覧。同じ素数 $p$ 同士では次数 $0$ と次数 $1$ の双方に $\mathbb{Z}/p\mathbb{Z}$ が現れ（第5章の記法では $\mathbb{Z}/p\mathbb{Z} \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ に擬同型）、異なる素数 $p \neq q$ では全次数で完全に消滅する。}\label{c4:tab:derived-tensor}
+\end{table}
+このように「擬同型で結ばれる2つの鎖複体（$P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ と $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$）を同じ対象とみなす圏」——それこそが第5章で構成する\textbf{導来圏 $D(R)$} である。
+
+
+\section{章末演習問題}\label{c4:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[1変数および2変数の Koszul 複体のホモロジー]\label{c4:exer:koszul} $k$ を体とする。
+
+\begin{enumerate}
+  \item 1変数多項式環 $R = k[x]$ に対し、長さ $1$ の鎖複体 $K_\bullet(x) := (0 \to R \xrightarrow{\;\times x\;} R \to 0)$（次数 $1, 0$）のすべてのホモロジー $H_n(K_\bullet(x))$ を求めよ。
+  \item 2変数多項式環 $S = k[x, y]$ に対し、全テンソル積 $K_\bullet(x, y) := K_\bullet(x) \otimes_S K_\bullet(y)$（ここで $K_\bullet(x) = (0 \to S \xrightarrow{\times x} S \to 0)$、$K_\bullet(y) = (0 \to S \xrightarrow{\times y} S \to 0)$）の微分を定義~\ref{c4:def:total-tensor} に従って具体的に書き下し、すべてのホモロジー $H_n(K_\bullet(x, y))$ を求めよ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[鎖ホモトピーの同値関係と合成との両立性]\label{c4:exer:homotopy-equiv} $\mathrm{Ch}(R)$ の鎖写像の間の関係 $\sim$（鎖ホモトピー）について、次を証明せよ。
+
+\begin{enumerate}
+  \item $\sim$ は $\mathrm{Hom}_{\mathrm{Ch}(R)}(X_\bullet, Y_\bullet)$ 上の同値関係である。
+  \item $f_\bullet \sim g_\bullet: X_\bullet \to Y_\bullet$ かつ $u_\bullet: W_\bullet \to X_\bullet$、$v_\bullet: Y_\bullet \to Z_\bullet$ が鎖写像ならば、$f_\bullet \circ u_\bullet \sim g_\bullet \circ u_\bullet$ および $v_\bullet \circ f_\bullet \sim v_\bullet \circ g_\bullet$ が成り立つ。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[$\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, M)$ とねじれ部分加群]\label{c4:exer:tor-qz} 短完全列 $0 \to \mathbb{Z} \hookrightarrow \mathbb{Q} \twoheadrightarrow \mathbb{Q}/\mathbb{Z} \to 0$ を用いて、任意の $\mathbb{Z}$-加群 $M$ に対して 
+\[
+\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z},\; M) \cong M_{\mathrm{tors}} := \{m \in M \mid \exists n \in \mathbb{Z}_{>0},\; nm = 0\}
+\]
+ であることを証明せよ（ヒント：$\mathbb{Q}$ が平坦 $\mathbb{Z}$-加群であること［第1章演習~\ref{c1:exer:q-flat} または第3章命題~\ref{c3:prop:loc-exact}］と、$\mathrm{Tor}$ の対称性を使わずに $M$ の自由分解 $0 \to F_1 \to F_0 \to M \to 0$ と蛇の補題あるいは $\mathrm{Tor}$ 長完全列を活用せよ）。
+
+\end{exercise}
+
+\begin{exercise}[平坦分解による $\mathrm{Tor}$ 計算の正当化 — 1次元の場合]\label{c4:exer:flat-res} 可換環 $R$ 上の加群 $M$ に対し、長さ $1$ の平坦分解 $0 \to F_1 \xrightarrow{d_1} F_0 \xrightarrow{\varepsilon} M \to 0$（$F_0, F_1$ は平坦 $R$-加群）が与えられているとする。このとき、任意の $R$-加群 $N$ に対して 
+\[
+\mathrm{Tor}_1^R(M, N) \cong \ker(d_1 \otimes \mathrm{id}_N: F_1 \otimes_R N \to F_0 \otimes_R N), \qquad \mathrm{Tor}_k^R(M, N) = 0 \quad (k \ge 2)
+\]
+ が成り立つことを、第1変数ではなく第2変数側の $\mathrm{Tor}$ 消滅を用いて（あるいは射影分解との比較から）証明せよ。
+
+
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[$\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/q\mathbb{Z}$ の完全計算：$p = q$ vs $p \neq q$]\label{c4:exer:zp-zq} 異なる2つの素数 $p \neq q$ に対し、$\mathbb{Z}/p\mathbb{Z}$ の射影分解 $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0)$ と $\mathbb{Z}/q\mathbb{Z}$ の射影分解 $Q_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times q} \mathbb{Z} \to 0)$ の全テンソル積 $P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ を定義~\ref{c4:def:total-tensor} に従って具体的に構成し、
+
+\begin{enumerate}
+  \item すべての次数 $n \in \mathbb{Z}$ で $H_n(P_\bullet \otimes_{\mathbb{Z}} Q_\bullet) = 0$（非輪状）であることを直接計算で証明せよ。
+  \item さらに $P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ は零複体 $0$ と\textbf{ホモトピー同値}であることを、ベズーの等式 $ap + bq = 1$（$a, b \in \mathbb{Z}$）を用いて鎖ホモトピー $s_\bullet$ を明示的に構成して証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[写像錐のホモロジー長完全列への予告]\label{c4:exer:cone} 鎖写像 $f_\bullet: X_\bullet \to Y_\bullet$ に対し、新しい鎖複体 $C(f)_\bullet$ を各次数 $C(f)_n := X_{n-1} \oplus Y_n$、微分 $d_n^{C}(x, y) := (-d_{n-1}^X(x),\; f_{n-1}(x) + d_n^Y(y))$ で定める（次章の\textbf{写像錐}）。
+
+\begin{enumerate}
+  \item $d_{n-1}^C \circ d_n^C = 0$ を確かめ、$C(f)_\bullet$ が鎖複体になることを示せ。
+  \item 自然な包含 $Y_\bullet \hookrightarrow C(f)_\bullet$（$y \mapsto (0, y)$）と射影 $C(f)_\bullet \twoheadrightarrow X_{\bullet - 1}$（$(x, y) \mapsto x$、ただし $X_{\bullet - 1}$ の微分は $-d^X$）が鎖複体の短完全列をなすことを確かめ、定理~\ref{c4:thm:les} から誘導される長完全列を書き下せ。
+\end{enumerate}
+
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c4:sol:koszul}
+
+\begin{enumerate}
+  \item $R = k[x]$ は整域なので $\times x: R \to R$ は単射である。よって $H_1(K_\bullet(x)) = \ker(\times x) = 0$、$H_0(K_\bullet(x)) = k[x]/(x) \cong k$、その他の次数は $0$ である。
+  \item $K_\bullet(x, y)$ は次数 $2, 1, 0$ にそれぞれ $S, S \oplus S, S$ をもつ。定義~\ref{c4:def:total-tensor} の符号規約より、 
+\[
+d_2(1) = (x, -y) \in S \oplus S, \qquad d_1(a, b) = ya + xb \in S
+\]
+ となる（実際 $d_1(d_2(1)) = yx + x(-y) = 0$）。
+  \begin{itemize}
+    \item \textbf{$H_2$}: $d_2(f) = (xf, -yf) = (0, 0) \iff f = 0$ より $H_2 = 0$。
+    \item \textbf{$H_1$}: $(a, b) \in \ker(d_1) \iff ya + xb = 0$。この等式に $x = 0$ を代入すると $y \cdot a(0, y) = 0$ となり、$k[y]$ は整域で $y \neq 0$ ゆえ $a(0, y) = 0$ である。したがって多項式 $a(x, y)$ は $x$ で割り切れ、ある $c \in S$ を用いて $a = xc$ と書ける。これを $ya + xb = 0$ に代入すると $x(yc + b) = 0$ となり、$S = k[x, y]$ は整域で $x \neq 0$ ゆえ $b = -yc$ である。よって $(a, b) = c(x, -y) = d_2(c) \in \mathrm{Im}(d_2)$。したがって $\ker(d_1) = \mathrm{Im}(d_2)$ であり $H_1 = 0$。
+    \item \textbf{$H_0$}: $\mathrm{Im}(d_1) = (x, y)$ なので $H_0 = k[x, y]/(x, y) \cong k$。その他の次数は $0$ である。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c4:sol:homotopy-equiv}
+
+\begin{enumerate}
+  \item \textbf{反射律}: $s_n = 0$ とおけば $f_n - f_n = 0$ ゆえ $f_\bullet \sim f_\bullet$。\textbf{対称律}: $f_\bullet \sim g_\bullet$（ホモトピー $s_\bullet$）なら $-s_\bullet$ をとれば $g_n - f_n = d_{n+1}^Y(-s_n) + (-s_{n-1})d_n^X$ ゆえ $g_\bullet \sim f_\bullet$。\textbf{推移律}: $f_\bullet \sim g_\bullet$（$s_\bullet$）かつ $g_\bullet \sim h_\bullet$（$t_\bullet$）なら $s_\bullet + t_\bullet$ をとれば $f_n - h_n = (f_n - g_n) + (g_n - h_n) = d_{n+1}^Y(s_n + t_n) + (s_{n-1} + t_{n-1})d_n^X$ ゆえ $f_\bullet \sim h_\bullet$。
+  \item $f_n - g_n = d_{n+1}^Y \circ s_n + s_{n-1} \circ d_n^X$ の右から $u_n$ を合成し、$d_n^X \circ u_n = u_{n-1} \circ d_n^W$ を用いると、 
+\[
+f_n u_n - g_n u_n = d_{n+1}^Y (s_n u_n) + (s_{n-1} u_{n-1}) d_n^W
+\]
+ となるので、$s'_n := s_n \circ u_n$ が $f_\bullet \circ u_\bullet \sim g_\bullet \circ u_\bullet$ の鎖ホモトピーを与える。同様に左から $v_n$ を合成し $v_n \circ d_{n+1}^Y = d_{n+1}^Z \circ v_{n+1}$ を用いれば $s''_n := v_{n+1} \circ s_n$ が $v_\bullet \circ f_\bullet \sim v_\bullet \circ g_\bullet$ の鎖ホモトピーを与える。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c4:sol:tor-qz} まず $M$ の自由分解 $0 \to F_1 \xrightarrow{d_1} F_0 \xrightarrow{\varepsilon} M \to 0$ をとる（命題~\ref{c4:prop:tor-z} (2) の証明と同様）。短完全列 $0 \to \mathbb{Z} \hookrightarrow \mathbb{Q} \twoheadrightarrow \mathbb{Q}/\mathbb{Z} \to 0$ に、平坦な各 $F_k$ をテンソルすると鎖複体の短完全列が得られる。しかしもっと直接的に、$\mathbb{Q}/\mathbb{Z}$ の「平坦分解」として $0 \to \mathbb{Z} \hookrightarrow \mathbb{Q} \twoheadrightarrow \mathbb{Q}/\mathbb{Z} \to 0$ を使うこともできる（演習~\ref{c4:exer:flat-res} 参照）。ここでは定理~\ref{c4:thm:les} と \ref{c4:sec:tor} 節の $\mathrm{Tor}$ 長完全列のみを用いて（演習~\ref{c4:exer:flat-res} を使わずに）直接示そう：
+
+\begin{enumerate}
+  \item $P_\bullet \to \mathbb{Q}/\mathbb{Z}$ を射影分解とする。短完全列 $0 \to F_1 \xrightarrow{d_1} F_0 \xrightarrow{\varepsilon} M \to 0$ に対する $\mathrm{Tor}$ 長完全列（\ref{c4:sec:tor} 節の性質 2）を書くと、$F_0, F_1$ は自由加群ゆえ平坦なので $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, F_0) = 0$ であり、 
+\[
+0 \longrightarrow \mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, M) \xrightarrow{\;\partial_1\;} \mathbb{Q}/\mathbb{Z} \otimes_{\mathbb{Z}} F_1 \xrightarrow{\;\mathrm{id} \otimes d_1\;} \mathbb{Q}/\mathbb{Z} \otimes_{\mathbb{Z}} F_0
+\]
+ が完全となる。よって $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, M) \cong \ker(\mathrm{id}_{\mathbb{Q}/\mathbb{Z}} \otimes d_1)$ である。
+  \item 一方、短完全列 $0 \to \mathbb{Z} \hookrightarrow \mathbb{Q} \twoheadrightarrow \mathbb{Q}/\mathbb{Z} \to 0$ に自由加群 $F_1, F_0$ をテンソルした次の可換図式（両横列が完全）を考える： 
+\[
+\begin{array}{ccccccccc} 0 & \longrightarrow & \mathbb{Z} \otimes_{\mathbb{Z}} F_1 & \longrightarrow & \mathbb{Q} \otimes_{\mathbb{Z}} F_1 & \longrightarrow & \mathbb{Q}/\mathbb{Z} \otimes_{\mathbb{Z}} F_1 & \longrightarrow & 0 \\ & & \downarrow\scriptstyle \mathrm{id} \otimes d_1 & & \downarrow\scriptstyle \mathrm{id} \otimes d_1 & & \downarrow\scriptstyle \mathrm{id} \otimes d_1 & & \\ 0 & \longrightarrow & \mathbb{Z} \otimes_{\mathbb{Z}} F_0 & \longrightarrow & \mathbb{Q} \otimes_{\mathbb{Z}} F_0 & \longrightarrow & \mathbb{Q}/\mathbb{Z} \otimes_{\mathbb{Z}} F_0 & \longrightarrow & 0 \end{array}
+\]
+ $\mathbb{Z} \otimes_{\mathbb{Z}} F_k \cong F_k$ かつ $d_1$ は単射なので左縦の核は $0$、余核は $M$。また $\mathbb{Q}$ は平坦なので中央縦の核も $0$、余核は $\mathbb{Q} \otimes_{\mathbb{Z}} M$ である。蛇の補題（補題~\ref{c4:lem:snake}）を適用すると完全列 
+\[
+0 \longrightarrow \ker(\mathrm{id}_{\mathbb{Q}/\mathbb{Z}} \otimes d_1) \xrightarrow{\;\delta\;} M \xrightarrow{\;\iota_M\;} \mathbb{Q} \otimes_{\mathbb{Z}} M
+\]
+ が得られる（ここで $\iota_M(m) = 1 \otimes m$）。第3章命題~\ref{c3:prop:loc-exact} (1)（および第1章演習~\ref{c1:exer:q-flat} (2)、$S = \mathbb{Z} \setminus \{0\}$ による局所化 $\mathbb{Q} \otimes_{\mathbb{Z}} M \cong S^{-1}M$）より、$1 \otimes m = 0 \iff \exists n \in \mathbb{Z}_{>0},\; nm = 0 \iff m \in M_{\mathrm{tors}}$ である。したがって $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, M) \cong \ker(\mathrm{id}_{\mathbb{Q}/\mathbb{Z}} \otimes d_1) \cong \ker(\iota_M) = M_{\mathrm{tors}}$ が証明された。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c4:sol:flat-res} まず次の2つの補題を証明する：
+
+\begin{itemize}
+  \item \textbf{補題 (a)}: 短完全列 $0 \to A \to B \to C \to 0$ において $C$ が平坦ならば、任意の $R$-加群 $L$ に対して $0 \to A \otimes_R L \to B \otimes_R L \to C \otimes_R L \to 0$ も短完全列である。 \emph{証明}: $L$ の射影分解 $Q_\bullet \to L$ をとる。各 $Q_k$ は平坦ゆえ $0 \to A \otimes_R Q_\bullet \to B \otimes_R Q_\bullet \to C \otimes_R Q_\bullet \to 0$ は鎖複体の短完全列である。$C$ が平坦なので $H_1(C \otimes_R Q_\bullet) = 0$ である。定理~\ref{c4:thm:les} のホモロジー長完全列の末尾を書くと $0 = H_1(C \otimes_R Q_\bullet) \to A \otimes_R L \to B \otimes_R L \to C \otimes_R L \to 0$ となり完全である。
+  \item \textbf{補題 (b)}: 短完全列 $0 \to A \to B \to C \to 0$ において $B$ と $C$ がともに平坦ならば、$A$ も平坦である。 \emph{証明}: 任意の単射 $i: L' \hookrightarrow L$ をとる。補題 (a) により、$0 \to A \otimes_R L' \to B \otimes_R L' \to C \otimes_R L' \to 0$ および $0 \to A \otimes_R L \to B \otimes_R L \to C \otimes_R L \to 0$ はともに短完全列である。これら2つの横列を縦の写像 $\mathrm{id}_A \otimes i,\; \mathrm{id}_B \otimes i,\; \mathrm{id}_C \otimes i$ で結んだ図式に蛇の補題（補題~\ref{c4:lem:snake}）を適用すると、$\ker(\mathrm{id}_A \otimes i) \hookrightarrow \ker(\mathrm{id}_B \otimes i)$ が単射となる。$B$ は平坦なので $\ker(\mathrm{id}_B \otimes i) = 0$、よって $\ker(\mathrm{id}_A \otimes i) = 0$ であり $A$ は平坦である。
+\end{itemize}
+これを用いて本問を証明する。$M$ の射影分解 $P_\bullet \to M$ をとり、長さ $1$ の平坦分解を $F_\bullet = (0 \to F_1 \xrightarrow{d_1} F_0 \to 0)$ とおく。比較定理（定理~\ref{c4:thm:comparison} (2)）より $\mathrm{id}_M$ を持ち上げる鎖写像 $\varphi_\bullet: P_\bullet \to F_\bullet$ が存在し、$H_0(\varphi_\bullet) = \mathrm{id}_M$ かつ $k \ge 1$ で $H_k(P_\bullet) = H_k(F_\bullet) = 0$ なので $\varphi_\bullet$ は擬同型である。
+
+ここで演習~\ref{c4:exer:cone} で導入する写像錐 $C(\varphi)_\bullet$（$C_0 = F_0$, $C_1 = P_0 \oplus F_1$, $C_k = P_{k-1}$ for $k \ge 2$）を考える。各 $C_k$ は平坦 $R$-加群の直和なので平坦である。演習~\ref{c4:exer:cone} (2) の長完全列において $\partial_n = H_{n-1}(\varphi_\bullet)$ が全次数で同型ゆえ、$C(\varphi)_\bullet$ は非輪状（$H_k(C(\varphi)_\bullet) = 0$ for all $k \ge 0$）である。$Z_k := \ker(d_k^C) = \mathrm{Im}(d_{k+1}^C)$ とおくと、各 $k \ge 0$ で短完全列 $0 \to Z_{k+1} \to C_{k+1} \to Z_k \to 0$ が成り立つ。$Z_0 = C_0 = F_0$ は平坦なので、補題 (b) を繰り返し用いると帰納的にすべての $k \ge 0$ で $Z_k$ が平坦となる。したがって補題 (a) により各短完全列に $-\otimes_R N$ を施した $0 \to Z_{k+1} \otimes_R N \to C_{k+1} \otimes_R N \to Z_k \otimes_R N \to 0$ もすべて完全となり、鎖複体 $C(\varphi)_\bullet \otimes_R N$ は非輪状である。最後に短完全列 $0 \to F_\bullet \otimes_R N \to C(\varphi)_\bullet \otimes_R N \to P_{\bullet - 1} \otimes_R N \to 0$（各次数で直和の分裂短完全列なので $-\otimes_R N$ で保たれる）のホモロジー長完全列から、すべての $k \ge 0$ で 
+\[
+\mathrm{Tor}_k^R(M, N) = H_k(P_\bullet \otimes_R N) \xrightarrow{\;\cong\;} H_k(F_\bullet \otimes_R N)
+\]
+ が従う。$F_\bullet \otimes_R N = (0 \to F_1 \otimes_R N \xrightarrow{d_1 \otimes \mathrm{id}_N} F_0 \otimes_R N \to 0)$ より、$\mathrm{Tor}_1^R(M, N) \cong \ker(d_1 \otimes \mathrm{id}_N)$ および $\mathrm{Tor}_k^R(M, N) = 0$（$k \ge 2$）である。
+
+\end{solution}
+
+\begin{solution}\label{c4:sol:zp-zq}
+
+\begin{enumerate}
+  \item 全テンソル積 $T_\bullet := P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ は次数 $2, 1, 0$ に $\mathbb{Z}, \mathbb{Z} \oplus \mathbb{Z}, \mathbb{Z}$ をもち、微分は定義~\ref{c4:def:total-tensor} より 
+\[
+d_2(1) = (p, -q) \in \mathbb{Z} \oplus \mathbb{Z}, \qquad d_1(u, v) = qu + pv \in \mathbb{Z}
+\]
+ である（実際 $d_1(d_2(1)) = qp + p(-q) = 0$）。
+  \begin{itemize}
+    \item \textbf{$H_2$}: $d_2(k) = (pk, -qk) = (0, 0) \implies k = 0$ より $H_2(T_\bullet) = 0$。
+    \item \textbf{$H_1$}: $(u, v) \in \ker(d_1) \iff qu + pv = 0 \iff qu = -pv$。$\gcd(p, q) = 1$ より $p \mid u$ ゆえ $u = pk$（$k \in \mathbb{Z}$）と書け、代入して $qpk = -pv \implies v = -qk$。よって $(u, v) = k(p, -q) = d_2(k) \in \mathrm{Im}(d_2)$。したがって $H_1(T_\bullet) = 0$。
+    \item \textbf{$H_0$}: ベズーの等式 $ap + bq = 1$ より $d_1(b, a) = qb + pa = 1$ なので $d_1$ は全射、すなわち $\mathrm{Im}(d_1) = \mathbb{Z}$。よって $H_0(T_\bullet) = 0$。
+  \end{itemize}
+  \item $\mathrm{id}_{T_\bullet} \sim 0$ を与える鎖ホモトピー $s_0: T_0 \to T_1$, $s_1: T_1 \to T_2$（他の次数は $0$）をベズーの係数 $ap + bq = 1$ を用いて次のように定める： 
+\[
+s_0(1) := (b, a) \in \mathbb{Z} \oplus \mathbb{Z}, \qquad s_1(u, v) := au - bv \in \mathbb{Z}.
+\]
+ 各次数で $d_{n+1} \circ s_n + s_{n-1} \circ d_n = \mathrm{id}_{T_n}$ を検証する：
+  \begin{itemize}
+    \item \textbf{次数 $0$}: $(d_1 \circ s_0)(1) = d_1(b, a) = qb + pa = 1 = \mathrm{id}_{T_0}(1)$。
+    \item \textbf{次数 $1$}: 任意の $(u, v) \in \mathbb{Z} \oplus \mathbb{Z}$ に対し、 
+\[
+\begin{aligned} (d_2 \circ s_1 + s_0 \circ d_1)(u, v) &= d_2(au - bv) + s_0(qu + pv) \\ &= \bigl(p(au - bv),\; -q(au - bv)\bigr) + \bigl(b(qu + pv),\; a(qu + pv)\bigr) \\ &= \bigl((ap + bq)u + (-bp + bp)v,\; (-aq + aq)u + (bq + ap)v\bigr) \\ &= (u, v) = \mathrm{id}_{T_1}(u, v). \end{aligned}
+\]
+    \item \textbf{次数 $2$}: $(s_1 \circ d_2)(1) = s_1(p, -q) = ap - b(-q) = ap + bq = 1 = \mathrm{id}_{T_2}(1)$。
+  \end{itemize}
+  ゆえに $\mathrm{id}_{T_\bullet} \sim 0$、すなわち $P_\bullet \otimes_{\mathbb{Z}} Q_\bullet \simeq 0$（零複体とホモトピー同値）である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c4:sol:cone}
+
+\begin{enumerate}
+  \item 任意の $(x, y) \in C(f)_n = X_{n-1} \oplus Y_n$ に対し、 
+\[
+\begin{aligned} (d_{n-1}^C \circ d_n^C)(x, y) &= d_{n-1}^C\bigl(-d_{n-1}^X(x),\; f_{n-1}(x) + d_n^Y(y)\bigr) \\ &= \Bigl(\underbrace{d_{n-2}^X(d_{n-1}^X(x))}_{=0},\; f_{n-2}(-d_{n-1}^X(x)) + d_{n-1}^Y(f_{n-1}(x)) + \underbrace{d_{n-1}^Y(d_n^Y(y))}_{=0}\Bigr) \\ &= \bigl(0,\; -f_{n-2}(d_{n-1}^X(x)) + d_{n-1}^Y(f_{n-1}(x))\bigr) = (0, 0) \end{aligned}
+\]
+ （最後の等号は $f_\bullet$ が鎖写像であること $d_{n-1}^Y \circ f_{n-1} = f_{n-2} \circ d_{n-1}^X$ による）。よって $C(f)_\bullet$ は鎖複体である。
+  \item 包含 $\iota_n(y) := (0, y)$ は $d_n^C(\iota_n(y)) = (0, d_n^Y(y)) = \iota_{n-1}(d_n^Y(y))$ より鎖写像。射影 $\pi_n(x, y) := x$ は $d_n^C(x, y)$ の第1成分が $-d_{n-1}^X(x)$ なので $X_{\bullet - 1}$ の微分を $-d^X$ とおけば $\pi_{n-1}(d_n^C(x, y)) = (-d_{n-1}^X)(\pi_n(x, y))$ より鎖写像である。各次数 $n$ で $\iota_n$ は単射、$\pi_n$ は全射、かつ $\mathrm{Im}(\iota_n) = \{0\} \oplus Y_n = \ker(\pi_n)$ なので $0 \to Y_n \xrightarrow{\iota_n} X_{n-1} \oplus Y_n \xrightarrow{\pi_n} X_{n-1} \to 0$ は短完全列であり、鎖複体の短完全列をなす。定理~\ref{c4:thm:les} を適用すると（$H_n(X_{\bullet - 1}) = H_{n-1}(X_\bullet)$ に注意して）、長完全列 
+\[
+\cdots \longrightarrow H_n(Y_\bullet) \longrightarrow H_n(C(f)_\bullet) \longrightarrow H_{n-1}(X_\bullet) \xrightarrow{\;\partial_n\;} H_{n-1}(Y_\bullet) \longrightarrow H_{n-1}(C(f)_\bullet) \longrightarrow \cdots
+\]
+ が得られる。さらに連結準同型 $\partial_n$ は図式追跡から計算できる：輪体 $x \in Z_{n-1}(X_\bullet)$ を $\pi_n$ で $(x, 0) \in C(f)_n$ に引き戻し、$d_n^C$ で送ると $(-d_{n-1}^X(x), f_{n-1}(x)) = (0, f_{n-1}(x)) = \iota_{n-1}(f_{n-1}(x))$ となるので、$\partial_n([x]) = [f_{n-1}(x)] = H_{n-1}(f_\bullet)([x])$ であり、$\partial_n$ はちょうど $H_{n-1}(f_\bullet)$ に一致する。
+\end{enumerate}
+
+\end{solution}
+
+\end{document}

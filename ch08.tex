@@ -1,0 +1,418 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第8章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第8章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{8.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{8.\arabic{figure}}
+\renewcommand{\thetable}{8.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{8.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{8.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{8.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{8.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{8.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第8章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 局所化・完備化と $p$ 進・有限体のテンソル幾何}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第7章では、整数環 $\mathbb{Z}$ の完全複体圏に対し基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$（第7章定理~\ref{c7:thm:spc-z}）を証明し、素数全体が織りなす大域的スペクトルの全体像を掴んだ。現代数論では、この大域的空間 $\mathrm{Spec}(\mathbb{Z})$ を\textbf{ただ1つの素数 $p$ にズームイン}して調べる（局所化 $\mathbb{Z}_{(p)}$・$p$ 進完備化 $\mathbb{Z}_p$・剰余体 $\mathbb{F}_p$ への還元）ことと、各素数 $p$ での局所情報を再び大域へ貼り合わせる\textbf{局所-大域原理}が中心的な役割を果たす。
+
+本章では、第6章で予告した \textbf{Verdier 局所化（Verdier 商）} を厳密に導入し、Balmer スペクトルの開集合への制限と幾何学的局所化の対応を証明する。その上で、混合標数の離散付値環である \textbf{$p$ 進整数環 $\mathbb{Z}_p$} の 2点スペクトル、$\mathbb{Z}$ から各素数 $p$ への局所-大域原理、さらに\textbf{有限体 $\mathbb{F}_q$ 上の有限群表現圏（モジュラー表現論）} における Balmer スペクトル（Benson–Carlson–Rickard / Balmer の定理）へと進む。
+
+\takeaway{本章の前提知識}{第3章（局所化・$\mathrm{Spec}(\mathbb{Z})$・離散付値環と $p$ 進整数環 $\mathbb{Z}_p$）、第5章（三角圏・厚部分圏・$D^{\mathrm{perf}}(R)$）、第6章（tt-圏・Balmer スペクトル・分類定理・反変関手性）、第7章（基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$・比較写像・再構成定理）。}
+
+
+\section{Verdier 局所化と有限局所化}\label{c8:sec:verdier}
+可換環論でイデアル $I$ による商環 $R/I$ や積閉集合 $S$ による局所化 $S^{-1}R$ を作ったように、三角圏・tt-圏 $\mathcal{K}$ において「ある厚 $\otimes$-イデアル $\mathcal{J}$ の対象をすべて $0$ に潰す」操作が \textbf{Verdier 局所化（Verdier 商）} である。
+
+直観的には、$\mathcal{J}$ に属する対象を $0$ とみなすことは、「錐 $\mathrm{Cone}(f)$ が $\mathcal{J}$ に属するような射 $f: a \to b$ をすべて同型とみなす（逆射を形式的に付け加える）」ことと完全に同値である。
+
+\begin{definition}[Verdier 商 $\mathcal{K}/\mathcal{J}$ と冪等完備化 $\mathcal{K}^\natural$]\label{c8:def:verdier}
+$(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を厚 $\otimes$-イデアルとする。
+\begin{enumerate}
+  \item \textbf{Verdier 商（Verdier 局所化）$\mathcal{K}/\mathcal{J}$}: $\mathcal{K}$ の射のクラス
+  \[
+    S_{\mathcal{J}} := \bigl\{s: a \to b \text{（}\mathcal{K}\text{ の射）} \;\big|\; \mathrm{Cone}(s) \in \mathcal{J}\bigr\}
+  \]
+  のすべての射を形式的に可逆にして得られる圏（対象は $\mathcal{K}$ と同じで、射は屋根図式 $a \xleftarrow{s} c \xrightarrow{f} b$（$s \in S_{\mathcal{J}}$）の同値類として与えられる）を \textbf{Verdier 商}といい、$\mathcal{K}/\mathcal{J}$ と記す。自然な商関手 $q: \mathcal{K} \to \mathcal{K}/\mathcal{J}$ は次の普遍性をもつ：任意の三角関手 $F: \mathcal{K} \to \mathcal{L}$ がすべての $x \in \mathcal{J}$ で $F(x) \simeq 0$ を満たすならば、$F$ は $q$ を通じてただ1つの三角関手 $\overline{F}: \mathcal{K}/\mathcal{J} \to \mathcal{L}$ に分解する（$F = \overline{F} \circ q$）。さらに $\mathcal{J}$ が厚 $\otimes$-イデアルなので $\mathcal{K}/\mathcal{J}$ は自然に tt-圏の構造をもち、$q$ は tt-関手となる。
+  \item \textbf{冪等完備化（idempotent completion / Karoubi 展開）$\mathcal{L}^\natural$}: 任意の加法圏 $\mathcal{L}$ に対し、対象を組 $(a, e)$（$a \in \mathcal{L}$、$e: a \to a$ は $e^2 = e$ を満たす冪等射）、射 $(a, e) \to (b, e')$ を $e' \circ f = f = f \circ e$ を満たす射 $f: a \to b$ として定まる圏を $\mathcal{L}^\natural$ と記す。$\mathcal{L}$ が三角圏（あるいは tt-圏）のとき、$\mathcal{L}^\natural$ も自然に三角圏（あるいは tt-圏）となり（Balmer–Schlichting 2001）、埋め込み $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$（$a \mapsto (a, \mathrm{id}_a)$）はすべての対象 $y \in \mathcal{L}^\natural$ がある $x \in \mathcal{L}$ の直和因子となる（$(a, e) \oplus (a, \mathrm{id}_a - e) \cong (a, \mathrm{id}_a)$）ような tt-関手である。
+\end{enumerate}
+\end{definition}
+
+なぜ Verdier 商のあとに冪等完備化をとるのか？たとえば $\mathcal{K} = D^{\mathrm{perf}}(R)$ を $\mathcal{J} = \langle K(f) \rangle$ で割った Verdier 商 $\mathcal{K}/\mathcal{J}$ では、$R[1/f]$ 上の射影加群のうち $R$ 上の射影加群の局所化としては得られない（しかし自由加群の直和因子ではある）対象が欠けることがある。冪等完備化 $(\mathcal{K}/\mathcal{J})^\natural$ をとることで、ちょうど $D^{\mathrm{perf}}(R[1/f])$ と完全に同値になる（演習~\ref{c8:exer:z-invert-p}）。
+
+この代数的な局所化操作が、Balmer スペクトル上では「開集合への制限」という極めて幾何学的な操作に翻訳されることを証明しよう。
+
+\begin{proposition}[Verdier 局所化と Balmer スペクトルの開部分空間：Balmer 2005, Proposition 3.11]\label{c8:prop:verdier-spc}
+$\mathcal{K}$ を tt-圏とする。
+\begin{enumerate}
+  \item 任意の厚 $\otimes$-イデアル $\mathcal{J} \subseteq \mathcal{K}$ に対し、商 tt-関手 $q: \mathcal{K} \to \mathcal{K}/\mathcal{J}$ および冪等完備化との合成 $\tilde{q}: \mathcal{K} \xrightarrow{q} \mathcal{K}/\mathcal{J} \hookrightarrow (\mathcal{K}/\mathcal{J})^\natural$ が誘導する連続写像は、ともに像の上への\textbf{位相同型}
+  \[
+    \mathrm{Spc}(\tilde{q}): \mathrm{Spc}\!\left((\mathcal{K}/\mathcal{J})^\natural\right) \;\xrightarrow{\;\cong\;}\; \bigl\{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \;\big|\; \mathcal{J} \subseteq \mathcal{P}\bigr\} \;\subseteq\; \mathrm{Spc}(\mathcal{K})
+  \]
+  を与える。
+  \item 特に、$U \subseteq \mathrm{Spc}(\mathcal{K})$ が\textbf{準コンパクト開集合}であり、その閉補集合 $Z := \mathrm{Spc}(\mathcal{K}) \setminus U$ に支持をもつ対象の厚 $\otimes$-イデアルを $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$ とおくとき、$\mathcal{K}(U) := (\mathcal{K}/\mathcal{K}_Z)^\natural$ は
+  \[
+    \mathrm{Spc}\!\left(\mathcal{K}(U)\right) \;\xrightarrow{\;\cong\;}\; U
+  \]
+  を満たす。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} まず $\mathrm{Spc}(q): \mathrm{Spc}(\mathcal{K}/\mathcal{J}) \to \mathrm{Spc}(\mathcal{K})$ を調べる。
+\begin{itemize}
+  \item \textbf{像が $\{\mathcal{P} \mid \mathcal{J} \subseteq \mathcal{P}\}$ に含まれること}: 任意の $\mathcal{Q} \in \mathrm{Spc}(\mathcal{K}/\mathcal{J})$ と任意の $x \in \mathcal{J}$ に対し、$q(x) \simeq 0 \in \mathcal{Q}$ ゆえ $x \in q^{-1}(\mathcal{Q}) = \mathrm{Spc}(q)(\mathcal{Q})$。よって $\mathcal{J} \subseteq \mathrm{Spc}(q)(\mathcal{Q})$ である。
+  \item \textbf{全単射性}: $\mathcal{J} \subseteq \mathcal{P}$ を満たす任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し、$\mathcal{K}/\mathcal{J}$ の対象は $\mathcal{K}$ と同一であるため、同じ対象の族 $\overline{\mathcal{P}} := \{q(a) \mid a \in \mathcal{P}\} \subseteq \mathcal{K}/\mathcal{J}$ を考える。もし $q(a) \cong q(b)$（$\mathcal{K}/\mathcal{J}$ において）ならば、ある屋根 $a \xleftarrow{s} c \xrightarrow{t} b$（$\mathrm{Cone}(s), \mathrm{Cone}(t) \in \mathcal{J} \subseteq \mathcal{P}$）が存在するため、完全三角の 2-out-of-3 より「$a \in \mathcal{P} \iff c \in \mathcal{P} \iff b \in \mathcal{P}$」が成り立つ。したがって $q^{-1}(\overline{\mathcal{P}}) = \mathcal{P}$ であり、$\mathcal{K}/\mathcal{J}$ の任意の完全三角は $\mathcal{K}$ の完全三角の像と同型なので $\overline{\mathcal{P}}$ は $\mathcal{K}/\mathcal{J}$ の素 $\otimes$-イデアルをなす。また任意の $\mathcal{Q} \in \mathrm{Spc}(\mathcal{K}/\mathcal{J})$ は $q$ が対象上で全射ゆえ $\overline{q^{-1}(\mathcal{Q})} = \mathcal{Q}$ を満たす。よって $\mathrm{Spc}(q)$ は $\{\mathcal{P} \mid \mathcal{J} \subseteq \mathcal{P}\}$ への全単射である。
+  \item \textbf{同相性}: 任意の閉集合 $Z(\mathcal{E}) \subseteq \mathrm{Spc}(\mathcal{K}/\mathcal{J})$（$\mathcal{E} \subseteq \mathrm{Ob}(\mathcal{K})$）に対し、$\mathrm{Spc}(q)(Z(\mathcal{E})) = \{\mathcal{P} \in \mathrm{Spc}(\mathcal{K}) \mid \mathcal{J} \subseteq \mathcal{P} \text{ かつ } \mathcal{P} \cap \mathcal{E} = \emptyset\} = Z(\mathcal{E}) \cap \{\mathcal{P} \mid \mathcal{J} \subseteq \mathcal{P}\}$ となり、相対位相における閉集合である。よって $\mathrm{Spc}(q)$ は像への位相同型である。
+  \item \textbf{冪等完備化 $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$ の誘導写像}: 任意の $y = (a, e) \in \mathcal{L}^\natural$（補因子 $y' = (a, \mathrm{id}_a - e)$、$\iota(a) \cong y \oplus y'$）に対し、$\mathcal{L}$ における射 $\mathrm{id}_a - e: a \to a$ の錐 $b := \mathrm{Cone}(\mathrm{id}_a - e) \in \mathcal{L}$ をとる。$\mathcal{L}^\natural$ において $\mathrm{id}_a - e = 0_y \oplus \mathrm{id}_{y'}$ であり、錐は直和を保つため
+  \[
+    \iota(b) \;\cong\; \mathrm{Cone}(0_y) \oplus \mathrm{Cone}(\mathrm{id}_{y'}) \;\cong\; y \oplus \Sigma y
+  \]
+  が成り立つ。この事実を用いて、各 $\mathcal{P} \in \mathrm{Spc}(\mathcal{L})$ に対し
+  \[
+    \mathcal{P}^\natural \;:=\; \bigl\{y \in \mathcal{L}^\natural \;\big|\; y \oplus \Sigma y \in \iota(\mathcal{P})\bigr\}
+  \]
+  とおく。厚 $\otimes$-イデアルは直和因子・シフトで閉じ、かつ $(y \oplus \Sigma y) \otimes (z \oplus \Sigma z) \cong (y \otimes z) \oplus \Sigma(y \otimes z)^{\oplus 2} \oplus \Sigma^2(y \otimes z)$ より $(y \oplus \Sigma y) \otimes (z \oplus \Sigma z) \in \iota(\mathcal{P}) \iff (y \otimes z) \oplus \Sigma(y \otimes z) \in \iota(\mathcal{P})$ が成り立つため、$\mathcal{P}^\natural$ は $\mathcal{L}^\natural$ の素 $\otimes$-イデアルをなす。また、任意の $x \in \mathcal{L}$ に対し $x \oplus \Sigma x \in \mathcal{P} \iff x \in \mathcal{P}$ ゆえ $\iota^{-1}(\mathcal{P}^\natural) = \mathcal{P}$ であり、逆に任意の $\mathcal{Q} \in \mathrm{Spc}(\mathcal{L}^\natural)$ と $y \in \mathcal{L}^\natural$ に対し $y \in \mathcal{Q} \iff y \oplus \Sigma y \in \mathcal{Q} \iff b \in \iota^{-1}(\mathcal{Q})$ となるため $(\iota^{-1}(\mathcal{Q}))^\natural = \mathcal{Q}$ である。よって $\mathcal{P} \mapsto \mathcal{P}^\natural$ は $\mathrm{Spc}(\iota)$ の逆写像を与える。さらに同じ同値「$y \notin \mathcal{Q} \iff b \notin \iota^{-1}(\mathcal{Q})$」から $\mathrm{Spc}(\iota)(\mathrm{supp}(y)) = \mathrm{supp}(b)$ が $\mathrm{Spc}(\mathcal{L})$ の閉集合となるため、$\mathrm{Spc}(\iota)$ は閉写像かつ全単射の連続写像、すなわち位相同型である。以上より合成 $\mathrm{Spc}(\tilde{q}) = \mathrm{Spc}(q) \circ \mathrm{Spc}(\iota)$ は像への位相同型である。
+\end{itemize}
+\textbf{(2)} $U \subseteq \mathrm{Spc}(\mathcal{K})$ が準コンパクト開集合のとき、第6章~\ref{c6:sec:classify} 節の特徴付けより閉補集合 $Z = \mathrm{Spc}(\mathcal{K}) \setminus U$ はある単一の対象 $b \in \mathcal{K}$ を用いて $Z = \mathrm{supp}(b)$ と表される。よって第6章演習~\ref{c6:exer:gen-supp} より $\mathcal{K}_Z = \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq \mathrm{supp}(b)\} = \sqrt{\langle b \rangle}$ である。任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ は根基イデアルなので
+\[
+  \mathcal{K}_Z \subseteq \mathcal{P} \;\iff\; \sqrt{\langle b \rangle} \subseteq \mathcal{P} \;\iff\; b \in \mathcal{P} \;\iff\; \mathcal{P} \notin \mathrm{supp}(b) = Z \;\iff\; \mathcal{P} \in U.
+\]
+したがって (1) より $\mathrm{Spc}(\mathcal{K}(U)) \xrightarrow{\cong} U$ が従う。
+\end{proof}
+
+\emph{(注意)} $\mathrm{Spec}(\mathbb{Z})$ や次節の $\mathrm{Spec}(\mathbb{Z}_p)$ のようにネーター位相空間（すべての開集合が準コンパクトな空間）では、任意の開集合 $U$ に対して命題~\ref{c8:prop:verdier-spc} (2) がそのまま成り立つ。
+
+
+\section{離散付値環 $\mathbb{Z}_p$ のテンソル三角幾何}\label{c8:sec:zp}
+整数環 $\mathbb{Z}$ を1つの素数 $p$ に局所化した $\mathbb{Z}_{(p)}$、およびさらに $p$ 進完備化した \textbf{$p$ 進整数環 $\mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$}（第3章~\ref{c3:sec:dvr-dedekind} 節）は、ともに\textbf{離散付値環（DVR）}——唯一の非零素イデアル $(p)$ をもつ単項イデアル整域（PID）——である。$\mathbb{Z}_p$ の分数体は \textbf{$p$ 進数体 $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$}（標数 $0$）、剰余体は\textbf{有限体 $\mathbb{F}_p = \mathbb{Z}_p/p\mathbb{Z}_p$}（標数 $p$）であり、$\mathbb{Z}_p$ は標数 $0$ と標数 $p$ を1つの環の中に橋渡しする\textbf{混合標数（mixed characteristic）} の最も基本的な舞台である。
+
+\begin{theorem}[$\mathbb{Z}_p$ の Balmer スペクトルと Sierpiński 空間]\label{c8:thm:spc-zp}
+素数 $p$ に対し、$p$ 進整数環 $\mathbb{Z}_p$ の完全複体圏 $D^{\mathrm{perf}}(\mathbb{Z}_p)$ の Balmer スペクトルは、ちょうど2点からなる位相空間（\textbf{Sierpiński 空間}）である：
+\[
+  \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z}_p)\right) \;=\; \bigl\{\mathcal{P}(0),\; \mathcal{P}(p)\bigr\} \;\cong\; \mathrm{Spec}(\mathbb{Z}_p) \;=\; \bigl\{(0),\; (p)\bigr\}.
+\]
+ここで：
+\begin{enumerate}
+  \item \textbf{閉点（特殊点・標数 $p$ 側）}: $\mathcal{P}(p) = \{0\}$（極小な素 $\otimes$-イデアル；すべての非零対象 $X \in D^{\mathrm{perf}}(\mathbb{Z}_p)$ は $(p)$ を支持に含む）。
+  \item \textbf{生成点（一般点・標数 $0$ 側）}: $\mathcal{P}(0) = \langle \mathbb{Z}/p\mathbb{Z} \rangle = \{X \in D^{\mathrm{perf}}(\mathbb{Z}_p) \mid X \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{Q}_p \simeq 0\}$（$p$-べきねじれ複体全体；極大な素 $\otimes$-イデアル）。
+  \item \textbf{特殊化と閉点切断}: 包含 $\mathcal{P}(p) = \{0\} \subsetneq \mathcal{P}(0)$ に従い、生成点 $\mathcal{P}(0)$ が閉点 $\mathcal{P}(p)$ へ特殊化する（$(0) \leadsto (p)$）。さらに閉点 $(p)$ を $\mathcal{P}(0) = \langle \mathbb{Z}/p\mathbb{Z} \rangle$ で Verdier 局所化（切断）すると、残る開集合 $\{(0)\}$ に対応する tt-圏は
+  \[
+    \left(D^{\mathrm{perf}}(\mathbb{Z}_p) / \langle \mathbb{Z}/p\mathbb{Z} \rangle\right)^\natural \;\simeq\; D^{\mathrm{perf}}(\mathbb{Q}_p)
+  \]
+  （標数 $0$ の体 $\mathbb{Q}_p$ 上の1点スペクトル）に一致する。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$\mathbb{Z}_p$ は PID かつ唯一の非零素イデアル $(p)$ をもつ局所環である。第7章定理~\ref{c7:thm:ntb} (1)（あるいは第7章~\ref{c7:sec:koszul}〜\ref{c7:sec:main-thm} 節と全く同じ PID 上の直和分解：任意の $X \in D^{\mathrm{perf}}(\mathbb{Z}_p)$ は $\mathbb{Z}_p[n]$ と $(\mathbb{Z}_p/p^e\mathbb{Z}_p)[n] \cong (\mathbb{Z}/p^e\mathbb{Z})[n]$ たちの有限直和と同型であり、$\langle \mathbb{Z}/p^e\mathbb{Z} \rangle = \langle \mathbb{Z}/p\mathbb{Z} \rangle$）より、$f_{\mathbb{Z}_p}: \mathrm{Spec}(\mathbb{Z}_p) \xrightarrow{\cong} \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}_p))$ は位相同型である。
+\begin{itemize}
+  \item $\mathcal{P}(p)$ の決定：$\mathbb{Z}_p$ はすでに $(p)$ で局所化された局所環（$(\mathbb{Z}_p)_{(p)} = \mathbb{Z}_p$）なので、$X \in \mathcal{P}(p) \iff X \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{Z}_p \simeq 0 \iff X \simeq 0$。よって $\mathcal{P}(p) = \{0\}$ である！
+  \item $\mathcal{P}(0)$ の決定：$X \in \mathcal{P}(0) \iff X \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{Q}_p \simeq 0 \iff$ $X$ の直和分解に $\mathbb{Z}_p[n]$ が現れない $\iff X \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$。
+  \item \textbf{開集合 $U = \{(0)\}$ への切断}: $U = \mathrm{Spec}(\mathbb{Z}_p) \setminus \{(p)\} = D(p)$ の閉補集合は $Z = \{(p)\} = \mathrm{supp}(\mathbb{Z}/p\mathbb{Z})$ であり、$\mathcal{K}_Z = \langle \mathbb{Z}/p\mathbb{Z} \rangle = \mathcal{P}(0)$ である。底変換 tt-関手 $F = -\otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{Q}_p: D^{\mathrm{perf}}(\mathbb{Z}_p) \to D^{\mathrm{perf}}(\mathbb{Q}_p)$ は $\mathcal{P}(0)$ を $0$ に送るため、定義~\ref{c8:def:verdier} (1) の普遍性から $\overline{F}: D^{\mathrm{perf}}(\mathbb{Z}_p)/\langle \mathbb{Z}/p\mathbb{Z} \rangle \to D^{\mathrm{perf}}(\mathbb{Q}_p)$ を誘導する。任意の対象 $X, Y \in D^{\mathrm{perf}}(\mathbb{Z}_p)$ に対し $\mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z}_p)/\mathcal{P}(0)}(X, Y) \cong \mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z}_p)}(X, Y)[1/p] \cong \mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Q}_p)}(X \otimes \mathbb{Q}_p, Y \otimes \mathbb{Q}_p)$（実際、$\mathcal{P}(0)$ に錐をもつ射はちょうど $p$-べきを掛けることで可逆になる射であり、屋根の計算が $p$ の反転に一致する）、かつ $\mathbb{Q}_p[0] = F(\mathbb{Z}_p[0])$ が $D^{\mathrm{perf}}(\mathbb{Q}_p)$ を直和とシフトで生成するため、$\overline{F}$ は本質的に全射かつ充満忠実（すでに冪等完備なので圏同値）である。
+\end{itemize}
+\end{proof}
+
+$\mathbb{Z}_p$ 上の完全複体圏は、標数 $0$（$\mathbb{Q}_p$ への局所化）と標数 $p$（剰余体 $\mathbb{F}_p$ への還元）の2つの「極」を結ぶ橋になっている（図~\ref{c8:fig:zp-bridge}）。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.0cm, minimum height=1.1cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  \node[box] (Dp)  at (0.0,  0.0) {$D^{\mathrm{perf}}(\mathbb{Z}_p)$\\[-1pt]{\scriptsize 混合標数・$\mathrm{Spc}$ は $2$ 点}};
+  \node[box] (DQp) at (7.6,  1.5) {$D^{\mathrm{perf}}(\mathbb{Q}_p)$\\[-1pt]{\scriptsize 標数 $0$・$\mathrm{Spc}$ は $1$ 点 $(0)$}};
+  \node[box] (DFp) at (7.6, -1.5) {$D^{\mathrm{perf}}(\mathbb{F}_p)$\\[-1pt]{\scriptsize 標数 $p$・$\mathrm{Spc}$ は $1$ 点 $(p)$}};
+
+  \draw[->, thick, primary] (Dp.east) -- node[elbl, sloped, above=2pt] {局所化 $-\otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{Q}_p$} node[elbl, sloped, below=2pt] {（閉点 $\mathcal{P}(p)$ を切断）} (DQp.west);
+  \draw[->, thick, primary] (Dp.east) -- node[elbl, sloped, above=2pt] {還元 $-\otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{F}_p$} node[elbl, sloped, below=2pt] {（閉点へ制限）} (DFp.west);
+\end{tikzpicture}%
+}
+\caption{離散付値環 $\mathbb{Z}_p$ 上の完全複体圏から、分数体 $\mathbb{Q}_p$（標数 $0$）への局所化と剰余体 $\mathbb{F}_p$（標数 $p$）への底変換（還元）。前者は開点 $(0)$ を、後者は閉点 $(p)$ を取り出す。}\label{c8:fig:zp-bridge}
+\end{figure}
+
+\emph{(注)} 局所化 $\mathbb{Z}_{(p)}$ と $p$ 進完備化 $\mathbb{Z}_p$ の Balmer スペクトルは、位相空間としてはどちらも同じ 2点 Sierpiński 空間 $\{(0) \leadsto (p)\}$ であり、底変換 $-\otimes_{\mathbb{Z}_{(p)}}^{\mathbf{L}} \mathbb{Z}_p$ は $\mathrm{Spc}$ 上に位相同型を誘導する。一方、構造層（自己準同型環 $\mathrm{End}(\mathbf{1})$）のレベルでは $\mathbb{Z}_{(p)} \subsetneq \mathbb{Z}_p$ と完備化による差が明瞭に刻まれる。
+
+
+\section{局所-大域原理の tt-幾何学的表現}\label{c8:sec:local-global}
+数論における\textbf{局所-大域原理（local-global principle）} の精神は、「大域的対象（$\mathbb{Z}$ 上の複体 $X$）の性質を、すべての素数 $p$ における局所化 $X_{(p)}$（あるいは完備化 $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p$）の性質から完全に復元すること」にある。
+
+tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（conservative）である}こととして極めて簡潔に定式化される：
+\begin{itemize}
+  \item 関手の族 $\{F_i: \mathcal{K} \to \mathcal{L}_i\}_{i \in I}$ が\textbf{保存的（conservative）} であるとは、「すべての $i \in I$ で $F_i(a) \simeq 0 \implies a \simeq 0$」が成り立つこと（同値に、すべての $i$ で $F_i(f)$ が同型 $\implies f$ が同型）をいう。
+\end{itemize}
+
+実際、第7章定理~\ref{c7:thm:spc-z} と第6章定理~\ref{c6:thm:radical-nilp} (2)（剛な tt-圏では $\mathrm{supp}(a) = \emptyset \iff a = 0$）を組み合わせると、$D^{\mathrm{perf}}(\mathbb{Z})$ に対して次が成り立つ：
+\[
+  X \simeq 0 \;\text{（}D^{\mathrm{perf}}(\mathbb{Z})\text{ において）} \;\iff\; \forall p\text{（素数）},\; X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0 \;\iff\; \forall p\text{（素数）},\; X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0.
+\]
+（詳しい証明は演習~\ref{c8:exer:conservative}。）ここで注意すべきは、\textbf{生成点 $(0)$ のみの情報 $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq 0$ だけでは $X \simeq 0$ は従わない}（ねじれ複体 $\mathbb{Z}/p\mathbb{Z}$ が消えるため）のに対し、\textbf{すべての閉点 $p$ の局所情報 $\{X_{(p)}\}_p$（または $\{X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_p$）を揃えれば、生成点 $(0)$ の情報も自動的に含まれる}点である（なぜなら $\mathbb{Q}$ は任意の $\mathbb{Z}_{(p)}$ のさらなる局所化だからである！）。
+
+さらに、第7章~\ref{c7:sec:koszul} 節の直和分解（補題~\ref{c7:lem:pid-decomp}）から一歩進めると、$\mathbb{Z}$ 上の複体 $X$ は各素数 $p$ における $p$-進情報と有理数体 $\mathbb{Q}$ 上の情報を貼り合わせることで復元される（\textbf{算術的貼り合わせ平方 / Milnor 平方}；図~\ref{c8:fig:local-global}）。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.2cm, minimum height=1.0cm},
+  widebox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=7.2cm, minimum height=1.0cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=2pt, align=center}
+]
+  \node[widebox] (SpecZ) at (0.0,  0.0) {大域：$\mathrm{Spec}(\mathbb{Z}) \cong \mathrm{Spc}\bigl(D^{\mathrm{perf}}(\mathbb{Z})\bigr)$\\[-1pt]{\scriptsize 生成点 $(0)$ とすべての素数 $(2), (3), (5), \dots$}};
+  \node[box] (Z2) at (-4.6, -2.6) {$\mathrm{Spec}(\mathbb{Z}_2)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (2)$}};
+  \node[box] (Z3) at ( 0.0, -2.6) {$\mathrm{Spec}(\mathbb{Z}_3)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (3)$}};
+  \node[box] (Zp) at ( 4.6, -2.6) {$\mathrm{Spec}(\mathbb{Z}_p)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (p)$}};
+  \node[widebox] (Q) at (0.0, -5.2) {共通の有理的開点 $\mathrm{Spec}(\mathbb{Q})$ / $\mathrm{Spec}(\mathbb{Q}_p)$\\[-1pt]{\scriptsize （標数 $0$ での貼り合わせ）}};
+
+  \draw[->, thick, primary] (SpecZ.south west) -- node[elbl] {$p = 2$ で局所化・完備化} (Z2.north);
+  \draw[->, thick, primary] (SpecZ.south)      -- node[elbl] {$p = 3$ で局所化・完備化} (Z3.north);
+  \draw[->, thick, primary] (SpecZ.south east) -- node[elbl] {一般の素数 $p$} (Zp.north);
+
+  \draw[->, thick, primary] (Z2.south) -- node[elbl] {$2$ を反転} (Q.north west);
+  \draw[->, thick, primary] (Z3.south) -- node[elbl] {$3$ を反転} (Q.north);
+  \draw[->, thick, primary] (Zp.south) -- node[elbl] {$p$ を反転} (Q.north east);
+\end{tikzpicture}%
+}
+\caption{算術的局所-大域原理の概念図。大域的スペクトル $\mathrm{Spec}(\mathbb{Z})$ は、各素数 $p$ ごとの 2点局所スペクトル $\mathrm{Spec}(\mathbb{Z}_p)$ たちへ分解され、それらが標数 $0$ の生成点（$p$ を反転した $\mathbb{Q}_p$）を通じて結びつく。}\label{c8:fig:local-global}
+\end{figure}
+
+
+\section{有限体 $\mathbb{F}_q$ 上の群表現とモジュラー表現論の Balmer スペクトル}\label{c8:sec:modular}
+ここまでは可換環の導来圏 $D^{\mathrm{perf}}(R)$ を扱ってきた。しかしテンソル三角幾何学の真の威力は、\textbf{可換環の導来圏ではない}まったく異なる数学分野の tt-圏にも全く同じ定理（第6章の Balmer スペクトルと分類定理）が適用できる点にある！数論・表現論における最も象徴的な例が、\textbf{有限体 $\mathbb{F}_q$（標数 $p > 0$）上の有限群 $G$ のモジュラー表現論}である。
+
+有限群 $G$ の $\mathbb{F}_q$ 上の表現（すなわち群環 $\mathbb{F}_q G$ 上の有限次元左加群）を考える。もし標数 $p$ が位数 $|G|$ を割り切らないならば、\textbf{マシュケの定理（Maschke's theorem）} によりすべての表現は既約表現の直和（完全可約・射影的）となり構造は単純である。真に豊かで難解な現象が現れるのは、\textbf{$p$ が $|G|$ を割り切る場合（モジュラー表現論）} である。このとき「射影加群を $0$ とみなす」ことで得られる\textbf{安定加群圏}が、剛な tt-圏をなす！
+
+以下の定義に先立ち、ここで用いるホモロジー代数の用語を簡潔に準備しておく。$kG$-加群 $M, N$ に対し、$M$ の射影分解 $P_\bullet \to M$（第4章定義~\ref{c4:def:resolution}）を用いて定まるコホモロジー群
+\[
+  \mathrm{Ext}^n_{kG}(M, N) \;:=\; H^n\!\left(\mathrm{Hom}_{kG}(P_\bullet, N)\right) \qquad (n \ge 0)
+\]
+を\textbf{拡大群（Ext 群）}という（第4章の $\mathrm{Tor}$ 関手の反変 $\mathrm{Hom}$ 版であり、$n = 0$ では $\mathrm{Ext}^0_{kG}(M, N) \cong \mathrm{Hom}_{kG}(M, N)$ である）。また、関手 $\mathrm{Hom}_{kG}(-, I)$ が完全となる $kG$-加群 $I$ を\textbf{入射加群（injective module）}という。有限次元群環 $kG$ は\textbf{自己入射的（self-injective）}——すなわち有限生成射影 $kG$-加群と有限生成入射 $kG$-加群が完全に一致する——という著しい性質をもつ（$kG$ 上の双対 $\mathrm{Hom}_k(kG, k) \cong kG$ が $kG$-加群として同型であるため）。その結果、任意の有限次元 $kG$-加群 $M$ に対し、最小の入射（＝射影）加群への単射 $0 \to M \to I(M)$（\textbf{入射包絡}）と最小の射影加群からの全射 $P(M) \twoheadrightarrow M \to 0$（\textbf{射影被覆}）がともに存在し、以下の三角構造が自然に構成される。
+
+\begin{definition}[安定加群圏 $\mathrm{stmod}(\mathbb{F}_q G)$ と群コホモロジー環 $H^\bullet(G, \mathbb{F}_q)$]\label{c8:def:stmod}
+$k := \mathbb{F}_q$ を標数 $p > 0$ の有限体、$G$ を有限群とする。群環 $kG$ は自己入射的な有限次元 $k$-代数である。
+\begin{enumerate}
+  \item \textbf{安定加群圏（stable module category）$\mathrm{stmod}(kG)$}:
+  \begin{itemize}
+    \item \textbf{対象}: 有限生成 $kG$-加群（すなわち有限次元 $k$-表現）全体。
+    \item \textbf{射}: 任意の2対象 $M, N$ に対し、
+    \[
+      \underline{\mathrm{Hom}}_{kG}(M, N) \;:=\; \mathrm{Hom}_{kG}(M, N) / \mathrm{PHom}_{kG}(M, N)
+    \]
+    ここで $\mathrm{PHom}_{kG}(M, N)$ はある射影 $kG$-加群 $P$ を経由して分解する $kG$-準同型 $M \to P \to N$ 全体の部分空間である。特に射影加群は $\mathrm{stmod}(kG)$ で零対象となる。
+    \item \textbf{三角構造}: シフト関手 $\Sigma = \Omega^{-1}$ は、$M$ の入射包絡 $0 \to M \to I(M) \to \Omega^{-1}(M) \to 0$ による余シジジー（逆シフト $\Sigma^{-1} = \Omega$ は射影被覆の核 $\ker(P(M) \twoheadrightarrow M)$）で与えられ、$kG$-加群の短完全列 $0 \to L \to M \to N \to 0$ が完全三角 $L \to M \to N \to \Sigma L$ を誘導する。
+    \item \textbf{剛な対称モノイド構造}: テンソル積 $M \otimes_k N$（対角作用 $g \cdot (m \otimes n) := (gm) \otimes (gn)$）、単位対象 $\mathbf{1} = k$（自明表現）、双対 $M^\vee := \mathrm{Hom}_k(M, k)$（反傾作用 $(g \cdot f)(m) := f(g^{-1}m)$）により、$\mathrm{stmod}(kG)$ は\textbf{剛な tt-圏}をなす。
+  \end{itemize}
+  \item \textbf{群コホモロジー環 $H^\bullet(G, k)$}: 自明表現 $k$ の自己拡大環
+  \[
+    H^\bullet(G, k) \;:=\; \bigoplus_{n \ge 0} \mathrm{Ext}^n_{kG}(k, k)
+  \]
+  （積はカップ積／合成積）は、次数付き可換な有限生成 $k$-代数（Evens–Venkov の有限生成定理）をなす。ここで安定加群圏の自己準同型群 $\bigoplus_{n \ge 0} \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ との間には、$p \mid |G|$ のときすべての $n \ge 0$ で同型 $\mathrm{Ext}^n_{kG}(k, k) \cong \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ が成り立つ。一方 $p \nmid |G|$ のときは $n \ge 1$ でともに $0$ となるが、$n = 0$ では左辺が $k$ であるのに対し、右辺は $\mathrm{stmod}(kG) \simeq 0$ ゆえ $0$ である。
+\end{enumerate}
+\end{definition}
+
+ここで、$H^\bullet(G, k)$ のように次数付き可換環 $R^\bullet = \bigoplus_{n \ge 0} R^n$ が与えられたとき、正次数の元全体からなる極大イデアル $R^+ := \bigoplus_{n > 0} R^n$ を含まない\textbf{斉次素イデアル}全体からなる位相空間を \textbf{$\mathrm{Proj}(R^\bullet)$}（射影スペクトル）という（閉集合は斉次イデアル $I$ に対する $V_+(I) = \{\mathfrak{p} \in \mathrm{Proj}(R^\bullet) \mid I \subseteq \mathfrak{p}\}$）。
+
+第7章~\ref{c7:sec:comparison} 節の比較写像 $\rho_{\mathcal{K}}$ を次数付き自己準同型環 $\mathrm{End}^\bullet_{\mathcal{K}}(\mathbf{1}) := \bigoplus_{n \in \mathbb{Z}} \mathrm{Hom}_{\mathcal{K}}(\mathbf{1}, \Sigma^n \mathbf{1})$ へ自然に拡張する（$\mathcal{P} \mapsto \{f \in \mathrm{End}^n_{\mathcal{K}}(\mathbf{1}) \mid \mathrm{Cone}(f) \notin \mathcal{P}\}$）ことで、モジュラー表現論の金字塔である次の定理が Balmer スペクトルとして統一的に記述される。
+
+\begin{theorem}[Benson–Carlson–Rickard 1997 / Balmer 2005, Corollary 5.10]\label{c8:thm:bcr-balmer}
+有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
+\[
+  \mathrm{Spc}\!\left(\mathrm{stmod}(\mathbb{F}_q G)\right) \;\xrightarrow{\;\cong\;}\; \mathrm{Proj}\!\left(H^\bullet(G, \mathbb{F}_q)\right)
+\]
+を与える。特に、$p \nmid |G|$ のときは $\mathrm{stmod}(\mathbb{F}_q G) \simeq 0$ ゆえ双方とも空集合 $\emptyset$ であり、$p \mid |G|$ のときは非空な射影スペクトルとなる。
+\end{theorem}
+
+\begin{example}[クラインの四元群 $V_4 = C_2 \times C_2$ と巡回群 $C_p$]\label{c8:ex:v4-cp}
+\begin{itemize}
+  \item \textbf{巡回群 $G = C_p$（$k = \mathbb{F}_p$）}: $H^\bullet(C_p, \mathbb{F}_p)$ は $p=2$ のとき多項式環 $\mathbb{F}_2[x]$（$\deg x = 1$）、奇素数 $p$ のとき $\Lambda_{\mathbb{F}_p}(u) \otimes_{\mathbb{F}_p} \mathbb{F}_p[v]$（$\deg u = 1,\; \deg v = 2,\; u^2 = 0$）であり、冪零元 $u$ を除けば 1変数多項式環なので $\mathrm{Proj}(H^\bullet(C_p, \mathbb{F}_p))$ は\textbf{ただ1点}からなる（演習~\ref{c8:exer:cp-spc}）。
+  \item \textbf{クラインの四元群 $G = C_2 \times C_2$（$k = \mathbb{F}_2$）}: Künneth の公式より $H^\bullet(C_2 \times C_2, \mathbb{F}_2) \cong \mathbb{F}_2[x, y]$（$\deg x = \deg y = 1$）であるから、定理~\ref{c8:thm:bcr-balmer} より
+  \[
+    \mathrm{Spc}\!\left(\mathrm{stmod}(\mathbb{F}_2[C_2 \times C_2])\right) \;\cong\; \mathrm{Proj}(\mathbb{F}_2[x, y]) \;=\; \mathbb{P}^1_{\mathbb{F}_2}
+  \]
+  （有限体 $\mathbb{F}_2$ 上の射影直線！）が現れる。表現論の厚 $\otimes$-イデアルを分類する問題が、射影直線 $\mathbb{P}^1_{\mathbb{F}_2}$ の幾何学へと完全に帰着されるのである。
+\end{itemize}
+\end{example}
+
+ここまで見てきた3つの世界（標数 $0$・混合標数・正標数モジュラー表現）の Balmer スペクトルを表~\ref{c8:tab:three-worlds} に比較して整理しよう。
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X X X}
+\toprule
+\textbf{比較項目} & \textbf{標数 $0$：$D^{\mathrm{perf}}(\mathbb{Q}_p)$} & \textbf{混合標数：$D^{\mathrm{perf}}(\mathbb{Z}_p)$} & \textbf{正標数表現：$\mathrm{stmod}(\mathbb{F}_q G)$（$p \mid |G|$）} \\
+\midrule
+圏の性質 & 剛な tt-圏（導来圏） & 剛な tt-圏（導来圏） & 剛な tt-圏（安定加群圏） \\
+自己準同型環（次数付き） & $\mathbb{Q}_p$（次数 $0$ のみ） & $\mathbb{Z}_p$（次数 $0$ のみ） & $H^\bullet(G, \mathbb{F}_q)$（非自明な高次コホモロジー） \\
+Balmer スペクトル $\mathrm{Spc}$ & $1$ 点空間 $\{(0)\}$ & $2$ 点空間 $\{(0) \leadsto (p)\}$ & $\mathrm{Proj}(H^\bullet(G, \mathbb{F}_q))$（例：$C_p$ で $1$ 点、$V_4$ で $\mathbb{P}^1_{\mathbb{F}_2}$） \\
+厚 $\otimes$-イデアルの総数 & $2$ 個（$\{0\}$, 全体） & $3$ 個（$\{0\}$, $\langle \mathbb{Z}/p\mathbb{Z} \rangle$, 全体） & $\mathrm{Proj}(H^\bullet(G, \mathbb{F}_q))$ のトムソン部分集合全体 \\
+\bottomrule
+\end{tabularx}
+\caption{標数 $0$（$\mathbb{Q}_p$）・混合標数（$\mathbb{Z}_p$）・正標数モジュラー表現（$\mathbb{F}_q G$）における Balmer スペクトルの比較。}\label{c8:tab:three-worlds}
+\end{table}
+
+\section{（発展コラム）非剛な圏におけるスペクトル膨張：$\mathbb{Z}_p$ 上の擬連接複体}\label{c8:sec:column}
+本章まで我々が扱ってきた $D^{\mathrm{perf}}(R)$ や $\mathrm{stmod}(\mathbb{F}_q G)$ は、すべての対象が双対可能である\textbf{剛な tt-圏}であった。剛な圏では第6章演習~\ref{c6:exer:rigid-radical} よりすべての厚 $\otimes$-イデアルが自動的に根基となり、$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}_p))$ はわずか 2点の Sierpiński 空間に美しく収まった。
+
+では、「剛性（すべての対象が双対可能であること）」を外したら何が起こるだろうか？たとえば $D^{\mathrm{perf}}(\mathbb{Z}_p)$ よりも少し大きい圏——有限生成とは限らない $\mathbb{Z}_p$-加群の有界導来圏や、$\mathbb{Z}_p$ 上の擬連接複体の特定の非剛な tt-部分圏——を考えると、状況は一変する。双対をもたない「無限階数」や「非コンパクト」な対象（たとえば $\mathbb{Q}_p$ 自身や $p$ 進完備化・ねじれ加群 $\mathbb{Q}_p/\mathbb{Z}_p$ の無限直和など）が圏に入ることで、テンソル積に対する振る舞いが劇的に細分化し、\textbf{Balmer スペクトル $\mathrm{Spc}$ の点（素 $\otimes$-イデアル）が元の $\mathrm{Spec}(\mathbb{Z}_p)$ の 2点から爆発的に膨張する現象（スペクトル膨張）} が生じる。
+
+実際、近年の研究（非剛な tt-圏や $\mathbb{Z}_p$ 上の非コンパクト・擬連接複体圏の Balmer スペクトル解析）では、剛性を仮定しない tt-圏においては、比較写像 $\rho_{\mathcal{K}}$ が全単射から大きく外れ、無限個あるいは連続濃度の素 $\otimes$-イデアルが新たな「境界点」として現れることが示されている。これは逆に言えば、第6章〜第8章で築いた\textbf{「剛な tt-圏（コンパクト対象全体）」の世界がいかに奇跡的に制御された幾何学的舞台であるか}を浮き彫りにしている。次章（第9章）では、無限直和を許す「大きな導来圏」$D(\mathbb{Z})$ へと舞台を広げつつ、剛なコンパクト対象 $D^{\mathrm{perf}}(\mathbb{Z})$ の情報から大きな圏全体を制御する\textbf{層化（stratification）理論}を学んでいく。
+
+
+\section{章末演習問題}\label{c8:sec:exercises}
+
+\subsection{基礎問題}
+\begin{exercise}[$\mathbb{Z}$ の 1素数 $p$ における Verdier 局所化]\label{c8:exer:z-invert-p}
+素数 $p$ に対し、$D^{\mathrm{perf}}(\mathbb{Z})$ を厚 $\otimes$-イデアル $\mathcal{J} := \langle \mathbb{Z}/p\mathbb{Z} \rangle$ で Verdier 局所化した圏の冪等完備化 $\mathcal{K}(U) := (D^{\mathrm{perf}}(\mathbb{Z}) / \langle \mathbb{Z}/p\mathbb{Z} \rangle)^\natural$（$U = D(p) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$）が、底変換関手 $-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p]$ を通じて $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ と tt-圏同値であることを確認せよ。さらに命題~\ref{c8:prop:verdier-spc} を用いて、$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}[1/p])) \cong \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$ となることを検証せよ。
+\end{exercise}
+
+\subsection{標準問題}
+\begin{exercise}[巡回群 $C_p$ の安定加群圏の Balmer スペクトル]\label{c8:exer:cp-spc}
+素数 $p$ に対し、位数 $p$ の巡回群 $C_p = \langle g \mid g^p = 1 \rangle$ の $\mathbb{F}_p$-表現の安定加群圏 $\mathrm{stmod}(\mathbb{F}_p C_p)$ を考える。
+\begin{enumerate}
+  \item 群環の同型 $\mathbb{F}_p C_p \cong \mathbb{F}_p[t]/(t^p)$（$g \mapsto 1 + t$）を与え、$\mathbb{F}_p C_p$ の直既約加群がちょうど $p$ 個のジョルダン塊 $J_r := \mathbb{F}_p[t]/(t^r)$（$1 \le r \le p$）で尽くされること（ただし $J_p = \mathbb{F}_p C_p$ は射影加群ゆえ $\mathrm{stmod}(\mathbb{F}_p C_p)$ では $0$）を確かめよ。
+  \item 定理~\ref{c8:thm:bcr-balmer} を用いて（あるいは $1 \le r \le p-1$ に対する短完全列 $0 \to J_1 \to J_r \to J_{r-1} \to 0$ を用いて直接に）、$\mathrm{stmod}(\mathbb{F}_p C_p)$ の素 $\otimes$-イデアルは $\{0\}$ のみであり $\mathrm{Spc}(\mathrm{stmod}(\mathbb{F}_p C_p))$ が 1点空間であることを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{発展問題}
+\begin{exercise}[素数ごとの局所化族の保存性]\label{c8:exer:conservative}
+$D^{\mathrm{perf}}(\mathbb{Z})$ 上の局所化関手の族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)}\}_{p \text{ 素数}}$ が\textbf{保存的（conservative）} であること、すなわち任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対し
+\[
+  \bigl(\forall p\text{（素数）},\; X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0\bigr) \implies X \simeq 0
+\]
+が成り立つことを、2通りの方法——(a) 第6章定理~\ref{c6:thm:radical-nilp} (2) と第7章定理~\ref{c7:thm:spc-z} を用いる方法、および (b) 第7章補題~\ref{c7:lem:pid-decomp} の直和分解から直接証明する方法——の双方で証明せよ。さらに、同じ保存性が完備化族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_{p \text{ 素数}}$ についても成り立つことを示せ。
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+\begin{solution}\label{c8:sol:z-invert-p}
+底変換 tt-関手 $F := -\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p]: D^{\mathrm{perf}}(\mathbb{Z}) \to D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ は $(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p] \simeq 0$ を満たすため、定義~\ref{c8:def:verdier} (1) の普遍性より tt-関手 $\overline{F}: D^{\mathrm{perf}}(\mathbb{Z})/\langle \mathbb{Z}/p\mathbb{Z} \rangle \to D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ が誘導される。任意の $X, Y \in D^{\mathrm{perf}}(\mathbb{Z})$ に対し、$\times p^N: X \to X$ の錐は $X \otimes_{\mathbb{Z}}^{\mathbf{L}} K(p^N) \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ であり、逆に $\langle \mathbb{Z}/p\mathbb{Z} \rangle$ に錐をもつ任意の射 $s: W \to X$ はある $N \ge 0$ に対し $\times p^N: X \to X$ を経由して右逆をもつ（$H_*(s)$ の核・余核が有限 $p$-べきねじれ群ゆえ）。したがって屋根図式による射の集合は $\mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z})}(X, Y)[1/p] \cong \mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z}[1/p])}(F(X), F(Y))$ と同型（充満忠実）である。また $\mathbb{Z}[1/p]$ も PID であるため、第7章補題~\ref{c7:lem:pid-decomp}（PID 上の直和分解）により $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ のすべての対象は $\mathbb{Z}[1/p][n]$ と $(\mathbb{Z}/q^e\mathbb{Z})[n]$（$q \neq p$）の有限直和であり、これらはすべて $F(\mathbb{Z}[n])$ と $F((\mathbb{Z}/q^e\mathbb{Z})[n])$ の像に現れる（本質的に全射、かつ $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ はすでに冪等完備）。よって $\overline{F}$ は tt-圏同値を与える。
+
+さらに $U = D(p) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$ は準コンパクト開集合であり閉補集合 $Z = \{(p)\} = \mathrm{supp}(\mathbb{Z}/p\mathbb{Z})$ に対する $\mathcal{K}_Z = \langle \mathbb{Z}/p\mathbb{Z} \rangle$ なので、命題~\ref{c8:prop:verdier-spc} (2) より $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}[1/p])) \cong \mathrm{Spc}(\mathcal{K}(U)) \cong U = \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$ を得る。
+\end{solution}
+
+\begin{solution}\label{c8:sol:cp-spc}
+\begin{enumerate}
+  \item 環準同型 $\varphi: \mathbb{F}_p[t] \to \mathbb{F}_p C_p$ を $\varphi(t) := g - 1$ で定めると、標数 $p$ ゆえ $\varphi(t^p) = (g-1)^p = g^p - 1 = 0$ であり、次元比較（双方とも $\mathbb{F}_p$ 上 $p$ 次元）より $\mathbb{F}_p[t]/(t^p) \xrightarrow{\cong} \mathbb{F}_p C_p$ は環同型である。$\mathbb{F}_p[t]$ は PID なので、有限生成 $\mathbb{F}_p[t]/(t^p)$-加群は単因子論（ジョルダン標準形）により直既約加群 $J_r = \mathbb{F}_p[t]/(t^r)$（$1 \le r \le p$）の直和に一意分解され、$J_p = \mathbb{F}_p C_p$ は自由（射影）加群ゆえ $\mathrm{stmod}(\mathbb{F}_p C_p)$ では零対象である。
+  \item \textbf{（方法 A：直接証明）} 任意の非零対象 $M \in \mathrm{stmod}(\mathbb{F}_p C_p)$ はある $r \in \{1, \dots, p-1\}$ に対する $J_r$ を直和因子にもつ。まず $r$ に関する帰納法で $J_r \in \langle J_1 \rangle$ を示す：$r=1$ は自明、$r \ge 2$ では短完全列 $0 \to J_1 \xrightarrow{\times t^{r-1}} J_r \to J_{r-1} \to 0$ が完全三角 $J_1 \to J_r \to J_{r-1} \to \Sigma J_1$ を与えるので錐閉性より $J_r \in \langle J_1 \rangle$ である（ここで $J_1 = \mathbb{F}_p = \mathbf{1}$ は単位対象）。逆に、任意の $r \in \{1, \dots, p-1\}$ に対し $\mathbf{1} = J_1 \in \langle J_r \rangle$ を示す：$J_r$ は $\mathbb{F}_p$-ベクトル空間として $r$ 次元（$p \nmid r$）であり、$J_r \otimes_{\mathbb{F}_p} J_r^\vee \cong \mathrm{End}_{\mathbb{F}_p}(J_r)$ 上で恒等射の埋め込み $\iota: \mathbb{F}_p \to \mathrm{End}_{\mathbb{F}_p}(J_r)$ とトレース写像 $\mathrm{tr}: \mathrm{End}_{\mathbb{F}_p}(J_r) \to \mathbb{F}_p$ はともに $\mathbb{F}_p C_p$-加群準同型（共役不変）である。その合成 $\mathrm{tr} \circ \iota$ は $\times r: \mathbb{F}_p \to \mathbb{F}_p$ であり、$p \nmid r$ ゆえ $\mathbb{F}_p$ 上で可逆である。したがって $J_1 = \mathbf{1}$ は $J_r \otimes_{\mathbb{F}_p} J_r^\vee$ の直和因子となり、$\otimes$-吸収性と直和因子閉性より $\mathbf{1} \in \langle J_r \rangle$ を得る。ゆえに任意の非零対象 $M$ を含む厚 $\otimes$-イデアルは必ず $\mathbf{1}$ を含み全体と一致する。さらに $M, N \not\simeq 0$ ならば、ある $J_r, J_s$（$1 \le r, s \le p-1$）がそれぞれの直和因子なので $\mathbf{1} \cong \mathbf{1} \otimes \mathbf{1}$ は $(M \otimes M^\vee) \otimes (N \otimes N^\vee) \cong (M \otimes N) \otimes (M^\vee \otimes N^\vee)$ の直和因子となり $M \otimes N \not\simeq 0$ が従う（よって $\{0\}$ は素 $\otimes$-イデアル）。以上より $\mathrm{Spc}(\mathrm{stmod}(\mathbb{F}_p C_p)) = \{\{0\}\}$ は1点空間である。
+
+  \textbf{（方法 B：定理~\ref{c8:thm:bcr-balmer} による確認）} \ref{c8:sec:modular} 節具体例~\ref{c8:ex:v4-cp} より、$H^\bullet(C_p, \mathbb{F}_p)$ は $p=2$ で $\mathbb{F}_2[x]$（$\deg x=1$）、奇素数 $p$ で $\Lambda_{\mathbb{F}_p}(u) \otimes \mathbb{F}_p[v]$（$\deg u=1,\; \deg v=2,\; u^2=0$）であり、いずれの場合も $H^{>0}(C_p, \mathbb{F}_p)$ を含まない斉次素イデアルは冪零根基（$p=2$ で $(0)$、奇素数 $p$ で $(u)$）ただ1つのみである。よって定理~\ref{c8:thm:bcr-balmer} より $\mathrm{Spc}(\mathrm{stmod}(\mathbb{F}_p C_p)) \cong \mathrm{Proj}(H^\bullet(C_p, \mathbb{F}_p))$ は1点空間である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c8:sol:conservative}
+\begin{itemize}
+  \item \textbf{（方法 a：Balmer スペクトルによる証明）} 任意の素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ と仮定する。$\mathbb{Q}$ は $\mathbb{Z}_{(2)}$ のさらなる局所化なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq (X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(2)}) \otimes_{\mathbb{Z}_{(2)}}^{\mathbf{L}} \mathbb{Q} \simeq 0$ も自動的に従う。よってすべての $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ で $X_{\mathfrak{p}} \simeq 0$、すなわち $\mathrm{supp}_h(X) = \emptyset$ である。第7章定理~\ref{c7:thm:spc-z} より $\mathrm{supp}(X) = \emptyset$ であり、$D^{\mathrm{perf}}(\mathbb{Z})$ は剛な tt-圏なので第6章定理~\ref{c6:thm:radical-nilp} (2) より $X \simeq 0$ を得る。
+  \item \textbf{（方法 b：直和分解による直接証明）} 第7章補題~\ref{c7:lem:pid-decomp} より、$X$ は $\mathbb{Z}[n]$ と $(\mathbb{Z}/q^e\mathbb{Z})[n]$（$q$ 素数、$e \ge 1$）の有限直和と同型である。もし $\mathbb{Z}[n]$ が直和因子に現れれば $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(2)}$ は $\mathbb{Z}_{(2)}[n] \not\simeq 0$ を直和因子にもち矛盾し、もし $(\mathbb{Z}/q^e\mathbb{Z})[n]$ が現れれば $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(q)}$ は $(\mathbb{Z}/q^e\mathbb{Z})[n] \not\simeq 0$ を直和因子にもち矛盾する。よって直和因子は1つもなく $X \simeq 0$ である。
+  \item \textbf{完備化族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_p$ の保存性}: 各素数 $p$ に対し $\mathbb{Z}_p / p\mathbb{Z}_p \cong \mathbb{F}_p = \kappa((p))$ なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば $(X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p) \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{F}_p \simeq X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \simeq 0$ である。第7章補題~\ref{c7:lem:nakayama-residue}（剰余体判定）により $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ が従うため、すべての素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば上記より $X \simeq 0$ である。
+\end{itemize}
+\end{solution}
+
+\end{document}

@@ -1,0 +1,747 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 第3章}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}第3章}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Chapter Numbering Scheme ---
+\renewcommand{\thesection}{3.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{3.\arabic{figure}}
+\renewcommand{\thetable}{3.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{3.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{3.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{3.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{3.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{3.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 第3章}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 可換環と素スペクトル — $\mathrm{Spec}(\mathbb{Z})$ の幾何学}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+第1章では、異なる2つの素数 $p \neq q$ に対して $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ となる一方、同じ素数同士では $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}$ が生き残ることを見た。この現象は、素数 $p$ と $q$ を「ある幾何学的空間の上の異なる2点」とみなしたとき、最も自然に理解できる。
+
+本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
+
+\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録 A（A.1 節）にまとめている。}
+
+
+\section{素イデアル・極大イデアルと積閉集合による局所化}\label{c3:sec:prime-loc}
+可換環・整域・体・イデアル・商環および環準同型の定義はすでに第1章定義~\ref{c1:def:ring} で与えている。本節では、可換環 $R$ の構造を「点ごとの局所的な振る舞い」に分解するために不可欠な2つの道具である\textbf{素イデアル}と\textbf{局所化}を導入する。
+
+\begin{definition}[素イデアル・極大イデアル・根基]\label{c3:def:prime-ideal}
+$R$ を可換環（$1_R \neq 0$ を想定するが、零環 $R = \{0\}$ では真イデアルが存在しない）、$I \subsetneq R$ を $R$ の真イデアル（$I \neq R$）とする。
+
+\begin{enumerate}
+  \item 任意の $a, b \in R$ に対し 
+\[
+ab \in \mathfrak{p} \implies a \in \mathfrak{p} \;\text{ または }\; b \in \mathfrak{p}
+\]
+ を満たす真イデアル $\mathfrak{p} \subsetneq R$ を\textbf{素イデアル（prime ideal）} という。
+  \item $\mathfrak{m} \subsetneq J \subseteq R$ を満たすイデアル $J$ が $J = R$ に限られる真イデアル $\mathfrak{m} \subsetneq R$ を\textbf{極大イデアル（maximal ideal）} という。
+  \item 任意のイデアル $I \subseteq R$ に対し、 
+\[
+\sqrt{I} := \{a \in R \mid \exists n \in \mathbb{Z}_{>0},\; a^n \in I\}
+\]
+ を $I$ の\textbf{根基（radical）} という（$0^1 = 0 \in I$ であり、$a^n, b^m \in I$（$n, m \in \mathbb{Z}_{>0}$）ならば二項定理より $(a+b)^{n+m-1} \in I$、また任意の $r \in R$ に対し $(ra)^n = r^n a^n \in I$ となるため、$\sqrt{I}$ は再び $R$ のイデアルである）。特に $\sqrt{(0)} = \{a \in R \mid \exists n \in \mathbb{Z}_{>0},\; a^n = 0\}$ を $R$ の\textbf{冪零根基（nilradical）} といい、その元を\textbf{冪零元（nilpotent element）} という。
+\end{enumerate}
+\end{definition}
+
+基本事実を確認しておこう。剰余環 $R/\mathfrak{p}$ において $(a + \mathfrak{p})(b + \mathfrak{p}) = 0 \iff ab \in \mathfrak{p}$ なので、$\mathfrak{p}$ が素イデアルであることと \textbf{$R/\mathfrak{p}$ が整域（零因子をもたない非零可換環）であること}は同値である。同様に、$\mathfrak{m}$ が極大イデアルであることと \textbf{$R/\mathfrak{m}$ が体であること}は同値である。すべての体は整域なので、\textbf{すべての極大イデアルは素イデアルである}。
+
+たとえば $R = \mathbb{Z}$ の場合、任意のイデアル $I \subseteq \mathbb{Z}$ は単項イデアル $n\mathbb{Z} = (n)$（$n \in \mathbb{N}$）の形をしている（実際、$I = \{0\}$ なら $I = 0\mathbb{Z}$ であり、$I \neq \{0\}$ なら $I$ に含まれる最小の正の整数 $n \in I \cap \mathbb{Z}_{>0}$ をとると、任意の $a \in I$ を $a = qn + r$（$0 \le r < n$）と割った余り $r = a - qn \in I$ は $n$ の最小性より $r = 0$ となり $I = n\mathbb{Z}$ を得る）。したがって、
+
+\begin{itemize}
+  \item 素イデアルは $(0)$ と、すべての素数 $p$ に対する $(p)$ のみである。
+  \item 極大イデアルは、すべての素数 $p$ に対する $(p)$ のみである（$(0)$ は $\mathbb{Z}/(0) \cong \mathbb{Z}$ が体ではないため極大ではない）。
+\end{itemize}
+次に、環 $R$ の一部の元を「分母」として可逆にする操作——\textbf{局所化}——を厳密に構成しよう。これは整数環 $\mathbb{Z}$ から有理数体 $\mathbb{Q}$ を分数で作る構成の完全な一般化である。
+
+\begin{definition}[積閉集合と局所化]\label{c3:def:localization}
+可換環 $R$ の部分集合 $S \subseteq R$ が $1_R \in S$ かつ「任意の $s_1, s_2 \in S$ に対し $s_1 s_2 \in S$」を満たすとき、$S$ を\textbf{積閉集合（multiplicatively closed subset）} という。
+
+$M$ を $R$-加群とするとき、直積集合 $M \times S$ 上の二項関係 $\sim$ を 
+\[
+(m_1, s_1) \sim (m_2, s_2) \iff \exists t \in S,\quad t(s_2 m_1 - s_1 m_2) = 0
+\]
+ で定める。これは同値関係である（反射律は $t = 1_R$、対称律は同じ $t$ で符号反転、推移律は $t_1(s_2 m_1 - s_1 m_2) = 0$ かつ $t_2(s_3 m_2 - s_2 m_3) = 0$ に対し $t = t_1 t_2 s_2 \in S$ をとれば $t(s_3 m_1 - s_1 m_3) = t_2 s_3 \cdot t_1(s_2 m_1 - s_1 m_2) + t_1 s_1 \cdot t_2(s_3 m_2 - s_2 m_3) = 0$ となることから従う）。
+
+同値類を分数表記 $\frac{m}{s}$ と書き、商集合を $S^{-1}M := (M \times S)/\!\sim$ と記す。特に $M = R$ のとき、$S^{-1}R$ は和と乗法 
+\[
+\frac{r_1}{s_1} + \frac{r_2}{s_2} := \frac{s_2 r_1 + s_1 r_2}{s_1 s_2}, \qquad \frac{r_1}{s_1} \cdot \frac{r_2}{s_2} := \frac{r_1 r_2}{s_1 s_2}
+\]
+ により単位元 $\frac{1_R}{1_R}$・零元 $\frac{0}{1_R}$ をもつ可換環となり（これを $R$ の $S$ による\textbf{局所化（localization）} という）、一般の $S^{-1}M$ は和 $\frac{m_1}{s_1} + \frac{m_2}{s_2} := \frac{s_2 m_1 + s_1 m_2}{s_1 s_2}$ とスカラー乗法 $\frac{r}{s_1} \cdot \frac{m}{s_2} := \frac{rm}{s_1 s_2}$ により $S^{-1}R$-加群（同時に自然な環準同型 $\iota_S: R \to S^{-1}R, r \mapsto \frac{r}{1_R}$ を通じて $R$-加群）をなす。
+
+\end{definition}
+
+代表元の取り換えに対する和と積の well-defined 性は、第1章演習~\ref{c1:exer:q-flat} の解答（$R = \mathbb{Z}, S = \mathbb{Z}_{>0}$ の場合）と全く同じ計算で確認できる：$(m_1, s_1) \sim (m_1', s_1')$ すなわち $t_1(s_1' m_1 - s_1 m_1') = 0$ のとき、 
+\[
+t_1\bigl((s_1' s_2)(s_2 m_1 + s_1 m_2) - (s_1 s_2)(s_2 m_1' + s_1' m_2)\bigr) = s_2^2 t_1(s_1' m_1 - s_1 m_1') = 0,
+\]
+ 
+\[
+t_1\bigl((s_1' s_2)(r m_1) - (s_1 s_2)(r m_1')\bigr) = s_2 r t_1(s_1' m_1 - s_1 m_1') = 0
+\]
+ となるからである。またスカラー乗法の第1引数 $\frac{r}{s_1} = \frac{r'}{s_1'}$（$\exists t \in S,\; t(s_1' r - s_1 r') = 0$）の取り換えについても、$t\bigl((s_1' s_2)(r m) - (s_1 s_2)(r' m)\bigr) = s_2\, t(s_1' r - s_1 r')\, m = 0$ となるため well-defined である。なお、もし $0 \in S$ であれば任意の $(m_1, s_1), (m_2, s_2)$ に対して $t = 0 \in S$ で同値となるため、$S^{-1}R = \{0\}$（零環）となる。
+
+本書で最も頻繁に用いる2種類の局所化に専用記号を与える：
+
+\begin{enumerate}
+  \item \textbf{素イデアル $\mathfrak{p}$ での局所化 $R_{\mathfrak{p}}$}: $\mathfrak{p} \subsetneq R$ が素イデアルのとき、補集合 $S = R \setminus \mathfrak{p}$ は積閉集合である（$1_R \notin \mathfrak{p}$、かつ $a, b \notin \mathfrak{p} \implies ab \notin \mathfrak{p}$）。この局所化を \textbf{$R_{\mathfrak{p}} := (R \setminus \mathfrak{p})^{-1}R$}（加群は $M_{\mathfrak{p}} := (R \setminus \mathfrak{p})^{-1}M$）と書く。特に $R = \mathbb{Z}$、$\mathfrak{p} = (p)$ のときは 
+\[
+\mathbb{Z}_{(p)} = \left\{\frac{a}{b} \in \mathbb{Q} \;\middle|\; a, b \in \mathbb{Z},\; p \nmid b\right\}
+\]
+ （分母が $p$ で割り切れない有理数全体）である。また $\mathfrak{p} = (0)$ では $\mathbb{Z}_{(0)} = \mathbb{Q}$ となる。
+  \item \textbf{元 $f \in R$ での局所化 $R_f$}: $S = \{1_R, f, f^2, f^3, \dots\}$ による局所化を \textbf{$R_f := S^{-1}R$}（あるいは $R[1/f]$）と書く。たとえば $R = \mathbb{Z}, f = 6$ の局所化 $\mathbb{Z}[1/6]$ は分母が $2^a 3^b$ の形の有理数全体である（なお、$R = \mathbb{Z}$ に対しては後述の $p$ 進整数環 $\mathbb{Z}_p$ との混同を避けるため、元での局所化には $\mathbb{Z}[1/f]$ の表記を用いる）。
+\end{enumerate}
+局所化は $R$-線形写像 $f: M \to N$ に対し $S^{-1}f: S^{-1}M \to S^{-1}N$, $\frac{m}{s} \mapsto \frac{f(m)}{s}$ を対応させることで共変関手 $S^{-1}(-): \mathbf{Mod}_R \to \mathbf{Mod}_{S^{-1}R}$ を定める。この関手は極めて良い性質をもつ。
+
+\begin{proposition}[局所化の完全性と平坦性]\label{c3:prop:loc-exact}
+$R$ を可換環、$S \subseteq R$ を積閉集合とする。このとき以下が成り立つ。
+
+\begin{enumerate}
+  \item 任意の $R$-加群 $M$ に対して、自然な $S^{-1}R$-加群同型 
+\[
+S^{-1}R \otimes_R M \xrightarrow{\;\cong\;} S^{-1}M, \qquad \frac{r}{s} \otimes m \longmapsto \frac{rm}{s}
+\]
+ が存在する。
+  \item 任意の短完全列 $0 \to M' \xrightarrow{i} M \xrightarrow{p} M'' \to 0$ に対し、誘導される列 
+\[
+0 \longrightarrow S^{-1}M' \xrightarrow{\;S^{-1}i\;} S^{-1}M \xrightarrow{\;S^{-1}p\;} S^{-1}M'' \longrightarrow 0
+\]
+ は完全列である（すなわち局所化は\textbf{完全関手}である）。
+  \item 特に、$S^{-1}R$ は\textbf{平坦 $R$-加群}である。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{(1)} 写像 $b: S^{-1}R \times M \to S^{-1}M$ を $b\!\left(\frac{r}{s}, m\right) := \frac{rm}{s}$ と定める。代表元の変更 $\frac{r}{s} = \frac{r'}{s'}$（$\exists t \in S,\; t(s'r - sr') = 0$）に対して $t(s'(rm) - s(r'm)) = t(s'r - sr')m = 0$ なので $b$ は well-defined である。和とスカラー倍について $b$ が $R$-双線形であることも分数計算から直ちに確認できる。よってテンソル積の普遍性（第1章定義~\ref{c1:def:tensor}）により、$R$-線形写像 $\Phi: S^{-1}R \otimes_R M \to S^{-1}M$, $\frac{r}{s} \otimes m \mapsto \frac{rm}{s}$ が誘導される（これは $S^{-1}R$-スカラー倍 $\frac{a}{u} \cdot \left(\frac{r}{s} \otimes m\right) = \frac{ar}{us} \otimes m \mapsto \frac{arm}{us}$ も保つので $S^{-1}R$-線形である）。
+
+逆写像 $\Psi: S^{-1}M \to S^{-1}R \otimes_R M$ を $\Psi\!\left(\frac{m}{s}\right) := \frac{1_R}{s} \otimes m$ と定めよう。well-defined 性を確かめる：$\frac{m_1}{s_1} = \frac{m_2}{s_2}$ ならばある $t \in S$ が存在して $t s_2 m_1 = t s_1 m_2$ となる。よって 
+\[
+\frac{1_R}{s_1} \otimes m_1 = \frac{t s_2}{t s_1 s_2} \otimes m_1 = \frac{1_R}{t s_1 s_2} \otimes (t s_2 m_1) = \frac{1_R}{t s_1 s_2} \otimes (t s_1 m_2) = \frac{t s_1}{t s_1 s_2} \otimes m_2 = \frac{1_R}{s_2} \otimes m_2
+\]
+ となり well-defined である。和についても $\Psi\!\left(\frac{s_2 m_1 + s_1 m_2}{s_1 s_2}\right) = \frac{1_R}{s_1 s_2} \otimes (s_2 m_1 + s_1 m_2) = \frac{s_2}{s_1 s_2} \otimes m_1 + \frac{s_1}{s_1 s_2} \otimes m_2 = \frac{1_R}{s_1} \otimes m_1 + \frac{1_R}{s_2} \otimes m_2$ より加法的であり、スカラー倍も $\Psi\!\left(\frac{rm}{s_1 s_2}\right) = \frac{r}{s_1 s_2} \otimes m = \frac{r}{s_1}\left(\frac{1_R}{s_2} \otimes m\right)$ となる。最後に、$(\Phi \circ \Psi)\!\left(\frac{m}{s}\right) = \frac{m}{s}$ および $(\Psi \circ \Phi)\!\left(\frac{r}{s} \otimes m\right) = \frac{1_R}{s} \otimes rm = \frac{r}{s} \otimes m$ より両者は互いに逆の同型である。
+
+\textbf{(2)} (1) の同型のもとで、$S^{-1}i$ と $S^{-1}p$ はそれぞれ $\mathrm{id}_{S^{-1}R} \otimes i$ と $\mathrm{id}_{S^{-1}R} \otimes p$ に一致する（実際 $\Phi(\frac{r}{s} \otimes i(m')) = \frac{r i(m')}{s} = (S^{-1}i)\!\left(\frac{rm'}{s}\right)$）。よって第1章の交換律（命題~\ref{c1:prop:tensor-props} (2)）と右完全性（定理~\ref{c1:thm:right-exact}）から、$S^{-1}M' \xrightarrow{S^{-1}i} S^{-1}M \xrightarrow{S^{-1}p} S^{-1}M'' \to 0$ の完全性は自動的に従う。残るは \textbf{$S^{-1}i$ の単射性} のみである。
+
+$\frac{m'}{s} \in \ker(S^{-1}i)$ とすると、$\frac{i(m')}{s} = \frac{0}{1_R}$ in $S^{-1}M$ であるから、定義~\ref{c3:def:localization} よりある $t \in S$ が存在して $t(1_R \cdot i(m') - s \cdot 0) = t i(m') = i(t m') = 0$ となる。$i$ は単射なので $t m' = 0$ である。ゆえに $t(1_R \cdot m' - s \cdot 0) = t m' = 0$ となり、$\frac{m'}{s} = \frac{0}{1_R}$ in $S^{-1}M'$ が従う。したがって $S^{-1}i$ は単射であり、短完全列全体が保たれる。
+
+\textbf{(3)} (1) と (2) より任意の単射 $i: M' \hookrightarrow M$ に対して $\mathrm{id}_{S^{-1}R} \otimes i$ が単射なので、第1章定義~\ref{c1:def:free-proj-flat} (3) の注意（左右同値性）により $S^{-1}R$ は平坦 $R$-加群である。
+
+\end{proof}
+
+\section{ザリスキ位相と素スペクトル $\mathrm{Spec}(R)$}\label{c3:sec:zariski}
+いよいよ可換環 $R$ から幾何学的な位相空間を構成する。
+
+\begin{definition}[素スペクトル $\mathrm{Spec}(R)$ とザリスキ位相]\label{c3:def:spec}
+$R$ を可換環とする。$R$ の素イデアル全体の集合を $R$ の\textbf{素スペクトル（prime spectrum）} といい、 
+\[
+\mathrm{Spec}(R) := \{\mathfrak{p} \subsetneq R \mid \mathfrak{p} \text{ は } R \text{ の素イデアル}\}
+\]
+ と記す。
+
+$R$ の任意のイデアル $I \subseteq R$ に対して、$\mathrm{Spec}(R)$ の部分集合 $V(I)$ を 
+\[
+V(I) := \{\mathfrak{p} \in \mathrm{Spec}(R) \mid I \subseteq \mathfrak{p}\}
+\]
+ と定義する（特に単項イデアル $I = (f)$ のときは $V(f) := V((f)) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid f \in \mathfrak{p}\}$ と略記する）。また、$f \in R$ に対して $V(f)$ の補集合 
+\[
+D(f) := \mathrm{Spec}(R) \setminus V(f) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid f \notin \mathfrak{p}\}
+\]
+ を\textbf{基本開集合（distinguished open subset）} という。
+
+\end{definition}
+
+$\{V(I) \mid I \subseteq R \text{ はイデアル}\}$ が実際に $\mathrm{Spec}(R)$ 上の位相の\textbf{閉集合系}をなすことを、閉集合系の公理（全体・空集合・任意交叉・有限和）を一つずつ証明して確かめよう。
+
+\begin{enumerate}
+  \item \textbf{全体と空集合}: $V((0)) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid 0 \in \mathfrak{p}\} = \mathrm{Spec}(R)$。また素イデアルは真イデアル（$1_R \notin \mathfrak{p}$）なので $V(R) = \emptyset$。
+  \item \textbf{任意交叉}: 任意のイデアル族 $\{I_\lambda\}_{\lambda \in \Lambda}$ に対し、その和イデアル $\sum_{\lambda \in \Lambda} I_\lambda$（各 $I_\lambda$ の元の有限和全体）をとると、 
+\[
+\mathfrak{p} \in \bigcap_{\lambda \in \Lambda} V(I_\lambda) \iff \forall \lambda \in \Lambda,\; I_\lambda \subseteq \mathfrak{p} \iff \sum_{\lambda \in \Lambda} I_\lambda \subseteq \mathfrak{p} \iff \mathfrak{p} \in V\!\left(\sum_{\lambda \in \Lambda} I_\lambda\right).
+\]
+
+  \item \textbf{有限和}: 2つのイデアル $I, J \subseteq R$ に対し、積イデアル $IJ$（$ab$ の形の元の有限和全体）は $IJ \subseteq I \cap J \subseteq I, J$ を満たすので $V(I) \cup V(J) \subseteq V(I \cap J) \subseteq V(IJ)$ である。逆に $\mathfrak{p} \in V(IJ)$ かつ $\mathfrak{p} \notin V(I)$ とすると、ある $a \in I \setminus \mathfrak{p}$ が存在する。すると任意の $b \in J$ に対し $ab \in IJ \subseteq \mathfrak{p}$ であるが、$\mathfrak{p}$ が素イデアルで $a \notin \mathfrak{p}$ なので $b \in \mathfrak{p}$ が従う。すなわち $J \subseteq \mathfrak{p}$ ゆえ $\mathfrak{p} \in V(J)$ である。よって 
+\[
+V(I) \cup V(J) = V(I \cap J) = V(IJ).
+\]
+
+\end{enumerate}
+以上により、$\{V(I)\}$ を閉集合全体とする位相が $\mathrm{Spec}(R)$ 上に一意に定まる。これを\textbf{ザリスキ位相（Zariski topology）} という。
+
+さらに、任意の開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ に対して、$I = \sum_{f \in I} (f)$ なので $V(I) = \bigcap_{f \in I} V(f)$、したがってド・モルガンの法則より 
+\[
+U = \mathrm{Spec}(R) \setminus \bigcap_{f \in I} V(f) = \bigcup_{f \in I} \bigl(\mathrm{Spec}(R) \setminus V(f)\bigr) = \bigcup_{f \in I} D(f)
+\]
+ が成り立つ。すなわち\textbf{基本開集合の族 $\{D(f)\}_{f \in R}$ はザリスキ位相の開基（basis）をなす}。また $D(f) \cap D(g) = D(fg)$ も成り立つ（演習~\ref{c3:exer:basic-open}）。
+
+位相空間と連続写像の圏を $\mathbf{Top}$ と記すとき、$\mathrm{Spec}$ は第2章で学んだ\textbf{反変関手}の最も重要な実例を与える。
+
+\begin{proposition}[$\mathrm{Spec}$ の反変関手性]\label{c3:prop:spec-functor}
+環準同型 $\varphi: R \to S$ に対し、写像 
+\[
+\varphi^* = \mathrm{Spec}(\varphi) : \mathrm{Spec}(S) \longrightarrow \mathrm{Spec}(R), \qquad \mathfrak{q} \longmapsto \varphi^{-1}(\mathfrak{q})
+\]
+ は well-defined な連続写像であり、任意のイデアル $I \subseteq R$ と任意の元 $f \in R$ に対し 
+\[
+(\varphi^*)^{-1}(V(I)) = V(\varphi(I)S), \qquad (\varphi^*)^{-1}(D(f)) = D(\varphi(f))
+\]
+ を満たす（ここで $\varphi(I)S$ は $\varphi(I)$ が $S$ 内で生成するイデアルである）。これにより $\mathrm{Spec}: \mathbf{CRing}^{\mathrm{op}} \to \mathbf{Top}$ は反変関手をなす。
+
+\end{proposition}
+
+\begin{proof}
+まず $\mathfrak{q} \in \mathrm{Spec}(S)$ に対して $\varphi^{-1}(\mathfrak{q}) \in \mathrm{Spec}(R)$ であることを確かめる。$\varphi(1_R) = 1_S \notin \mathfrak{q}$ より $1_R \notin \varphi^{-1}(\mathfrak{q})$ なので真イデアルである。また $a, b \in R$ が $ab \in \varphi^{-1}(\mathfrak{q})$ を満たせば $\varphi(a)\varphi(b) = \varphi(ab) \in \mathfrak{q}$ となり、$\mathfrak{q}$ が素イデアルゆえ $\varphi(a) \in \mathfrak{q}$ または $\varphi(b) \in \mathfrak{q}$、すなわち $a \in \varphi^{-1}(\mathfrak{q})$ または $b \in \varphi^{-1}(\mathfrak{q})$ である。ゆえに $\varphi^*$ は well-defined である。
+
+次に逆像の公式を示す。任意の $\mathfrak{q} \in \mathrm{Spec}(S)$ に対し、 
+\[
+\mathfrak{q} \in (\varphi^*)^{-1}(V(I)) \iff \varphi^{-1}(\mathfrak{q}) \in V(I) \iff I \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(I) \subseteq \mathfrak{q} \iff \varphi(I)S \subseteq \mathfrak{q} \iff \mathfrak{q} \in V(\varphi(I)S).
+\]
+ したがって閉集合の逆像は閉集合であり、$\varphi^*$ は連続写像である。同様に $\mathfrak{q} \in (\varphi^*)^{-1}(D(f)) \iff f \notin \varphi^{-1}(\mathfrak{q}) \iff \varphi(f) \notin \mathfrak{q} \iff \mathfrak{q} \in D(\varphi(f))$ が成り立つ。
+
+最後に反変関手性を確認する。$\mathrm{id}_R^*(\mathfrak{p}) = \mathrm{id}_R^{-1}(\mathfrak{p}) = \mathfrak{p}$ より $\mathrm{Spec}(\mathrm{id}_R) = \mathrm{id}_{\mathrm{Spec}(R)}$。また $\varphi: R \to S$ と $\psi: S \to T$ に対し、任意の $\mathfrak{r} \in \mathrm{Spec}(T)$ について $(\psi \circ \varphi)^{-1}(\mathfrak{r}) = \varphi^{-1}(\psi^{-1}(\mathfrak{r}))$ なので $\mathrm{Spec}(\psi \circ \varphi) = \mathrm{Spec}(\varphi) \circ \mathrm{Spec}(\psi)$ である。
+
+\end{proof}
+
+\paragraph{補足：根基の素イデアル特徴付けと局所化のスペクトル}
+後続の議論と演習で用いる2つの基本事実をここで証明しておく。
+
+\begin{enumerate}
+  \item \textbf{根基は含む素イデアル全体の交叉に一致する}: 任意のイデアル $I \subseteq R$ に対し、 
+\[
+\sqrt{I} = \bigcap_{\mathfrak{p} \in V(I)} \mathfrak{p}
+\]
+ が成り立つ（ただし $V(I) = \emptyset$ のときの空交叉は $R$ 全体と約束する）。実際、$a \in \sqrt{I}$ ならば $a^n \in I \subseteq \mathfrak{p}$（$\forall \mathfrak{p} \in V(I)$）ゆえ $a \in \mathfrak{p}$ なので包含 $\subseteq$ が成り立つ。逆に対偶を示す：$a \notin \sqrt{I}$ とすると、商環 $\bar{R} := R/I$ において類 $\bar{a} := a + I$ は冪零元ではない（もし $\bar{a}^n = 0$ なら $a^n \in I$ で矛盾）。したがって積閉集合 $S = \{1_{\bar{R}}, \bar{a}, \bar{a}^2, \dots\}$ は $0$ を含まず、局所化 $\bar{R}_{\bar{a}}$ は $\frac{1}{1} \neq \frac{0}{1}$ なる非零可換環となる。Zorn の補題（付録 A）より $\bar{R}_{\bar{a}}$ には極大イデアル $\mathfrak{m}$ が存在し、合成環準同型 $\pi: R \twoheadrightarrow \bar{R} \to \bar{R}_{\bar{a}}$ による引き戻し $\mathfrak{p} := \pi^{-1}(\mathfrak{m})$ は命題~\ref{c3:prop:spec-functor} より素イデアルである。しかも $I \subseteq \ker(\pi) \subseteq \mathfrak{p}$ かつ $\pi(a)$ は $\bar{R}_{\bar{a}}$ の可逆元なので $a \notin \mathfrak{p}$ である。よって $a \notin \bigcap_{\mathfrak{p} \in V(I)} \mathfrak{p}$。
+  \item \textbf{局所化の素イデアル}: 積閉集合 $S \subseteq R$ に対し、自然な環準同型 $\iota_S: R \to S^{-1}R$ が誘導する写像 $\iota_S^*: \mathrm{Spec}(S^{-1}R) \to \mathrm{Spec}(R),\; \mathfrak{q} \mapsto \iota_S^{-1}(\mathfrak{q})$ は、$S$ と交わらない $R$ の素イデアル全体 $\{\mathfrak{p} \in \mathrm{Spec}(R) \mid \mathfrak{p} \cap S = \emptyset\}$ への全単射（逆写像は $\mathfrak{p} \mapsto S^{-1}\mathfrak{p} = \{\frac{a}{s} \mid a \in \mathfrak{p},\; s \in S\}$）を与える。実際、$\mathfrak{q} \in \mathrm{Spec}(S^{-1}R)$ なら $s \in S$ は $S^{-1}R$ の可逆元ゆえ $\iota_S(s) \notin \mathfrak{q}$、よって $\iota_S^{-1}(\mathfrak{q}) \cap S = \emptyset$ である。また $\mathfrak{p} \cap S = \emptyset$ なる素イデアルに対し、$\iota_S^{-1}(S^{-1}\mathfrak{p}) = \mathfrak{p}$（$a \in \iota_S^{-1}(S^{-1}\mathfrak{p}) \implies \exists t, s \in S, b \in \mathfrak{p}$ で $tsa = tb \in \mathfrak{p}$、$ts \notin \mathfrak{p}$ より $a \in \mathfrak{p}$）が成り立つ。これより $1_R \notin \mathfrak{p} \implies \frac{1_R}{1_R} \notin S^{-1}\mathfrak{p}$ かつ $\frac{a_1}{s_1}\frac{a_2}{s_2} \in S^{-1}\mathfrak{p} \implies a_1 a_2 \in \iota_S^{-1}(S^{-1}\mathfrak{p}) = \mathfrak{p} \implies a_1 \in \mathfrak{p}$ または $a_2 \in \mathfrak{p}$ となるので $S^{-1}\mathfrak{p} \in \mathrm{Spec}(S^{-1}R)$ である。さらに $S^{-1}(\iota_S^{-1}(\mathfrak{q})) = \mathfrak{q}$（$\frac{r}{s} \in \mathfrak{q} \iff \frac{r}{1_R} \in \mathfrak{q} \iff r \in \iota_S^{-1}(\mathfrak{q})$）も成り立つため、両写像は互いに逆である。
+\end{enumerate}
+
+\begin{remark}[ザリスキ位相はハウスドルフではない：閉点と生成点]\label{c3:rem:non-hausdorff}
+ユークリッド空間に慣れた初学者にとって、ザリスキ位相の最大の驚きは\textbf{一般にハウスドルフ空間（$T_2$ 空間）どころか $T_1$ 空間ですらない}ことである。
+
+任意の点 $\mathfrak{p} \in \mathrm{Spec}(R)$ の閉包 $\overline{\{\mathfrak{p}\}}$ を計算してみよう。$\mathfrak{p}$ を含む最小の閉集合は $V(I) \ni \mathfrak{p} \iff I \subseteq \mathfrak{p} \iff V(\mathfrak{p}) \subseteq V(I)$ より、ちょうど 
+\[
+\overline{\{\mathfrak{p}\}} = V(\mathfrak{p}) = \{\mathfrak{q} \in \mathrm{Spec}(R) \mid \mathfrak{p} \subseteq \mathfrak{q}\}
+\]
+ に一致する！この公式から直ちに次の2つの重要な帰結が得られる：
+
+\begin{enumerate}
+  \item \textbf{閉点（closed point）}: $\{\mathfrak{p}\}$ が閉集合であること（$\overline{\{\mathfrak{p}\}} = \{\mathfrak{p}\}$）は、「$\mathfrak{p} \subseteq \mathfrak{q}$ となる素イデアル $\mathfrak{q}$ が $\mathfrak{p}$ 自身に限られること」、すなわち\textbf{$\mathfrak{p}$ が極大イデアルであること}と同値である。
+  \item \textbf{特殊化（specialization）}: $\mathfrak{q} \in \overline{\{\mathfrak{p}\}}$（すなわち $\mathfrak{p} \subseteq \mathfrak{q}$）のとき、「$\mathfrak{q}$ は $\mathfrak{p}$ の\textbf{特殊化}である」といい、$\mathfrak{p} \leadsto \mathfrak{q}$ と書く。特に $\overline{\{\eta\}} = X$ となる点 $\eta \in X$ を $X$ の\textbf{生成点（generic point）} という。
+\end{enumerate}
+\end{remark}
+
+\section{整数環の幾何学：$\mathrm{Spec}(\mathbb{Z})$ の閉点 $(p)$ と生成点 $(0)$}\label{c3:sec:spec-z}
+定義~\ref{c3:def:spec} を整数環 $R = \mathbb{Z}$ に適用しよう。$\mathbb{Z}$ の素スペクトルは 
+\[
+\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(2), (3), (5), (7), (11), \dots\}
+\]
+ である。ザリスキ位相の閉集合 $V(n)$（$n \in \mathbb{N}$）をすべて列挙すると：
+
+\begin{itemize}
+  \item $n = 0$ のとき：$V(0) = \mathrm{Spec}(\mathbb{Z})$（空間全体）。
+  \item $n = 1$ のとき：$V(1) = \emptyset$（空集合）。
+  \item $n \ge 2$ のとき：$n = p_1^{e_1} \cdots p_r^{e_r}$ と素因数分解すれば、$n \in \mathfrak{p} \iff \mathfrak{p} \in \{(p_1), \dots, (p_r)\}$ なので、$V(n) = \{(p_1), \dots, (p_r)\}$（有限個の閉点からなる集合）である。
+\end{itemize}
+したがって $\mathrm{Spec}(\mathbb{Z})$ の真閉部分集合は\textbf{「有限個の素数（閉点）の集合」} に限られる！そして点 $(0)$ の閉包は $\overline{\{(0)\}} = V(0) = \mathrm{Spec}(\mathbb{Z})$ であるから、$(0)$ は空間全体に広がる\textbf{唯一の生成点}である。
+
+ここで、整数 $n \in \mathbb{Z}$ を「空間 $\mathrm{Spec}(\mathbb{Z})$ 上の関数」とみなしてみよう。各点 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における「値の住処」として、剰余体 $\kappa(\mathfrak{p}) := \mathbb{Z}_{\mathfrak{p}}/\mathfrak{p}\mathbb{Z}_{\mathfrak{p}}$（閉点 $(p)$ では有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$、生成点 $(0)$ では有理数体 $\mathbb{Q}$）をとる。すると整数 $n \in \mathbb{Z}$ の点 $\mathfrak{p}$ での「値」は 
+\[
+n((p)) := n \bmod p \in \mathbb{F}_p, \qquad n((0)) := n \in \mathbb{Q}
+\]
+ と解釈できる！この視点に立つと、 
+\[
+n((p)) = 0 \text{ in } \mathbb{F}_p \iff p \mid n \iff (p) \in V(n)
+\]
+ となり、\textbf{整数 $n$ の素因数とは、まさに「関数 $n$ が $0$ になる $\mathrm{Spec}(\mathbb{Z})$ 上の零点」} なのである。たとえば $n = 12 = 2^2 \cdot 3$ は、$(2)$ で位数 $2$ の零点をもち、$(3)$ で位数 $1$ の零点をもち、それ以外のすべての素数 $p \ge 5$ で非零の値をとる関数である。この幾何学的描像を示したものが\textbf{図~\ref{c3:fig:spec-z}}である。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  gbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm},
+  pbox/.style={draw=primary, rounded corners=3pt, fill=white, align=center, font=\small, inner sep=5pt, minimum width=2.2cm},
+  fbox/.style={draw=primary!80, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.6cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt}
+]
+  \node[gbox] (G) at (-2.4, 2.3) {生成点 $(0)$\\剰余体 $\kappa((0)) = \mathbb{Q}$\\閉包 $= \mathrm{Spec}(\mathbb{Z})$ 全体};
+  \node[fbox] (F12) at (3.2, 2.3) {関数 $12 = 2^2 \cdot 3$ の\\零点集合 $V(12)$};
+
+  \node[pbox] (P2) at (-5.6, 0) {閉点 $(2)$\\$\kappa = \mathbb{F}_2$};
+  \node[pbox] (P3) at (-2.8, 0) {閉点 $(3)$\\$\kappa = \mathbb{F}_3$};
+  \node[pbox] (P5) at (0.0, 0) {閉点 $(5)$\\$\kappa = \mathbb{F}_5$};
+  \node[pbox] (P7) at (2.8, 0) {閉点 $(7)$\\$\kappa = \mathbb{F}_7$};
+  \node[pbox] (Dots) at (5.6, 0) {$\cdots$ すべての\\素数 $(p)$ $\cdots$};
+
+  \draw[->, dashed, thick, primary] (G) -- node[elbl, pos=0.55] {特殊化} (P2.north);
+  \draw[->, dashed, thick, primary] (G) -- node[elbl, pos=0.55] {特殊化} (P3.north);
+  \draw[->, dashed, thick, primary] (G) -- node[elbl, pos=0.55] {特殊化} (P5.north);
+  \draw[->, dashed, thick, primary] (G) -- node[elbl, pos=0.65] {特殊化} (P7.north);
+  \draw[->, dashed, thick, primary] (G) -- (Dots.north);
+
+  \draw[->, very thick, primary] (F12.south west) -- (P2.north east);
+  \draw[->, very thick, primary] (F12.south) -- (P3.north east);
+\end{tikzpicture}%
+}
+\caption{$\mathrm{Spec}(\mathbb{Z})$ の幾何学的描像。無限に並ぶ閉点 $(2), (3), (5), \dots$ の上に、全体に広がる生成点 $(0)$ が特殊化で結びついている。整数 $12$ の零点集合 $V(12)$ は2点 $\{(2), (3)\}$ である。}\label{c3:fig:spec-z}
+\end{figure}
+\textbf{図~\ref{c3:fig:spec-z} の読み方}: 複素数平面の直線 $\mathbb{A}^1_{\mathbb{C}} = \mathrm{Spec}(\mathbb{C}[T])$ では多項式 $f(T) = (T-2)^2(T-3)$ の零点が $T = 2, 3$ であるのに対し、$\mathrm{Spec}(\mathbb{Z})$ では素数 $p$ ごとに剰余体 $\mathbb{F}_p$ の標数が変化する点こそが「数論的（算術的）」な豊かさである。そして第1章の表~\ref{c1:tab:z-tensor} で見た $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ は、「点 $(p)$ に集中した対象と点 $(q)$ に集中した対象は交わらない」という幾何学的直観そのものであったことが、ここに明快に裏付けられた。
+
+
+\section{局所環・離散付値環 $\mathbb{Z}_p$ とデデキント環 $\mathcal{O}_K$}\label{c3:sec:dvr-dedekind}
+$\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り出すと、局所環・離散付値環という数論の主役が現れる。
+
+\begin{definition}[局所環・ネーター環・離散付値環・デデキント環]\label{c3:def:dvr-dedekind}
+\begin{enumerate}
+  \item \textbf{局所環（local ring）}: 極大イデアルを\textbf{ただ一つ}もつ可換環 $R$ を\textbf{局所環}といい、その唯一の極大イデアルを $\mathfrak{m}$ と書いて $(R, \mathfrak{m})$ と表す。商体 $R/\mathfrak{m}$ を $R$ の\textbf{剰余体（residue field）} という。任意の可換環 $R$ と素イデアル $\mathfrak{p}$ に対し、局所化 $R_{\mathfrak{p}}$ は唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環であり、その剰余体を 
+\[
+\kappa(\mathfrak{p}) := R_{\mathfrak{p}} / \mathfrak{p}R_{\mathfrak{p}}
+\]
+ と記す。
+  \item \textbf{ネーター環（Noetherian ring）}: すべてのイデアルが有限生成である可換環 $R$ を\textbf{ネーター環}という（同値に、イデアルの昇鎖 $I_1 \subseteq I_2 \subseteq \cdots$ が必ず有限番目で停留する）。たとえば $\mathbb{Z}$ や体上の多項式環 $k[T]$ はネーター環である。
+  \item \textbf{離散付値環（discrete valuation ring; DVR）}: 体ではない主イデアル整域（PID：すべてのイデアルが1元生成の整域）であって、唯一の非零素イデアル $\mathfrak{m} = (\pi)$ をもつ局所環を\textbf{離散付値環}という（$\pi$ を\textbf{素元 / 一様化元}という）。
+  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という（注：これは「ネーターであり、整閉［分数体内のモニック多項式の根が元の環に含まれる性質］かつクルル次元 $1$［すべての非零素イデアルが極大であること］の整域」という標準的定義と完全に同値である）。
+\end{enumerate}
+\end{definition}
+
+定義~\ref{c3:def:dvr-dedekind} (1) で述べた「$R_{\mathfrak{p}}$ が唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環である」事実を直ちに確かめておこう。まず $\mathfrak{p}R_{\mathfrak{p}} = \{\frac{a}{s} \mid a \in \mathfrak{p},\; s \in R \setminus \mathfrak{p}\}$ は $1_{R_{\mathfrak{p}}} \notin \mathfrak{p}R_{\mathfrak{p}}$（もし $\frac{1}{1} = \frac{a}{s}$ ならある $t \notin \mathfrak{p}$ で $t(s - a) = 0$ より $ts = ta \in \mathfrak{p}$ となり $t, s \notin \mathfrak{p}$ に矛盾）ゆえ真イデアルである。一方、$\frac{a}{s} \in R_{\mathfrak{p}} \setminus \mathfrak{p}R_{\mathfrak{p}}$ ならば $a \notin \mathfrak{p}$ なので $a \in R \setminus \mathfrak{p}$、ゆえに $\frac{s}{a} \in R_{\mathfrak{p}}$ が逆元となる。したがって $R_{\mathfrak{p}}$ の任意の真イデアルは可逆元を含まないため $\mathfrak{p}R_{\mathfrak{p}}$ に含まれ、$\mathfrak{p}R_{\mathfrak{p}}$ が唯一の極大イデアルである。
+
+
+\begin{example}[局所化 $\mathbb{Z}_{(p)}$ と $p$ 進整数環 $\mathbb{Z}_p$ のスペクトル]\label{c3:ex:zp-spec}
+素数 $p$ に対し、局所化 $\mathbb{Z}_{(p)}$ は唯一の非零素イデアル $(p)\mathbb{Z}_{(p)}$ をもつ離散付値環である。
+
+さらに数論では、$\mathbb{Z}$ の $p$-進完備化として得られる \textbf{$p$ 進整数環（ring of $p$-adic integers）} $\mathbb{Z}_p$ が極めて重要である。$\mathbb{Z}_p$ は、自然な射影 $\mathbb{Z}/p^{n+1}\mathbb{Z} \twoheadrightarrow \mathbb{Z}/p^n\mathbb{Z}$ に関して整合的な列の集合（逆極限） 
+\[
+\mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z} = \left\{(a_1, a_2, a_3, \dots) \in \prod_{n=1}^{\infty} \mathbb{Z}/p^n\mathbb{Z} \;\middle|\; \forall n \ge 1,\; a_{n+1} \equiv a_n \pmod{p^n}\right\}
+\]
+ として成分ごとの和と積により可換環として定義される（たとえば $\mathbb{Z}_p$ の元は形式的な $p$-進展開 $\sum_{k=0}^\infty c_k p^k$, $c_k \in \{0, 1, \dots, p-1\}$ と1対1に対応する）。$\mathbb{Z}_p$ の可逆元はちょうど $a_1 \not\equiv 0 \pmod p$ を満たす元全体 $\mathbb{Z}_p \setminus p\mathbb{Z}_p$ であり、任意の非零元は $u p^k$（$u \in \mathbb{Z}_p^\times, k \in \mathbb{N}$）と一意に書ける。このため $\mathbb{Z}_p$ の任意の非零イデアル $I$ は含まれる非零元の最小の指数 $k$ に対する単項イデアル $(p^k)$ に一致して $\mathbb{Z}_p$ は主イデアル整域（PID）となり、したがって $\mathbb{Z}_p$ もまた唯一の非零素イデアル $(p) = p\mathbb{Z}_p$ をもつ離散付値環であり、その分数体が \textbf{$p$ 進数体} $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$ である。
+
+ここで、本書の記法ルールを改めて確認しておこう：
+
+\begin{itemize}
+  \item \textbf{括弧あり} $\mathbb{Z}_{(p)}$：局所化（$\mathbb{Q}$ の部分環、可算集合）。
+  \item \textbf{括弧なし} $\mathbb{Z}_p$：$p$ 進整数環（非可算集合、完備離散付値環）。
+\end{itemize}
+両者は環としては大きく異なるが、素スペクトルとしての位相空間はどちらも2点空間として互いに同相であり、 
+\[
+\mathrm{Spec}(\mathbb{Z}_{(p)}) = \{(0),\; (p)\mathbb{Z}_{(p)}\} \cong \mathrm{Spec}(\mathbb{Z}_p) = \{(0),\; p\mathbb{Z}_p\}
+\]
+ であり、開集合は $\emptyset$, $\{(0)\}$, $\{(0), (p)\}$ の3つだけである（このような2点空間を\textbf{Sierpiński 空間}と呼ぶ）。閉点 $(p)$ の剰余体は標数 $p$ の有限体 $\mathbb{F}_p$、生成点 $(0)$ の剰余体は標数 $0$ の体（$\mathbb{Q}$ または $\mathbb{Q}_p$）であり、\textbf{混合標数（mixed characteristic）} の最小モデルとなっている（第8章で詳述する）。
+\end{example}
+
+\begin{example}[{デデキント環 $\mathcal{O}_K$ と分岐被覆 $\mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$}]\label{c3:ex:zi-cover}
+代数体（$\mathbb{Q}$ の有限次拡大体）$K$ の整数環 $\mathcal{O}_K$ はデデキント環の代表例である。最も親しみやすい例として、ガウス整数環 $\mathcal{O}_K = \mathbb{Z}[i] \cong \mathbb{Z}[T]/(T^2 + 1)$（$K = \mathbb{Q}(i)$）を考えよう。包含 $\varphi: \mathbb{Z} \hookrightarrow \mathbb{Z}[i]$ が誘導する連続写像 $\varphi^*: \mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$ の各素数 $(p)$ 上のファイバー（逆像）は、$\mathbb{Z}[i]/(p) \cong \mathbb{F}_p[T]/(T^2 + 1)$ の素イデアルに対応する（詳細は演習~\ref{c3:exer:zi-fiber}）：
+
+\begin{enumerate}
+  \item \textbf{$p = 2$（分岐 / ramified）}: $\mathbb{F}_2[T]/(T^2 + 1) = \mathbb{F}_2[T]/((T+1)^2)$ より素イデアルは $(1+i)$ のただ1個（重複度 $2$）。
+  \item \textbf{$p = 3$（惰性 / inert）}: $T^2 + 1$ は $\mathbb{F}_3$ 上既約なので $\mathbb{F}_3[T]/(T^2 + 1) \cong \mathbb{F}_9$ は体。よって素イデアルは $(3)$ のただ1個（剰余体の拡大次数 $2$）。
+  \item \textbf{$p = 5$（完全分解 / split）}: $T^2 + 1 \equiv (T-2)(T-3) \pmod 5$ より $\mathbb{F}_5[T]/(T^2 + 1) \cong \mathbb{F}_5 \times \mathbb{F}_5$。よって2つの素イデアル $(2+i)$ と $(2-i)$ に分解する。
+\end{enumerate}
+$\mathrm{Spec}(\mathbb{Z}_p)$ の2点構造と、$\mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$ の分岐被覆の描像をまとめたものが\textbf{図~\ref{c3:fig:zp-zi}}である。
+\end{example}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=2.3cm},
+  bbox/.style={draw=primary, rounded corners=3pt, fill=white, align=center, font=\small, inner sep=5pt, minimum width=2.2cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt},
+  hdr/.style={font=\small\bfseries\color{primary}}
+]
+  % (a) Spec(Z_p)
+  \node[hdr] at (-5.6, 2.3) {(a) $\mathrm{Spec}(\mathbb{Z}_p)$};
+  \node[box, minimum width=3.4cm] (Z0) at (-5.6, 1.2) {生成点 $(0)$\\$\kappa((0)) = \mathbb{Q}_p$（標数 $0$）};
+  \node[bbox, minimum width=3.4cm] (Zp) at (-5.6, -1.2) {閉点 $(p)$\\$\kappa((p)) = \mathbb{F}_p$（標数 $p$）};
+  \draw[->, dashed, thick, primary] (Z0) -- node[elbl] {特殊化} (Zp);
+
+  % Vertical separator
+  \draw[rulegray, thick] (-3.3, 2.5) -- (-3.3, -1.9);
+
+  % (b) Spec(Z[i]) -> Spec(Z)
+  \node[hdr] at (1.8, 2.3) {(b) $\mathrm{Spec}(\mathbb{Z}[i]) \longrightarrow \mathrm{Spec}(\mathbb{Z})$};
+  \node[box] (G2) at (-1.5, 1.2) {$(1+i)$\\重複度 $2$};
+  \node[box] (G3) at (1.5, 1.2) {$(3)$\\剰余体 $\mathbb{F}_9$};
+  \node[box, minimum width=1.8cm] (G5a) at (4.1, 1.2) {$(2+i)$};
+  \node[box, minimum width=1.8cm] (G5b) at (6.3, 1.2) {$(2-i)$};
+
+  \node[bbox] (B2) at (-1.5, -1.2) {$(2)$ 分岐};
+  \node[bbox] (B3) at (1.5, -1.2) {$(3)$ 惰性};
+  \node[bbox] (B5) at (5.2, -1.2) {$(5)$ 分解};
+
+  \draw[->, thick, primary] (G2) -- (B2);
+  \draw[->, thick, primary] (G3) -- (B3);
+  \draw[->, thick, primary] (G5a) -- (B5);
+  \draw[->, thick, primary] (G5b) -- (B5);
+\end{tikzpicture}%
+}
+\caption{(a) $p$ 進整数環のスペクトル $\mathrm{Spec}(\mathbb{Z}_p)$（生成点 $(0)$ から閉点 $(p)$ への特殊化）。(b) ガウス整数環の被覆 $\mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$ における素数 $2$（分岐）・$3$（惰性）・$5$（分解）上のファイバー。}\label{c3:fig:zp-zi}
+\end{figure}
+
+\section{構造層とアフィンスキームの入口}\label{c3:sec:sheaf}
+位相空間 $\mathrm{Spec}(R)$ だけでは、たとえば $\mathbb{Z}/4\mathbb{Z}$ と $\mathbb{Z}/2\mathbb{Z}$ の区別がつかない（どちらも素イデアルは $(2)$ の1点のみであり、位相空間としては同相である）。環の冪零元や重複度といった精密な代数情報を空間上に完全に保持するために、各開集合の上に「関数の環」を貼り合わせる\textbf{層（sheaf）} の概念を導入する。
+
+\begin{definition}[前層・層・茎・局所環付き空間]\label{c3:def:sheaf}
+$X$ を位相空間とする。
+\begin{enumerate}
+  \item \textbf{環の前層（presheaf of rings）} $\mathcal{F}$ とは、各開集合 $U \subseteq X$ に可換環 $\mathcal{F}(U)$ を、各包含 $V \subseteq U$ に環準同型（\textbf{制限写像}）$\mathrm{res}_{U, V}: \mathcal{F}(U) \to \mathcal{F}(V)$（$s \mapsto s|_V$ と略記）を対応させ、$\mathrm{res}_{U, U} = \mathrm{id}_{\mathcal{F}(U)}$ および $W \subseteq V \subseteq U \implies \mathrm{res}_{V, W} \circ \mathrm{res}_{U, V} = \mathrm{res}_{U, W}$ を満たすデータをいう（すなわち $X$ の開集合の包含圏から $\mathbf{CRing}$ への反変関手である）。
+  \item 前層 $\mathcal{F}$ が任意の開集合 $U \subseteq X$ とその任意の開被覆 $U = \bigcup_{\lambda \in \Lambda} U_\lambda$ に対して次の2公理を満たすとき、$\mathcal{F}$ を\textbf{層（sheaf）} という（ただし $\mathcal{F}(\emptyset) = \{0\}$）：
+  \begin{itemize}
+    \item \textbf{（局所性 / 一意性）}: $s, t \in \mathcal{F}(U)$ がすべての $\lambda$ で $s|_{U_\lambda} = t|_{U_\lambda}$ を満たすならば $s = t$。
+    \item \textbf{（貼合せ公理）}: 各 $\lambda$ の元 $s_\lambda \in \mathcal{F}(U_\lambda)$ の族がすべての $\lambda, \mu$ で $s_\lambda|_{U_\lambda \cap U_\mu} = s_\mu|_{U_\lambda \cap U_\mu}$ を満たすならば、すべての $\lambda$ で $s|_{U_\lambda} = s_\lambda$ となる $s \in \mathcal{F}(U)$ が存在する。
+  \end{itemize}
+  \item 点 $x \in X$ における $\mathcal{F}$ の\textbf{茎（stalk）} $\mathcal{F}_x$ とは、$x$ を含む開近傍 $U$ と $s \in \mathcal{F}(U)$ の組 $(U, s)$ 全体の集合を、同値関係「$(U, s) \sim (V, t) \iff \exists W \subseteq U \cap V$（$x \in W$ なる開集合）で $s|_W = t|_W$」で割った商集合に、和と積
+  \[
+    [(U, s)] + [(V, t)] := [(U \cap V,\; s|_{U \cap V} + t|_{U \cap V})], \qquad [(U, s)] \cdot [(V, t)] := [(U \cap V,\; s|_{U \cap V} \cdot t|_{U \cap V})]
+  \]
+  （零元 $[(X, 0)]$、単位元 $[(X, 1)]$）を定めて得られる可換環である（代表元の取り換えに対して well-defined であることは制限写像の環準同型性から直ちに従う）。
+  \item 位相空間 $X$ と環の層 $\mathcal{O}_X$ の組 $(X, \mathcal{O}_X)$ であって、すべての点 $x \in X$ における茎 $\mathcal{O}_{X, x}$ が\textbf{局所環}であるものを\textbf{局所環付き空間（locally ringed space）} という。
+\end{enumerate}
+\end{definition}
+
+$\mathrm{Spec}(R)$ 上には、基本開集合 $D(f)$ 上の環をちょうど局所化 $R_f$ とする標準的な構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ が一意に存在する。
+
+\begin{theorem}[アフィンスキームの構造層]\label{c3:thm:structure-sheaf}
+任意の可換環 $R$ に対し、$X = \mathrm{Spec}(R)$ 上の環の層 $\mathcal{O}_X = \mathcal{O}_{\mathrm{Spec}(R)}$ であって、次の3性質を満たすものが一意に存在する：
+
+\begin{enumerate}
+  \item 任意の基本開集合 $D(f)$（$f \in R$）に対し、自然な環同型 $\mathcal{O}_X(D(f)) \cong R_f$ が成り立つ。特に全体空間（$f = 1_R$）の大域切断の環は $\mathcal{O}_X(X) \cong R$ である。
+  \item 包含 $D(f) \subseteq D(g)$ に対する制限写像 $\mathcal{O}_X(D(g)) \to \mathcal{O}_X(D(f))$ は、自然な局所化準同型 $R_g \to R_f$ に一致する。
+  \item 任意の点 $\mathfrak{p} \in \mathrm{Spec}(R)$ における茎は局所環 $R_{\mathfrak{p}}$ と自然に同型である：$\mathcal{O}_{X, \mathfrak{p}} \cong R_{\mathfrak{p}}$。
+\end{enumerate}
+こうして得られる局所環付き空間 $(\mathrm{Spec}(R), \mathcal{O}_{\mathrm{Spec}(R)})$ を\textbf{アフィンスキーム（affine scheme）} といい、局所的にアフィンスキームと同型な局所環付き空間を一般に\textbf{スキーム（scheme）} という。
+
+\end{theorem}
+
+\begin{proof}
+各開集合 $U \subseteq \mathrm{Spec}(R)$ に対し、$\mathcal{O}_X(U)$ を直積 $\prod_{\mathfrak{p} \in U} R_{\mathfrak{p}}$ の元 $s = (s_{\mathfrak{p}})_{\mathfrak{p} \in U}$ のうち「各 $\mathfrak{p} \in U$ に対し、$\mathfrak{p} \in V \subseteq U$ なる開近傍 $V$ と元 $a, b \in R$ が存在して、すべての $\mathfrak{q} \in V$ について $b \notin \mathfrak{q}$ かつ $s_{\mathfrak{q}} = \frac{a}{b}$ in $R_{\mathfrak{q}}$」を満たすもの（局所的に分数で表される関数）全体として定義する（空集合については $\mathcal{O}_X(\emptyset) := \{0\}$ とする）。成分ごとの和と積について閉じている（$\frac{a}{b}$ が $V_1$ 上で、$\frac{c}{d}$ が $V_2$ 上で成り立てば、$V_1 \cap V_2$ 上で和は $\frac{ad+bc}{bd}$、積は $\frac{ac}{bd}$ で表される）ので $\mathcal{O}_X(U)$ は可換環をなし、制限写像を成分の制限で定めると条件が局所的であるため局所性および貼合せ公理が成り立ち、$\mathcal{O}_X$ は環の層となる。
+
+\textbf{性質 (1)（$\mathcal{O}_X(D(f)) \cong R_f$）の証明}: まず $f$ が冪零元（ある $n \in \mathbb{Z}_{>0}$ で $f^n = 0$）のときは、$D(f) = \emptyset$（任意の素イデアル $\mathfrak{p}$ が $f$ を含むため）かつ $R_f = \{0\}$、$\mathcal{O}_X(\emptyset) = \{0\}$ なので $\mathcal{O}_X(D(f)) \cong R_f$ が成り立つ。以下 $f$ は冪零元でない（したがって \ref{c3:sec:zariski} 節の補足より $f \notin \sqrt{(0)}$ ゆえ $D(f) \neq \emptyset$）とする。環準同型 $\psi_f: R_f \to \mathcal{O}_X(D(f))$ を $\psi_f\!\left(\frac{a}{f^n}\right) := \left(\frac{a}{f^n} \in R_{\mathfrak{p}}\right)_{\mathfrak{p} \in D(f)}$ で定める（$f \notin \mathfrak{p}$ なので $f^n \in R \setminus \mathfrak{p}$ であり well-defined）。
+
+\begin{itemize}
+  \item \textbf{単射性}: $\psi_f\!\left(\frac{a}{f^n}\right) = 0$ とする。任意の $\mathfrak{p} \in D(f)$ に対し $\frac{a}{f^n} = 0$ in $R_{\mathfrak{p}}$ であるから、ある $t_{\mathfrak{p}} \in R \setminus \mathfrak{p}$ が存在して $t_{\mathfrak{p}} a = 0$ in $R$ となる。$a$ の零化イデアル $J := \{r \in R \mid ra = 0\}$ を考えると、任意の $\mathfrak{p} \in D(f)$ に対して $t_{\mathfrak{p}} \in J \setminus \mathfrak{p}$ なので $\mathfrak{p} \notin V(J)$ である。よって $V(J) \subseteq V(f)$ すなわち任意の $\mathfrak{p} \in V(J)$ に対し $f \in \mathfrak{p}$ となる。\ref{c3:sec:zariski} 節の補足より $f \in \bigcap_{\mathfrak{p} \in V(J)} \mathfrak{p} = \sqrt{J}$ であるから、ある $m \in \mathbb{Z}_{>0}$ が存在して $f^m \in J$、すなわち $f^m a = 0$ in $R$ となる。したがって $\frac{a}{f^n} = 0$ in $R_f$ であり、$\psi_f$ は単射である。
+\end{itemize}
+\begin{itemize}
+  \item \textbf{全射性}: 任意の $s = (s_{\mathfrak{p}})_{\mathfrak{p} \in D(f)} \in \mathcal{O}_X(D(f))$ をとる。定義より各 $\mathfrak{p} \in D(f)$ に対し、$\mathfrak{p}$ を含む基本開近傍 $D(h_{\mathfrak{p}}) \subseteq D(f)$ と $a_{\mathfrak{p}}, b_{\mathfrak{p}} \in R$ が存在して、すべての $\mathfrak{q} \in D(h_{\mathfrak{p}})$ で $b_{\mathfrak{p}} \notin \mathfrak{q}$ かつ $s_{\mathfrak{q}} = \frac{a_{\mathfrak{p}}}{b_{\mathfrak{p}}}$ in $R_{\mathfrak{q}}$ となる。$D(h_{\mathfrak{p}}) \subseteq D(b_{\mathfrak{p}})$ より $V(b_{\mathfrak{p}}) \subseteq V(h_{\mathfrak{p}})$ すなわち $h_{\mathfrak{p}} \in \sqrt{(b_{\mathfrak{p}})}$ なので、ある $k \in \mathbb{Z}_{>0}$ と $c_{\mathfrak{p}} \in R$ で $h_{\mathfrak{p}}^k = c_{\mathfrak{p}} b_{\mathfrak{p}}$ と書ける。そこで $g_{\mathfrak{p}} := h_{\mathfrak{p}}^k$、$\tilde{a}_{\mathfrak{p}} := c_{\mathfrak{p}} a_{\mathfrak{p}}$ とおけば、$D(g_{\mathfrak{p}}) = D(h_{\mathfrak{p}})$ かつすべての $\mathfrak{q} \in D(g_{\mathfrak{p}})$ で $s_{\mathfrak{q}} = \frac{\tilde{a}_{\mathfrak{p}}}{g_{\mathfrak{p}}}$ である。
+\end{itemize}
+いま $D(f) = \bigcup_{\mathfrak{p} \in D(f)} D(g_{\mathfrak{p}})$ より補集合をとって $V(f) = \bigcap_{\mathfrak{p}} V(g_{\mathfrak{p}}) = V\!\left(\sum_{\mathfrak{p}} (g_{\mathfrak{p}})\right)$ となるので、\ref{c3:sec:zariski} 節の補足より $f \in \sqrt{\sum_{\mathfrak{p}} (g_{\mathfrak{p}})}$ である。ゆえに有限個の元 $g_1, \dots, g_m$（対応する分子を $a_1, \dots, a_m$ とする）と $r_1, \dots, r_m \in R$、$N \in \mathbb{Z}_{>0}$ が存在して $f^N = r_1 g_1 + \cdots + r_m g_m$ かつ $D(f) = D(g_1) \cup \cdots \cup D(g_m)$ となる。各交わり $D(g_i) \cap D(g_j) = D(g_i g_j)$ 上では $\frac{a_i}{g_i}$ と $\frac{a_j}{g_j}$ がともに $s|_{D(g_i g_j)}$ を表すため、$\psi_{g_i g_j}\!\left(\frac{g_j a_i - g_i a_j}{g_i g_j}\right) = 0$ である。すでに示した単射性を $D(g_i g_j)$ に適用すると、ある $k_{ij} \in \mathbb{Z}_{>0}$ が存在して $(g_i g_j)^{k_{ij}}(g_j a_i - g_i a_j) = 0$ in $R$ となる。$k := \max_{1 \le i, j \le m} k_{ij}$ とおき、$a_i$ を $g_i^k a_i$ に、$g_i$ を $g_i^{k+1}$ に置き換えても $D(g_i^{k+1}) = D(g_i)$ かつ $D(g_i)$ 上の分数表示は変わらず、さらにすべての $i, j$ に対して 
+\[
+g_j a_i = g_i a_j \quad \text{in } R
+\]
+ が成り立つ。新しい $g_1, \dots, g_m$ に対しても $D(f) = \bigcup_{i=1}^m D(g_i)$ なので、再び $f^M = c_1 g_1 + \cdots + c_m g_m$（$M \in \mathbb{Z}_{>0},\; c_i \in R$）と書ける。そこで $a := c_1 a_1 + \cdots + c_m a_m \in R$ とおくと、任意の $j \in \{1, \dots, m\}$ に対し 
+\[
+g_j a = \sum_{i=1}^m c_i g_j a_i = \sum_{i=1}^m c_i g_i a_j = \left(\sum_{i=1}^m c_i g_i\right) a_j = f^M a_j \quad \text{in } R
+\]
+ である。よって任意の $\mathfrak{p} \in D(g_j)$（$g_j, f \notin \mathfrak{p}$）において $\frac{a}{f^M} = \frac{a_j}{g_j} = s_{\mathfrak{p}}$ in $R_{\mathfrak{p}}$ が成り立つ。$D(f) = \bigcup_{j=1}^m D(g_j)$ ゆえ $\psi_f\!\left(\frac{a}{f^M}\right) = s$ であり、$\psi_f$ は全射である。以上より $\mathcal{O}_X(D(f)) \cong R_f$（特に $f = 1_R$ で $\mathcal{O}_X(X) \cong R$）。
+
+\textbf{性質 (2) の確認}: $D(f) \subseteq D(g)$ は $V(g) \subseteq V(f)$ すなわち $f \in \sqrt{(g)}$ を意味するので、ある $n \in \mathbb{Z}_{>0}$ と $a \in R$ が存在して $f^n = ag$ となる。よって $R_f$ 内で $g$ は逆元 $\frac{a}{f^n}$ をもち、自然な環準同型 $R_g \to R_f,\; \frac{r}{g^k} \mapsto \frac{ra^k}{f^{nk}}$ が一意に定まり、$\psi_f, \psi_g$ の定義よりこれは制限写像 $\mathcal{O}_X(D(g)) \to \mathcal{O}_X(D(f))$ と一致する。
+
+\textbf{層の一意性}: 基本開集合族 $\{D(f)\}_{f \in R}$ は開基であり、任意の2つの基本開集合の交わり $D(f) \cap D(g) = D(fg)$ も再び基本開集合である。任意の開集合 $U = \bigcup_{D(f) \subseteq U} D(f)$ 上の切断は層の局所性・貼合せ公理によって各 $D(f)$ 上の切断の整合的な族と1対1に対応するため、性質 (1)・(2) を満たす層 $\mathcal{O}_X$ は自然な同型を除いて一意に定まる。
+
+最後に性質 (3)（茎 $\mathcal{O}_{X, \mathfrak{p}} \cong R_{\mathfrak{p}}$）を厳密に確かめる。各組 $(U, s)$（$\mathfrak{p} \in U$, $s \in \mathcal{O}_X(U)$）に対し、その $\mathfrak{p}$-成分 $s_{\mathfrak{p}} \in R_{\mathfrak{p}}$ を対応させる写像 $\theta: \mathcal{O}_{X, \mathfrak{p}} \to R_{\mathfrak{p}}$ は同値類の取り方によらず well-defined な環準同型である。
+
+\begin{itemize}
+  \item \textbf{全射性}: 任意の $\frac{a}{b} \in R_{\mathfrak{p}}$（$b \notin \mathfrak{p}$）に対し、基本開近傍 $D(b) \ni \mathfrak{p}$ 上で定数分数 $s_{\mathfrak{q}} := \frac{a}{b} \in R_{\mathfrak{q}}$ をとれば $s \in \mathcal{O}_X(D(b))$ かつ $\theta([(D(b), s)]) = \frac{a}{b}$ である。
+  \item \textbf{単射性}: $\theta([(U, s)]) = s_{\mathfrak{p}} = 0$ in $R_{\mathfrak{p}}$ とする。$\mathcal{O}_X(U)$ の定義より、$\mathfrak{p}$ のある開近傍 $V \subseteq U$ と $a, b \in R$（$\forall \mathfrak{q} \in V,\; b \notin \mathfrak{q}$）が存在して $s|_V$ は各 $\mathfrak{q} \in V$ で $\frac{a}{b}$ に一致する。特に $\frac{a}{b} = 0$ in $R_{\mathfrak{p}}$ なので、ある $t \in R \setminus \mathfrak{p}$ が存在して $ta = 0$ in $R$ となる。そこで開近傍 $W := V \cap D(t) \ni \mathfrak{p}$ をとると、任意の $\mathfrak{q} \in W$ に対して $t \notin \mathfrak{q}$ かつ $ta = 0$ なので $s_{\mathfrak{q}} = \frac{a}{b} = \frac{ta}{tb} = 0$ in $R_{\mathfrak{q}}$、すなわち $s|_W = 0$ である。よって $[(U, s)] = 0$ in $\mathcal{O}_{X, \mathfrak{p}}$ であり、$\theta$ は単射である。
+\end{itemize}
+以上より $\mathcal{O}_{X, \mathfrak{p}} \cong R_{\mathfrak{p}}$ は局所環であり、$(\mathrm{Spec}(R), \mathcal{O}_{\mathrm{Spec}(R)})$ は局所環付き空間となる。
+
+\end{proof}
+
+\paragraph{算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T]) \to \mathrm{Spec}(\mathbb{Z})$ の幾何学的描像}
+最後に、2次元の算術的スキームの象徴である\textbf{算術的曲面} $\mathrm{Spec}(\mathbb{Z}[T])$ を見ておこう。包含 $\mathbb{Z} \hookrightarrow \mathbb{Z}[T]$ は連続写像 $\pi: \mathrm{Spec}(\mathbb{Z}[T]) \to \mathrm{Spec}(\mathbb{Z})$ を誘導する。この写像のファイバー（逆像）を底空間 $\mathrm{Spec}(\mathbb{Z})$ の各点ごとに見ると：
+
+\begin{itemize}
+  \item \textbf{生成点 $(0)$ 上のファイバー}: $\mathbb{Z}[T] \otimes_{\mathbb{Z}} \mathbb{Q} \cong \mathbb{Q}[T]$ の素スペクトル $\mathbb{A}^1_{\mathbb{Q}} = \mathrm{Spec}(\mathbb{Q}[T])$（有理数体上のアフィン直線）。
+  \item \textbf{閉点 $(p)$ 上のファイバー}: $\mathbb{Z}[T] \otimes_{\mathbb{Z}} \mathbb{F}_p \cong \mathbb{F}_p[T]$ の素スペクトル $\mathbb{A}^1_{\mathbb{F}_p} = \mathrm{Spec}(\mathbb{F}_p[T])$（有限体 $\mathbb{F}_p$ 上のアフィン直線）。
+  \item \textbf{水平曲線 $V(T - a)$ や $V(T^2 + 1)$}: $\mathbb{Z}[T]$ の既約多項式が定める1次元閉部分集合は、各素数 $p$ の縦ファイバー $\mathbb{A}^1_{\mathbb{F}_p}$ を横に貫き、交点 $(p, f(T))$（極大イデアル）で交わる。
+\end{itemize}
+この Mumford 流の描像をまとめたものが\textbf{図~\ref{c3:fig:arith-surface}}であり、本章で確立した「代数（可換環論）と幾何（$\mathrm{Spec}(R)$）の辞書」が\textbf{表~\ref{c3:tab:alg-geom}}である。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  curve/.style={draw=primary, very thick, rounded corners=4pt, fill=accentbg, align=center, font=\small\bfseries, inner sep=7pt, minimum width=10.5cm},
+  fiber/.style={draw=primary, rounded corners=3pt, fill=accentbg!50, align=center, font=\small, inner sep=6pt, minimum width=3.0cm},
+  base/.style={draw=primary, rounded corners=3pt, fill=white, align=center, font=\small, inner sep=5pt, minimum width=2.2cm},
+  elbl/.style={font=\scriptsize, fill=white, inner sep=1.5pt, align=center}
+]
+  % Top: horizontal curve V(T^2+1) \cong Spec(Z[i])
+  \node[curve] (Curve) at (0, 3.0) {水平曲線 $V(T^2+1) \cong \mathrm{Spec}(\mathbb{Z}[i])$};
+
+  % Middle: vertical fibers directly above base points
+  \node[fiber] (F0) at (-5.4, 0.2) {生成ファイバー $\mathbb{A}^1_{\mathbb{Q}}$\\$\mathrm{Spec}(\mathbb{Q}[T])$};
+  \node[fiber] (F2) at (-1.8, 0.2) {ファイバー $\mathbb{A}^1_{\mathbb{F}_2}$\\$\mathrm{Spec}(\mathbb{F}_2[T])$};
+  \node[fiber] (F3) at (1.8, 0.2) {ファイバー $\mathbb{A}^1_{\mathbb{F}_3}$\\$\mathrm{Spec}(\mathbb{F}_3[T])$};
+  \node[fiber] (F5) at (5.4, 0.2) {ファイバー $\mathbb{A}^1_{\mathbb{F}_5}$\\$\mathrm{Spec}(\mathbb{F}_5[T])$};
+
+  % Bottom: base space Spec(Z) in a single horizontal row
+  \draw[rulegray, very thick] (-7.2, -2.2) -- (7.2, -2.2);
+  \node[font=\small\bfseries\color{primary}, anchor=west] at (-7.2, -2.85) {底空間 $\mathrm{Spec}(\mathbb{Z})$};
+  \node[base] (B0) at (-5.4, -2.2) {$(0)$};
+  \node[base] (B2) at (-1.8, -2.2) {$(2)$};
+  \node[base] (B3) at (1.8, -2.2) {$(3)$};
+  \node[base] (B5) at (5.4, -2.2) {$(5)$};
+
+  % Intersections from curve to fibers
+  \draw[->, dashed, thick, primary] (Curve.south -| F2) -- node[elbl] {分岐\\$(2, T+1)$} (F2.north);
+  \draw[->, dashed, thick, primary] (Curve.south -| F3) -- node[elbl] {1点交点\\$(3, T^2+1)$} (F3.north);
+  \draw[->, dashed, thick, primary] (Curve.south east) -- node[elbl, pos=0.55] {2点交点\\$(5, T-2),\,(5, T-3)$} (F5.north);
+
+  % Projection arrows \pi from each fiber straight down to its base point
+  \draw[->, thick, primary] (F0.south) -- node[right, font=\scriptsize] {$\pi$} (B0.north);
+  \draw[->, thick, primary] (F2.south) -- node[right, font=\scriptsize] {$\pi$} (B2.north);
+  \draw[->, thick, primary] (F3.south) -- node[right, font=\scriptsize] {$\pi$} (B3.north);
+  \draw[->, thick, primary] (F5.south) -- node[right, font=\scriptsize] {$\pi$} (B5.north);
+\end{tikzpicture}%
+}
+\caption{算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T]) \to \mathrm{Spec}(\mathbb{Z})$ の概念図。底曲線 $\mathrm{Spec}(\mathbb{Z})$ の各点 $(0), (2), (3), (5)$ の真上にアフィン直線 $\mathbb{A}^1_{\mathbb{Q}}, \mathbb{A}^1_{\mathbb{F}_p}$ がファイバーとして立ち並び、上側から水平曲線 $V(T^2+1) \cong \mathrm{Spec}(\mathbb{Z}[i])$ が横断して交わる。}\label{c3:fig:arith-surface}
+\end{figure}
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabularx}{\linewidth}{X X}
+\toprule
+\textbf{代数（可換環 $R$）} & \textbf{幾何（アフィンスキーム $\mathrm{Spec}(R)$）} \\
+\midrule
+素イデアル $\mathfrak{p} \in \mathrm{Spec}(R)$ & 空間の点 $\mathfrak{p}$ \\
+極大イデアル $\mathfrak{m}$ & 閉点（$\overline{\{\mathfrak{m}\}} = \{\mathfrak{m}\}$） \\
+素イデアルの包含 $\mathfrak{p} \subseteq \mathfrak{q}$ & 点の特殊化 $\mathfrak{p} \leadsto \mathfrak{q}$（$\mathfrak{q} \in \overline{\{\mathfrak{p}\}}$） \\
+環の元 $f \in R$ & 空間上の大域関数（$\mathfrak{p}$ での値は $f \bmod \mathfrak{p} \in \kappa(\mathfrak{p})$） \\
+イデアル $I \subseteq R$ とその根基 $\sqrt{I}$ & 閉集合 $V(I) = V(\sqrt{I})$（共通零点集合） \\
+元 $f$ での局所化 $R_f$ & 基本開集合 $D(f)$ 上の関数環 $\mathcal{O}_X(D(f))$ \\
+素イデアルでの局所化 $R_{\mathfrak{p}}$ & 点 $\mathfrak{p}$ における局所環（茎 $\mathcal{O}_{X, \mathfrak{p}}$） \\
+環準同型 $\varphi: R \to S$ & 逆向きの連続写像 $\varphi^*: \mathrm{Spec}(S) \to \mathrm{Spec}(R)$ \\
+\bottomrule
+\end{tabularx}
+\caption{可換環論（代数）とアフィンスキーム（幾何）の基本対応表。この辞書は第6章で Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ へと圏論的に拡張される。}\label{c3:tab:alg-geom}
+\end{table}
+
+\section{章末演習問題}\label{c3:sec:exercises}
+
+\subsection*{基礎問題}
+
+\begin{exercise}[{$\mathrm{Spec}(\mathbb{Z}/12\mathbb{Z})$ と $\mathrm{Spec}(\mathbb{Z}[1/6])$ の計算}]\label{c3:exer:z12-z16}
+次の2つの可換環について、素スペクトルのすべての点とザリスキ位相（閉集合全体）を決定せよ。
+\begin{enumerate}
+  \item $R_1 = \mathbb{Z}/12\mathbb{Z}$
+  \item $R_2 = \mathbb{Z}[1/6]$（$6$ での局所化）
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[基本開集合の交叉と空集合判定]\label{c3:exer:basic-open}
+任意の可換環 $R$ と元 $f, g \in R$ に対し、次を証明せよ。
+\begin{enumerate}
+  \item $D(f) \cap D(g) = D(fg)$。
+  \item $D(f) = \emptyset$ であるための必要十分条件は、$f$ が冪零元（ある $n \in \mathbb{Z}_{>0}$ で $f^n = 0$）であることである。（ヒント：非零可換環には極大イデアルが存在すること［Zorn の補題：付録 A］を局所化 $R_f$ に適用せよ。）
+\end{enumerate}
+\end{exercise}
+
+\subsection*{標準問題}
+
+\begin{exercise}[{$\mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$ のファイバー計算}]\label{c3:exer:zi-fiber}
+ガウス整数環 $\mathbb{Z}[i] \cong \mathbb{Z}[T]/(T^2 + 1)$ に対し、包含 $\varphi: \mathbb{Z} \hookrightarrow \mathbb{Z}[i]$ が誘導する連続写像 $\varphi^*: \mathrm{Spec}(\mathbb{Z}[i]) \to \mathrm{Spec}(\mathbb{Z})$ を考える。
+\begin{enumerate}
+  \item 素数 $p$ に対するファイバー $(\varphi^*)^{-1}((p))$ は、剰余環 $\mathbb{Z}[i]/(p) \cong \mathbb{F}_p[T]/(T^2 + 1)$ の素イデアル全体と1対1に対応することを示せ。
+  \item $p = 2, 3, 5$ のそれぞれについて $(\varphi^*)^{-1}((p))$ の元（$\mathbb{Z}[i]$ の素イデアル）をすべて具体的に求めよ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[局所環の可逆元と唯一の閉点]\label{c3:exer:local-ring}
+$(R, \mathfrak{m})$ を局所環とする。
+\begin{enumerate}
+  \item $R \setminus \mathfrak{m} = R^\times$（$R$ の乗法可逆元全体）であることを証明せよ（非零環の任意の真イデアルはある極大イデアルに含まれることを用いてよい）。
+  \item $\mathrm{Spec}(R)$ は唯一つの閉点 $\mathfrak{m}$ をもち、さらに $\mathfrak{m}$ を含む開集合は $\mathrm{Spec}(R)$ 全体のみであることを示せ。
+\end{enumerate}
+\end{exercise}
+
+\subsection*{発展問題}
+
+\begin{exercise}[$\mathrm{Spec}(R)$ の準コンパクト性]\label{c3:exer:quasi-compact}
+任意の可換環 $R$ に対し、位相空間 $\mathrm{Spec}(R)$ は\textbf{準コンパクト（quasi-compact）} である（すなわち、任意の開被覆 $\mathrm{Spec}(R) = \bigcup_{\lambda \in \Lambda} U_\lambda$ から有限個の開集合を選んで $\mathrm{Spec}(R) = U_{\lambda_1} \cup \cdots \cup U_{\lambda_n}$ とできる）ことを証明せよ。
+\end{exercise}
+
+\begin{exercise}[既約閉集合と素イデアルの対応]\label{c3:exer:irreducible}
+位相空間 $X$ の空でない閉部分集合 $Z \subseteq X$ が、「$Z = Z_1 \cup Z_2$（$Z_1, Z_2$ は閉集合）ならば $Z = Z_1$ または $Z = Z_2$」を満たすとき、$Z$ を\textbf{既約閉集合（irreducible closed subset）} という。可換環 $R$ のイデアル $I \subseteq R$ に対し、閉集合 $V(I) \subseteq \mathrm{Spec}(R)$ が既約閉集合であるための必要十分条件が「根基 $\sqrt{I}$ が素イデアルであること」であることを証明せよ（ヒント：\ref{c3:sec:zariski} 節の補足で証明した $\sqrt{I} = \bigcap_{\mathfrak{p} \in V(I)} \mathfrak{p}$ を用いよ）。
+\end{exercise}
+
+\subsection*{演習問題の解答・ヒント}
+
+\begin{solution}\label{c3:sol:z12-z16}
+\mbox{}
+\begin{enumerate}
+  \item 商環 $\mathbb{Z}/12\mathbb{Z}$ の素イデアルは、$12\mathbb{Z}$ を含む $\mathbb{Z}$ の素イデアルと1対1に対応する。$12 = 2^2 \cdot 3$ を割り切る素数は $2$ と $3$ のみなので、
+  \[
+    \mathrm{Spec}(\mathbb{Z}/12\mathbb{Z}) = \{(2)/(12),\; (3)/(12)\}
+  \]
+  の2点からなる。どちらも極大イデアルなので両点とも閉点であり、ザリスキ位相は離散位相（閉集合は $\emptyset$, $\{(2)/(12)\}$, $\{(3)/(12)\}$, 全体の4つ）である。
+  \item \ref{c3:sec:zariski} 節の補足より、局所化 $\mathbb{Z}[1/6] = S^{-1}\mathbb{Z}$（$S = \{1, 6, 36, \dots\}$）の素イデアルは、$S$ と交わらない $\mathbb{Z}$ の素イデアル、すなわち $6 \notin \mathfrak{p}$（つまり $2 \notin \mathfrak{p}$ かつ $3 \notin \mathfrak{p}$）を満たす $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ と1対1に対応する。よって
+  \[
+    \mathrm{Spec}(\mathbb{Z}[1/6]) = \{(0)\} \cup \{(p)\mathbb{Z}[1/6] \mid p \ge 5 \text{ は素数}\}
+  \]
+  であり、これは $\mathrm{Spec}(\mathbb{Z})$ の開部分空間 $D(6) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(2), (3)\}$ と同相である。閉集合は全体、空集合、および $p \ge 5$ の有限個の閉点からなる集合である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c3:sol:basic-open}
+\mbox{}
+\begin{enumerate}
+  \item 任意の $\mathfrak{p} \in \mathrm{Spec}(R)$ に対し、$\mathfrak{p}$ が素イデアルであることから $fg \in \mathfrak{p} \iff f \in \mathfrak{p} \text{ または } g \in \mathfrak{p}$ が成り立つ。対偶をとれば $fg \notin \mathfrak{p} \iff f \notin \mathfrak{p} \text{ かつ } g \notin \mathfrak{p}$ である。よって $D(fg) = D(f) \cap D(g)$。
+  \item 両方向の含意を示す：
+  \begin{itemize}
+    \item （$\Leftarrow$）$f^n = 0$（$n \in \mathbb{Z}_{>0}$）ならば、任意の素イデアル $\mathfrak{p}$ に対し $f^n = 0 \in \mathfrak{p}$ なので、素イデアルの定義を帰納的に用いて $f \in \mathfrak{p}$。ゆえにすべての $\mathfrak{p}$ が $V(f)$ に属し、$D(f) = \emptyset$。
+    \item （$\Rightarrow$）対偶を示す。$f$ が冪零元ではないとする。すると積閉集合 $S = \{1_R, f, f^2, \dots\}$ は $0$ を含まない。よって局所化 $R_f = S^{-1}R$ において $\frac{1_R}{1_R} \neq \frac{0}{1_R}$ である（もし等しければある $f^k \in S$ で $f^k \cdot 1_R = 0$ となり矛盾）。したがって $R_f$ は非零可換環であり、Zorn の補題（付録 A）より極大イデアル（特に素イデアル）$\mathfrak{q} \in \mathrm{Spec}(R_f)$ が存在する。自然な環準同型 $\iota_f: R \to R_f$ による引き戻し $\mathfrak{p} := \iota_f^{-1}(\mathfrak{q})$ は命題~\ref{c3:prop:spec-functor} より $\mathrm{Spec}(R)$ の元である。もし $f \in \mathfrak{p}$ ならば $\frac{f}{1_R} \in \mathfrak{q}$ となるが、$\frac{f}{1_R}$ は $R_f$ の可逆元（逆元 $\frac{1_R}{f}$）なので $1_{R_f} \in \mathfrak{q}$ となり矛盾する。ゆえに $f \notin \mathfrak{p}$ すなわち $\mathfrak{p} \in D(f) \neq \emptyset$ である。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c3:sol:zi-fiber}
+\mbox{}
+\begin{enumerate}
+  \item 素イデアル $\mathfrak{q} \in \mathrm{Spec}(\mathbb{Z}[i])$ が $\varphi^*(\mathfrak{q}) = \mathfrak{q} \cap \mathbb{Z} = (p)$ を満たすことと、$(p)\mathbb{Z}[i] \subseteq \mathfrak{q}$ かつ $\mathfrak{q} \neq \mathbb{Z}[i]$ であることの同値性を確かめる。$\mathfrak{q} \cap \mathbb{Z}$ は $(p)$ を含む $\mathbb{Z}$ の真イデアル（$1 \notin \mathfrak{q}$ より）であり、$(p)$ は $\mathbb{Z}$ の極大イデアルなので、$(p) \subseteq \mathfrak{q} \cap \mathbb{Z} \subsetneq \mathbb{Z} \implies \mathfrak{q} \cap \mathbb{Z} = (p)$ が自動的に成り立つ。よって $(\varphi^*)^{-1}((p))$ は $(p)\mathbb{Z}[i]$ を含む $\mathbb{Z}[i]$ の素イデアル全体であり、準同型定理により商環 $\mathbb{Z}[i]/(p) \cong \mathbb{Z}[T]/(p, T^2+1) \cong \mathbb{F}_p[T]/(T^2+1)$ の素イデアル全体と1対1に対応する。
+  \item 各素数について具体的に計算する：
+  \begin{itemize}
+    \item \textbf{$p = 2$}: $\mathbb{F}_2[T]/(T^2 + 1) = \mathbb{F}_2[T]/((T+1)^2)$ の素イデアルは $(T+1)$ のみ。$\mathbb{Z}[i]$ に引き戻すと $(2, i+1) = (1+i)$（実際 $2 = (1+i)(1-i) \in (1+i)$）。よってファイバーは $\{(1+i)\}$ の1点。
+    \item \textbf{$p = 3$}: $\mathbb{F}_3 = \{0, 1, 2\}$ において $0^2+1=1, 1^2+1=2, 2^2+1=2 \not\equiv 0 \pmod 3$ より $T^2+1$ は $\mathbb{F}_3$ 上既約であり、$\mathbb{F}_3[T]/(T^2+1) \cong \mathbb{F}_9$ は体。素イデアルは $(0)$ のみであり、引き戻すとファイバーは $\{(3)\}$ の1点。
+    \item \textbf{$p = 5$}: $\mathbb{F}_5$ において $T^2 + 1 = (T - 2)(T - 3)$ と分解する（$2^2+1=5 \equiv 0$, $3^2+1=10 \equiv 0$）。中国剰余定理より $\mathbb{F}_5[T]/(T^2+1) \cong \mathbb{F}_5[T]/(T-2) \times \mathbb{F}_5[T]/(T-3) \cong \mathbb{F}_5 \times \mathbb{F}_5$。素イデアルは $(T-2)$ と $(T-3)$ に対応し、$\mathbb{Z}[i]$ に引き戻すと $(5, i-2) = (2-i)$（$5 = (2-i)(2+i)$）および $(5, i-3) = (5, i+2) = (2+i)$。よってファイバーは $\{(2-i), (2+i)\}$ の2点。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c3:sol:local-ring}
+\mbox{}
+\begin{enumerate}
+  \item $u \in R^\times$ ならば $u$ を含むイデアルは $1_R = u^{-1}u$ を含むため $R$ 全体となり、真イデアル $\mathfrak{m}$ には含まれない。よって $R^\times \subseteq R \setminus \mathfrak{m}$。逆に $x \in R \setminus R^\times$ とすると単項イデアル $(x)$ は真イデアルなので、ある極大イデアルに含まれる。ところが $R$ の極大イデアルは $\mathfrak{m}$ のみなので $x \in (x) \subseteq \mathfrak{m}$。対偶をとって $R \setminus \mathfrak{m} \subseteq R^\times$ である。ゆえに $R \setminus \mathfrak{m} = R^\times$。
+  \item 注意・反例~\ref{c3:rem:non-hausdorff} より閉点は極大イデアルと一致するので、$\mathfrak{m}$ が唯一の閉点である。また $\mathfrak{m}$ を含む開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ をとると、$\mathfrak{m} \notin V(I)$ すなわち $I \not\subseteq \mathfrak{m}$ である。もし $I$ が真イデアルなら唯一の極大イデアル $\mathfrak{m}$ に含まれるはずなので矛盾し、$I = R$ が従う。よって $V(I) = \emptyset$ すなわち $U = \mathrm{Spec}(R)$ である。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c3:sol:quasi-compact}
+任意の開集合は基本開集合 $D(f)$ の和集合として書けるので、与えられた開被覆を細分して基本開集合による被覆 $\mathrm{Spec}(R) = \bigcup_{\alpha \in A} D(f_\alpha)$ を考え、そこから有限部分被覆が選べれば元の開被覆からも有限部分被覆が選べる。
+
+$\mathrm{Spec}(R) = \bigcup_{\alpha \in A} D(f_\alpha)$ の補集合をとると、
+\[
+  \emptyset = \bigcap_{\alpha \in A} V(f_\alpha) = V\!\left(\sum_{\alpha \in A} (f_\alpha)\right)
+\]
+である。イデアル $I := \sum_{\alpha \in A} (f_\alpha)$ がもし真イデアル（$I \subsetneq R$）であれば、Zorn の補題により $I$ を含む極大イデアル $\mathfrak{m} \in V(I)$ が存在し $V(I) = \emptyset$ に矛盾する。ゆえに $I = R$ であり、特に単位元 $1_R \in I$ である。和イデアルの定義より、有限個の添字 $\alpha_1, \dots, \alpha_n \in A$ と元 $r_1, \dots, r_n \in R$ が存在して
+\[
+  1_R = r_1 f_{\alpha_1} + \cdots + r_n f_{\alpha_n}
+\]
+と書ける。このとき任意の $\mathfrak{p} \in \mathrm{Spec}(R)$ に対して、もしすべての $k = 1, \dots, n$ で $f_{\alpha_k} \in \mathfrak{p}$ ならば $1_R \in \mathfrak{p}$ となって矛盾するため、少なくとも1つの $k$ で $f_{\alpha_k} \notin \mathfrak{p}$ すなわち $\mathfrak{p} \in D(f_{\alpha_k})$ である。ゆえに $\mathrm{Spec}(R) = D(f_{\alpha_1}) \cup \cdots \cup D(f_{\alpha_n})$ となり、準コンパクト性が証明された。
+\end{solution}
+
+\begin{solution}\label{c3:sol:irreducible}
+$V(I) = V(\sqrt{I})$ であることに注意する（任意の素イデアル $\mathfrak{p}$ に対し $I \subseteq \mathfrak{p} \iff \sqrt{I} \subseteq \mathfrak{p}$）。
+\begin{itemize}
+  \item \textbf{（$\Leftarrow$）}: $\mathfrak{p} := \sqrt{I}$ が素イデアルであるとする。すると $\mathfrak{p} \in V(\mathfrak{p}) = V(I)$ なので $V(I) \neq \emptyset$ である。いま $V(I) = Z_1 \cup Z_2$（$Z_1, Z_2$ は閉集合）とする。点 $\mathfrak{p}$ は $Z_1$ または $Z_2$ に属する。一般性を失わず $\mathfrak{p} \in Z_1$ とする。$Z_1$ は閉集合なので点 $\mathfrak{p}$ の閉包 $\overline{\{\mathfrak{p}\}} = V(\mathfrak{p}) = V(I)$ を含む。ゆえに $V(I) \subseteq Z_1 \subseteq V(I)$ すなわち $V(I) = Z_1$ であり、$V(I)$ は既約である。
+  \item \textbf{（$\Rightarrow$）}: $V(I)$ が既約閉集合であるとする。$V(I) \neq \emptyset$ なので $\sqrt{I} \neq R$（真イデアル）である。いま $a, b \in R$ が $ab \in \sqrt{I}$ を満たすとする。すると任意の $\mathfrak{p} \in V(I)$ に対し $ab \in \sqrt{I} \subseteq \mathfrak{p}$ なので $a \in \mathfrak{p}$ または $b \in \mathfrak{p}$ である。したがって
+  \[
+    V(I) = \bigl(V(I) \cap V(a)\bigr) \cup \bigl(V(I) \cap V(b)\bigr)
+  \]
+  と2つの閉集合の和に分解される。$V(I)$ は既約なので、$V(I) = V(I) \cap V(a)$ または $V(I) = V(I) \cap V(b)$ である。前者が成り立つならすべての $\mathfrak{p} \in V(I)$ に対して $a \in \mathfrak{p}$ ゆえ $a \in \bigcap_{\mathfrak{p} \in V(I)} \mathfrak{p} = \sqrt{I}$ であり、後者が成り立つなら同様に $b \in \sqrt{I}$ である。ゆえに $\sqrt{I}$ は素イデアルである。
+\end{itemize}
+\end{solution}
+
+\end{document}

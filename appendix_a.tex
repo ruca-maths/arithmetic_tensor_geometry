@@ -1,0 +1,335 @@
+\documentclass[a4paper,10pt]{article}
+
+% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{japanese}
+\babelfont{rm}{Noto Serif CJK JP}
+\babelfont{sf}{Noto Sans CJK JP}
+
+% --- Mathematics & Theorems ---
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{calc}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% --- Layout, Tables, Colors & Diagrams ---
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{hyperref}
+
+% --- Colors & Hyperlinks ---
+\definecolor{primary}{RGB}{24, 58, 102}
+\definecolor{accentbg}{RGB}{242, 246, 252}
+\definecolor{rulegray}{RGB}{200, 210, 224}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={算術的テンソル幾何学 付録A}
+}
+
+% --- Spacing & Headers ---
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
+\fancyhead[R]{\small\color{gray}付録A}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% --- Appendix Numbering Scheme ---
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\thetable}{A.\arabic{table}}
+
+% --- Theorem Environments ---
+\theoremstyle{definition}
+\newtheorem{definition}{定義}
+\renewcommand{\thedefinition}{A.\arabic{definition}}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{theorem}[definition]{定理}
+
+\newtheorem{example}{具体例}
+\renewcommand{\theexample}{A.\arabic{example}}
+
+\newtheorem{remark}{注意・反例}
+\renewcommand{\theremark}{A.\arabic{remark}}
+
+\newtheorem{exercise}{演習}
+\renewcommand{\theexercise}{A.\arabic{exercise}}
+
+\newtheorem{solution}{解答}
+\renewcommand{\thesolution}{A.\arabic{solution}}
+
+\renewcommand{\proofname}{\textbf{証明}}
+
+% --- Callout Box ---
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{accentbg}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\begin{document}
+
+% --- Chapter Title Block ---
+\thispagestyle{plain}
+{\sffamily\color{primary}\large\bfseries 付録A}\par
+\vspace{2pt}
+{\sffamily\color{primary}\LARGE\bfseries 集合論的基礎・Zorn の補題とスペクトル空間の位相}\par
+\vspace{4pt}
+{\color{primary}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+
+本付録では、第3章（$\mathrm{Spec}(R)$）および第6章〜第9章（Balmer スペクトル・トムソン部分集合・層化）の土台を支える集合論と一般位相の3つの道具——\textbf{Zorn の補題}、\textbf{スペクトル空間と Hochster 双対}、および\textbf{有界分配束の素スペクトル}——を自己完結的に整理する。本文の証明を読む際の参照資料として活用してほしい。
+
+
+\section{半順序集合と Zorn の補題}\label{appA:sec:zorn}
+素イデアルや素 $\otimes$-イデアルの存在証明には、無限の段階にわたる極大元の存在を保証する \textbf{Zorn の補題} が不可欠である。
+
+\begin{definition}[半順序集合・鎖・上界・極大元]\label{appA:def:poset}
+集合 $P$ 上の二項関係 $\le$ が反射律（$a \le a$）、反対称律（$a \le b$ かつ $b \le a \implies a = b$）、推移律（$a \le b$ かつ $b \le c \implies a \le c$）を満たすとき、$(P, \le)$ を\textbf{半順序集合（partially ordered set, poset）}という。
+\begin{enumerate}
+  \item \textbf{鎖（chain / 全順序部分集合）}: 部分集合 $C \subseteq P$ の任意の2元 $x, y \in C$ が比較可能（$x \le y$ または $y \le x$）であるとき、$C$ を $P$ の\textbf{鎖}という。
+  \item \textbf{上界（upper bound）}: 部分集合 $C \subseteq P$ に対し、すべての $x \in C$ について $x \le u$ を満たす元 $u \in P$ を $C$ の\textbf{上界}という。
+  \item \textbf{極大元（maximal element）}: $m \in P$ が「任意の $x \in P$ に対し $m \le x \implies m = x$」を満たすとき、$m$ を $P$ の\textbf{極大元}という。
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Zorn の補題]\label{appA:lem:zorn}
+空でない半順序集合 $(P, \le)$ において、任意の空でない鎖 $C \subseteq P$ が $P$ 内に上界をもつ（帰納的半順序集合である）ならば、$P$ は少なくとも1つの\textbf{極大元}をもつ。（\emph{注}：Zermelo--Fraenkel 集合論 $\mathrm{ZF}$ のもとで、Zorn の補題は\textbf{選択公理（Axiom of Choice）}と同値である。）
+\end{lemma}
+
+\paragraph{本書における Zorn の補題の2大応用}
+\begin{enumerate}
+  \item \textbf{可換環の極大イデアルの存在（Krull の定理・第3章）}: $R \neq \{0\}$ を単位的可換環とし、真イデアル全体の集合 $\Sigma := \{I \subsetneq R \mid I \text{ はイデアル}\}$ に包含関係 $\subseteq$ を入れる。$\{0\} \in \Sigma$ より $\Sigma \neq \emptyset$。任意の空でない鎖 $\mathcal{C} \subseteq \Sigma$ の和集合 $U := \bigcup_{I \in \mathcal{C}} I$ はイデアルであり、$1 \notin U$（もし $1 \in U$ ならある $I \in \mathcal{C}$ で $1 \in I$ となり真イデアルに矛盾）ゆえ $U \in \Sigma$ が上界を与える。よって Zorn の補題（補題~\ref{appA:lem:zorn}）から極大イデアルが存在する（演習~\ref{appA:exer:krull}）。
+  \item \textbf{tt-圏における素 $\otimes$-イデアルの存在（第6章補題~\ref{c6:lem:prime-sep}）}: 本質的に小さい tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル $\mathcal{J}$ と乗法閉族 $S \subseteq \mathcal{K}$（$\mathbf{1} \in S$ かつ $a, b \in S \implies a \otimes b \in S$）が $\mathcal{J} \cap S = \emptyset$ を満たすとする。$\Sigma := \{\mathcal{I} \subseteq \mathcal{K} \mid \mathcal{I} \text{ は根基厚 }\otimes\text{-イデアル},\; \mathcal{J} \subseteq \mathcal{I},\; \mathcal{I} \cap S = \emptyset\}$ に包含関係を入れると、$\mathcal{J} \in \Sigma$ より空でなく、任意の空でない鎖の和集合も再び根基厚 $\otimes$-イデアルかつ $S$ と交わらない（三角・直和因子・テンソル積および根基性の閉性条件はすべて有限個の対象から決まるため、鎖の共通の1つの元に収まる）。よって Zorn の補題（補題~\ref{appA:lem:zorn}）より極大元 $\mathcal{P} \in \Sigma$ が存在し、極大性から $\mathcal{P}$ は素 $\otimes$-イデアルとなる（実際、$a \otimes b \in \mathcal{P}$ かつ $a, b \notin \mathcal{P}$ なら、極大性より $\sqrt{\langle \mathcal{P}, a \rangle}$ と $\sqrt{\langle \mathcal{P}, b \rangle}$ はそれぞれ $S$ の元 $s_1, s_2$ を含み、第6章補題~\ref{c6:lem:prime-sep} の証明における輸送イデアル $(\mathcal{M}: x)$ の議論により $s_1 \otimes s_2 \in S \cap \sqrt{\langle \mathcal{P}, a \otimes b \rangle} = S \cap \mathcal{P} = \emptyset$ となって矛盾する）。
+\end{enumerate}
+
+\section{スペクトル空間の公理と Hochster 双対}\label{appA:sec:spectral}
+可換環の Zariski スペクトル $\mathrm{Spec}(R)$ や tt-圏の Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ は、一般には Hausdorff 空間ではない（例えば $\mathrm{Spec}(\mathbb{Z})$ の生成点 $(0)$ は任意の空でない開集合に含まれる）。Melvin Hochster (1969) は、可換環の Zariski スペクトルとして現れる位相空間を純粋に位相的公理で完全に特徴付けた。
+
+\begin{definition}[スペクトル空間：Hochster 1969]\label{appA:def:spectral}
+位相空間 $X$ が次の4条件をすべて満たすとき、$X$ を\textbf{スペクトル空間（spectral space / Hochster 空間）}という：
+\begin{enumerate}
+  \item \textbf{準コンパクト（quasi-compact）}: $X$ の任意の開被覆は有限部分被覆をもつ。
+  \item \textbf{$T_0$ 分離公理}: 異なる2点 $x \neq y \in X$ に対し、一方を含み他方を含まない開集合が存在する。
+  \item \textbf{準コンパクト開集合の基と有限交叉閉性}: $X$ の準コンパクト開集合全体 $\mathring{\mathcal{K}}(X)$ は $X$ の開基をなし、さらに有限個の準コンパクト開集合の共通部分は再び準コンパクトである（$U, V \in \mathring{\mathcal{K}}(X) \implies U \cap V \in \mathring{\mathcal{K}}(X)$）。
+  \item \textbf{醒（sober）}: $X$ の任意の空でない既約閉集合 $Z \subseteq X$（2つの真閉部分集合の和として表せない閉集合）は、ただ1つの生成点 $x \in Z$ の閉包として $Z = \overline{\{x\}}$ と表される。
+\end{enumerate}
+\end{definition}
+
+第3章の $\mathrm{Spec}(R)$（特に $\mathrm{Spec}(\mathbb{Z})$）と第6章の $\mathrm{Spc}(\mathcal{K})$ は、いずれもスペクトル空間である（$\mathrm{Spc}(\mathcal{K})$ では補集合 $U(a) := \mathrm{Spc}(\mathcal{K}) \setminus \mathrm{supp}(a)$ たちが準コンパクト開集合の基 $\mathring{\mathcal{K}}(\mathrm{Spc}(\mathcal{K}))$ をなし、$U(a) \cap U(b) = U(a \oplus b)$ と有限交叉で閉じる）。
+
+スペクトル空間には、\textbf{特殊化順序を完全に反転させる双対位相}が存在する。これが第6章・第9章で登場した\textbf{トムソン部分集合}の本質を解き明かす鍵となる。
+
+\begin{definition}[構成可能位相と Hochster 双対 $X^\vee$]\label{appA:def:hochster}
+$X$ をスペクトル空間とし、$\mathring{\mathcal{K}}(X)$ を $X$ の準コンパクト開集合全体とする。
+\begin{enumerate}
+  \item \textbf{構成可能位相（constructible / patch topology）$X_{\mathrm{con}}$}: $\mathring{\mathcal{K}}(X)$ とその補集合族 $\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$ の両方を準開基とする $X$ 上の位相を構成可能位相という。$X_{\mathrm{con}}$ はコンパクト・Hausdorff・完全不連結な空間（Stone 空間）である。
+  \item \textbf{Hochster 双対（Hochster dual）$X^\vee$}: $X$ と同じ台集合の上に、$\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$（すなわち補集合が準コンパクト開である閉集合全体）を開基として入れた位相空間を $X^\vee$ と記す。
+\end{enumerate}
+\begin{itemize}
+  \item $X^\vee$ は再びスペクトル空間であり、$(X^\vee)^\vee = X$ を満たす。
+  \item $X$ の\textbf{トムソン部分集合}（補集合が準コンパクト開である閉集合たちの任意の和集合）は、ちょうど $X^\vee$ の\textbf{開集合}と完全に一致する！
+  \item 特殊化順序は完全に反転する：$y \in \overline{\{x\}}_X \iff x \in \overline{\{y\}}_{X^\vee}$。
+\end{itemize}
+\end{definition}
+
+$\mathrm{Spec}(\mathbb{Z})$ における通常の Zariski 位相と Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$ の対比を図~\ref{appA:fig:hochster} に示す（演習~\ref{appA:exer:hochster-z} で詳細を証明する）。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  pt/.style={draw=primary, rounded corners=3pt, fill=white, align=center, font=\scriptsize, inner sep=4pt, minimum width=1.65cm},
+  gen/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\scriptsize, inner sep=5pt, minimum width=2.8cm},
+  frame/.style={draw=primary, thick, rounded corners=6pt, fill=accentbg!45, inner sep=8pt},
+  arr/.style={->, thick, primary},
+  lbl/.style={font=\scriptsize, fill=accentbg!45, inner sep=1.5pt}
+]
+  % Left: Zariski topology on Spec(Z)
+  \node[font=\small\bfseries, text=primary] (Ztitle) at (0, 3.05) {通常の Zariski 位相 $\mathrm{Spec}(\mathbb{Z})$};
+  \node[gen] (Z0) at (0, 2.05) {生成点 $(0)$\\{\tiny（閉包は全体）}};
+  \node[pt] (Z2) at (-2.05, 0.0) {閉点 $(2)$};
+  \node[pt] (Z3) at (0.0, 0.0) {閉点 $(3)$};
+  \node[pt] (Zp) at (2.05, 0.0) {閉点 $(p)\,\cdots$};
+
+  \coordinate (Ztop) at (0, 3.25); \coordinate (Zbot) at (0, -0.45);
+  \node[frame, fit=(Ztop)(Zbot)(Ztitle)(Z0)(Z2)(Z3)(Zp)] (Zframe) {};
+  % Redraw nodes above frame background
+  \node[font=\small\bfseries, text=primary] at (Ztitle) {通常の Zariski 位相 $\mathrm{Spec}(\mathbb{Z})$};
+  \node[gen] (Z0f) at (Z0) {生成点 $(0)$\\{\tiny（閉包は全体）}};
+  \node[pt] (Z2f) at (Z2) {閉点 $(2)$};
+  \node[pt] (Z3f) at (Z3) {閉点 $(3)$};
+  \node[pt] (Zpf) at (Zp) {閉点 $(p)\,\cdots$};
+
+  \draw[arr] (Z0f.south west) -- (Z2f.north);
+  \draw[arr] (Z0f.south) -- node[lbl] {特殊化} (Z3f.north);
+  \draw[arr] (Z0f.south east) -- (Zpf.north);
+
+  % Right: Hochster dual Spec(Z)^v
+  \node[font=\small\bfseries, text=primary] (Dtitle) at (9.6, 3.05) {Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$};
+  \node[pt] (D2) at (7.55, 2.05) {孤立開点 $(2)$};
+  \node[pt] (D3) at (9.6, 2.05) {孤立開点 $(3)$};
+  \node[pt] (Dp) at (11.65, 2.05) {孤立開点 $(p)\,\cdots$};
+  \node[gen] (D0) at (9.6, 0.0) {閉点 $(0)$\\{\tiny（極限点）}};
+
+  \coordinate (Dtop) at (9.6, 3.25); \coordinate (Dbot) at (9.6, -0.45);
+  \node[frame, fit=(Dtop)(Dbot)(Dtitle)(D2)(D3)(Dp)(D0)] (Dframe) {};
+  % Redraw nodes above frame background
+  \node[font=\small\bfseries, text=primary] at (Dtitle) {Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$};
+  \node[pt] (D2f) at (D2) {孤立開点 $(2)$};
+  \node[pt] (D3f) at (D3) {孤立開点 $(3)$};
+  \node[pt] (Dpf) at (Dp) {孤立開点 $(p)\,\cdots$};
+  \node[gen] (D0f) at (D0) {閉点 $(0)$\\{\tiny（極限点）}};
+
+  \draw[arr] (D2f.south) -- (D0f.north west);
+  \draw[arr] (D3f.south) -- node[lbl] {反転特殊化} (D0f.north);
+  \draw[arr] (Dpf.south) -- (D0f.north east);
+
+  % Bidirectional bridge between frames
+  \draw[<->, very thick, primary] (Zframe.east) -- node[above, align=center, font=\scriptsize, yshift=3pt] {トムソン部分集合\\$\Updownarrow$\\双対の開集合} (Dframe.west);
+\end{tikzpicture}%
+}
+\caption{$\mathrm{Spec}(\mathbb{Z})$ の Zariski 位相（左）と Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$（右）の比較。Hochster 双対では特殊化矢印が反転し、$(0)$ が閉点、各素数 $(p)$ が孤立開点となり、トムソン部分集合がちょうど双対位相の開集合に一致する。}\label{appA:fig:hochster}
+\end{figure}
+
+\section{有界分配束の素スペクトル（Stone--Hochster 双対と Balmer スペクトル）}\label{appA:sec:lattice}
+スペクトル空間は、純粋に代数的な順序構造である\textbf{有界分配束}と完全に1対1に対応する。これを用いると、Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ を「支持の束の素スペクトル」として見通しよく再構成できる。
+
+\begin{definition}[有界分配束・素イデアル・束の素スペクトル $\mathrm{Spec}_{\mathrm{lat}}(L)$]\label{appA:def:lattice}
+\begin{enumerate}
+  \item \textbf{有界分配束（bounded distributive lattice）}: 集合 $L$ に2つの可換・結合的・冪等な二項演算 $\vee$（結び／上限）と $\wedge$（交わり／下限）、および最小元 $0$・最大元 $1$ が備わり、吸収律（$a \vee (a \wedge b) = a$, $a \wedge (a \vee b) = a$）と分配律（$a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$）および $a \vee 0 = a$, $a \wedge 1 = a$ を満たすとき、$(L, \vee, \wedge, 0, 1)$ を\textbf{有界分配束}という（順序は $a \le b \iff a \wedge b = a$ で定まる）。
+  \item \textbf{束の素イデアル（prime ideal）}: 真部分集合 $\mathfrak{p} \subsetneq L$ が、(i) $0 \in \mathfrak{p}$、(ii) $a \in \mathfrak{p}$ かつ $b \le a \implies b \in \mathfrak{p}$、(iii) $a, b \in \mathfrak{p} \implies a \vee b \in \mathfrak{p}$、(iv) $a \wedge b \in \mathfrak{p} \implies a \in \mathfrak{p}$ または $b \in \mathfrak{p}$ を満たすとき、$\mathfrak{p}$ を $L$ の\textbf{素イデアル}という。
+  \item \textbf{束の素スペクトル $\mathrm{Spec}_{\mathrm{lat}}(L)$}: $L$ の素イデアル全体の集合 $\mathrm{Spec}_{\mathrm{lat}}(L)$ に、各 $a \in L$ に対する集合
+  \[
+  D(a) \;:=\; \bigl\{\mathfrak{p} \in \mathrm{Spec}_{\mathrm{lat}}(L) \;\big|\; a \notin \mathfrak{p}\bigr\}
+  \]
+  を開基とする位相を入れた空間を $L$ の\textbf{素スペクトル}という。
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Stone--Hochster 双対と Balmer スペクトルの束論的再構成]\label{appA:thm:stone-hochster}
+\begin{enumerate}
+  \item \textbf{Stone--Hochster 双対（Stone 1937 / Hochster 1969）}: スペクトル空間とスペクトル写像（準コンパクト開集合の逆像が準コンパクト開となる連続写像）の圏は、有界分配束と有界束準同型の圏の双対圏（反圏）と圏同値である。対応は
+  \[
+  X \longmapsto \mathring{\mathcal{K}}(X), \qquad L \longmapsto \mathrm{Spec}_{\mathrm{lat}}(L)
+  \]
+  で与えられる。
+  \item \textbf{Balmer スペクトルの束論的再構成（Kock--Pitsch 2017）}: 本質的に小さい剛な tt-圏 $\mathcal{K}$ に対し、開支持 $U(a) := \mathrm{Spc}(\mathcal{K}) \setminus \mathrm{supp}(a)$（$a \in \mathcal{K}$）の全体がなす有界分配束
+  \[
+  L(\mathcal{K}) \;:=\; \bigl(\{U(a) \mid a \in \mathcal{K}\},\; \cup,\; \cap,\; \emptyset = U(\mathbf{1}),\; \mathrm{Spc}(\mathcal{K}) = U(0)\bigr)
+  \]
+  （ここで $U(a) \cap U(b) = U(a \oplus b)$、$U(a) \cup U(b) = U(a \otimes b)$）の素スペクトルは、各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ を束の素イデアル $\mathfrak{p}_{\mathcal{P}} := \{U(a) \mid a \notin \mathcal{P}\}$ へ送る写像によって Balmer スペクトルと自然に同相になる：
+  \[
+  \mathrm{Spc}(\mathcal{K}) \;\xrightarrow{\;\cong\;}\; \mathrm{Spec}_{\mathrm{lat}}(L(\mathcal{K})).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[(2) の同相の直接確認]
+$\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し $\mathfrak{p}_{\mathcal{P}} = \{U(a) \mid \mathcal{P} \notin U(a)\}$ は、$U(\mathbf{1}) = \emptyset \in \mathfrak{p}_{\mathcal{P}}$、$U(0) = \mathrm{Spc}(\mathcal{K}) \notin \mathfrak{p}_{\mathcal{P}}$、和集合閉性、および $U(a) \cap U(b) \in \mathfrak{p}_{\mathcal{P}} \iff \mathcal{P} \notin U(a) \cap U(b) \iff \mathcal{P} \notin U(a)$ または $\mathcal{P} \notin U(b)$ より $L(\mathcal{K})$ の素イデアルをなす。この対応は単射（$\mathfrak{p}_{\mathcal{P}_1} = \mathfrak{p}_{\mathcal{P}_2} \iff \{a \mid a \notin \mathcal{P}_1\} = \{a \mid a \notin \mathcal{P}_2\} \iff \mathcal{P}_1 = \mathcal{P}_2$）かつ全射（任意の $\mathfrak{p} \in \mathrm{Spec}_{\mathrm{lat}}(L(\mathcal{K}))$ に対し $\mathcal{P} := \{a \in \mathcal{K} \mid U(a) \notin \mathfrak{p}\}$ が素 $\otimes$-イデアルをなし $\mathfrak{p}_{\mathcal{P}} = \mathfrak{p}$）であり、さらに基本開集合が $D(U(a)) = \{\mathfrak{p}_{\mathcal{P}} \mid U(a) \notin \mathfrak{p}_{\mathcal{P}}\} = \{\mathcal{P} \mid \mathcal{P} \in U(a)\} = U(a)$ と完全に一致するため同相写像となる。
+\end{proof}
+
+
+\section{付録A 演習問題}\label{appA:sec:exercises}
+
+\subsection{基礎問題}
+
+\begin{exercise}[鎖条件の反例と Krull の定理]\label{appA:exer:krull}
+\begin{enumerate}
+  \item 自然数の集合 $(\mathbb{N}, \le)$（通常の大小順序）において、極大元が存在しないことを確かめ、Zorn の補題（補題~\ref{appA:lem:zorn}）のどの仮定が破れているかを述べよ。
+  \item Zorn の補題を用いて、単位元 $1 \neq 0$ をもつ任意の可換環 $R$ が少なくとも1つの極大イデアルをもつこと（Krull の定理）を証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{標準問題}
+
+\begin{exercise}[$\mathrm{Spec}(\mathbb{Z})$ の Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$ の決定]\label{appA:exer:hochster-z}
+$\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(p) \mid p \text{ は素数}\}$ について次を証明せよ：
+\begin{enumerate}
+  \item $\mathrm{Spec}(\mathbb{Z})$ の準コンパクト開集合 $\mathring{\mathcal{K}}(\mathrm{Spec}(\mathbb{Z}))$ をすべて列挙せよ（ヒント：$\mathrm{Spec}(\mathbb{Z})$ はネーター位相空間なので、すべての開集合が準コンパクトである）。
+  \item Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$ の開集合をすべて決定し、各素数 $(p)$ が $\mathrm{Spec}(\mathbb{Z})^\vee$ において孤立開点（$\{(p)\}$ が開集合）であり、$(0)$ が閉点（$\{(0)\}$ が閉集合）であることを証明せよ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{発展問題}
+
+\begin{exercise}[3元鎖の素スペクトルと Sierpiński 空間]\label{appA:exer:sierpinski}
+3元からなる全順序集合 $L = \{0 < a < 1\}$ は、$x \vee y = \max(x, y)$、$x \wedge y = \min(x, y)$ によって有界分配束をなす。
+\begin{enumerate}
+  \item $L$ の素イデアルをすべて求め、$\mathrm{Spec}_{\mathrm{lat}}(L)$ の開集合系（すべての開集合のリスト）を決定せよ。
+  \item $\mathrm{Spec}_{\mathrm{lat}}(L)$ が離散付値環のスペクトル $\mathrm{Spec}(k[t]_{(t)})$（2点からなる Sierpiński 空間：1つの閉点と1つの開生成点）と同相であることを示せ。
+\end{enumerate}
+\end{exercise}
+
+\subsection{演習問題の解答・ヒント}
+
+\begin{solution}\label{appA:sol:krull}
+\begin{enumerate}
+  \item 任意の $n \in \mathbb{N}$ に対して $n < n + 1 \in \mathbb{N}$ であるため、$(\mathbb{N}, \le)$ には極大元が存在しない。破れている仮定は「任意の空でない鎖が上界をもつこと」である（実際、鎖 $C = \mathbb{N}$ 自身は $\mathbb{N}$ 内に上界をもたない）。
+  \item $R$ の真イデアル全体の集合 $\Sigma := \{I \subsetneq R \mid I \text{ はイデアル}\}$ に包含関係 $\subseteq$ を入れる。$1 \neq 0$ より $\{0\} \in \Sigma$ ゆえ $\Sigma \neq \emptyset$ である。任意の空でない鎖 $\mathcal{C} \subseteq \Sigma$ に対し、和集合 $U := \bigcup_{I \in \mathcal{C}} I$ を考える。任意の $x, y \in U$ に対してある $I_1, I_2 \in \mathcal{C}$ で $x \in I_1, y \in I_2$ であり、$\mathcal{C}$ が鎖なので $I_1 \subseteq I_2$ または $I_2 \subseteq I_1$ が成り立つ。大きい方を $I$ とすれば $x, y \in I$ ゆえ $x - y \in I \subseteq U$ であり、任意の $r \in R$ で $rx \in I_1 \subseteq U$ となるため $U$ は $R$ のイデアルである。さらにすべての $I \in \mathcal{C}$ で $1 \notin I$ なので $1 \notin U$ となり、$U \in \Sigma$ は $\mathcal{C}$ の上界を与える。よって Zorn の補題（補題~\ref{appA:lem:zorn}）より $\Sigma$ は極大元 $\mathfrak{m}$ をもち、これが $R$ の極大イデアルである。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{appA:sol:hochster-z}
+\begin{enumerate}
+  \item $\mathrm{Spec}(\mathbb{Z})$ の閉集合は $\mathrm{Spec}(\mathbb{Z})$ 全体、空集合 $\emptyset$、および有限個の素数の集合 $\{(p_1), \dots, (p_r)\}$ である。したがって開集合（補集合）は、$\emptyset$、$\mathrm{Spec}(\mathbb{Z})$ 全体、および有限個の素数を除いた補有限集合 $\mathrm{Spec}(\mathbb{Z}) \setminus \{(p_1), \dots, (p_r)\}$ である。これらはいずれも準コンパクトなので（任意の開被覆から1つの空でない開集合を選べば残りは高々有限個の素数点のみであるため有限部分被覆がとれる）、これらすべてが $\mathring{\mathcal{K}}(\mathrm{Spec}(\mathbb{Z}))$ をなす。
+  \item 定義~\ref{appA:def:hochster} より、$\mathrm{Spec}(\mathbb{Z})^\vee$ の開基は $\mathring{\mathcal{K}}(\mathrm{Spec}(\mathbb{Z}))$ の補集合族、すなわち $\mathrm{Spec}(\mathbb{Z})$、$\emptyset$、および有限個の素数の集合 $\{(p_1), \dots, (p_r)\}$ である。これらの任意の和集合をとることで、$\mathrm{Spec}(\mathbb{Z})^\vee$ の開集合は「$\mathrm{Spec}(\mathbb{Z})$ 全体」または「素数点たちの任意の部分集合 $S \subseteq \{(p) \mid p \text{ は素数}\}$」の2種類に限られる（ちょうど第6章のトムソン部分集合全体に一致する！）。
+  \begin{itemize}
+    \item 特に、各素数 $p$ に対して1点集合 $\{(p)\}$ は開集合なので、$(p)$ は孤立開点である。
+    \item また、すべての素数点からなる集合 $S_{\mathrm{all}} = \mathrm{Spec}(\mathbb{Z}) \setminus \{(0)\}$ は開集合なので、その補集合 $\{(0)\}$ は $\mathrm{Spec}(\mathbb{Z})^\vee$ において閉集合（すなわち $(0)$ は閉点）である。
+  \end{itemize}
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{appA:sol:sierpinski}
+\begin{enumerate}
+  \item $L = \{0 < a < 1\}$ の真のイデアル（$0$ を含み下方閉で $\vee$-閉かつ $1$ を含まない部分集合）は、$\mathfrak{p}_0 := \{0\}$ と $\mathfrak{p}_a := \{0, a\}$ の2つだけである。全順序なので $x \wedge y = \min(x, y) \in \{x, y\}$ であり、両者とも自動的に素イデアルとなる：$\mathrm{Spec}_{\mathrm{lat}}(L) = \{\mathfrak{p}_0, \mathfrak{p}_a\}$。各元 $x \in L$ に対する基本開集合 $D(x) = \{\mathfrak{p} \mid x \notin \mathfrak{p}\}$ を計算すると、
+  \[
+  D(0) = \emptyset, \qquad D(a) = \{\mathfrak{p}_0\}, \qquad D(1) = \{\mathfrak{p}_0, \mathfrak{p}_a\}
+  \]
+  となる。したがって開集合系は $\bigl\{\emptyset,\; \{\mathfrak{p}_0\},\; \{\mathfrak{p}_0, \mathfrak{p}_a\}\bigr\}$ である。
+  \item 離散付値環 $R = k[t]_{(t)}$ の素イデアルは $(0)$ と極大イデアル $(t)$ の2つであり、$\mathrm{Spec}(R)$ の開集合系は $\bigl\{\emptyset,\; \{(0)\},\; \{(0), (t)\}\bigr\}$ である。したがって $\mathfrak{p}_0 \mapsto (0)$、$\mathfrak{p}_a \mapsto (t)$ で定まる全単射は開集合系を完全に保ち、$\mathrm{Spec}_{\mathrm{lat}}(L) \cong \mathrm{Spec}(k[t]_{(t)})$（Sierpiński 空間）は位相空間の同相写像である。
+\end{enumerate}
+\end{solution}
+
+\end{document}
