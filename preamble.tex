@@ -1,0 +1,411 @@
+% ============================================================================
+%  『算術的テンソル幾何学』商業数学書スタイル 共通プリアンブル (preamble.tex)
+%  対象環境: LuaLaTeX (TeX Live 2025/2026, ltjsbook)
+%
+%  使い方（マスターファイル main.tex の例）:
+%    \documentclass[lualatex,a4paper,10.5pt,twoside,openany]{ltjsbook}
+%    \input{preamble}
+%    \begin{document}
+%      ... \include{chapters/ch01} ...
+%    \end{document}
+%
+%  ※ 既存の ch01.tex〜ch12.tex・appendix_a.tex の全環境
+%    （definition, lemma, proposition, theorem, corollary, example,
+%      remark, exercise, solution, proof, \takeaway）および
+%    すべての数式演算子・TikZ色定義と完全互換です（本文の書き換え不要）。
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% 1. 日本語組版・欧文フォント設定 (LuaLaTeX / luatexja)
+% ----------------------------------------------------------------------------
+\usepackage{luatexja-fontspec}
+\usepackage{fontspec}
+
+% 原ノ味フォント（TeX Live 標準同梱）。Noto CJK を使う場合は下段に切替可
+\setmainjfont[
+  BoldFont = HaranoAjiGothic-Medium,
+  YokoFeatures = {JFM = prop}
+]{HaranoAjiMincho-Regular}
+\setsansjfont{HaranoAjiGothic-Medium}
+% \setmainjfont[BoldFont = Noto Sans CJK JP Medium]{Noto Serif CJK JP}
+% \setsansjfont{Noto Sans CJK JP Medium}
+
+% 欧文は数学書と調和する古典的セリフ体＋洗練されたサンセリフ体
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.92]
+\setmonofont{Latin Modern Mono}[Scale=0.90]
+
+\usepackage{microtype}
+
+% ----------------------------------------------------------------------------
+% 2. 版面設計（余白・行送り・段落組版）
+% ----------------------------------------------------------------------------
+% 商業数学書（B5/A4）に準じたゆとりある余白と和文段落字下げ（1全角）
+\usepackage[
+  a4paper,
+  top=24mm,
+  bottom=26mm,
+  inner=25mm,
+  outer=22mm,
+  headheight=15pt,
+  headsep=8mm,
+  footskip=12mm
+]{geometry}
+
+\linespread{1.18}
+\setlength{\parindent}{1\zw}
+\setlength{\parskip}{0pt plus 1pt}
+\emergencystretch=2em
+\raggedbottom
+
+% ----------------------------------------------------------------------------
+% 3. カラーパレット（濃紺 × スレートブルー × 落ち着いた臙脂）
+% ----------------------------------------------------------------------------
+\usepackage[dvipsnames,svgnames]{xcolor}
+
+% 既存 TikZ 図式と互換の基本3色
+\definecolor{primary}{HTML}{16325C}   % 濃紺（章見出し・定理・リンク）
+\definecolor{accentbg}{HTML}{F3F6FB}  % 淡い青灰（定理ボックス・TikZ背景）
+\definecolor{rulegray}{HTML}{CBD5E1}  % 繊細な罫線グレー
+
+% 拡張パレット（役割ごとの視覚的階層）
+\definecolor{secondary}{HTML}{2B5B84} % スレートブルー（命題・補題・節）
+\definecolor{accent}{HTML}{8C3B2B}    % 落ち着いた臙脂（定義のアクセント）
+\definecolor{defbg}{HTML}{FAF8F4}     % 温かみのある象牙色（定義ボックス）
+\definecolor{lembg}{HTML}{F8FAFC}     % ごく淡い寒色（命題・補題ボックス）
+\definecolor{exbg}{HTML}{F7F9F7}      % ごく淡い若草灰（具体例・演習）
+\definecolor{inkgray}{HTML}{475569}   % 落ち着いた本文補助色（柱・注記）
+
+% ----------------------------------------------------------------------------
+% 4. 数学パッケージ・演算子定義
+% ----------------------------------------------------------------------------
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{calc}
+\allowdisplaybreaks
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Spc}{Spc}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ker}{Ker}
+\DeclareMathOperator{\Coker}{Coker}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\colim}{colim}
+\DeclareMathOperator{\hocolim}{hocolim}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\id}{id}
+
+% ----------------------------------------------------------------------------
+% 5. 表・図・キャプション・リスト・TikZ
+% ----------------------------------------------------------------------------
+\usepackage{booktabs}
+\usepackage{tabularx}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\renewcommand{\arraystretch}{1.28}
+
+\usepackage{caption}
+\captionsetup{
+  format=hang,
+  font={small},
+  labelfont={sf,bf,color=primary},
+  labelsep=quad,
+  skip=8pt
+}
+
+\usepackage{enumitem}
+\setlist[enumerate]{
+  topsep=4pt,
+  itemsep=3pt,
+  parsep=0pt,
+  leftmargin=2.2em,
+  label=\textbf{\color{primary}\arabic*.}
+}
+\setlist[itemize]{
+  topsep=4pt,
+  itemsep=3pt,
+  parsep=0pt,
+  leftmargin=1.8em,
+  label=\textcolor{secondary}{\textbullet}
+}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+
+% ----------------------------------------------------------------------------
+% 6. 柱（ランニングヘッダー）とノンブル（fancyhdr）
+% ----------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+
+% 見開き左右で対称な書籍仕様の柱
+\renewcommand{\chaptermark}[1]{\markboth{第\thechapter 章\quad #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection\quad #1}}
+
+\fancyhead[LE]{\small\sffamily\color{inkgray}\textbf{\thepage}\hspace{1.2em}\leftmark}
+\fancyhead[RO]{\small\sffamily\color{inkgray}\rightmark\hspace{1.2em}\textbf{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% 章扉ページ用（柱なし・下部中央ノンブル）
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\sffamily\color{inkgray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ----------------------------------------------------------------------------
+% 7. 章・節・小節の見出しデザイン（titlesec）
+% ----------------------------------------------------------------------------
+\usepackage[explicit]{titlesec}
+
+% 章見出し：番号ラベル＋細い臙脂アクセント＋堂々たるサンセリフ章題
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily}
+  {%
+    \raggedright
+    {\fontsize{11}{13}\selectfont\bfseries\color{accent}\chapterprefixEN\ \thechapter}%
+    \hspace{0.8em}{\color{rulegray}\vrule width 0.8pt height 9pt depth 1pt}%
+    \hspace{0.8em}{\fontsize{11}{13}\selectfont\bfseries\color{inkgray}\chapterprefixJA}%
+  }
+  {8pt}
+  {%
+    \raggedright
+    {\fontsize{20}{26}\selectfont\bfseries\color{primary}#1}%
+    \par\vspace{6pt}%
+    {\color{primary}\rule{3.2cm}{1.6pt}}{\color{rulegray}\rule{\dimexpr\linewidth-3.2cm\relax}{0.6pt}}%
+  }
+\titlespacing*{\chapter}{0pt}{10pt}{24pt}
+
+% 節見出し：番号とタイトルを揃え、繊細な下線で区切る
+\titleformat{\section}
+  {\normalfont\sffamily\large\bfseries\color{primary}}
+  {\colorbox{primary}{\strut\color{white}\small\;\thesection\;}}
+  {0.6em}
+  {#1}
+  [\vspace{2pt}{\color{rulegray}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{10pt plus 2pt}
+
+% 小節見出し：スレートブルーの簡潔な階層表示
+\titleformat{\subsection}
+  {\normalfont\sffamily\normalsize\bfseries\color{secondary}}
+  {\thesubsection}
+  {0.6em}
+  {#1}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{6pt plus 1pt}
+
+% 段落見出し
+\titleformat{\paragraph}[runin]
+  {\normalfont\sffamily\bfseries\color{primary}}
+  {}
+  {0pt}
+  {#1\hspace{0.6em}}
+\titlespacing*{\paragraph}{0pt}{10pt plus 2pt}{0pt}
+
+% ----------------------------------------------------------------------------
+% 8. 定理・定義・補題・具体例・演習の洗練されたボックス設計
+%    （amsthm + tcolorbox のラッパー方式により既存本文と完全互換）
+% ----------------------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+
+% 見出しの和文タイポグラフィを統一するカスタムスタイル
+\newtheoremstyle{textbook-main}%
+  {0pt}{0pt}%            % ボックス側で上下余白を制御
+  {\normalfont}{}%       % 本文は立体明朝（和文数学書の標準）
+  {\sffamily\bfseries\color{primary}}{}%
+  {0.6em}%
+  {\thmname{#1}\;\thmnumber{#2}\thmnote{\;（#3）}}
+
+\newtheoremstyle{textbook-def}%
+  {0pt}{0pt}%
+  {\normalfont}{}%
+  {\sffamily\bfseries\color{accent}}{}%
+  {0.6em}%
+  {\thmname{#1}\;\thmnumber{#2}\thmnote{\;（#3）}}
+
+\newtheoremstyle{textbook-sub}%
+  {0pt}{0pt}%
+  {\normalfont}{}%
+  {\sffamily\bfseries\color{secondary}}{}%
+  {0.6em}%
+  {\thmname{#1}\;\thmnumber{#2}\thmnote{\;（#3）}}
+
+\newtheoremstyle{textbook-muted}%
+  {0pt}{0pt}%
+  {\normalfont}{}%
+  {\sffamily\bfseries\color{inkgray}}{}%
+  {0.6em}%
+  {\thmname{#1}\;\thmnumber{#2}\thmnote{\;（#3）}}
+
+% カウンタ設計（章番号連動：定義・補題・命題・定理・系は共通通し番号）
+\theoremstyle{textbook-def}
+\newtheorem{definition}{定義}[chapter]
+
+\theoremstyle{textbook-main}
+\newtheorem{theorem}[definition]{定理}
+
+\theoremstyle{textbook-sub}
+\newtheorem{proposition}[definition]{命題}
+\newtheorem{lemma}[definition]{補題}
+\newtheorem{corollary}[definition]{系}
+\newtheorem{example}{具体例}[chapter]
+\newtheorem{exercise}{演習}[chapter]
+
+\theoremstyle{textbook-muted}
+\newtheorem{remark}{注意・反例}[chapter]
+\newtheorem{solution}{解答}[chapter]
+
+% --- 役割ごとの tcolorbox 装飾（すべてページ跨ぎ breakable 対応） ---
+\tcbset{
+  tb-common/.style={
+    enhanced,
+    breakable,
+    sharp corners=west,
+    arc=2.5pt,
+    boxrule=0pt,
+    top=8pt, bottom=8pt, left=11pt, right=11pt,
+    before skip=11pt plus 3pt minus 2pt,
+    after skip=11pt plus 3pt minus 2pt,
+  }
+}
+
+% 定理：濃紺の左帯＋淡青背景＋繊細な外枠（章の主役として際立たせる）
+\tcolorboxenvironment{theorem}{
+  tb-common,
+  colback=accentbg,
+  borderline west={2.8pt}{0pt}{primary},
+  borderline north={0.4pt}{0pt}{rulegray},
+  borderline south={0.4pt}{0pt}{rulegray},
+  borderline east={0.4pt}{0pt}{rulegray},
+}
+
+% 定義：臙脂の左帯＋象牙色背景（定理と一目で区別できる配色）
+\tcolorboxenvironment{definition}{
+  tb-common,
+  colback=defbg,
+  borderline west={2.8pt}{0pt}{accent},
+  borderline north={0.4pt}{0pt}{accent!20},
+  borderline south={0.4pt}{0pt}{accent!20},
+  borderline east={0.4pt}{0pt}{accent!20},
+}
+
+% 命題・補題・系：スレートブルーの左帯＋ごく淡い寒色背景
+\tcolorboxenvironment{proposition}{
+  tb-common,
+  colback=lembg,
+  borderline west={2.0pt}{0pt}{secondary},
+}
+\tcolorboxenvironment{lemma}{
+  tb-common,
+  colback=lembg,
+  borderline west={2.0pt}{0pt}{secondary},
+}
+\tcolorboxenvironment{corollary}{
+  tb-common,
+  colback=lembg,
+  borderline west={2.0pt}{0pt}{secondary!75},
+}
+
+% 具体例：落ち着いた左細線＋ごく淡い若草灰背景
+\tcolorboxenvironment{example}{
+  tb-common,
+  colback=exbg,
+  borderline west={1.6pt}{0pt}{secondary!55},
+  top=7pt, bottom=7pt,
+}
+
+% 注意・反例：主張を邪魔しないミニマルな左細線のみ
+\tcolorboxenvironment{remark}{
+  tb-common,
+  colback=white,
+  borderline west={1.2pt}{0pt}{inkgray!50},
+  top=4pt, bottom=4pt,
+  before skip=8pt, after skip=8pt,
+}
+
+% 演習・解答：問題集パートの視認性を高める整理された枠
+\tcolorboxenvironment{exercise}{
+  tb-common,
+  colback=white,
+  borderline west={2.0pt}{0pt}{primary!70},
+  borderline north={0.4pt}{0pt}{rulegray},
+  borderline south={0.4pt}{0pt}{rulegray},
+  borderline east={0.4pt}{0pt}{rulegray},
+}
+\tcolorboxenvironment{solution}{
+  tb-common,
+  colback=lembg!60,
+  borderline west={1.4pt}{0pt}{inkgray!60},
+  top=6pt, bottom=6pt,
+}
+
+% 証明環境：洗練された見出しと濃紺の QED マーク
+\renewcommand{\proofname}{\sffamily\bfseries\color{inkgray}証明}
+\renewcommand{\qedsymbol}{\textcolor{primary}{\ensuremath{\square}}}
+
+% まとめコールアウト（\takeaway{見出し}{本文}）
+\newcommand{\takeaway}[2]{%
+  \begin{tcolorbox}[
+    enhanced, breakable,
+    colback=accentbg,
+    colframe=primary!35,
+    boxrule=0.5pt,
+    borderline west={3pt}{0pt}{primary},
+    arc=2pt,
+    top=8pt, bottom=8pt, left=12pt, right=12pt,
+    before skip=10pt, after skip=10pt,
+    title={\sffamily\bfseries\small #1},
+    coltitle=white,
+    colbacktitle=primary,
+    attach boxed title to top left={xshift=10pt, yshift*=-\tcboxedtitleheight/2},
+    boxed title style={arc=2pt, boxrule=0pt, top=2pt, bottom=2pt, left=7pt, right=7pt}
+  ]
+    #2
+  \end{tcolorbox}%
+}
+
+% ----------------------------------------------------------------------------
+% 8.5. 索引（imakeidx + upmendex による五十音順・アルファベット順自動生成）
+% ----------------------------------------------------------------------------
+\usepackage{imakeidx}
+\makeindex[
+  program=upmendex,
+  options=-s index.ist,
+  intoc,
+  title=索引,
+  columns=2
+]
+
+% 付録（\appendix）以降の見出しと柱を「付録 A」表記へ自動切替
+\newcommand{\chapterprefixEN}{CHAPTER}
+\newcommand{\chapterprefixJA}{第\,\thechapter\,章}
+\let\origappendix\appendix
+\renewcommand{\appendix}{%
+  \origappendix
+  \renewcommand{\chapterprefixEN}{APPENDIX}%
+  \renewcommand{\chapterprefixJA}{付録\,\thechapter}%
+  \renewcommand{\chaptermark}[1]{\markboth{付録\thechapter\quad ##1}{}}%
+}
+
+% ----------------------------------------------------------------------------
+% 9. ハイパーリンク・PDF しおり設定（必ずプリアンブル末尾に配置）
+% ----------------------------------------------------------------------------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=secondary,
+  urlcolor=secondary,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={算術的テンソル幾何学},
+  pdfauthor={ruca-maths}
+}

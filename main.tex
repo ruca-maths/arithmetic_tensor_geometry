@@ -1,0 +1,68 @@
+\documentclass[lualatex,a4paper,10.5pt,twoside,openany]{ltjsbook}
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+%  扉ページ（Title Page）
+% ============================================================================
+\frontmatter
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{flushleft}
+\vspace*{2.2cm}
+{\sffamily\fontsize{11}{14}\selectfont\bfseries\color{accent}SYSTEMATIC INTRODUCTION TO ARITHMETIC TENSOR GEOMETRY}\par
+\vspace{0.8cm}
+{\color{primary}\rule{4.5cm}{2.2pt}}\par
+\vspace{1.2cm}
+{\sffamily\fontsize{32}{40}\selectfont\bfseries\color{primary}算術的テンソル幾何学}\par
+\vspace{0.6cm}
+{\sffamily\fontsize{15}{20}\selectfont\color{secondary}初学者のための体系的入門}\par
+\vspace{0.5cm}
+{\color{rulegray}\rule{\linewidth}{0.8pt}}\par
+\vspace{1.2cm}
+{\large\color{inkgray} テンソル積・圏論・導来圏・Balmer スペクトル・層化・淡中圏・モチーフから漸近スペクトルへ}\par
+\vfill
+{\sffamily\normalsize\color{primary}\textbf{全12章・付録A 統合版}}\par
+\vspace{4pt}
+{\small\color{inkgray} LuaLaTeX / ltjsbook 組版・索引および参考文献付き}\par
+\end{flushleft}
+\end{titlepage}
+
+% ============================================================================
+%  目次（Table of Contents）
+% ============================================================================
+\tableofcontents
+
+% ============================================================================
+%  本文（第1章〜第12章）
+% ============================================================================
+\mainmatter
+\include{chapters/ch01}
+\include{chapters/ch02}
+\include{chapters/ch03}
+\include{chapters/ch04}
+\include{chapters/ch05}
+\include{chapters/ch06}
+\include{chapters/ch07}
+\include{chapters/ch08}
+\include{chapters/ch09}
+\include{chapters/ch10}
+\include{chapters/ch11}
+\include{chapters/ch12}
+
+% ============================================================================
+%  付録
+% ============================================================================
+\appendix
+\include{chapters/appendix_a}
+
+% ============================================================================
+%  後付（参考文献・索引）
+% ============================================================================
+\backmatter
+\input{references}
+\clearpage
+\printindex
+
+\end{document}

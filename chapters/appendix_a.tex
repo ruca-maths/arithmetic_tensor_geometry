@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,fit}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 付録A}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}付録A}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Appendix Numbering Scheme ---
-\renewcommand{\thesection}{A.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{A.\arabic{figure}}
-\renewcommand{\thetable}{A.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{A.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{A.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{A.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{A.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{A.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 付録A}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 集合論的基礎・Zorn の補題とスペクトル空間の位相}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{集合論的基礎・Zorn の補題とスペクトル空間の位相}\label{appA:chap}
 
 本付録では、第3章（$\mathrm{Spec}(R)$）および第6章〜第9章（Balmer スペクトル・トムソン部分集合・層化）の土台を支える集合論と一般位相の3つの道具——\textbf{Zorn の補題}、\textbf{スペクトル空間と Hochster 双対}、および\textbf{有界分配束の素スペクトル}——を自己完結的に整理する。本文の証明を読む際の参照資料として活用してほしい。
 
@@ -123,7 +6,7 @@
 \section{半順序集合と Zorn の補題}\label{appA:sec:zorn}
 素イデアルや素 $\otimes$-イデアルの存在証明には、無限の段階にわたる極大元の存在を保証する \textbf{Zorn の補題} が不可欠である。
 
-\begin{definition}[半順序集合・鎖・上界・極大元]\label{appA:def:poset}
+\begin{definition}[半順序集合・鎖・上界・極大元]\label{appA:def:poset}\index{はんじゅんじょしゅうごう@半順序集合}
 集合 $P$ 上の二項関係 $\le$ が反射律（$a \le a$）、反対称律（$a \le b$ かつ $b \le a \implies a = b$）、推移律（$a \le b$ かつ $b \le c \implies a \le c$）を満たすとき、$(P, \le)$ を\textbf{半順序集合（partially ordered set, poset）}という。
 \begin{enumerate}
   \item \textbf{鎖（chain / 全順序部分集合）}: 部分集合 $C \subseteq P$ の任意の2元 $x, y \in C$ が比較可能（$x \le y$ または $y \le x$）であるとき、$C$ を $P$ の\textbf{鎖}という。
@@ -132,7 +15,7 @@
 \end{enumerate}
 \end{definition}
 
-\begin{lemma}[Zorn の補題]\label{appA:lem:zorn}
+\begin{lemma}[Zorn の補題]\label{appA:lem:zorn}\index{つぉるんのほだい@Zorn の補題}
 空でない半順序集合 $(P, \le)$ において、任意の空でない鎖 $C \subseteq P$ が $P$ 内に上界をもつ（帰納的半順序集合である）ならば、$P$ は少なくとも1つの\textbf{極大元}をもつ。（\emph{注}：Zermelo--Fraenkel 集合論 $\mathrm{ZF}$ のもとで、Zorn の補題は\textbf{選択公理（Axiom of Choice）}と同値である。）
 \end{lemma}
 
@@ -145,7 +28,7 @@
 \section{スペクトル空間の公理と Hochster 双対}\label{appA:sec:spectral}
 可換環の Zariski スペクトル $\mathrm{Spec}(R)$ や tt-圏の Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ は、一般には Hausdorff 空間ではない（例えば $\mathrm{Spec}(\mathbb{Z})$ の生成点 $(0)$ は任意の空でない開集合に含まれる）。Melvin Hochster (1969) は、可換環の Zariski スペクトルとして現れる位相空間を純粋に位相的公理で完全に特徴付けた。
 
-\begin{definition}[スペクトル空間：Hochster 1969]\label{appA:def:spectral}
+\begin{definition}[スペクトル空間：Hochster 1969]\label{appA:def:spectral}\index{すぺくとるくうかん@スペクトル空間}\index{せい@醒（sober）}
 位相空間 $X$ が次の4条件をすべて満たすとき、$X$ を\textbf{スペクトル空間（spectral space / Hochster 空間）}という：
 \begin{enumerate}
   \item \textbf{準コンパクト（quasi-compact）}: $X$ の任意の開被覆は有限部分被覆をもつ。
@@ -159,7 +42,7 @@
 
 スペクトル空間には、\textbf{特殊化順序を完全に反転させる双対位相}が存在する。これが第6章・第9章で登場した\textbf{トムソン部分集合}の本質を解き明かす鍵となる。
 
-\begin{definition}[構成可能位相と Hochster 双対 $X^\vee$]\label{appA:def:hochster}
+\begin{definition}[構成可能位相と Hochster 双対 $X^\vee$]\label{appA:def:hochster}\index{ほっくすたーそうつい@Hochster 双対 $X^\vee$}\index{こうせいかのういそう@構成可能位相}
 $X$ をスペクトル空間とし、$\mathring{\mathcal{K}}(X)$ を $X$ の準コンパクト開集合全体とする。
 \begin{enumerate}
   \item \textbf{構成可能位相（constructible / patch topology）$X_{\mathrm{con}}$}: $\mathring{\mathcal{K}}(X)$ とその補集合族 $\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$ の両方を準開基とする $X$ 上の位相を構成可能位相という。$X_{\mathrm{con}}$ はコンパクト・Hausdorff・完全不連結な空間（Stone 空間）である。
@@ -235,7 +118,7 @@ $\mathrm{Spec}(\mathbb{Z})$ における通常の Zariski 位相と Hochster 双
 \section{有界分配束の素スペクトル（Stone--Hochster 双対と Balmer スペクトル）}\label{appA:sec:lattice}
 スペクトル空間は、純粋に代数的な順序構造である\textbf{有界分配束}と完全に1対1に対応する。これを用いると、Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ を「支持の束の素スペクトル」として見通しよく再構成できる。
 
-\begin{definition}[有界分配束・素イデアル・束の素スペクトル $\mathrm{Spec}_{\mathrm{lat}}(L)$]\label{appA:def:lattice}
+\begin{definition}[有界分配束・素イデアル・束の素スペクトル $\mathrm{Spec}_{\mathrm{lat}}(L)$]\label{appA:def:lattice}\index{ゆうかいぶんぱいそく@有界分配束}
 \begin{enumerate}
   \item \textbf{有界分配束（bounded distributive lattice）}: 集合 $L$ に2つの可換・結合的・冪等な二項演算 $\vee$（結び／上限）と $\wedge$（交わり／下限）、および最小元 $0$・最大元 $1$ が備わり、吸収律（$a \vee (a \wedge b) = a$, $a \wedge (a \vee b) = a$）と分配律（$a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$）および $a \vee 0 = a$, $a \wedge 1 = a$ を満たすとき、$(L, \vee, \wedge, 0, 1)$ を\textbf{有界分配束}という（順序は $a \le b \iff a \wedge b = a$ で定まる）。
   \item \textbf{束の素イデアル（prime ideal）}: 真部分集合 $\mathfrak{p} \subsetneq L$ が、(i) $0 \in \mathfrak{p}$、(ii) $a \in \mathfrak{p}$ かつ $b \le a \implies b \in \mathfrak{p}$、(iii) $a, b \in \mathfrak{p} \implies a \vee b \in \mathfrak{p}$、(iv) $a \wedge b \in \mathfrak{p} \implies a \in \mathfrak{p}$ または $b \in \mathfrak{p}$ を満たすとき、$\mathfrak{p}$ を $L$ の\textbf{素イデアル}という。
@@ -247,7 +130,7 @@ $\mathrm{Spec}(\mathbb{Z})$ における通常の Zariski 位相と Hochster 双
 \end{enumerate}
 \end{definition}
 
-\begin{theorem}[Stone--Hochster 双対と Balmer スペクトルの束論的再構成]\label{appA:thm:stone-hochster}
+\begin{theorem}[Stone--Hochster 双対と Balmer スペクトルの束論的再構成]\label{appA:thm:stone-hochster}\index{すとーんほっくすたーそうつい@Stone--Hochster 双対}
 \begin{enumerate}
   \item \textbf{Stone--Hochster 双対（Stone 1937 / Hochster 1969）}: スペクトル空間とスペクトル写像（準コンパクト開集合の逆像が準コンパクト開となる連続写像）の圏は、有界分配束と有界束準同型の圏の双対圏（反圏）と圏同値である。対応は
   \[
@@ -331,5 +214,3 @@ $\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(p) \mid p \text{ は素数}\}$ に�
   \item 離散付値環 $R = k[t]_{(t)}$ の素イデアルは $(0)$ と極大イデアル $(t)$ の2つであり、$\mathrm{Spec}(R)$ の開集合系は $\bigl\{\emptyset,\; \{(0)\},\; \{(0), (t)\}\bigr\}$ である。したがって $\mathfrak{p}_0 \mapsto (0)$、$\mathfrak{p}_a \mapsto (t)$ で定まる全単射は開集合系を完全に保ち、$\mathrm{Spec}_{\mathrm{lat}}(L) \cong \mathrm{Spec}(k[t]_{(t)})$（Sierpiński 空間）は位相空間の同相写像である。
 \end{enumerate}
 \end{solution}
-
-\end{document}

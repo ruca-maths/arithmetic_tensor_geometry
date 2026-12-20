@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第8章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第8章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{8.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{8.\arabic{figure}}
-\renewcommand{\thetable}{8.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{8.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{8.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{8.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{8.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{8.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第8章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 局所化・完備化と $p$ 進・有限体のテンソル幾何}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{局所化・完備化と $p$ 進・有限体のテンソル幾何}\label{c8:chap}
 
 第7章では、整数環 $\mathbb{Z}$ の完全複体圏に対し基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$（第7章定理~\ref{c7:thm:spc-z}）を証明し、素数全体が織りなす大域的スペクトルの全体像を掴んだ。現代数論では、この大域的空間 $\mathrm{Spec}(\mathbb{Z})$ を\textbf{ただ1つの素数 $p$ にズームイン}して調べる（局所化 $\mathbb{Z}_{(p)}$・$p$ 進完備化 $\mathbb{Z}_p$・剰余体 $\mathbb{F}_p$ への還元）ことと、各素数 $p$ での局所情報を再び大域へ貼り合わせる\textbf{局所-大域原理}が中心的な役割を果たす。
 
@@ -129,7 +12,7 @@
 
 直観的には、$\mathcal{J}$ に属する対象を $0$ とみなすことは、「錐 $\mathrm{Cone}(f)$ が $\mathcal{J}$ に属するような射 $f: a \to b$ をすべて同型とみなす（逆射を形式的に付け加える）」ことと完全に同値である。
 
-\begin{definition}[Verdier 商 $\mathcal{K}/\mathcal{J}$ と冪等完備化 $\mathcal{K}^\natural$]\label{c8:def:verdier}
+\begin{definition}[Verdier 商 $\mathcal{K}/\mathcal{J}$ と冪等完備化 $\mathcal{K}^\natural$]\label{c8:def:verdier}\index{ゔぇるでぃえしょう@Verdier 商}\index{かるーびかんびか@Karoubi 完備化}
 $(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を厚 $\otimes$-イデアルとする。
 \begin{enumerate}
   \item \textbf{Verdier 商（Verdier 局所化）$\mathcal{K}/\mathcal{J}$}: $\mathcal{K}$ の射のクラス
@@ -190,7 +73,7 @@ $\mathcal{K}$ を tt-圏とする。
 \section{離散付値環 $\mathbb{Z}_p$ のテンソル三角幾何}\label{c8:sec:zp}
 整数環 $\mathbb{Z}$ を1つの素数 $p$ に局所化した $\mathbb{Z}_{(p)}$、およびさらに $p$ 進完備化した \textbf{$p$ 進整数環 $\mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$}（第3章~\ref{c3:sec:dvr-dedekind} 節）は、ともに\textbf{離散付値環（DVR）}——唯一の非零素イデアル $(p)$ をもつ単項イデアル整域（PID）——である。$\mathbb{Z}_p$ の分数体は \textbf{$p$ 進数体 $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$}（標数 $0$）、剰余体は\textbf{有限体 $\mathbb{F}_p = \mathbb{Z}_p/p\mathbb{Z}_p$}（標数 $p$）であり、$\mathbb{Z}_p$ は標数 $0$ と標数 $p$ を1つの環の中に橋渡しする\textbf{混合標数（mixed characteristic）} の最も基本的な舞台である。
 
-\begin{theorem}[$\mathbb{Z}_p$ の Balmer スペクトルと Sierpiński 空間]\label{c8:thm:spc-zp}
+\begin{theorem}[$\mathbb{Z}_p$ の Balmer スペクトルと Sierpiński 空間]\label{c8:thm:spc-zp}\index{ぴーしんせいすうかん@$p$ 進整数環 $\mathbb{Z}_p$}
 素数 $p$ に対し、$p$ 進整数環 $\mathbb{Z}_p$ の完全複体圏 $D^{\mathrm{perf}}(\mathbb{Z}_p)$ の Balmer スペクトルは、ちょうど2点からなる位相空間（\textbf{Sierpiński 空間}）である：
 \[
   \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z}_p)\right) \;=\; \bigl\{\mathcal{P}(0),\; \mathcal{P}(p)\bigr\} \;\cong\; \mathrm{Spec}(\mathbb{Z}_p) \;=\; \bigl\{(0),\; (p)\bigr\}.
@@ -295,7 +178,7 @@ tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（con
 \]
 を\textbf{拡大群（Ext 群）}という（第4章の $\mathrm{Tor}$ 関手の反変 $\mathrm{Hom}$ 版であり、$n = 0$ では $\mathrm{Ext}^0_{kG}(M, N) \cong \mathrm{Hom}_{kG}(M, N)$ である）。また、関手 $\mathrm{Hom}_{kG}(-, I)$ が完全となる $kG$-加群 $I$ を\textbf{入射加群（injective module）}という。有限次元群環 $kG$ は\textbf{自己入射的（self-injective）}——すなわち有限生成射影 $kG$-加群と有限生成入射 $kG$-加群が完全に一致する——という著しい性質をもつ（$kG$ 上の双対 $\mathrm{Hom}_k(kG, k) \cong kG$ が $kG$-加群として同型であるため）。その結果、任意の有限次元 $kG$-加群 $M$ に対し、最小の入射（＝射影）加群への単射 $0 \to M \to I(M)$（\textbf{入射包絡}）と最小の射影加群からの全射 $P(M) \twoheadrightarrow M \to 0$（\textbf{射影被覆}）がともに存在し、以下の三角構造が自然に構成される。
 
-\begin{definition}[安定加群圏 $\mathrm{stmod}(\mathbb{F}_q G)$ と群コホモロジー環 $H^\bullet(G, \mathbb{F}_q)$]\label{c8:def:stmod}
+\begin{definition}[安定加群圏 $\mathrm{stmod}(\mathbb{F}_q G)$ と群コホモロジー環 $H^\bullet(G, \mathbb{F}_q)$]\label{c8:def:stmod}\index{あんていかぐんけん@安定加群圏 $\mathrm{stmod}(kG)$}
 $k := \mathbb{F}_q$ を標数 $p > 0$ の有限体、$G$ を有限群とする。群環 $kG$ は自己入射的な有限次元 $k$-代数である。
 \begin{enumerate}
   \item \textbf{安定加群圏（stable module category）$\mathrm{stmod}(kG)$}:
@@ -321,7 +204,7 @@ $k := \mathbb{F}_q$ を標数 $p > 0$ の有限体、$G$ を有限群とする�
 
 第7章~\ref{c7:sec:comparison} 節の比較写像 $\rho_{\mathcal{K}}$ を次数付き自己準同型環 $\mathrm{End}^\bullet_{\mathcal{K}}(\mathbf{1}) := \bigoplus_{n \in \mathbb{Z}} \mathrm{Hom}_{\mathcal{K}}(\mathbf{1}, \Sigma^n \mathbf{1})$ へ自然に拡張する（$\mathcal{P} \mapsto \{f \in \mathrm{End}^n_{\mathcal{K}}(\mathbf{1}) \mid \mathrm{Cone}(f) \notin \mathcal{P}\}$）ことで、モジュラー表現論の金字塔である次の定理が Balmer スペクトルとして統一的に記述される。
 
-\begin{theorem}[Benson–Carlson–Rickard 1997 / Balmer 2005, Corollary 5.10]\label{c8:thm:bcr-balmer}
+\begin{theorem}[Benson–Carlson–Rickard 1997 / Balmer 2005, Corollary 5.10]\label{c8:thm:bcr-balmer}\index{こほもろじーかん@群コホモロジー環 $H^*(G, k)$}
 有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
 \[
   \mathrm{Spc}\!\left(\mathrm{stmod}(\mathbb{F}_q G)\right) \;\xrightarrow{\;\cong\;}\; \mathrm{Proj}\!\left(H^\bullet(G, \mathbb{F}_q)\right)
@@ -414,5 +297,3 @@ $D^{\mathrm{perf}}(\mathbb{Z})$ 上の局所化関手の族 $\{-\otimes_{\mathbb
   \item \textbf{完備化族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_p$ の保存性}: 各素数 $p$ に対し $\mathbb{Z}_p / p\mathbb{Z}_p \cong \mathbb{F}_p = \kappa((p))$ なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば $(X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p) \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{F}_p \simeq X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \simeq 0$ である。第7章補題~\ref{c7:lem:nakayama-residue}（剰余体判定）により $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ が従うため、すべての素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば上記より $X \simeq 0$ である。
 \end{itemize}
 \end{solution}
-
-\end{document}

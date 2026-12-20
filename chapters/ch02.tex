@@ -1,101 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第2章 圏・関手・自然変換とモノイド圏}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第2章 圏・関手・自然変換とモノイド圏}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter-2 Numbering Scheme ---
-\renewcommand{\thesection}{2.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{2.\arabic{figure}}
-\renewcommand{\thetable}{2.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{2.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{2.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{2.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{2.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{2.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第2章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 圏・関手・自然変換とモノイド圏}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{圏論の言葉と対称モノイド圏}\label{c2:chap}
 
 第1章では、可換環 $R$ 上の加群のテンソル積 $M \otimes_R N$ を「双線形写像を線形写像へ分解する普遍性」によって定義し、その存在・一意性・基本代数法則（交換律・単位律・結合律・直和分配律）および右完全性を一つひとつ手で証明した。
 
@@ -149,7 +52,7 @@
 
 圏と圏の間の「構造を保つ対応」を\textbf{関手}といい、さらに2つの関手の間の「整合的な対応」を\textbf{自然変換}という。
 
-\begin{definition}[関手・双関手・自然変換・圏同値]\label{c2:def:functor}
+\begin{definition}[関手・双関手・自然変換・圏同値]\label{c2:def:functor}\index{かんしゅ@関手}\index{しぜんへんかん@自然変換}\index{けんどうち@圏同値}
 $\mathcal{C}, \mathcal{D}, \mathcal{E}$ を圏とする。
 \begin{enumerate}
   \item \textbf{共変関手（covariant functor）} $F: \mathcal{C} \to \mathcal{D}$ とは、各対象 $X \in \mathcal{C}$ に対象 $F(X) \in \mathcal{D}$ を、各射 $f: X \to Y$ に射 $F(f): F(X) \to F(Y)$ を対応させ、
@@ -217,7 +120,7 @@ $\mathcal{C}$ を局所小圏とする。共変関手 $F: \mathcal{C} \to \mathb
 
 米田の補題の直観的な意味は明快である。「ある対象 $A$ からの射全体 $\mathrm{Hom}_{\mathcal{C}}(A, -)$ から別の関手 $F$ への自然な対応 $\eta$ は、実は『$A$ 自身の恒等射 $\mathrm{id}_A$ が $F(A)$ のどの元へ送られるか』というたった1つのデータ $\eta_A(\mathrm{id}_A) \in F(A)$ によって完全に決まる」という主張である。テンソル積の例でいえば、自然同型 $\Phi: \mathrm{Hom}_R(M \otimes_R N, -) \xrightarrow{\cong} \mathrm{Bil}_R(M, N; -)$ に対して恒等写像 $\mathrm{id}_{M \otimes_R N}$ が送られる先 $\Phi_{M \otimes_R N}(\mathrm{id}_{M \otimes_R N}) \in \mathrm{Bil}_R(M, N; M \otimes_R N)$ こそが、標準双線形写像 $\iota: M \times N \to M \otimes_R N$ にほかならない。
 
-\begin{lemma}[米田の補題 / Yoneda Lemma]\label{c2:lem:yoneda}
+\begin{lemma}[米田の補題 / Yoneda Lemma]\label{c2:lem:yoneda}\index{よねだのほだい@米田の補題}
 $\mathcal{C}$ を局所小圏、$A \in \mathcal{C}$ を対象、$F: \mathcal{C} \to \mathbf{Set}$ を共変関手とする。$\mathrm{Hom}_{\mathcal{C}}(A, -)$ から $F$ への自然変換全体の集まりを $\mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F)$ と記すとき、写像
 \[
   \Phi : \mathrm{Nat}(\mathrm{Hom}_{\mathcal{C}}(A, -), F) \longrightarrow F(A), \qquad \eta \longmapsto \eta_A(\mathrm{id}_A)
@@ -291,7 +194,7 @@ $\mathcal{C}, \mathcal{D}$ を局所小圏とし、$F: \mathcal{C} \to \mathcal{
 
 この概念の最も重要かつ具体的な実例が、テンソル積関手と Hom 関手を結ぶ\textbf{テンソル-Hom 随伴}である。直観的には、2変数の線形化写像 $f: M \otimes_R N \to P$ を「まず $m \in M$ を1つ受け取り、残りの変数 $n \in N$ に対する線形写像 $n \mapsto f(m \otimes n)$ を返す写像」へ読み替える操作（計算機科学でいう\textbf{カリー化}に相当する）が、完全な1対1対応を与えるという定理である。
 
-\begin{theorem}[テンソル-Hom 随伴]\label{c2:thm:tensor-hom}
+\begin{theorem}[テンソル-Hom 随伴]\label{c2:thm:tensor-hom}\index{てんそるほむずいはん@テンソル-Hom 随伴}
 $R$ を可換環、$N$ を任意の $R$-加群とする。このとき、2つの共変関手
 \[
   -\otimes_R N : \mathbf{Mod}_R \longrightarrow \mathbf{Mod}_R, \qquad \mathrm{Hom}_R(N, -) : \mathbf{Mod}_R \longrightarrow \mathbf{Mod}_R
@@ -375,7 +278,7 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
 
 第1章命題~\ref{c1:prop:tensor-props} で証明したテンソル積の「結合律・単位律・交換律」を、一般の圏の上の公理として抽象化したものが\textbf{対称モノイド圏}である。本書の第6章で定義する「テンソル三角圏」も、第10章で定義する「淡中圏」も、すべてこの対称モノイド圏を土台としている。
 
-\begin{definition}[対称モノイド圏]\label{c2:def:smc}
+\begin{definition}[対称モノイド圏]\label{c2:def:smc}\index{たいしょうものいどけん@対称モノイド圏}
 \textbf{対称モノイド圏（symmetric monoidal category）}とは、圏 $\mathcal{C}$、双関手（2変数共変関手）$\otimes: \mathcal{C} \times \mathcal{C} \to \mathcal{C}$、\textbf{単位対象（unit object）} $\mathbf{1} \in \mathcal{C}$、および次の4つの自然同型
 \begin{itemize}
   \item \textbf{結合律子（associator）}：$\alpha_{X, Y, Z} : (X \otimes Y) \otimes Z \xrightarrow{\;\cong\;} X \otimes (Y \otimes Z)$
@@ -458,7 +361,7 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
 
 次に、対称モノイド圏の中で「有限次元ベクトル空間の双対空間 $\mathrm{Hom}_k(V, k)$」の性質を圏論的に抽出した\textbf{双対可能対象}と\textbf{剛性}を定義する。本書では前合成による反変作用 $f^*$ との混同を避けて、双対対象を\textbf{$X^\vee$}と書く。
 
-\begin{definition}[双対可能対象と剛な対称モノイド圏]\label{c2:def:dualizable}
+\begin{definition}[双対可能対象と剛な対称モノイド圏]\label{c2:def:dualizable}\index{そうついかのうたいしょう@双対可能対象}\index{ごうなたいしょうものいどけん@剛な対称モノイド圏}
 $(\mathcal{C}, \otimes, \mathbf{1})$ を対称モノイド圏とする。対象 $X \in \mathcal{C}$ が\textbf{双対可能（dualizable / rigid）}であるとは、ある対象 $X^\vee \in \mathcal{C}$ と2つの射
 \begin{itemize}
   \item \textbf{評価射（evaluation）}：$\mathrm{ev}_X : X^\vee \otimes X \longrightarrow \mathbf{1}$
@@ -605,7 +508,7 @@ $R^n$ の標準基底を $\{e_1, \dots, e_n\}$（$n = 0$ のときは空集合�
 
 次に、加法圏の中で「$f$ で潰れる最大の対象（核）」と「$f$ の像を潰した最小の商（余核）」を、元を使わずに矢印の普遍性だけで定義し、アーベル圏を定式化する。
 
-\begin{definition}[核・余核とアーベル圏]\label{c2:def:abelian}
+\begin{definition}[核・余核とアーベル圏]\label{c2:def:abelian}\index{あーべるけん@アーベル圏}
 $\mathcal{A}$ を加法圏、$f: X \to Y$ を $\mathcal{A}$ の射とする。
 \begin{enumerate}
   \item \textbf{核（kernel）}：射 $k: K \to X$ が $f \circ k = 0$ を満たし、さらに「$f \circ u = 0$ を満たす任意の射 $u: Z \to X$ に対し、$k \circ \tilde{u} = u$ となる射 $\tilde{u}: Z \to K$ がただ一つ存在する」という普遍性を満たすとき、$(K, k)$ を $f$ の\textbf{核}といい $\ker(f)$ と記す。
@@ -792,5 +695,3 @@ $(\mathcal{C}, \otimes, \mathbf{1})$ を任意の対称モノイド圏とし、$
 \end{align*}
 ゆえに $\Phi_{A, B}$ は $A, B$ に関して自然な全単射であり、$(-\otimes X) \dashv (-\otimes X^\vee)$ が証明された。
 \end{solution}
-
-\end{document}

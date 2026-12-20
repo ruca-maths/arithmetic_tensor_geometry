@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第5章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第5章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{5.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{5.\arabic{figure}}
-\renewcommand{\thetable}{5.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{5.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{5.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{5.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{5.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{5.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第5章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 三角圏と導来圏の構成}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{三角圏と導来圏の構成}\label{c5:chap}
 
 第4章の最後で、整数環 $\mathbb{Z}$ 上の2つの鎖複体 $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ と $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ が、複体としては異なるにもかかわらず、すべての次数で同じホモロジーをもつ（擬同型で結ばれる）ことを見た。一方、第4章注意・反例~\ref{c4:rem:qis-not-htpy} で見たように、擬同型 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/p\mathbb{Z})[0]$ には複体の圏 $\mathrm{Ch}(\mathbb{Z})$ の中で逆射が存在しない。
 
@@ -127,7 +10,7 @@
 \section{ホモトピー圏 $K(\mathcal{A})$ とシフト関手 $\Sigma = [1]$}\label{c5:sec:homotopy-cat}
 第4章演習~\ref{c4:exer:homotopy-equiv} で証明した通り、鎖複体の圏 $\mathrm{Ch}(\mathcal{A})$（以下、具体計算の明快さのため主に $\mathcal{A} = \mathbf{Mod}_R$、すなわち $\mathrm{Ch}(R)$ で記述するが、すべての構成は任意のアーベル圏 $\mathcal{A}$ でそのまま成り立つ）における鎖ホモトピー関係 $\sim$ は、各 Hom 群 $\mathrm{Hom}_{\mathrm{Ch}(R)}(X_\bullet, Y_\bullet)$ 上の同値関係であり、しかも射の合成と両立する。したがって、鎖ホモトピックな射を同一視して新しい圏を作ることができる。
 
-\begin{definition}[ホモトピー圏・シフト関手・写像錐]\label{c5:def:homotopy-cat}
+\begin{definition}[ホモトピー圏・シフト関手・写像錐]\label{c5:def:homotopy-cat}\index{ほもとぴーけん@ホモトピー圏 $K(\mathcal{A})$}
 \begin{enumerate}
   \item \textbf{ホモトピー圏（homotopy category）} $K(R) := K(\mathbf{Mod}_R)$（一般のアーベル圏では $K(\mathcal{A})$）とは、
   \begin{itemize}
@@ -189,7 +72,7 @@ X \xrightarrow{\;f\;} Y \xrightarrow{\;\iota\;} \mathrm{Cone}(f) \xrightarrow{\;
 \section{三角圏の公理（TR1〜TR4）と三角関手}\label{c5:sec:triangulated}
 ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である。
 
-\begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}
+\begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}\index{さんかくけん@三角圏}\index{かんぜんさんかく@完全三角}
 加法圏 $\mathcal{T}$、自己圏同値 $\Sigma: \mathcal{T} \xrightarrow{\;\simeq\;} \mathcal{T}$（\textbf{シフト関手}）、および $\mathcal{T}$ 内の図式 
 \[
 X \xrightarrow{\;u\;} Y \xrightarrow{\;v\;} Z \xrightarrow{\;w\;} \Sigma X
@@ -561,5 +444,3 @@ H_0(P_\bullet) = Z_0(P_\bullet) / B_0(P_\bullet) \cong H_0(\mathbb{Q}[0]) = \mat
 
 
 \end{solution}
-
-\end{document}

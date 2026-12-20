@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第4章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第4章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{4.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{4.\arabic{figure}}
-\renewcommand{\thetable}{4.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{4.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{4.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{4.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{4.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{4.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第4章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 鎖複体・ホモロジーと導来関手}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{鎖複体・ホモロジーと導来関手}\label{c4:chap}
 
 第1章では、テンソル積 $-\otimes_R N$ が短完全列の右側は保つ（右完全）一方で、左側の単射性を壊しうることを確認した。具体的には、短完全列 
 \[
@@ -372,7 +255,7 @@ H_0(P_\bullet) = \mathbb{Z}/p\mathbb{Z}, \qquad H_1(P_\bullet) = \ker(\times p: 
 \section{射影分解・平坦分解の存在と比較定理}\label{c4:sec:resolution}
 上で見た $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0) \to \mathbb{Z}/p\mathbb{Z}$ のように、一般の $R$-加群 $M$ を「扱いやすい射影加群（または平坦加群）からなる鎖複体」で擬同型に近似したものが\textbf{分解（resolution）} である。
 
-\begin{definition}[射影分解・平坦分解]\label{c4:def:resolution}
+\begin{definition}[射影分解・平坦分解]\label{c4:def:resolution}\index{しゃえいぶんかい@射影分解}\index{にゅうしゃぶんかい@入射分解}
 $M$ を $R$-加群とする。
 
 \begin{enumerate}
@@ -444,7 +327,7 @@ $R$ を可換環とする。
 
 さらに \ref{c4:sec:homotopy} 節で見た通り、加法関手 $-\otimes_R N$ はホモトピー同値をホモトピー同値に送るため、ホモロジー $H_n(P_\bullet \otimes_R N)$ は射影分解 $P_\bullet$ の選び方によらず標準的同型を除いて一意に定まる！これがテンソル積の\textbf{左導来関手 $\mathrm{Tor}$} である。
 
-\begin{definition}[$\mathrm{Tor}$ 関手]\label{c4:def:tor}
+\begin{definition}[$\mathrm{Tor}$ 関手]\label{c4:def:tor}\index{Tor@$\mathrm{Tor}_n^R$}\index{Ext@$\mathrm{Ext}_R^n$}\index{どうらいかんしゅ@導来関手}
 $M, N$ を $R$-加群とし、$P_\bullet \xrightarrow{\varepsilon} M$ を $M$ の射影分解とする。各 $n \in \mathbb{N}$ に対し、鎖複体 $P_\bullet \otimes_R N$（各次が $P_n \otimes_R N$、微分が $d_n \otimes \mathrm{id}_N$）の第 $n$ 次ホモロジーを 
 \[
 \mathrm{Tor}_n^R(M, N) := H_n(P_\bullet \otimes_R N)
@@ -774,5 +657,3 @@ s_0(1) := (b, a) \in \mathbb{Z} \oplus \mathbb{Z}, \qquad s_1(u, v) := au - bv \
 \end{enumerate}
 
 \end{solution}
-
-\end{document}

@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第7章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第7章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{7.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{7.\arabic{figure}}
-\renewcommand{\thetable}{7.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{7.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{7.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{7.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{7.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{7.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第7章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ と算術的スキーム}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ と算術的スキーム}\label{c7:chap}
 
 ここから第III部（算術的テンソル幾何学の本論）に入る。第6章では、任意のテンソル三角圏（tt-圏）$\mathcal{K}$ から幾何学的空間としての \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成し、普遍支持理論（第6章定理~\ref{c6:thm:univ-supp}）と Balmer の分類定理（第6章定理~\ref{c6:thm:balmer-class}）を証明した。
 
@@ -135,7 +18,7 @@
 \]
  は tt-関手である（第6章具体例~\ref{c6:ex:dperf-tt}）。この関手によって $0$ に送られる複体全体、すなわち「点 $\mathfrak{p}$ の近傍で消える複体全体」を $\mathcal{P}(\mathfrak{p})$ とおこう。
 
-\begin{definition}[局所化核 $\mathcal{P}(\mathfrak{p})$]\label{c7:def:loc-kernel}
+\begin{definition}[局所化核 $\mathcal{P}(\mathfrak{p})$]\label{c7:def:loc-kernel}\index{きょくしょかかく@局所化核}
 $R$ を可換環、$\mathfrak{p} \in \mathrm{Spec}(R)$ を素イデアルとする。完全複体 $X \in D^{\mathrm{perf}}(R)$ の $\mathfrak{p}$ における局所化を $X_{\mathfrak{p}} := X \otimes_R^{\mathbf{L}} R_{\mathfrak{p}} \in D^{\mathrm{perf}}(R_{\mathfrak{p}})$ と記し、その核を 
 \[
 \mathcal{P}(\mathfrak{p}) := \bigl\{X \in D^{\mathrm{perf}}(R) \;\big|\; D^{\mathrm{perf}}(R_{\mathfrak{p}}) \text{ において } X_{\mathfrak{p}} \simeq 0\bigr\}
@@ -205,7 +88,7 @@ $R = \mathbb{Z}$ において、完全複体 $\mathbb{Z}[0]$ および $\mathbb{
 \section{Koszul 複体と生成の技法}\label{c7:sec:koszul}
 可換環 $R$ の閉集合 $V(x_1, \dots, x_r) \subseteq \mathrm{Spec}(R)$ を完全複体圏 $D^{\mathrm{perf}}(R)$ の対象として実現する最も重要な道具が \textbf{Koszul 複体} である。
 
-\begin{definition}[Koszul 複体 $K(x_1, \dots, x_r)$]\label{c7:def:koszul}
+\begin{definition}[Koszul 複体 $K(x_1, \dots, x_r)$]\label{c7:def:koszul}\index{こずーるふくたい@Koszul 複体}
 可換環 $R$ とその元 $x \in R$ に対し、$x$ 倍写像 $\times x: R[0] \to R[0]$ の写像錐（第5章~\ref{c5:sec:homotopy-cat} 節）として定まる完全複体 
 \[
 K(x) := \mathrm{Cone}\!\left(R[0] \xrightarrow{\;\times x\;} R[0]\right) \;=\; \bigl(0 \longrightarrow \underset{\text{次数 }1}{R} \xrightarrow{\;\times x\;} \underset{\text{次数 }0}{R} \longrightarrow 0\bigr) \;\in\; D^{\mathrm{perf}}(R)
@@ -287,7 +170,7 @@ X \;\simeq\; \bigoplus_{n \in \mathbb{Z}} H_n(X)[n] \qquad \bigl(D^{\mathrm{perf
 \section{基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ の完全証明}\label{c7:sec:main-thm}
 すべての準備が整った。いよいよ本書の中心定理を完全に証明しよう。
 
-\begin{theorem}[基本定理：$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$]\label{c7:thm:spc-z}
+\begin{theorem}[基本定理：$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$]\label{c7:thm:spc-z}\index{さんじゅつてきすきーむ@算術的スキーム $\mathrm{Spec}(\mathbb{Z})$}
 写像 
 \[
 f: \mathrm{Spec}(\mathbb{Z}) \longrightarrow \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right), \qquad \mathfrak{p} \longmapsto \mathcal{P}(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; X_{\mathfrak{p}} \simeq 0\bigr\}
@@ -427,7 +310,7 @@ $\mathbb{Z}[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ & $(0 \to \mathbb{Z} \to 0) \
 
 第6章定義~\ref{c6:def:spc-sheaf} で確認した通り、任意の tt-圏 $\mathcal{K}$ の単位対象の自己準同型環 $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ は Eckmann–Hilton の議論により可換環をなす。また任意の $g \in R_{\mathcal{K}}$ と任意の対象 $x \in \mathcal{K}$ に対し、$g$ は $g \otimes \mathrm{id}_x: x \cong \mathbf{1} \otimes x \to \mathbf{1} \otimes x \cong x$ として $x$ 上に自然に作用する（\textbf{中心作用}）。
 
-\begin{definition}[比較写像 $\rho_{\mathcal{K}}$：Balmer 2010, Definition 5.1]\label{c7:def:rho}
+\begin{definition}[比較写像 $\rho_{\mathcal{K}}$：Balmer 2010, Definition 5.1]\label{c7:def:rho}\index{ひかくしゃぞう@比較写像 $\rho_{\mathcal{K}}$}
 tt-圏 $\mathcal{K}$ の単位対象の自己準同型環を $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ とおく。各素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し、 
 \[
 \rho_{\mathcal{K}}(\mathcal{P}) := \bigl\{f \in R_{\mathcal{K}} \;\big|\; \mathrm{Cone}(f) \notin \mathcal{P}\bigr\}
@@ -501,7 +384,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \section{代数体の整数環 $\mathcal{O}_K$ と算術的スキームに対する再構成定理}\label{c7:sec:ntb}
 \ref{c7:sec:main-thm} 節では $\mathbb{Z}$ が PID であることを用いて $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を初等的に証明した。実は驚くべきことに、この同型は PID やネーター環の仮定すら不要で、任意の可換環 $R$、さらには一般のスキーム $X$（局所環付き空間であって、各点がアフィンスキーム $\mathrm{Spec}(R)$ と同型な開近傍で覆われるもの；第3章~\ref{c3:sec:sheaf} 節）に対しても成り立つ！これが \textbf{Neeman (1992)・Thomason (1997)・Balmer (2005)} の3人の巨人の成果を結集した再構成定理である。
 
-\begin{theorem}[Neeman–Thomason–Balmer の再構成定理]\label{c7:thm:ntb}
+\begin{theorem}[Neeman–Thomason–Balmer の再構成定理]\label{c7:thm:ntb}\index{にーまんとむそんばるまー@Neeman--Thomason--Balmer の定理}
 \begin{enumerate}
   \item 任意の可換環 $R$ に対し、\ref{c7:sec:comparison} 節の比較写像 $\rho_R: \mathrm{Spc}(D^{\mathrm{perf}}(R)) \to \mathrm{Spec}(R)$ と \ref{c7:sec:main-thm} 節の普遍写像 $f_R: \mathrm{Spec}(R) \to \mathrm{Spc}(D^{\mathrm{perf}}(R))$ は互いに逆な\textbf{位相同型}であり、さらに構造層（第6章定義~\ref{c6:def:spc-sheaf}）まで込めて局所環付き空間の同型 
 \[
@@ -628,5 +511,3 @@ X \in \mathrm{Spc}(F)(\mathcal{P}_{\mathbb{Z}[i]}(\mathfrak{P})) \iff (X \otimes
 \end{enumerate}
 
 \end{solution}
-
-\end{document}

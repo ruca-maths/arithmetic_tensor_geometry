@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第9章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第9章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{9.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{9.\arabic{figure}}
-\renewcommand{\thetable}{9.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{9.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{9.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{9.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{9.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{9.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第9章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 大きな導来圏と層化（Stratification）の理論}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{大きな導来圏と層化（Stratification）の理論}\label{c9:chap}
 
 第6章〜第8章では、有限生成射影加群の有界複体からなる「小さな」tt-圏 $D^{\mathrm{perf}}(\mathbb{Z})$ や $D^{\mathrm{perf}}(\mathbb{Z}_p)$ を扱い、その厚 $\otimes$-イデアルが Balmer スペクトルの\textbf{トムソン部分集合}によって完全に分類されることを見た。しかし数論の現場では、有理数体 $\mathbb{Q}$ やプリューファー群 $\mathbb{Z}/p^\infty\mathbb{Z} = \mathbb{Z}[1/p]/\mathbb{Z}$、さらに $\mathbb{Q}/\mathbb{Z} \cong \bigoplus_p \mathbb{Z}/p^\infty\mathbb{Z}$ のような\textbf{無限生成（非コンパクト）な対象}が日常的に登場する。これらは $D^{\mathrm{perf}}(\mathbb{Z})$ には収まらない。
 
@@ -127,7 +10,7 @@
 \section{剛コンパクト生成 tt-圏とコンパクト対象 $\mathcal{T}^c$}\label{c9:sec:rcg}
 無限直和を許す大きな三角圏 $\mathcal{T}$ の中で、「有限の大きさ」をもつ対象を圏論的に特徴付ける概念が\textbf{コンパクト対象}である。
 
-\begin{definition}[コンパクト対象・剛コンパクト生成 tt-圏]\label{c9:def:rcg}
+\begin{definition}[コンパクト対象・剛コンパクト生成 tt-圏]\label{c9:def:rcg}\index{こんぱくとせいせい@剛コンパクト生成 tt-圏}\index{こんぱくとたいしょう@コンパクト対象}
 $\mathcal{T}$ を任意の集合添字の直和（小余積）$\bigoplus_{i \in I} t_i$ をもつ大きな三角圏とする。
 \begin{enumerate}
   \item \textbf{コンパクト対象（compact object）}: 対象 $c \in \mathcal{T}$ が\textbf{コンパクト}であるとは、任意の集合添字の直和 $\bigoplus_{i \in I} t_i$ に対して自然な準同型
@@ -166,7 +49,7 @@ $D(\mathbb{Z})$ において有理数体 $\mathbb{Q}[0]$ は\textbf{コンパク
 \section{局所化 $\otimes$-イデアルと無限直和}\label{c9:sec:loc-ideal}
 小さな tt-圏 $\mathcal{T}^c$ における「厚 $\otimes$-イデアル」に対応する、大きな tt-圏 $\mathcal{T}$ の部分圏が\textbf{局所化 $\otimes$-イデアル}である。
 
-\begin{definition}[局所化部分圏・局所化 $\otimes$-イデアル]\label{c9:def:loc-ideal}
+\begin{definition}[局所化部分圏・局所化 $\otimes$-イデアル]\label{c9:def:loc-ideal}\index{きょくしょかぶぶんけん@局所化 $\otimes$-イデアル}
 $\mathcal{T}$ を剛コンパクト生成 tt-圏とする。
 \begin{enumerate}
   \item $\mathcal{T}$ の三角部分圏 $\mathcal{L} \subseteq \mathcal{T}$ が任意の集合添字の直和で閉じているとき（$\forall i \in I,\; x_i \in \mathcal{L} \implies \bigoplus_{i \in I} x_i \in \mathcal{L}$）、$\mathcal{L}$ を\textbf{局所化部分圏（localizing subcategory）} という。
@@ -174,7 +57,7 @@ $\mathcal{T}$ を剛コンパクト生成 tt-圏とする。
 \end{enumerate}
 \end{definition}
 
-\begin{lemma}[Eilenberg の詐欺：局所化部分圏は自動的に厚い]\label{c9:lem:eilenberg-swindle}
+\begin{lemma}[Eilenberg の詐欺：局所化部分圏は自動的に厚い]\label{c9:lem:eilenberg-swindle}\index{あいれんばーぐすうぃんどる@Eilenberg スウィンドル}
 任意の局所化部分圏 $\mathcal{L} \subseteq \mathcal{T}$ は直和因子で閉じる（すなわち自動的に厚部分圏である）。
 \end{lemma}
 
@@ -198,7 +81,7 @@ Paul Balmer と Giordano Favi (2011) は、空間 $X := \mathrm{Spc}(\mathcal{T}
   \item $f_Y \in \mathcal{L}_Y^\perp := \{t \in \mathcal{T} \mid \forall x \in \mathcal{L}_Y,\; \mathrm{Hom}_{\mathcal{T}}(x, t) = 0\}$（\textbf{右冪等対象}：補集合 $X \setminus Y$ への局所化を与える。$f_Y \otimes f_Y \simeq f_Y$、かつ $e_Y \otimes f_Y \simeq 0$）。
 \end{itemize}
 
-\begin{definition}[弱ネーター空間・Balmer–Favi 冪等対象 $g(\mathcal{P})$・大域支持 $\mathrm{Supp}(t)$]\label{c9:def:bf-supp}
+\begin{definition}[弱ネーター空間・Balmer–Favi 冪等対象 $g(\mathcal{P})$・大域支持 $\mathrm{Supp}(t)$]\label{c9:def:bf-supp}\index{ばるまーふぁゔぃしじ@Balmer--Favi 支持}\index{りっくあーどべきとうげん@Rickard 冪等元}
 $\mathcal{T}$ を剛コンパクト生成 tt-圏とし、$X := \mathrm{Spc}(\mathcal{T}^c)$ とおく。
 \begin{enumerate}
   \item \textbf{弱ネーター位相空間（weakly Noetherian space）}: 任意の点 $\mathcal{P} \in X$ に対し、2つのトムソン部分集合 $Y_1, Y_2 \subseteq X$ が存在して
@@ -285,7 +168,7 @@ $\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、�
 \section{層化（Stratification）と $D(\mathbb{Z})$ の完全分類（Neeman / BHS）}\label{c9:sec:strat}
 小さな tt-圏 $\mathcal{T}^c$ の分類定理（第6章定理~\ref{c6:thm:balmer-class}）では「トムソン部分集合」という位相的制限がついた。ところが大きな tt-圏 $\mathcal{T}$ では、無限直和と冪等対象 $g(\mathcal{P})$ を使うことで位相的制限が外れ、\textbf{任意の部分集合}が局所化 $\otimes$-イデアルと対応することがある。この理想的な性質を\textbf{層化（stratification）} という。
 
-\begin{definition}[層化：Barthel–Heard–Sanders 2023, Definition 4.4]\label{c9:def:strat}
+\begin{definition}[層化：Barthel–Heard–Sanders 2023, Definition 4.4]\label{c9:def:strat}\index{そうか@層化（Stratification）}\index{きょくしょたいいきげんり@局所-大域原理}
 $\mathcal{T}$ を剛コンパクト生成 tt-圏とし、$X := \mathrm{Spc}(\mathcal{T}^c)$ が弱ネーター空間であるとする。対応
 \[
   \bigl\{\text{局所化 }\otimes\text{-イデアル }\mathcal{L} \subseteq \mathcal{T}\bigr\} \;\underset{\Psi_{\mathrm{big}}}{\overset{\Phi_{\mathrm{big}}}{\rightleftarrows}}\; \mathfrak{P}(X) \quad\text{（}X\text{ の部分集合全体）}
@@ -340,7 +223,7 @@ Barthel–Heard–Sanders (2023) の主定理によれば、$\mathcal{T}$ が層
 \section{ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$ と $D(\mathbb{Z})$ における一致}\label{c9:sec:spch}
 Balmer スペクトル $\mathrm{Spc}(\mathcal{T}^c)$ は素 $\otimes$-イデアルという「三角圏の内部構造」から構成された。これに対し Paul Balmer (2020) は、小さな tt-圏 $\mathcal{T}^c$ をアーベル圏（加群関手圏）へ埋め込むことで、可換環論の素スペクトルにいっそう近い \textbf{ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$} を導入した。
 
-\begin{definition}[ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$ と比較写像 $\varphi$：Balmer 2020]\label{c9:def:spch}
+\begin{definition}[ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$ と比較写像 $\varphi$：Balmer 2020]\label{c9:def:spch}\index{ほもろじーすぺくとる@ホモロジースペクトル $\mathrm{Spc}^h(\mathcal{K})$}
 $\mathcal{K} := \mathcal{T}^c$ を本質的に小さい剛な tt-圏とする。$\mathcal{K}$ 上の有限表示反変加法関手（表現可能関手間の射 $h(a) \to h(b)$ の余核として表される関手）$F: \mathcal{K}^{\mathrm{op}} \to \mathbf{Ab}$（アーベル群の圏 $\mathbf{Mod}_{\mathbb{Z}}$）全体がなすアーベル圏を $\mathrm{mod}(\mathcal{K})$ と記し、米田埋め込み $h: \mathcal{K} \hookrightarrow \mathrm{mod}(\mathcal{K})$（$a \mapsto \mathrm{Hom}_{\mathcal{K}}(-, a)$）を考える。$\mathrm{mod}(\mathcal{K})$ は \textbf{Day 畳み込み}（表現可能関手上で $h(a) \otimes h(b) := h(a \otimes b)$ となるよう右完全なテンソル積へ拡張したもの）によって対称モノイド構造をもつ。
 \begin{enumerate}
   \item $\mathrm{mod}(\mathcal{K})$ の極大な真の Serre $\otimes$-イデアル（短完全列の3項のうち両端が属せば中央も属し、部分対象・商対象およびテンソル積で閉じる真部分圏のうち極大なもの）全体の集合を \textbf{ホモロジー的スペクトル（homological spectrum）$\mathrm{Spc}^h(\mathcal{K})$} という（基本閉集合は $\mathrm{supp}^h(a) := \{\mathcal{B} \in \mathrm{Spc}^h(\mathcal{K}) \mid h(a) \notin \mathcal{B}\}$）。
@@ -436,5 +319,3 @@ $\mathcal{L} := \mathrm{Loc}_\otimes\bigl(\{g((0)) \otimes_{\mathbb{Z}}^{\mathbf
 
 特に、もし $\mathrm{Supp}(t) = \emptyset$ であれば定義~\ref{c9:def:bf-supp} より $g((0)) \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq 0$ かつすべての素数 $p$ で $g((p)) \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq 0$ であるから、上の完全三角の両端が $0$ となり $t \in \mathrm{Loc}_\otimes(\{0\}) = \{0\}$、すなわち $t \simeq 0$ が従う（逆の $t \simeq 0 \implies \mathrm{Supp}(t) = \emptyset$ は定義より成り立つ）。
 \end{solution}
-
-\end{document}

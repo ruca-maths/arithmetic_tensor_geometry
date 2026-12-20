@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第12章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第12章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{12.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{12.\arabic{figure}}
-\renewcommand{\thetable}{12.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{12.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{12.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{12.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{12.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{12.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第12章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 算術的テンソル幾何学の新展開 — 漸近スペクトルと積公式}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{算術的テンソル幾何学の新展開 — 漸近スペクトルと積公式}\label{c12:chap}
 
 第1章の多重線形代数と $\mathbb{Z}$ 上のテンソル積から始まった本書の旅も、いよいよ最終章を迎えた。第6〜9章では Balmer のテンソル三角幾何学（TTG）、第10章では淡中圏、第11章ではアルティン・モチーフの tt-幾何を通じて、「テンソル積という乗法構造から\textbf{スペクトルや群}を取り出し、算術的問題を幾何学的に解く」視座を培ってきた。
 
@@ -127,7 +10,7 @@
 \section{もう一つの「テンソルのスペクトル」：Strassen の漸近スペクトルと半環双対性}\label{c12:sec:asymptotic}
 第1章で定義した3階テンソル $T \in U \otimes_k V \otimes_k W$（$U, V, W$ は体 $k$ 上の有限次元ベクトル空間）は、行列積の計算複雑性（行列積指数 $\omega$）や量子情報理論（多者間エンタングルメント変換）の中心的対象である。Volker Strassen (1988) は、テンソルたちの全体が直和とクロネッカー積によって\textbf{前順序付き半環}をなすことを見抜き、可換環の Zariski スペクトルや Balmer スペクトルとは異なる「実数値のスペクトル」を構成した。
 
-\begin{definition}[テンソルの前順序付き半環・制限順序・漸近ランク・漸近スペクトル]\label{c12:def:asymptotic}
+\begin{definition}[テンソルの前順序付き半環・制限順序・漸近ランク・漸近スペクトル]\label{c12:def:asymptotic}\index{ぜんきんすぺくとる@漸近スペクトル}\index{ぜんきんらんく@漸近ランク}\index{せいげんじゅんじょ@制限順序}
 $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル $T \in U \otimes_k V \otimes_k W$ の同型類全体を $\mathcal{R}$ とおく。
 \begin{enumerate}
   \item \textbf{半環構造 $(\mathcal{R}, \oplus, \boxtimes)$}: 2つの3階テンソル $T_1 \in U_1 \otimes_k V_1 \otimes_k W_1$ と $T_2 \in U_2 \otimes_k V_2 \otimes_k W_2$ に対し、
@@ -155,7 +38,7 @@ $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル 
 
 この定義のもとで、Strassen は関数解析の Gelfand 双対や代数幾何の Nullstellensatz にも匹敵する双対定理を証明した。
 
-\begin{theorem}[Strassen の双対定理：Strassen 1988, Theorem 3.8]\label{c12:thm:strassen}
+\begin{theorem}[Strassen の双対定理：Strassen 1988, Theorem 3.8]\label{c12:thm:strassen}\index{しゅとらっせんのそうついせい@Strassen の双対性定理}
 3階テンソルの前順序付き半環 $(\mathcal{R}, \oplus, \boxtimes, \le)$ の漸近スペクトル $X := X(\mathcal{R})$ は\textbf{空でないコンパクト Hausdorff 空間}である。さらに、自然な評価写像 $\Phi: \mathcal{R} \to C(X, \mathbb{R}_{\ge 0})$（$\Phi(T)(\phi) := \phi(T)$）は漸近制限順序を完全に特徴付ける：
 \[
   T \lesssim S \;\Longleftrightarrow\; \forall \phi \in X,\quad \phi(T) \le \phi(S).
@@ -243,7 +126,7 @@ $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル 
 
 整数係数テンソルの分解や平坦化（flattening：3階テンソルを行列へ展開する操作）に現れる非特異整数行列 $M \in M_N(\mathbb{Z})$ にこの積公式と \textbf{Hadamard の不等式}（実 $N \times N$ 行列の行列式の絶対値は各列のユークリッドノルムの積を超えない：$|\det(M)|_\infty \le \prod_{j=1}^N \|m_j\|_2$）を組み合わせると、次のような明快な算術的下界のトイモデルが得られる。
 
-\begin{proposition}[整数行列式の局所 $2$-進可除性と大域サイズ評価による下界のトイモデル]\label{c12:prop:hadamard-2adic}
+\begin{proposition}[整数行列式の局所 $2$-進可除性と大域サイズ評価による下界のトイモデル]\label{c12:prop:hadamard-2adic}\index{せきこうしき@積公式（product formula）}\index{あだまーるのふとうしき@Hadamard の不等式}
 $M \in M_N(\mathbb{Z})$ を非特異な整数行列（$\det(M) \neq 0$）とし、各列ベクトルを $m_1, \dots, m_N \in \mathbb{Z}^N$ とする。次の2条件が成り立つと仮定する：
 \begin{enumerate}
   \item \textbf{局所 $2$-進可除性}: ある非負整数 $k \in \mathbb{N}$ に対して $2^k \mid \det(M)$（すなわち $|\det(M)|_2 \le 2^{-k}$）。
@@ -405,5 +288,3 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
   となる。確かに $3 \le 5$ が成り立っている（なお、各列の正確なノルムは $\|m_1\|_2 = \sqrt{8}$、$\|m_2\|_2 = 4$ であり、Hadamard 不等式自体は $|\det(M)| = 8 \le 4\sqrt{8} \approx 11.31$ を与えている）。
 \end{enumerate}
 \end{solution}
-
-\end{document}

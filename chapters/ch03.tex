@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第3章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第3章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{3.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{3.\arabic{figure}}
-\renewcommand{\thetable}{3.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{3.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{3.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{3.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{3.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{3.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第3章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 可換環と素スペクトル — $\mathrm{Spec}(\mathbb{Z})$ の幾何学}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{可換環のスペクトル $\mathrm{Spec}(R)$ と局所化}\label{c3:chap}
 
 第1章では、異なる2つの素数 $p \neq q$ に対して $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ となる一方、同じ素数同士では $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}$ が生き残ることを見た。この現象は、素数 $p$ と $q$ を「ある幾何学的空間の上の異なる2点」とみなしたとき、最も自然に理解できる。
 
@@ -232,7 +115,7 @@ $\frac{m'}{s} \in \ker(S^{-1}i)$ とすると、$\frac{i(m')}{s} = \frac{0}{1_R}
 \section{ザリスキ位相と素スペクトル $\mathrm{Spec}(R)$}\label{c3:sec:zariski}
 いよいよ可換環 $R$ から幾何学的な位相空間を構成する。
 
-\begin{definition}[素スペクトル $\mathrm{Spec}(R)$ とザリスキ位相]\label{c3:def:spec}
+\begin{definition}[素スペクトル $\mathrm{Spec}(R)$ とザリスキ位相]\label{c3:def:spec}\index{ざりすきいそう@Zariski 位相}\index{Spec@$\mathrm{Spec}(R)$}
 $R$ を可換環とする。$R$ の素イデアル全体の集合を $R$ の\textbf{素スペクトル（prime spectrum）} といい、 
 \[
 \mathrm{Spec}(R) := \{\mathfrak{p} \subsetneq R \mid \mathfrak{p} \text{ は } R \text{ の素イデアル}\}
@@ -481,7 +364,7 @@ $\mathrm{Spec}(\mathbb{Z}_p)$ の2点構造と、$\mathrm{Spec}(\mathbb{Z}[i]) \
 \section{構造層とアフィンスキームの入口}\label{c3:sec:sheaf}
 位相空間 $\mathrm{Spec}(R)$ だけでは、たとえば $\mathbb{Z}/4\mathbb{Z}$ と $\mathbb{Z}/2\mathbb{Z}$ の区別がつかない（どちらも素イデアルは $(2)$ の1点のみであり、位相空間としては同相である）。環の冪零元や重複度といった精密な代数情報を空間上に完全に保持するために、各開集合の上に「関数の環」を貼り合わせる\textbf{層（sheaf）} の概念を導入する。
 
-\begin{definition}[前層・層・茎・局所環付き空間]\label{c3:def:sheaf}
+\begin{definition}[前層・層・茎・局所環付き空間]\label{c3:def:sheaf}\index{そう@層}\index{こうぞうそう@構造層}\index{あふぃんすきーむ@アフィンスキーム}
 $X$ を位相空間とする。
 \begin{enumerate}
   \item \textbf{環の前層（presheaf of rings）} $\mathcal{F}$ とは、各開集合 $U \subseteq X$ に可換環 $\mathcal{F}(U)$ を、各包含 $V \subseteq U$ に環準同型（\textbf{制限写像}）$\mathrm{res}_{U, V}: \mathcal{F}(U) \to \mathcal{F}(V)$（$s \mapsto s|_V$ と略記）を対応させ、$\mathrm{res}_{U, U} = \mathrm{id}_{\mathcal{F}(U)}$ および $W \subseteq V \subseteq U \implies \mathrm{res}_{V, W} \circ \mathrm{res}_{U, V} = \mathrm{res}_{U, W}$ を満たすデータをいう（すなわち $X$ の開集合の包含圏から $\mathbf{CRing}$ への反変関手である）。
@@ -743,5 +626,3 @@ $V(I) = V(\sqrt{I})$ であることに注意する（任意の素イデアル $
   と2つの閉集合の和に分解される。$V(I)$ は既約なので、$V(I) = V(I) \cap V(a)$ または $V(I) = V(I) \cap V(b)$ である。前者が成り立つならすべての $\mathfrak{p} \in V(I)$ に対して $a \in \mathfrak{p}$ ゆえ $a \in \bigcap_{\mathfrak{p} \in V(I)} \mathfrak{p} = \sqrt{I}$ であり、後者が成り立つなら同様に $b \in \sqrt{I}$ である。ゆえに $\sqrt{I}$ は素イデアルである。
 \end{itemize}
 \end{solution}
-
-\end{document}

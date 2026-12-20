@@ -1,104 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第1章 テンソル積の直観と多重線形代数}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第1章 テンソル積の直観と多重線形代数}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter-1 Numbering Scheme ---
-\renewcommand{\thesection}{1.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{1.\arabic{figure}}
-\renewcommand{\thetable}{1.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{1.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{1.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{1.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{1.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{1.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第1章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries テンソル積の直観と多重線形代数}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{テンソル積の直観と多重線形代数}\label{c1:chap}
 
 本書の目標は、整数の世界を「テンソル構造をもつ幾何学」として読み解く\textbf{算術的テンソル幾何学（Arithmetic Tensor Geometry）}の体系を、基礎的な集合・線形代数・群論の知識だけから一歩ずつ築き上げることである。
 
@@ -146,7 +46,7 @@
 
 加法と乗法の2つの演算をもつ最も基本的な代数系が環である。
 
-\begin{definition}[可換環・整域・体・イデアル・商環・環準同型]\label{c1:def:ring}
+\begin{definition}[可換環・整域・体・イデアル・商環・環準同型]\label{c1:def:ring}\index{かかんかん@可換環}\index{せいいき@整域}\index{たい@体}\index{いである@イデアル}
 \mbox{}
 \begin{enumerate}
   \item \textbf{可換環（commutative ring with unity）}：集合 $R$ に加法 $+: R \times R \to R$ と乗法 $\cdot: R \times R \to R$（$(r, s) \mapsto rs$ と略記する）の2つの二項演算が定まり、次の3条件を満たすとき、$(R, +, \cdot)$（単に $R$）を\textbf{可換環}という。
@@ -183,7 +83,7 @@
 
 体上のベクトル空間において、スカラーの集合を一般の可換環 $R$ に置き換えたものが\textbf{$R$-加群}である。
 
-\begin{definition}[$R$-加群・$R$-線形写像・部分加群・商加群・直和]\label{c1:def:module}
+\begin{definition}[$R$-加群・$R$-線形写像・部分加群・商加群・直和]\label{c1:def:module}\index{かぐん@$R$-加群}\index{ちょくわ@直和}
 $R$ を可換環とする。
 \begin{enumerate}
   \item \textbf{$R$-加群（$R$-module）}：アーベル群 $(M, +)$ と、スカラー乗法と呼ばれる写像
@@ -252,7 +152,7 @@ $m + K = m' + K$ とすると $m - m' \in K \subseteq \ker(f)$ なので $f(m) -
 
 続いて、\ref{c1:sec:intro} 節で直観的に触れた双線形写像を、一般の $R$-加群に対して厳密に定義する。
 
-\begin{definition}[$R$-双線形写像]\label{c1:def:bilinear}
+\begin{definition}[$R$-双線形写像]\label{c1:def:bilinear}\index{そうせんけいしゃぞう@双線形写像}
 $M, N, P$ を $R$-加群とする。写像 $b: M \times N \to P$ がすべての $m, m' \in M$、$n, n' \in N$、$r \in R$ に対して次の3条件を満たすとき、$b$ を\textbf{$R$-双線形写像（$R$-bilinear map）}という。
 \begin{enumerate}
   \item $b(m + m', n) = b(m, n) + b(m', n)$
@@ -613,7 +513,7 @@ $R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする
 
 補題~\ref{c1:lem:quotient-tensor} と補題~\ref{c1:lem:bezout} を組み合わせると、最大公約数がテンソル積から自動的に現れる。
 
-\begin{theorem}[巡回群のテンソル積]\label{c1:thm:cyclic-tensor}
+\begin{theorem}[巡回群のテンソル積]\label{c1:thm:cyclic-tensor}\index{じゅんかいぐん@巡回群のテンソル積}
 任意の正の整数 $m, n \in \mathbb{Z}_{>0}$ に対し、$d := \gcd(m, n)$ とおくと、次の $\mathbb{Z}$-加群同型が成り立つ：
 \[
   \mathbb{Z}/m\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/n\mathbb{Z} \cong \mathbb{Z}/d\mathbb{Z}.
@@ -706,7 +606,7 @@ $R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする
 
 加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する。
 
-\begin{definition}[完全列と短完全列]\label{c1:def:exact}
+\begin{definition}[完全列と短完全列]\label{c1:def:exact}\index{かんぜんれつ@完全列}\index{たんかんぜんれつ@短完全列}
 $R$-加群と $R$-線形写像の列
 \[
   \cdots \longrightarrow M_{k-1} \xrightarrow{\;f_{k-1}\;} M_k \xrightarrow{\;f_k\;} M_{k+1} \longrightarrow \cdots
@@ -733,7 +633,7 @@ $R$-加群と $R$-線形写像の列
 
 さて、任意の $R$-加群 $N$ を固定し、短完全列に「$-\otimes_R N$」を施すとどうなるだろうか。次の定理が基本事実を与える。
 
-\begin{theorem}[テンソル積の右完全性]\label{c1:thm:right-exact}
+\begin{theorem}[テンソル積の右完全性]\label{c1:thm:right-exact}\index{みぎかんぜんせい@右完全性}
 $0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightarrow 0$ を $R$-加群の短完全列とし、$N$ を任意の $R$-加群とする。このとき、命題~\ref{c1:prop:tensor-props} (1) で誘導される列
 \[
   M' \otimes_R N \xrightarrow{\;i \otimes \mathrm{id}_N\;} M \otimes_R N \xrightarrow{\;p \otimes \mathrm{id}_N\;} M'' \otimes_R N \longrightarrow 0
@@ -807,7 +707,7 @@ $0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightar
 
 一方、どのような加群 $N$ をテンソルすれば単射性が常に保たれるのだろうか。この問いに答えるため、最後に3つの重要な加群のクラスを定義する。
 
-\begin{definition}[自由加群・射影加群・平坦加群]\label{c1:def:free-proj-flat}
+\begin{definition}[自由加群・射影加群・平坦加群]\label{c1:def:free-proj-flat}\index{じゆうかぐん@自由加群}\index{しゃえいかぐん@射影加群}\index{へいたんかぐん@平坦加群}
 $R$ を可換環、$N$ を $R$-加群とする。
 \begin{enumerate}
   \item \textbf{自由加群（free module）}：ある添字集合 $I$ に対して $N \cong \bigoplus_{i \in I} R$ であるとき、$N$ を\textbf{自由 $R$-加群}という（\ref{c1:subsec:modules} 項で示した通り、これは $N$ が基底をもつことと同値である）。
@@ -1036,5 +936,3 @@ $p$ を素数、$m \in \mathbb{Z}_{>0}$ を正の整数とする。短完全列
   \item もし $\mathbb{Q}$ が射影 $\mathbb{Z}$-加群であれば、ある $\mathbb{Z}$-加群 $N'$ と添字集合 $I$ が存在して同型 $\theta: \mathbb{Q} \oplus N' \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \mathbb{Z}$ がある。標準包含 $q \mapsto (q, 0)$ と $\theta$ を合成することで、単射 $\mathbb{Z}$-線形写像 $\iota: \mathbb{Q} \hookrightarrow \bigoplus_{i \in I} \mathbb{Z}$ が得られる。各 $i \in I$ への射影 $\pi_i: \bigoplus_{j \in I} \mathbb{Z} \to \mathbb{Z}$ と合成すると、$\pi_i \circ \iota \in \mathrm{Hom}_{\mathbb{Z}}(\mathbb{Q}, \mathbb{Z})$ であるが、(1) よりすべての $i \in I$ に対して $\pi_i \circ \iota = 0$ である。したがって任意の $q \in \mathbb{Q}$ に対して $\iota(q)$ の全成分が $0$ すなわち $\iota(q) = 0$ となり、$\iota$ の単射性に矛盾する（$\mathbb{Q} \neq \{0\}$）。ゆえに $\mathbb{Q}$ は射影 $\mathbb{Z}$-加群ではない。
 \end{enumerate}
 \end{solution}
-
-\end{document}

@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第6章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第6章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{6.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{6.\arabic{figure}}
-\renewcommand{\thetable}{6.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{6.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{6.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{6.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{6.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{6.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第6章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries テンソル三角圏と Balmer スペクトル}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{テンソル三角圏と Balmer スペクトル}\label{c6:chap}
 
 第I部と第II部を通じて、我々は3つの異なる数学の柱を築いてきた：第2章の\textbf{対称モノイド圏と剛性}、第3章の可換環 $R$ の\textbf{素スペクトル $\mathrm{Spec}(R)$}、そして第4〜5章の\textbf{三角圏・導来圏 $D^{\mathrm{perf}}(R)$ と厚部分圏}である。
 
@@ -127,7 +10,7 @@
 \section{テンソル三角圏（tt-圏）の定義と基本例}\label{c6:sec:tt-cat}
 「テンソル積をもつ三角圏」とは、第2章の対称モノイド圏の構造と第5章の三角圏の構造が、互いに矛盾なく調和した圏である。
 
-\begin{definition}[テンソル三角圏・剛な tt-圏・tt-関手]\label{c6:def:tt-cat}
+\begin{definition}[テンソル三角圏・剛な tt-圏・tt-関手]\label{c6:def:tt-cat}\index{てんそるさんかくけん@テンソル三角圏（tt-圏）}\index{あついぶぶんけん@厚部分圏}\index{あつてんそるいである@厚 $\otimes$-イデアル}
 \begin{enumerate}
   \item \textbf{テンソル三角圏（tensor triangulated category; tt-圏）} とは、本質的に小さい（対象の同型類全体が集合をなす）三角圏 $(\mathcal{K}, \Sigma, \Delta)$ に対称モノイド構造 $(\otimes, \mathbf{1})$（第2章定義~\ref{c2:def:smc}）が備わり、次の整合条件を満たす組 $(\mathcal{K}, \otimes, \mathbf{1})$ をいう：
   \begin{itemize}
@@ -186,7 +69,7 @@ a \otimes b \in \mathcal{P} \implies a \in \mathcal{P} \;\text{ または }\; b 
 \end{itemize}
 さらに、可換環論で $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ を証明したのと全く同じ精神で、Balmer 理論の心臓部である\textbf{素イデアル分離補題}を証明する。
 
-\begin{lemma}[素イデアル分離補題：Balmer 2005, Lemma 2.2]\label{c6:lem:prime-sep}
+\begin{lemma}[素イデアル分離補題：Balmer 2005, Lemma 2.2]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
 $\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する。
 
 \end{lemma}
@@ -213,7 +96,7 @@ $\mathcal{P}$ が素 $\otimes$-イデアルであることを示すため、ま�
 \section{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ とザリスキ位相の構成}\label{c6:sec:spc}
 補題~\ref{c6:lem:prime-sep} を手にした今、第3章で $\mathrm{Spec}(R)$ を構成したのと完全に並行に、tt-圏 $\mathcal{K}$ の幾何学的空間 \textbf{Balmer スペクトル} を定義しよう。
 
-\begin{definition}[Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$・支持 $\mathrm{supp}(a)$・ザリスキ位相]\label{c6:def:spc}
+\begin{definition}[Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$・支持 $\mathrm{supp}(a)$・ザリスキ位相]\label{c6:def:spc}\index{ばるまーすぺくとる@Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$}\index{しじ@支持 $\mathrm{supp}(a)$}
 $\mathcal{K}$ を tt-圏とする。
 
 \begin{enumerate}
@@ -402,7 +285,7 @@ $\mathrm{Spc}(\mathcal{K})$ における「補集合が準コンパクトな閉�
 \end{enumerate}
 以上より、\textbf{$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Y$ がトムソン部分集合であることと、ある部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と表せることは完全に同値である}。
 
-\begin{theorem}[Balmer の分類定理：Balmer 2005, Theorem 4.10]\label{c6:thm:balmer-class}
+\begin{theorem}[Balmer の分類定理：Balmer 2005, Theorem 4.10]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
 tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathcal{K})$ のトムソン部分集合全体の間に、包含関係を保つ1対1対応 
 \[
 \bigl\{\text{根基厚 }\otimes\text{-イデアル }\mathcal{J} \subseteq \mathcal{K}\bigr\} \;\underset{\Psi}{\overset{\Phi}{\rightleftarrows}}\; \bigl\{\text{トムソン部分集合 } Y \subseteq \mathrm{Spc}(\mathcal{K})\bigr\}
@@ -567,5 +450,3 @@ a \in \sqrt{\langle b \rangle} = \Psi(\Phi(\sqrt{\langle b \rangle})) = \Psi(\ma
 
 
 \end{solution}
-
-\end{document}

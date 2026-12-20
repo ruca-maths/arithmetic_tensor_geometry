@@ -1,0 +1,12 @@
+% upmendex 用 索引スタイル設定 (index.ist)
+headings_flag 1
+heading_prefix "\n\\noindent{\\sffamily\\bfseries\\color{primary}"
+heading_suffix "}\\par\\vspace{2pt}{\\color{rulegray}\\hrule height 0.5pt}\\vspace{4pt}\\nopagebreak\n"
+symhead_positive "記号"
+numhead_positive "数字"
+delim_0 ",\\ "
+delim_1 ",\\ "
+delim_2 ",\\ "
+delim_n ",\\ "
+delim_r "--"
+page_compositor "-"

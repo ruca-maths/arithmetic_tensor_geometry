@@ -1,121 +1,4 @@
-\documentclass[a4paper,10pt]{article}
-
-% --- Fonts & Japanese Localization (LuaLaTeX / Canvas compatible) ---
-\usepackage{fontspec}
-\usepackage{babel}
-\babelprovide[import, main]{japanese}
-\babelfont{rm}{Noto Serif CJK JP}
-\babelfont{sf}{Noto Sans CJK JP}
-
-% --- Mathematics & Theorems ---
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{calc}
-\DeclareMathOperator{\Spec}{Spec}
-\DeclareMathOperator{\Spc}{Spc}
-\DeclareMathOperator{\Hom}{Hom}
-\DeclareMathOperator{\End}{End}
-\DeclareMathOperator{\Aut}{Aut}
-\DeclareMathOperator{\Ext}{Ext}
-\DeclareMathOperator{\Tor}{Tor}
-\DeclareMathOperator{\Ker}{Ker}
-\DeclareMathOperator{\Coker}{Coker}
-\DeclareMathOperator{\im}{Im}
-\DeclareMathOperator{\colim}{colim}
-\DeclareMathOperator{\hocolim}{hocolim}
-\DeclareMathOperator{\supp}{supp}
-\DeclareMathOperator{\Supp}{Supp}
-\DeclareMathOperator{\Gal}{Gal}
-\DeclareMathOperator{\Pic}{Pic}
-\DeclareMathOperator{\id}{id}
-
-% --- Layout, Tables, Colors & Diagrams ---
-\usepackage[a4paper,margin=22mm]{geometry}
-\usepackage{xcolor}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{caption}
-\usepackage{fancyhdr}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
-\usepackage{hyperref}
-
-% --- Colors & Hyperlinks ---
-\definecolor{primary}{RGB}{24, 58, 102}
-\definecolor{accentbg}{RGB}{242, 246, 252}
-\definecolor{rulegray}{RGB}{200, 210, 224}
-\newcolumntype{C}{>{\centering\arraybackslash}X}
-
-\hypersetup{
-  colorlinks=true,
-  linkcolor=primary,
-  citecolor=primary,
-  urlcolor=primary,
-  pdftitle={算術的テンソル幾何学 第10章}
-}
-
-% --- Spacing & Headers ---
-\setlength{\parskip}{6pt plus 2pt minus 1pt}
-\setlength{\parindent}{0pt}
-\setlength{\headheight}{14pt}
-\emergencystretch=2em
-\allowdisplaybreaks
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{gray}算術的テンソル幾何学}
-\fancyhead[R]{\small\color{gray}第10章}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% --- Chapter Numbering Scheme ---
-\renewcommand{\thesection}{10.\arabic{section}}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-\renewcommand{\thefigure}{10.\arabic{figure}}
-\renewcommand{\thetable}{10.\arabic{table}}
-
-% --- Theorem Environments ---
-\theoremstyle{definition}
-\newtheorem{definition}{定義}
-\renewcommand{\thedefinition}{10.\arabic{definition}}
-\newtheorem{lemma}[definition]{補題}
-\newtheorem{corollary}[definition]{系}
-\newtheorem{proposition}[definition]{命題}
-\newtheorem{theorem}[definition]{定理}
-
-\newtheorem{example}{具体例}
-\renewcommand{\theexample}{10.\arabic{example}}
-
-\newtheorem{remark}{注意・反例}
-\renewcommand{\theremark}{10.\arabic{remark}}
-
-\newtheorem{exercise}{演習}
-\renewcommand{\theexercise}{10.\arabic{exercise}}
-
-\newtheorem{solution}{解答}
-\renewcommand{\thesolution}{10.\arabic{solution}}
-
-\renewcommand{\proofname}{\textbf{証明}}
-
-% --- Callout Box ---
-\newcommand{\takeaway}[2]{%
-  \vspace{6pt}\noindent\colorbox{accentbg}{%
-    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
-      \vspace{4pt}\textbf{\color{primary}#1：}\hspace{0.3em}#2\vspace{4pt}%
-    }%
-  }\vspace{6pt}%
-}
-
-\begin{document}
-
-% --- Chapter Title Block ---
-\thispagestyle{plain}
-{\sffamily\color{primary}\large\bfseries 第10章}\par
-\vspace{2pt}
-{\sffamily\color{primary}\LARGE\bfseries 淡中圏と数論幾何 — テンソル圏からガロア群を復元する}\par
-\vspace{4pt}
-{\color{primary}\rule{\linewidth}{1.2pt}}\par
-\vspace{8pt}
+\chapter{淡中圏と数論幾何 — テンソル圏からガロア群を復元する}\label{c10:chap}
 
 第III部（第7〜9章）では、Balmer のテンソル三角幾何学（TTG）を通じて、「三角圏のテンソル構造から\textbf{位相空間（スペクトル）}を復元する」理論を築き上げた。本章から始まる\textbf{第IV部（具体例・応用・発展編）}では、もう1つの巨大な算術的テンソル幾何の柱——「アーベル圏のテンソル構造から\textbf{対称性（群スキーム・ガロア群）}を復元する」\textbf{淡中圏（Tannakian category）} の理論へ進む。
 
@@ -166,7 +49,7 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
 \section{アフィン群スキームと表現圏 $\mathrm{Rep}_k(G)$}\label{c10:sec:affine-grp}
 体 $k$ 上の「代数的な群」を一般の可換 $k$-代数 $R$ 上の点まで含めて統一的に扱うため、第2章~\ref{c2:sec:yoneda} 節で学んだ表現可能関手と米田の補題（第2章補題~\ref{c2:lem:yoneda}）を用いて\textbf{アフィン群スキーム}と\textbf{ホップ代数}を定義する。本節以降、$k$ は体とし、$\mathbf{Alg}_k$ を（単位元をもつ）可換 $k$-代数と $k$-代数準同型の圏、$\mathbf{Vect}_k^{\mathrm{fd}}$ を有限次元 $k$-ベクトル空間の圏とする。
 
-\begin{definition}[アフィン群スキーム・ホップ代数・表現圏 $\mathrm{Rep}_k(G)$]\label{c10:def:affine-grp}
+\begin{definition}[アフィン群スキーム・ホップ代数・表現圏 $\mathrm{Rep}_k(G)$]\label{c10:def:affine-grp}\index{あふぃんぐんすきーむ@アフィン群スキーム}\index{ほっぷだいすう@Hopf 代数}
 \begin{enumerate}
   \item \textbf{アフィン群スキーム（affine group scheme）}: $k$ 上の\textbf{アフィン群スキーム}とは、関手 $G: \mathbf{Alg}_k \to \mathbf{Grp}$（群と群準同型の圏）であって、忘却関手 $\mathbf{Grp} \to \mathbf{Set}$ と合成した集合値関手 $G: \mathbf{Alg}_k \to \mathbf{Set}$ が可換 $k$-代数 $A$ によって表現可能であるもの、すなわち自然な全単射
   \[
@@ -218,7 +101,7 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
 \section{中性淡中圏とファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$}\label{c10:sec:tannakian}
 前節で見た表現圏 $\mathrm{Rep}_k(G)$ の公理的特徴を抜き出したものが\textbf{中性淡中圏}である。
 
-\begin{definition}[中性淡中圏・ファイバー関手・テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$]\label{c10:def:tannakian}
+\begin{definition}[中性淡中圏・ファイバー関手・テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$]\label{c10:def:tannakian}\index{たんなかけん@淡中圏（Tannakian category）}\index{ふぁいばーかんしゅ@ファイバー関手}
 $k$ を体とする。
 \begin{enumerate}
   \item \textbf{ファイバー関手（fiber functor）}: $(\mathcal{C}, \otimes, \mathbf{1})$ を剛な $k$-線形アーベル対称モノイド圏で $\mathrm{End}_{\mathcal{C}}(\mathbf{1}) \cong k$ を満たすものとする。$k$-線形な対称モノイド関手
@@ -296,7 +179,7 @@ $k$ を体とする。
 \section{淡中再構成定理（Deligne–Milne）}\label{c10:sec:reconst}
 いよいよ本章の主定理である\textbf{淡中再構成定理}を述べ、その証明の骨格を3つのステップに分けて完全に追う。
 
-\begin{theorem}[淡中再構成定理：Saavedra Rivano 1972 / Deligne–Milne 1982, Theorem 2.11]\label{c10:thm:tannaka}
+\begin{theorem}[淡中再構成定理：Saavedra Rivano 1972 / Deligne–Milne 1982, Theorem 2.11]\label{c10:thm:tannaka}\index{たんなかさいこうせい@淡中再構成定理}
 $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。このとき：
 \begin{enumerate}
   \item テンソル自己同型群関手 $G := \mathrm{Aut}^\otimes(\omega): \mathbf{Alg}_k \to \mathbf{Grp}$ は、$k$ 上の\textbf{アフィン群スキームによって表現可能}である（すなわち、ある可換ホップ代数 $A = k[G]$ が存在して $\mathrm{Aut}^\otimes(\omega)(R) \cong \mathrm{Hom}_{\mathbf{Alg}_k}(A, R)$）。
@@ -353,7 +236,7 @@ $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。こ
 \section{数論幾何への応用：ガロア理論の淡中化・エタール基本群・$p$ 進表現の展望}\label{c10:sec:arith-app}
 淡中再構成定理が数論幾何学で絶大な威力を発揮するのは、\textbf{「ガロア群が最初から与えられていない幾何的圏」から、対称性としてのガロア群や基本群を自力で生み出せる} からである。
 
-\begin{example}[有限ガロア拡大 $L/K$ における $K$-エタール代数と $\mathrm{Gal}(L/K)$ の復元]\label{c10:ex:galois-tannaka}
+\begin{example}[有限ガロア拡大 $L/K$ における $K$-エタール代数と $\mathrm{Gal}(L/K)$ の復元]\label{c10:ex:galois-tannaka}\index{がろあぐん@絶対 Galois 群}
 $L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数体 $k$ は標数 $0$（例えば $k = \mathbb{Q}$）とする。
 \begin{enumerate}
   \item \textbf{Grothendieck のガロア理論（集合レベル）}: $L$ で分解する有限エタール $K$-代数（すなわち $E \otimes_K L \cong L^n$ を満たす有限次元可換 $K$-代数 $E$）の圏の反圏 $\mathbf{FEt}_{L/K}^{\mathrm{op}}$ に対し、ファイバー関手 $F(E) := \mathrm{Hom}_{K\text{-alg}}(E, L)$ を考えると、$F$ の自己同型群 $\mathrm{Aut}(F)$ は $\mathrm{Gal}(L/K)$ と自然に同型になる。具体例として $K = \mathbb{Q}$、$L = \mathbb{Q}(\sqrt{2})$、$E = \mathbb{Q}[x]/(x^2 - 2) \cong \mathbb{Q}(\sqrt{2})$ をとると、$E \otimes_{\mathbb{Q}} L \cong L[x]/(x-\sqrt{2})(x+\sqrt{2}) \cong L \times L$ となり、$F(E) = \mathrm{Hom}_{\mathbb{Q}\text{-alg}}(E, L) = \{\iota_+, \iota_-\}$（$\iota_\pm(\sqrt{2}) = \pm\sqrt{2}$）は2点集合である。$F(E)$ の置換のうち $K$-代数準同型と整合するものが $\{\mathrm{id}, \sigma\}$（$\sigma(\sqrt{2}) = -\sqrt{2}$）すなわち $\mathrm{Gal}(\mathbb{Q}(\sqrt{2})/\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z}$ を復元する。
@@ -453,5 +336,3 @@ $(\mathcal{C}, \otimes)$ を体 $k$ 上の剛な $k$-線形アーベル対称モ
   \item $P(R) \neq \emptyset$ とし、任意の2元 $\phi, \psi \in P(R)$ をとる。$\lambda := \phi^{-1} \circ \psi$（すなわち各 $X$ で $\lambda_X := \phi_X^{-1} \circ \psi_X: \omega_1(X) \otimes_k R \xrightarrow{\cong} \omega_1(X) \otimes_k R$）とおく。テンソル自然同型の逆と合成は再びテンソル自然同型であるため $\lambda \in \mathrm{Aut}^\otimes(\omega_1)(R) = G_1(R)$ であり、$\phi \circ \lambda = \phi \circ (\phi^{-1} \circ \psi) = \psi$ を満たす（推移性）。また、もし $\lambda' \in G_1(R)$ も $\phi \circ \lambda' = \psi$ を満たせば、各 $X$ で左から $\phi_X^{-1}$ を合成することで $\lambda'_X = \phi_X^{-1} \circ \psi_X = \lambda_X$ が得られ、一意性（自由性）も従う。以上より $G_1(R)$ の作用は単純推移的である。
 \end{enumerate}
 \end{solution}
-
-\end{document}
