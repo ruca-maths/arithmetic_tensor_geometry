@@ -51,7 +51,7 @@
   bottom=26mm,
   inner=25mm,
   outer=22mm,
-  headheight=15pt,
+  headheight=26pt,
   headsep=8mm,
   footskip=12mm
 ]{geometry}
@@ -141,6 +141,20 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
 
+% \resizebox{\minof{\width}{\linewidth}}{!}{...} を luatexja + calc 環境でも安全に動作させる
+\makeatletter
+\newsavebox{\tb@figbox}
+\let\tb@origresizebox\resizebox
+\renewcommand{\resizebox}[3]{%
+  \sbox{\tb@figbox}{#3}%
+  \ifdim\wd\tb@figbox>\linewidth
+    \tb@origresizebox{\linewidth}{!}{\usebox{\tb@figbox}}%
+  \else
+    \usebox{\tb@figbox}%
+  \fi
+}
+\makeatother
+
 % ----------------------------------------------------------------------------
 % 6. 柱（ランニングヘッダー）とノンブル（fancyhdr）
 % ----------------------------------------------------------------------------
@@ -180,12 +194,8 @@
     \hspace{0.8em}{\fontsize{11}{13}\selectfont\bfseries\color{inkgray}\chapterprefixJA}%
   }
   {8pt}
-  {%
-    \raggedright
-    {\fontsize{20}{26}\selectfont\bfseries\color{primary}#1}%
-    \par\vspace{6pt}%
-    {\color{primary}\rule{3.2cm}{1.6pt}}{\color{rulegray}\rule{\dimexpr\linewidth-3.2cm\relax}{0.6pt}}%
-  }
+  {\raggedright\fontsize{20}{26}\selectfont\bfseries\color{primary}#1}
+  [\vspace{6pt}{\color{primary}\rule{3.2cm}{1.6pt}}{\color{rulegray}\rule{\dimexpr\linewidth-3.2cm\relax}{0.6pt}}]
 \titlespacing*{\chapter}{0pt}{10pt}{24pt}
 
 % 節見出し：番号とタイトルを揃え、繊細な下線で区切る
@@ -378,10 +388,8 @@
 % ----------------------------------------------------------------------------
 % 8.5. 索引（imakeidx + upmendex による五十音順・アルファベット順自動生成）
 % ----------------------------------------------------------------------------
-\usepackage{imakeidx}
+\usepackage[noautomatic]{imakeidx}
 \makeindex[
-  program=upmendex,
-  options=-s index.ist,
   intoc,
   title=索引,
   columns=2
