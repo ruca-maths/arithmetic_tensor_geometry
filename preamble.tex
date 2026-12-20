@@ -4,9 +4,9 @@
 %
 %  使い方（マスターファイル main.tex の例）:
 %    \documentclass[lualatex,a4paper,10.5pt,twoside,openany]{ltjsbook}
-%    \input{preamble}
+%    \relax 
 %    \begin{document}
-%      ... \include{chapters/ch01} ...
+%      ... \relax  ...
 %    \end{document}
 %
 %  ※ 既存の ch01.tex〜ch12.tex・appendix_a.tex の全環境
@@ -18,24 +18,28 @@
 % ----------------------------------------------------------------------------
 % 1. 日本語組版・欧文フォント設定 (LuaLaTeX / luatexja)
 % ----------------------------------------------------------------------------
+% ※ microtype は luatexja の JFM 仮想フォントと衝突して
+%    (pdf backend): invalid font identifier を起こすため読み込まない
 \usepackage{luatexja-fontspec}
-\usepackage{fontspec}
+\usepackage[haranoaji]{luatexja-preset}
 
-% 原ノ味フォント（TeX Live 標準同梱）。Noto CJK を使う場合は下段に切替可
-\setmainjfont[
-  BoldFont = HaranoAjiGothic-Medium,
-  YokoFeatures = {JFM = prop}
-]{HaranoAjiMincho-Regular}
-\setsansjfont{HaranoAjiGothic-Medium}
-% \setmainjfont[BoldFont = Noto Sans CJK JP Medium]{Noto Serif CJK JP}
-% \setsansjfont{Noto Sans CJK JP Medium}
-
-% 欧文は数学書と調和する古典的セリフ体＋洗練されたサンセリフ体
-\setmainfont{TeX Gyre Pagella}
-\setsansfont{TeX Gyre Heros}[Scale=0.92]
-\setmonofont{Latin Modern Mono}[Scale=0.90]
-
-\usepackage{microtype}
+% 欧文フォント（TeX Live 標準の .otf を直接指定し Windows / Linux Docker 共通で安定動作）
+\setmainfont{texgyrepagella}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic
+]
+\setsansfont{texgyreheros}[
+  Extension      = .otf,
+  UprightFont    = *-regular,
+  BoldFont       = *-bold,
+  ItalicFont     = *-italic,
+  BoldItalicFont = *-bolditalic,
+  Scale          = 0.92
+]
+\setmonofont{lmmono10-regular.otf}[Scale=0.90]
 
 % ----------------------------------------------------------------------------
 % 2. 版面設計（余白・行送り・段落組版）
