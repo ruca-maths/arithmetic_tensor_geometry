@@ -2,8 +2,6 @@
 
 初学者のための体系的入門書（全12章＋付録A）の LuaLaTeX ソースリポジトリです。
 
-https://ruca-maths.github.io/arithmetic_tensor_geometry/main.pdf
-
 ## ディレクトリ構成
 
 - `main.tex` — マスターファイル（`ltjsbook`・表紙・目次・全章・付録・参考文献・索引）
