@@ -1,0 +1,45 @@
+name: Build LaTeX PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '**.tex'
+      - 'index.ist'
+      - 'latexmkrc'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile main.tex with LuaLaTeX & upmendex
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          compiler: latexmk
+          args: -lualatex -r latexmkrc -interaction=nonstopmode -file-line-error
+
+      - name: Upload compiled PDF as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: arithmetic_tensor_geometry_pdf
+          path: main.pdf
+
+      - name: Commit and push updated main.pdf
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f main.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-build main.pdf [skip ci]"
+            git push
+          fi
