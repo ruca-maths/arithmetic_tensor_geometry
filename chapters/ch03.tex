@@ -2,9 +2,9 @@
 
 第1章では、異なる2つの素数 $p \neq q$ に対して $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ となる一方、同じ素数同士では $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}$ が生き残ることを見た。この現象は、素数 $p$ と $q$ を「ある幾何学的空間の上の異なる2点」とみなしたとき、最も自然に理解できる。
 
-本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite{AtiyahMacdonald} も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
+本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite[Chapters~1, 3]{AtiyahMacdonald} および The Stacks Project, Chapter 10 も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
 
-\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録 A（A.1 節）にまとめている。}
+\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録~\ref{appA:chap}（\ref{appA:sec:zorn} 節）にまとめている。}
 
 
 \section{素イデアル・極大イデアルと積閉集合による局所化}\label{c3:sec:prime-loc}
@@ -241,7 +241,7 @@ U = \mathrm{Spec}(R) \setminus \bigcap_{f \in I} V(f) = \bigcup_{f \in I} \bigl(
 \end{itemize}
 したがって $\mathrm{Spec}(\mathbb{Z})$ の真閉部分集合は\textbf{「有限個の素数（閉点）の集合」} に限られる！そして点 $(0)$ の閉包は $\overline{\{(0)\}} = V(0) = \mathrm{Spec}(\mathbb{Z})$ であるから、$(0)$ は空間全体に広がる\textbf{唯一の生成点}である。
 
-ここで、整数 $n \in \mathbb{Z}$ を「空間 $\mathrm{Spec}(\mathbb{Z})$ 上の関数」とみなしてみよう。各点 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における「値の住処」として、剰余体 $\kappa(\mathfrak{p}) := \mathbb{Z}_{\mathfrak{p}}/\mathfrak{p}\mathbb{Z}_{\mathfrak{p}}$（閉点 $(p)$ では有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$、生成点 $(0)$ では有理数体 $\mathbb{Q}$）をとる。すると整数 $n \in \mathbb{Z}$ の点 $\mathfrak{p}$ での「値」は 
+ここで、整数 $n \in \mathbb{Z}$ を「空間 $\mathrm{Spec}(\mathbb{Z})$ 上の関数」とみなしてみよう。各点 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における「値の住処」として、剰余体 $\kappa(\mathfrak{p}) := \mathbb{Z}_{\mathfrak{p}}/\mathfrak{p}\mathbb{Z}_{\mathfrak{p}}$（一般の定義は次節定義~\ref{c3:def:dvr-dedekind} (1) を参照；閉点 $(p)$ では有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$、生成点 $(0)$ では有理数体 $\mathbb{Q}$）をとる。すると整数 $n \in \mathbb{Z}$ の点 $\mathfrak{p}$ での「値」は 
 \[
 n((p)) := n \bmod p \in \mathbb{F}_p, \qquad n((0)) := n \in \mathbb{Q}
 \]
@@ -253,7 +253,7 @@ n((p)) = 0 \text{ in } \mathbb{F}_p \iff p \mid n \iff (p) \in V(n)
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   gbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm},
@@ -297,9 +297,13 @@ $\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り�
  と記す。
   \item \textbf{ネーター環（Noetherian ring）}: すべてのイデアルが有限生成である可換環 $R$ を\textbf{ネーター環}という（同値に、イデアルの昇鎖 $I_1 \subseteq I_2 \subseteq \cdots$ が必ず有限番目で停留する）。たとえば $\mathbb{Z}$ や体上の多項式環 $k[T]$ はネーター環である。
   \item \textbf{離散付値環（discrete valuation ring; DVR）}: 体ではない主イデアル整域（PID：すべてのイデアルが1元生成の整域）であって、唯一の非零素イデアル $\mathfrak{m} = (\pi)$ をもつ局所環を\textbf{離散付値環}という（$\pi$ を\textbf{素元 / 一様化元}という）。
-  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という（注：これは「ネーターであり、整閉［$R$ 係数のモニック多項式の分数体内の根が $R$ に含まれる性質］かつクルル次元 $1$［すべての非零素イデアルが極大であること］の整域」という標準的定義と完全に同値である）。
+  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という。
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[デデキント環の同値な特徴付け]\label{c3:rem:dedekind-equiv}
+定義~\ref{c3:def:dvr-dedekind} (4) の条件は、「ネーターであり、整閉（$R$ 係数のモニック多項式の分数体内の根が $R$ に含まれる性質）かつクルル次元 $1$（すべての非零素イデアルが極大であること）の整域」という標準的定義と同値である（\cite[Theorem~9.3]{AtiyahMacdonald}）。
+\end{remark}
 
 定義~\ref{c3:def:dvr-dedekind} (1) で述べた「$R_{\mathfrak{p}}$ が唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環である」事実を直ちに確かめておこう。まず $\mathfrak{p}R_{\mathfrak{p}} = \{\frac{a}{s} \mid a \in \mathfrak{p},\; s \in R \setminus \mathfrak{p}\}$ は $1_{R_{\mathfrak{p}}} \notin \mathfrak{p}R_{\mathfrak{p}}$（もし $\frac{1}{1} = \frac{a}{s}$ ならある $t \notin \mathfrak{p}$ で $t(s - a) = 0$ より $ts = ta \in \mathfrak{p}$ となり $t, s \notin \mathfrak{p}$ に矛盾）ゆえ真イデアルである。一方、$\frac{a}{s} \in R_{\mathfrak{p}} \setminus \mathfrak{p}R_{\mathfrak{p}}$ ならば $a \notin \mathfrak{p}$ なので $a \in R \setminus \mathfrak{p}$、ゆえに $\frac{s}{a} \in R_{\mathfrak{p}}$ が逆元となる。したがって $R_{\mathfrak{p}}$ の任意の真イデアルは可逆元を含まないため $\mathfrak{p}R_{\mathfrak{p}}$ に含まれ、$\mathfrak{p}R_{\mathfrak{p}}$ が唯一の極大イデアルである。
 
@@ -311,7 +315,7 @@ $\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り�
 \[
 \mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z} = \left\{(a_1, a_2, a_3, \dots) \in \prod_{n=1}^{\infty} \mathbb{Z}/p^n\mathbb{Z} \;\middle|\; \forall n \ge 1,\; a_{n+1} \equiv a_n \pmod{p^n}\right\}
 \]
- として成分ごとの和と積により可換環として定義される（たとえば $\mathbb{Z}_p$ の元は形式的な $p$-進展開 $\sum_{k=0}^\infty c_k p^k$, $c_k \in \{0, 1, \dots, p-1\}$ と1対1に対応する）。$\mathbb{Z}_p$ の可逆元はちょうど $a_1 \not\equiv 0 \pmod p$ を満たす元全体 $\mathbb{Z}_p \setminus p\mathbb{Z}_p$ であり、任意の非零元は $u p^k$（$u \in \mathbb{Z}_p^\times, k \in \mathbb{N}$）と一意に書ける。このため $\mathbb{Z}_p$ の任意の非零イデアル $I$ は含まれる非零元の最小の指数 $k$ に対する単項イデアル $(p^k)$ に一致して $\mathbb{Z}_p$ は主イデアル整域（PID）となり、したがって $\mathbb{Z}_p$ もまた唯一の非零素イデアル $(p) = p\mathbb{Z}_p$ をもつ離散付値環であり、その分数体が \textbf{$p$ 進数体} $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$ である。
+ として成分ごとの和と積により可換環として定義される（たとえば $\mathbb{Z}_p$ の元は形式的な $p$-進展開 $\sum_{k=0}^\infty c_k p^k$, $c_k \in \{0, 1, \dots, p-1\}$ と1対1に対応する）。ここで記号 $\varprojlim_{n \ge 1}$ は、上の右辺のような整合列 $(a_n)_{n \ge 1}$ 全体のなす環（逆極限）の略記である。$a_1 \not\equiv 0 \pmod p$ ならば各段で $a_n$ は $p^n$ と互いに素であるため $\mathbb{Z}/p^n\mathbb{Z}$ に一意な逆元 $b_n$ をもち、その一意性から $(b_n)_{n \ge 1}$ も整合列をなす。よって $\mathbb{Z}_p$ の可逆元はちょうど $a_1 \not\equiv 0 \pmod p$ を満たす元全体 $\mathbb{Z}_p \setminus p\mathbb{Z}_p$ であり、任意の非零元は $a_k \equiv 0 \pmod{p^k}$ かつ $a_{k+1} \not\equiv 0 \pmod{p^{k+1}}$ となる最小の $k \in \mathbb{N}$ を取り出すことで $u p^k$（$u \in \mathbb{Z}_p^\times$）と一意に書ける。このため $\mathbb{Z}_p$ の任意の非零イデアル $I$ は含まれる非零元の最小の指数 $k$ に対する単項イデアル $(p^k)$ に一致して $\mathbb{Z}_p$ は主イデアル整域（PID）となり、したがって $\mathbb{Z}_p$ もまた唯一の非零素イデアル $(p) = p\mathbb{Z}_p$ をもつ離散付値環であり、その分数体が \textbf{$p$ 進数体} $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$ である。
 
 ここで、本書の記法ルールを改めて確認しておこう：
 
@@ -339,7 +343,7 @@ $\mathrm{Spec}(\mathbb{Z}_p)$ の2点構造と、$\mathrm{Spec}(\mathbb{Z}[i]) \
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=2.3cm},
@@ -458,7 +462,7 @@ g_j a = \sum_{i=1}^m c_i g_j a_i = \sum_{i=1}^m c_i g_i a_j = \left(\sum_{i=1}^m
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   curve/.style={draw=primary, very thick, rounded corners=4pt, fill=accentbg, align=center, font=\small\bfseries, inner sep=7pt, minimum width=10.5cm},
@@ -484,6 +488,7 @@ g_j a = \sum_{i=1}^m c_i g_j a_i = \sum_{i=1}^m c_i g_i a_j = \left(\sum_{i=1}^m
   \node[base] (B5) at (5.4, -2.2) {$(5)$};
 
   % Intersections from curve to fibers
+  \draw[->, dashed, thick, primary] (Curve.south west) -- node[elbl, pos=0.55] {生成交点\\$(T^2+1)$} (F0.north);
   \draw[->, dashed, thick, primary] (Curve.south -| F2) -- node[elbl] {分岐\\$(2, T+1)$} (F2.north);
   \draw[->, dashed, thick, primary] (Curve.south -| F3) -- node[elbl] {1点交点\\$(3, T^2+1)$} (F3.north);
   \draw[->, dashed, thick, primary] (Curve.south east) -- node[elbl, pos=0.55] {2点交点\\$(5, T-2),\,(5, T-3)$} (F5.north);
@@ -579,7 +584,7 @@ $(R, \mathfrak{m})$ を局所環とする。
   \[
     \mathrm{Spec}(\mathbb{Z}[1/6]) = \{(0)\} \cup \{(p)\mathbb{Z}[1/6] \mid p \ge 5 \text{ は素数}\}
   \]
-  であり、これは $\mathrm{Spec}(\mathbb{Z})$ の開部分空間 $D(6) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(2), (3)\}$ と同相である。閉集合は全体、空集合、および $p \ge 5$ の有限個の閉点からなる集合である。
+  であり、基本開集合の対応 $\iota_6^*(D(a/6^k)) = D(6a) \subseteq D(6)$ も保たれるため、これは $\mathrm{Spec}(\mathbb{Z})$ の開部分空間 $D(6) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(2), (3)\}$ と同相である。閉集合は全体、空集合、および $p \ge 5$ の有限個の閉点からなる集合である。
 \end{enumerate}
 \end{solution}
 
@@ -612,7 +617,7 @@ $(R, \mathfrak{m})$ を局所環とする。
 \mbox{}
 \begin{enumerate}
   \item $u \in R^\times$ ならば $u$ を含むイデアルは $1_R = u^{-1}u$ を含むため $R$ 全体となり、真イデアル $\mathfrak{m}$ には含まれない。よって $R^\times \subseteq R \setminus \mathfrak{m}$。逆に $x \in R \setminus R^\times$ とすると単項イデアル $(x)$ は真イデアルなので、ある極大イデアルに含まれる。ところが $R$ の極大イデアルは $\mathfrak{m}$ のみなので $x \in (x) \subseteq \mathfrak{m}$。対偶をとって $R \setminus \mathfrak{m} \subseteq R^\times$ である。ゆえに $R \setminus \mathfrak{m} = R^\times$。
-  \item 注意・反例~\ref{c3:rem:non-hausdorff} より閉点は極大イデアルと一致するので、$\mathfrak{m}$ が唯一の閉点である。また $\mathfrak{m}$ を含む開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ をとると、$\mathfrak{m} \notin V(I)$ すなわち $I \not\subseteq \mathfrak{m}$ である。もし $I$ が真イデアルなら唯一の極大イデアル $\mathfrak{m}$ に含まれるはずなので矛盾し、$I = R$ が従う。よって $V(I) = \emptyset$ すなわち $U = \mathrm{Spec}(R)$ である。
+  \item 注意~\ref{c3:rem:non-hausdorff} より閉点は極大イデアルと一致するので、$\mathfrak{m}$ が唯一の閉点である。また $\mathfrak{m}$ を含む開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ をとると、$\mathfrak{m} \notin V(I)$ すなわち $I \not\subseteq \mathfrak{m}$ である。もし $I$ が真イデアルなら唯一の極大イデアル $\mathfrak{m}$ に含まれるはずなので矛盾し、$I = R$ が従う。よって $V(I) = \emptyset$ すなわち $U = \mathrm{Spec}(R)$ である。
 \end{enumerate}
 \end{solution}
 

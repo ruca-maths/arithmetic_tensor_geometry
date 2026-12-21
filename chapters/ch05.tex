@@ -1,6 +1,6 @@
 \chapter{三角圏と導来圏の構成}\label{c5:chap}
 
-第4章の最後で、整数環 $\mathbb{Z}$ 上の2つの鎖複体 $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ と $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ が、複体としては異なるにもかかわらず、すべての次数で同じホモロジーをもつ（擬同型で結ばれる）ことを見た。一方、第4章注意・反例~\ref{c4:rem:qis-not-htpy} で見たように、擬同型 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/p\mathbb{Z})[0]$ には複体の圏 $\mathrm{Ch}(\mathbb{Z})$ の中で逆射が存在しない。
+第4章の最後で、整数環 $\mathbb{Z}$ 上の2つの鎖複体 $P_\bullet \otimes_{\mathbb{Z}} P_\bullet$ と $P_\bullet \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ が、複体としては異なるにもかかわらず、すべての次数で同じホモロジーをもつ（擬同型で結ばれる）ことを見た。一方、第4章注意~\ref{c4:rem:qis-not-htpy} で見たように、擬同型 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/p\mathbb{Z})[0]$ には複体の圏 $\mathrm{Ch}(\mathbb{Z})$ の中で逆射が存在しない。
 
 \textbf{導来圏（derived category）} $D(R)$ とは、「擬同型をすべて強制的に同型にしてしまう」ことで得られる圏である。しかし、擬同型を逆転させると核や余核の概念が壊れ、もはやアーベル圏ではなくなる。その代わりに短完全列の役割を完全に引き継ぐのが、\textbf{写像錐（mapping cone）} を軸とする\textbf{三角圏（triangulated category）} の構造である。本章では、ホモトピー圏 $K(\mathcal{A})$、三角圏の公理（TR1〜TR4）、導来圏 $D(\mathcal{A})$、そして本書の主舞台となる\textbf{完全複体の圏 $D^{\mathrm{perf}}(R)$} と\textbf{厚部分圏（thick subcategory）} を構成する。
 
@@ -70,7 +70,7 @@ X \xrightarrow{\;f\;} Y \xrightarrow{\;\iota\;} \mathrm{Cone}(f) \xrightarrow{\;
 
 
 \section{三角圏の公理（TR1〜TR4）と三角関手}\label{c5:sec:triangulated}
-ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である（三角圏・導来圏の体系的解説は \cite{Weibel1994, Neeman2001} を参照）。
+ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である（三角圏・導来圏の体系的解説は \cite[Chapter~10]{Weibel1994}, \cite[Chapters~1--2]{Neeman2001} および The Stacks Project, Chapter 13 を参照）。
 
 \begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}\index{さんかくけん@三角圏}\index{かんぜんさんかく@完全三角}
 加法圏 $\mathcal{T}$、自己圏同値 $\Sigma: \mathcal{T} \xrightarrow{\;\simeq\;} \mathcal{T}$（\textbf{シフト関手}）、および $\mathcal{T}$ 内の図式 
@@ -114,7 +114,7 @@ C(u) \xrightarrow{\;\varphi\;} C(v \circ u) \xrightarrow{\;\psi\;} C(v) \xrighta
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=4.5pt, minimum width=1.6cm, minimum height=0.7cm},
@@ -234,7 +234,7 @@ F(X) \xrightarrow{F(u)} F(Y) \xrightarrow{F(v)} F(Z) \xrightarrow{\eta_X \circ F
 
 
 \section{擬同型の局所化としての導来圏 $D(\mathcal{A})$}\label{c5:sec:derived}
-いよいよ、ホモトピー圏 $K(R)$ の中のすべての\textbf{擬同型（quasi-isomorphism）} を強制的に同型にする操作——\textbf{圏の局所化}——によって\textbf{導来圏 $D(R)$} を構成する。これは第3章で可換環 $R$ の積閉集合 $S$ の元を分母に置いて $S^{-1}R$ を作った構成の、圏論版（Gabriel–Zisman / Verdier の分数計算）である。
+いよいよ、ホモトピー圏 $K(R)$ の中のすべての\textbf{擬同型（quasi-isomorphism）} を強制的に同型にする操作——\textbf{圏の局所化}——によって\textbf{導来圏 $D(R)$} を構成する。これは第3章で可換環 $R$ の積閉集合 $S$ の元を分母に置いて $S^{-1}R$ を作った構成の、圏論版（Gabriel--Zisman / Verdier の分数計算）である。
 
 \begin{definition}[導来圏 $D(\mathcal{A})$ と $D(R)$]\label{c5:def:derived}\index{どうらいけん@導来圏 $D(\mathcal{A})$}
 $K(\mathcal{A})$ 内の擬同型全体のクラスを $\mathrm{Qis}$ と記す。\textbf{導来圏（derived category）} $D(\mathcal{A}) := K(\mathcal{A})[\mathrm{Qis}^{-1}]$（特に $\mathcal{A} = \mathbf{Mod}_R$ のとき \textbf{$D(R) := D(\mathbf{Mod}_R)$}）とは、次の普遍性によって特徴付けられる三角圏および三角関手 $Q: K(\mathcal{A}) \to D(\mathcal{A})$ である：
@@ -244,6 +244,10 @@ $K(\mathcal{A})$ 内の擬同型全体のクラスを $\mathrm{Qis}$ と記す�
   \item 任意の圏 $\mathcal{C}$ と、すべての $s \in \mathrm{Qis}$ を同型射に送る関手 $F: K(\mathcal{A}) \to \mathcal{C}$ に対し、$F = \bar{F} \circ Q$ を満たす関手 $\bar{F}: D(\mathcal{A}) \to \mathcal{C}$ が一意に存在する。
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[導来圏の局所小性と集合論的サイズ条件]\label{c5:rem:derived-size}
+一般の大きなアーベル圏 $\mathcal{A}$ の局所化 $K(\mathcal{A})[\mathrm{Qis}^{-1}]$ では、屋根の同値類全体 $\mathrm{Hom}_{D(\mathcal{A})}(X, Y)$ が集合にならないサイズ問題が生じ得る。しかし $\mathbf{Mod}_R$ のように十分な射影対象・単射対象をもつ Grothendieck アーベル圏（あるいは Grothendieck 宇宙のもと）では、$D(\mathcal{A})$ は局所小な三角圏として問題なく構成できる（\cite[Chapter~10]{Weibel1994} 参照）。
+\end{remark}
 
 導来圏 $D(\mathcal{A})$ の普遍性と屋根図式による射の表現は、図~\ref{c5:fig:localization-univ} の可換図式として視覚化できる。
 
@@ -265,7 +269,7 @@ $D(R)$ の射は具体的に「屋根（roof / 分数）」として表される
 \[
 X \xleftarrow{\;s\;} W \xrightarrow{\;f\;} Y \qquad (s \in \mathrm{Qis})
 \]
- （形式的な分数 $f \circ s^{-1}$ と思う）の適切な同値類である。この分数表示がうまく機能する鍵は、$\mathrm{Qis}$ が「左・右の分数計算条件（Ore 条件）」を満たすことにある：任意の図式 $X \xrightarrow{f} Y \xleftarrow{s} W$（$s \in \mathrm{Qis}$）に対し、写像錐と TR3 を用いて $X \xleftarrow{t} V \xrightarrow{g} W$（$t \in \mathrm{Qis}$）で $f \circ t = s \circ g$（$K(R)$ での可換性）を満たすものが必ず存在する（実際、合成 $X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ の写像錐のシフト $V := \mathrm{Cone}(X \to \mathrm{Cone}(s))[-1]$ をとれば、$\mathrm{Cone}(s)$ が非輪状なので $V \to X$ が擬同型となる）。
+ （形式的な分数 $f \circ s^{-1}$ と思う）の適切な同値類である。この分数表示がうまく機能する鍵は、$\mathrm{Qis}$ が「左・右の分数計算条件（Ore 条件）」を満たすことにある：任意の図式 $X \xrightarrow{f} Y \xleftarrow{s} W$（$s \in \mathrm{Qis}$）に対し、写像錐と TR3 を用いて $X \xleftarrow{t} V \xrightarrow{g} W$（$t \in \mathrm{Qis}$）で $f \circ t = s \circ g$（$K(R)$ での可換性）を満たすものが必ず存在する（実際、合成 $X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ の写像錐のシフト $V := \mathrm{Cone}(X \to \mathrm{Cone}(s))[-1]$ をとれば、$\mathrm{Cone}(s)$ が非輪状なので $t: V \to X$ が擬同型となり、さらに完全三角の隣接射の合成 $V \xrightarrow{t} X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ が $K(R)$ で $0$ となることから公理 (TR3) により $s \circ g = f \circ t$ を満たす射 $g: V \to W$ が誘導される。また $\mathrm{Qis}$ は恒等射を含み合成で閉じ、さらに等化子条件 $s \circ (f - g) = 0 \implies \exists t \in \mathrm{Qis},\; (f - g) \circ t = 0$ も同様に成り立つ；詳細は \cite[Section~10.3]{Weibel1994} 参照）。
 
 特に、\textbf{射影分解}と $D(R)$ の関係が極めて重要である。$P_\bullet \xrightarrow{\varepsilon} M[0]$ を $M$ の射影分解とすると、$\varepsilon$ は擬同型なので $D(R)$ において $P_\bullet \simeq M[0]$（同型！）となる。しかも、任意の鎖複体 $Y$ と下に有界な射影加群の複体 $P$ に対して、自然な写像 
 \[
@@ -309,7 +313,7 @@ K^b(\mathbf{Proj}^{\mathrm{fg}}_R) \xrightarrow{\;\simeq\;} D^{\mathrm{perf}}(R)
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5.5pt, minimum width=2.8cm, minimum height=1.15cm}
@@ -362,7 +366,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 \end{enumerate}
 \end{definition}
 
-\textbf{なぜ「直和因子閉性」が必要なのか？} たとえば $X \in \mathcal{S}$ なら $0 \in \mathcal{S}$ であり（$X \xrightarrow{\mathrm{id}} X \to 0 \to \Sigma X$ より）、$X, Y \in \mathcal{S}$ なら $X \oplus Y \in \mathcal{S}$ である（$X \to X \oplus Y \to Y \xrightarrow{0} \Sigma X$ は完全三角）。しかし逆に $X \oplus Y \in \mathcal{S}$ から $X \in \mathcal{S}$ が従うとは限らない！直和因子で閉じる条件を課すことで、「可換環 $R$ のイデアル $I$」と完全に並行な良い性質（特に Balmer の分類定理における根基イデアルとの対応）が初めて成立するのである。実際、$D^{\mathrm{perf}}(R)$ 自身も $D(R)$ の厚部分圏をなす（有限生成射影加群の直和因子は再び有限生成射影加群だからである）。
+\textbf{なぜ「直和因子閉性」が必要なのか？} たとえば $X \in \mathcal{S}$ なら $0 \in \mathcal{S}$ であり（$X \xrightarrow{\mathrm{id}} X \to 0 \to \Sigma X$ より）、$X, Y \in \mathcal{S}$ なら $X \oplus Y \in \mathcal{S}$ である（$X \to X \oplus Y \to Y \xrightarrow{0} \Sigma X$ は完全三角）。しかし逆に $X \oplus Y \in \mathcal{S}$ から $X \in \mathcal{S}$ が従うとは限らない！直和因子で閉じる条件を課すことで、「可換環 $R$ のイデアル $I$」と完全に並行な良い性質（特に Balmer の分類定理における根基イデアルとの対応）が初めて成立するのである。実際、$D^{\mathrm{perf}}(R)$ 自身も $D(R)$ の厚部分圏をなす（$D(R)$ における直和因子閉性は各次数の分解からは直ちには従わず、$D^{\mathrm{perf}}(R) \simeq K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ の冪等完備性、あるいはコンパクト対象全体 $D(R)^c$ との一致［第9章］から従う；\cite{BalmerSchlichting2001, Neeman1992} 参照）。
 
 次章では、この厚部分圏にテンソル積による吸収性（$X \in \mathcal{K},\; Y \in \mathcal{J} \implies X \otimes Y \in \mathcal{J}$）を加えた\textbf{厚 $\otimes$-イデアル}を定義し、いよいよ \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構築する。
 
@@ -377,7 +381,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 \begin{exercise}[$\mathbb{Z}/m\mathbb{Z} \in D^{\mathrm{perf}}(\mathbb{Z})$ と生成の確認]\label{c5:exer:zm-perf}
 
 \begin{enumerate}
-  \item 任意の正整数 $m \in \mathbb{Z}_{>0}$ に対し、$\mathbb{Z}/m\mathbb{Z}[0]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に属することを示せ。
+  \item 任意の正整数 $m \in \mathbb{Z}_{>0}$ に対し、$(\mathbb{Z}/m\mathbb{Z})[0]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に属することを示せ。
   \item $D^{\mathrm{perf}}(\mathbb{Z})$ において、完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}[1]$ が存在することを確認せよ（ここで $\mathbb{Z} = \mathbb{Z}[0]$ 等と略記している）。
 \end{enumerate}
 
@@ -416,7 +420,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 
 \begin{enumerate}
   \item $m \in \mathbb{Z}_{>0}$ に対し、有限生成自由（よって射影）$\mathbb{Z}$-加群からなる有界複体 $P_\bullet := (0 \to \mathbb{Z} \xrightarrow{\times m} \mathbb{Z} \to 0)$（次数 $1$ と $0$）を考える。自然な射影 $\varepsilon: \mathbb{Z} \twoheadrightarrow \mathbb{Z}/m\mathbb{Z}$ は鎖写像 $\varepsilon_\bullet: P_\bullet \to (\mathbb{Z}/m\mathbb{Z})[0]$ を定め、$H_0(P_\bullet) = \mathbb{Z}/m\mathbb{Z}$、$H_n(P_\bullet) = 0$（$n \neq 0$）より $\varepsilon_\bullet$ は擬同型である。よって $D(\mathbb{Z})$ で $P_\bullet \simeq (\mathbb{Z}/m\mathbb{Z})[0]$ であり、$\mathbb{Z}/m\mathbb{Z} \in D^{\mathrm{perf}}(\mathbb{Z})$ である。
-  \item 鎖写像 $f = (\times p): \mathbb{Z}[0] \to \mathbb{Z}[0]$ の写像錐 $\mathrm{Cone}(\times p)$ を定義~\ref{c5:def:homotopy-cat} (3) に従って計算すると、次数 $1$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、次数 $0$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、他の次数は $0$ であり、微分 $d_1^{\mathrm{Cone}(\times p)}: \mathbb{Z} \to \mathbb{Z}$ は $(x, 0) \mapsto (0, px)$ すなわち $\times p$ である。よって $\mathrm{Cone}(\times p)$ はちょうど上の複体 $P_\bullet$ に一致し、$D(\mathbb{Z})$ 内で $\mathbb{Z}/p\mathbb{Z}[0]$ と同型である。したがって標準完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathrm{Cone}(\times p) \to \mathbb{Z}[1]$ と同型な完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}[1]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に存在する。
+  \item 鎖写像 $f = (\times p): \mathbb{Z}[0] \to \mathbb{Z}[0]$ の写像錐 $\mathrm{Cone}(\times p)$ を定義~\ref{c5:def:homotopy-cat} (3) に従って計算すると、次数 $1$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、次数 $0$ が $\mathbb{Z}[0]_0 = \mathbb{Z}$、他の次数は $0$ であり、微分 $d_1^{\mathrm{Cone}(\times p)}: \mathbb{Z} \to \mathbb{Z}$ は $(x, 0) \mapsto (0, px)$ すなわち $\times p$ である。よって $\mathrm{Cone}(\times p)$ はちょうど上の複体 $P_\bullet$ に一致し、$D(\mathbb{Z})$ 内で $(\mathbb{Z}/p\mathbb{Z})[0]$ と同型である。したがって標準完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathrm{Cone}(\times p) \to \mathbb{Z}[1]$ と同型な完全三角 $\mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to \mathbb{Z}/p\mathbb{Z} \to \mathbb{Z}[1]$ が $D^{\mathrm{perf}}(\mathbb{Z})$ に存在する。
 \end{enumerate}
 \end{solution}
 

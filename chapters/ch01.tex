@@ -61,7 +61,7 @@
   \[
     (r + I)(s + I) := rs + I
   \]
-  が代表元の選び方によらず well-defined に定まる（実際、$r - r' \in I$ かつ $s - s' \in I$ ならば $rs - r's' = (r - r')s + r'(s - s') \in I$ である）。この加法と乗法によって $R/I$ は単位元 $1_R + I$ をもつ可換環となり、これを $I$ による\textbf{商環（剰余環）}という。特に元 $a \in R$ に対して $aR := \{ar \mid r \in R\}$ はイデアルをなす（単項イデアル $(a)$ とも書く）。
+  が代表元の選び方によらず well-defined に定まる（実際、$r - r' \in I$ かつ $s - s' \in I$ ならば $rs - r's' = (r - r')s + r'(s - s') \in I$ である）。この加法と乗法によって $R/I$ は単位元 $1_R + I$ をもつ可換環となり、これを $I$ による\textbf{商環（剰余環）}という。特に元 $a \in R$ に対して $aR := \{ar \mid r \in R\}$ はイデアルをなす（主イデアル（単項イデアル）$(a)$ とも書く）。
   \item \textbf{環準同型・環同型}：2つの可換環 $R, S$ の間の写像 $\varphi: R \to S$ が、すべての $r, s \in R$ に対して
   \[
     \varphi(r + s) = \varphi(r) + \varphi(s), \qquad \varphi(rs) = \varphi(r)\varphi(s), \qquad \varphi(1_R) = 1_S
@@ -120,7 +120,7 @@ $R$ を可換環とする。
 
 また、$R$-加群 $M$ の部分集合 $S \subseteq M$ に対し、$S$ の元の有限 $R$-線形結合 $\sum_{k=1}^n r_k s_k$（$n \in \mathbb{N},\; r_k \in R,\; s_k \in S$）全体が $M$ に一致するとき $S$ を $M$ の\textbf{生成系}といい、さらに「任意の相異なる有限個の元 $s_1, \dots, s_n \in S$ と $r_1, \dots, r_n \in R$ に対し $\sum_{k=1}^n r_k s_k = 0 \implies r_1 = \cdots = r_n = 0$」を満たすとき $S$ は $R$ 上\textbf{線形独立}であるという。線形独立な生成系を $M$ の\textbf{基底（basis）}という。
 
-ここで、任意の $R$-加群 $N$ に対して「$N$ が添字集合 $I$ で添字付けられた基底 $\{e_i\}_{i \in I}$ をもつこと」と「$N$ が直和 $\bigoplus_{i \in I} R$ に $R$-加群として同型であること（\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} (1) で定義する\textbf{自由 $R$-加群}であること）」は完全に同値である。実際、$R = \{0\}$ のときは $N = \{0\} = \bigoplus_{i \in \emptyset} R$ であり空集合 $\emptyset$ が基底をなす。$R \neq \{0\}$ のとき、まず $N$ が基底 $\{e_i\}_{i \in I}$ をもてば、写像 $\psi: \bigoplus_{i \in I} R \to N$ を $\psi\bigl((r_i)_{i \in I}\bigr) := \sum_{i \in I} r_i e_i$（非零成分が高々有限個なので有限和として well-defined）で定めると、$\psi$ は $R$-線形であり、生成系であることから全射、線形独立性から $\ker(\psi) = \{0\}$（単射）となるため同型 $\bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ を与える。逆に同型 $\varphi: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ が存在すれば、第 $i$ 成分のみが $1_R$ で他が $0_R$ の標準元 $\delta_i \in \bigoplus_{i \in I} R$ の像 $e_i := \varphi(\delta_i)$ は $N$ の基底をなす（任意の元 $(r_i)_{i \in I} = \sum_{i \in I} r_i \delta_i$ の像として $N$ を生成し、$\sum_{k=1}^n r_k e_{i_k} = 0$ ならば $\varphi$ の単射性より $\sum_{k=1}^n r_k \delta_{i_k} = 0$ すなわち $r_1 = \cdots = r_n = 0$ が従い、$1_R \neq 0_R$ より $i \neq j \implies e_i \neq e_j$ である）。
+ここで、任意の $R$-加群 $N$ に対して「$N$ が基底をもつこと」と「ある添字集合 $I$ に対して $N$ が直和 $\bigoplus_{i \in I} R$ に $R$-加群として同型であること（\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} (1) で定義する\textbf{自由 $R$-加群}であること）」は完全に同値であり、さらに $R \neq \{0\}$ のときは同じ添字集合 $I$ に対して「基底 $\{e_i\}_{i \in I}$ をもつこと」と「$N \cong \bigoplus_{i \in I} R$ であること」が対応する。実際、$R = \{0\}$ のときは $N = \{0\} = \bigoplus_{i \in \emptyset} R$ であり空集合 $\emptyset$ が基底をなす。$R \neq \{0\}$ のとき、まず $N$ が基底 $\{e_i\}_{i \in I}$ をもてば、写像 $\psi: \bigoplus_{i \in I} R \to N$ を $\psi\bigl((r_i)_{i \in I}\bigr) := \sum_{i \in I} r_i e_i$（非零成分が高々有限個なので有限和として well-defined）で定めると、$\psi$ は $R$-線形であり、生成系であることから全射、線形独立性から $\ker(\psi) = \{0\}$（単射）となるため同型 $\bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ を与える。逆に同型 $\varphi: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ が存在すれば、第 $i$ 成分のみが $1_R$ で他が $0_R$ の標準元 $\delta_i \in \bigoplus_{i \in I} R$ の像 $e_i := \varphi(\delta_i)$ は $N$ の基底をなす（任意の元 $(r_i)_{i \in I} = \sum_{i \in I} r_i \delta_i$ の像として $N$ を生成し、$\sum_{k=1}^n r_k e_{i_k} = 0$ ならば $\varphi$ の単射性より $\sum_{k=1}^n r_k \delta_{i_k} = 0$ すなわち $r_1 = \cdots = r_n = 0$ が従い、$1_R \neq 0_R$ より $i \neq j \implies e_i \neq e_j$ である）。
 
 群論の準同型定理は、そのまま $R$-加群にも拡張される。今後の商加群からの写像構成で繰り返し用いるため、補題として明示しておこう。
 
@@ -400,16 +400,16 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
 \[
   M \otimes_R N \xleftarrow{\;\cong\;} \left(\bigoplus_{i \in I} R\right) \otimes_R \left(\bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \left(R \otimes_R \bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \bigoplus_{j \in J} (R \otimes_R R) \xrightarrow{\;\cong\;} \bigoplus_{(i, j) \in I \times J} R.
 \]
-各段階の明示的な対応を追うと、純粋テンソル $e_i \otimes f_j$ はまさに $\bigoplus_{(i, j) \in I \times J} R$ の第 $(i, j)$ 成分のみが $1_R$ の標準元 $\delta_{(i, j)}$ に対応する。したがって \ref{c1:subsec:modules} 項の同値性より $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底である。特に $V, W$ が有限次元 $k$-ベクトル空間であれば $|I| = \dim_k V$、$|J| = \dim_k W$ より $|I \times J| = (\dim_k V)(\dim_k W)$ となり、次元公式が従う。
+各段階の明示的な対応を追うと、純粋テンソル $e_i \otimes f_j$ はまさに $\bigoplus_{(i, j) \in I \times J} R$ の第 $(i, j)$ 成分のみが $1_R$ の標準元 $\delta_{(i, j)}$ に対応する。したがって~\ref{c1:subsec:modules} 項の同値性より $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底である。特に $V, W$ が有限次元 $k$-ベクトル空間であれば $|I| = \dim_k V$、$|J| = \dim_k W$ より $|I \times J| = (\dim_k V)(\dim_k W)$ となり、次元公式が従う。
 \end{proof}
 
 \subsection{（発展コラム）3階テンソルとスライス表示 — 第12章への布石}\label{c1:subsec:3-tensor}
 
 （本項は第12章への見通しを与える発展コラムであり、初回通読時は読み飛ばして \ref{c1:sec:z-tensor} 節へ進んでもよい。）
 
-命題~\ref{c1:prop:tensor-props} (4) の結合律により、3つの加群のテンソル積 $L \otimes_R M \otimes_R N$ は括弧の付け方によらず同型を除いて一意に定まる。特に、$R = k$ を体（たとえば $k = \mathbb{R}$）とし、2次元ベクトル空間 $V = k^2$（標準基底 $e_0 = (1, 0)^\top, e_1 = (0, 1)^\top$）の3重テンソル積 $V \otimes_k V \otimes_k V$ を考えよう。
+命題~\ref{c1:prop:tensor-props} (4) の結合律により、3つの加群のテンソル積 $L \otimes_R M \otimes_R N$ は括弧の付け方によらず同型を除いて一意に定まる。特に、$R = K$ を体（たとえば $K = \mathbb{R}$）とし、2次元ベクトル空間 $V = K^2$（標準基底 $e_0 = (1, 0)^\top, e_1 = (0, 1)^\top$）の3重テンソル積 $V \otimes_K V \otimes_K V$ を考えよう。
 
-系~\ref{c1:cor:free-tensor-basis} を2回適用すれば $\{e_i \otimes e_j \otimes e_k\}_{i, j, k \in \{0, 1\}}$ が $V \otimes_k V \otimes_k V$ の基底（次元 $2^3 = 8$）をなすことが厳密に保証されるため、この空間の任意の元は3つの添字 $i, j, k \in \{0, 1\}$ をもつ係数の表 $Y_{ijk} \in k$ によって
+系~\ref{c1:cor:free-tensor-basis} を2回適用すれば $\{e_i \otimes e_j \otimes e_k\}_{i, j, k \in \{0, 1\}}$ が $V \otimes_K V \otimes_K V$ の基底（次元 $2^3 = 8$）をなすことが厳密に保証されるため、この空間の任意の元は3つの添字 $i, j, k \in \{0, 1\}$ をもつ係数の表 $Y_{ijk} \in K$ によって
 \[
   Y = \sum_{i, j, k \in \{0, 1\}} Y_{ijk}\,e_i \otimes e_j \otimes e_k
 \]
@@ -429,21 +429,21 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
     arr/.style={-{Stealth[length=2.3mm]}, thick, primary}
   ]
     \node[box] (Y) {\textbf{3階テンソル} $Y = e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_1$};
-    \node[sbox, below left=1.2cm and 0.1cm of Y] (S0) {%
+    \node[sbox, below left=1.2cm and 0.4cm of Y.south] (S0) {%
       \textbf{スライス $k = 0$（Carol $= 0$）}\\[4pt]
       $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$
     };
-    \node[sbox, below right=1.2cm and 0.1cm of Y] (S1) {%
+    \node[sbox, below right=1.2cm and 0.4cm of Y.south] (S1) {%
       \textbf{スライス $k = 1$（Carol $= 1$）}\\[4pt]
       $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$
     };
-    \draw[arr] (Y.south west) ++(1.2,0) -- (S0.north);
-    \draw[arr] (Y.south east) ++(-1.2,0) -- (S1.north);
+    \draw[arr] (Y.south) ++(-1.2,0) -- (S0.north);
+    \draw[arr] (Y.south) ++(1.2,0) -- (S1.north);
   \end{tikzpicture}
   \caption{3階テンソル $Y_{ijk} = \mathbf{1}_{i=j=k}$ のスライス表示。第3添字 $k \in \{0, 1\}$ を固定するごとに $2 \times 2$ 行列（スライス）が現れ、2枚の行列を積層することで3階の表が構成される。}\label{c1:fig:3tensor}
 \end{figure}
 
-\textbf{図~\ref{c1:fig:3tensor} の読み方と展望}：2階のテンソル（行列）では行と列の2方向しか存在しないが、3階テンソルでは3つの添字が対称に絡み合う。この単純なテンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ に対し、局所線形変換と数論的積公式を用いて「情報共有コスト」を幾何学的に評価する視点が、第12章で紹介する現代の新たな算術的テンソル幾何学へと直結している。
+\textbf{図~\ref{c1:fig:3tensor} の読み方と展望}：2階のテンソル（行列）では行と列の2方向しか存在しないが、3階テンソルでは3つの添字が対称に絡み合う。この単純なテンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ に対し、局所線形変換と数論的積公式を用いて「情報共有コスト」を幾何学的に評価する視点は、2026年末の査読前プレプリント群~\cite{OpenAI2026ATG, Feng2026}（検証途上）で提案され第12章で紹介する新たな算術的テンソル幾何学へと直結している。
 
 % ============================================================
 \section{整数環 $\mathbb{Z}$ 上のテンソル積計算と「ねじれ」の消滅}\label{c1:sec:z-tensor}
@@ -599,12 +599,12 @@ $R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする
 \[
   s' \cdot (s \otimes m) := (s's) \otimes m
 \]
-により自然な\textbf{$S$-加群構造}が入る（結合律や分配律は生成元 $s \otimes m$ 上で直ちに確かめられる）。この操作 $M \mapsto S \otimes_R M$ を\textbf{係数拡大（extension of scalars）}または\textbf{底変換（base change）}と呼ぶ。本節の補題~\ref{c1:lem:quotient-tensor} は標準射影 $R \twoheadrightarrow R/I$ に伴う係数拡大 $R/I \otimes_R M \cong M/IM$（「法 $I$ での還元」）、命題~\ref{c1:prop:q-tensor} は包含写像 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ に伴う係数拡大 $\mathbb{Q} \otimes_{\mathbb{Z}} M$（「ねじれを消して $\mathbb{Q}$-ベクトル空間化する操作」）の代表例であり、次章以降ではこの操作が関手・随伴として一般化される。
+により自然な\textbf{$S$-加群構造}が入る（結合律や分配律は生成元 $s \otimes m$ 上で直ちに確かめられる）。この操作 $M \mapsto S \otimes_R M$ を\textbf{係数拡大（extension of scalars）}または\textbf{底変換（base change）}と呼ぶ。本節の補題~\ref{c1:lem:quotient-tensor} は標準射影 $R \twoheadrightarrow R/I$ に伴う係数拡大 $R/I \otimes_R M \cong M/IM$（「法 $I$ での還元」）、命題~\ref{c1:prop:q-tensor} は包含写像 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ に伴う係数拡大 $\mathbb{Q} \otimes_{\mathbb{Z}} M$（「ねじれを消して $\mathbb{Q}$-ベクトル空間化する操作」）の代表例であり、第2章で導入する関手・随伴の言語のもと、第3章以降ではこの操作が係数制限の左随伴として一般化される。
 
 % ============================================================
 \section{完全列・右完全性・自由加群・射影加群・平坦加群の入口}\label{c1:sec:exact}
 
-加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する（可換環上の加群・テンソル積・平坦性の標準的解説は \cite{AtiyahMacdonald} も参照）。
+加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する（可換環上の加群・テンソル積・平坦性の標準的解説は \cite[Chapter~2]{AtiyahMacdonald} や、無料公開オンライン教材 The Stacks Project, Sections 10.12 (Tag 00CV)・10.39 (Tag 00HB) も参照）。
 
 \begin{definition}[完全列と短完全列]\label{c1:def:exact}\index{かんぜんれつ@完全列}\index{たんかんぜんれつ@短完全列}
 $R$-加群と $R$-線形写像の列
@@ -711,10 +711,14 @@ $0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightar
 $R$ を可換環、$N$ を $R$-加群とする。
 \begin{enumerate}
   \item \textbf{自由加群（free module）}：ある添字集合 $I$ に対して $N \cong \bigoplus_{i \in I} R$ であるとき、$N$ を\textbf{自由 $R$-加群}という（\ref{c1:subsec:modules} 項で示した通り、これは $N$ が基底をもつことと同値である）。
-  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。（注：射影加群は「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する。）
+  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。
   \item \textbf{平坦加群（flat module）}：任意の単射 $R$-線形写像 $i: M' \hookrightarrow M$ に対して $i \otimes \mathrm{id}_N: M' \otimes_R N \to M \otimes_R N$ も単射になるとき（定理~\ref{c1:thm:right-exact} と合わせれば、任意の短完全列に対して $-\otimes_R N$ が短完全列を保つとき）、$N$ を\textbf{平坦 $R$-加群}という。なお、交換律（命題~\ref{c1:prop:tensor-props} (2)）による同型 $\tau_M: M \otimes_R N \xrightarrow{\;\cong\;} N \otimes_R M$ は $(\mathrm{id}_N \otimes i) \circ \tau_{M'} = \tau_M \circ (i \otimes \mathrm{id}_N)$ を満たすので、$i \otimes \mathrm{id}_N$ が単射であることと $\mathrm{id}_N \otimes i$ が単射であることは完全に同値である。
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[射影加群の持ち上げ性質による特徴付け]\label{c1:rem:proj-lifting}
+定義~\ref{c1:def:free-proj-flat} (2) の射影加群は、「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する（The Stacks Project, Section 10.77 (Tag 05CD) も参照）。
+\end{remark}
 
 これら3つのクラスの間には、次の明確な包含関係が成り立つ。
 
@@ -769,7 +773,7 @@ $R$ を可換環、$N$ を $R$-加群とする。
     \draw[arr] (Proj) -- node[above, font=\scriptsize] {$\subsetneq$} (Flat);
     \draw[arr] (Flat) -- node[above, font=\scriptsize] {$\subsetneq$} (All);
   \end{tikzpicture}
-  \caption{$R$-加群の4つのクラスの厳密な包含関係（左から右へ真に含まれる）。各クラスを区別する具体的な反例をノード内に併記した。}\label{c1:fig:hierarchy}
+  \caption{$R$-加群の4つのクラスの包含関係（一般の可換環 $R$ に対しては左から右へ真に含まれる；体など特定の環では一致し得る）。各クラスを区別する具体的な反例をノード内に併記した。}\label{c1:fig:hierarchy}
 \end{figure}
 
 \textbf{図~\ref{c1:fig:hierarchy} の読み方}：すべての自由加群は射影的であり、すべての射影加群は平坦であるが、各矢印の逆向きは一般には成り立たない。これらの反例を次に確認しよう。
@@ -783,6 +787,8 @@ $R$ を可換環、$N$ を $R$-加群とする。
   一方、任意の自由 $R$-加群 $\bigoplus_{i \in I} R$ の元の個数は、$I = \emptyset$ のとき $6^0 = 1$、$I$ が有限集合 $|I| = k \ge 1$ のとき $6^k$、$I$ が無限集合のとき無限個であり、いずれも $|N| = 2$ と一致しない。よって $N$ は自由 $R$-加群ではない。
 \end{itemize}
 \end{remark}
+
+本章で個別に確かめたテンソル積の普遍性・代数法則・右完全性を統一的に見通し、さらに「双対可能対象」の概念を明確にするため、次章（第2章）では圏論と対称モノイド圏を導入する。
 
 % ============================================================
 \section{章末演習問題}\label{c1:sec:exercises}

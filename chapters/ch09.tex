@@ -2,7 +2,7 @@
 
 第6章〜第8章では、有限生成射影加群の有界複体からなる「小さな」tt-圏 $D^{\mathrm{perf}}(\mathbb{Z})$ や $D^{\mathrm{perf}}(\mathbb{Z}_p)$ を扱い、その厚 $\otimes$-イデアルが Balmer スペクトルの\textbf{トムソン部分集合}によって完全に分類されることを見た。しかし数論の現場では、有理数体 $\mathbb{Q}$ やプリューファー群 $\mathbb{Z}/p^\infty\mathbb{Z} = \mathbb{Z}[1/p]/\mathbb{Z}$、さらに $\mathbb{Q}/\mathbb{Z} \cong \bigoplus_p \mathbb{Z}/p^\infty\mathbb{Z}$ のような\textbf{無限生成（非コンパクト）な対象}が日常的に登場する。これらは $D^{\mathrm{perf}}(\mathbb{Z})$ には収まらない。
 
-第III部（本論）の締めくくりとなる本章では、任意の集合添字の無限直和を許す\textbf{大きな導来圏 $D(\mathbb{Z})$} へと舞台を拡張する。そして Balmer–Favi の冪等対象 $g(\mathcal{P})$ と大域支持 $\mathrm{Supp}(t)$ を構成し、\textbf{層化（stratification）理論}（Neeman~\cite{Neeman1992} / Barthel–Heard–Sanders~\cite{BHS2023}）を通じて、$D(\mathbb{Z})$ の局所化 $\otimes$-イデアルが $\mathrm{Spec}(\mathbb{Z})$ の\textbf{すべての部分集合}（トムソン条件を外した冪集合全体！）と1対1対応することを確立する。最後に、近年注目を集める\textbf{ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$} を紹介し、第IV部（発展編）への架け橋とする。
+第III部（本論）の締めくくりとなる本章では、任意の集合添字の無限直和を許す\textbf{大きな導来圏 $D(\mathbb{Z})$} へと舞台を拡張する。そして Balmer--Favi の冪等対象 $g(\mathcal{P})$ と大域支持 $\mathrm{Supp}(t)$ を構成し、\textbf{層化（stratification）理論}（Neeman~\cite{Neeman1992} / Barthel--Heard--Sanders~\cite{BHS2023}）を通じて、$D(\mathbb{Z})$ の局所化 $\otimes$-イデアルが $\mathrm{Spec}(\mathbb{Z})$ の\textbf{すべての部分集合}（トムソン条件を外した冪集合全体！）と1対1対応することを確立する。最後に、近年注目を集める\textbf{ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$} を紹介し、第IV部（発展編）への架け橋とする。
 
 \takeaway{本章の前提知識}{第5章（三角圏・導来圏 $D(R)$ と $D^{\mathrm{perf}}(R)$）、第6章（tt-圏・Balmer スペクトル・トムソン部分集合・分類定理）、第7章（基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$）、第8章（Verdier 局所化・局所-大域原理）。}
 
@@ -66,12 +66,12 @@ $a \oplus b \in \mathcal{L}$ とする。可算無限直和 $c := \bigoplus_{n =
 \end{proof}
 
 
-\section{Balmer–Favi 冪等対象 $g(\mathcal{P})$ と大域支持 $\mathrm{Supp}(t)$}\label{c9:sec:bf-supp}
+\section{Balmer--Favi 冪等対象 $g(\mathcal{P})$ と大域支持 $\mathrm{Supp}(t)$}\label{c9:sec:bf-supp}
 小さな圏 $\mathcal{T}^c$ の対象 $c$ には Balmer 支持 $\mathrm{supp}(c) \subseteq \mathrm{Spc}(\mathcal{T}^c)$ が定義されていた。では、$\mathbb{Q}[0]$ や $(\mathbb{Z}/p^\infty\mathbb{Z})[0]$ のような\textbf{非コンパクトな対象 $t \in \mathcal{T}$} の支持 $\mathrm{Supp}(t) \subseteq \mathrm{Spc}(\mathcal{T}^c)$ をどのように定義すればよいだろうか？
 
 Paul Balmer と Giordano Favi~\cite{BalmerFavi2011} は、空間 $X := \mathrm{Spc}(\mathcal{T}^c)$ の各点 $\mathcal{P} \in X$ に「点 $\mathcal{P}$ のみを切り出す\textbf{冪等対象（idempotent object）$g(\mathcal{P}) \in \mathcal{T}$}」を対応させ、$g(\mathcal{P}) \otimes t \not\simeq 0$ かどうかで $t$ の大域支持を定義した。
 
-まず、任意のトムソン部分集合 $Y \subseteq X = \mathrm{Spc}(\mathcal{T}^c)$ に対し、$\mathcal{T}^c_Y := \{c \in \mathcal{T}^c \mid \mathrm{supp}(c) \subseteq Y\}$ が生成する局所化 $\otimes$-イデアル $\mathcal{L}_Y := \mathrm{Loc}_\otimes(\mathcal{T}^c_Y)$ を考える。有限局所化（Miller / Rickard / Balmer–Favi~\cite{BalmerFavi2011}）の定理により、単位対象 $\mathbf{1}$ は一意（同型を除いて）な完全三角
+まず、任意のトムソン部分集合 $Y \subseteq X = \mathrm{Spc}(\mathcal{T}^c)$ に対し、$\mathcal{T}^c_Y := \{c \in \mathcal{T}^c \mid \mathrm{supp}(c) \subseteq Y\}$ が生成する局所化 $\otimes$-イデアル $\mathcal{L}_Y := \mathrm{Loc}_\otimes(\mathcal{T}^c_Y)$ を考える。有限局所化（Miller / Rickard / Balmer--Favi~\cite{BalmerFavi2011}）の定理により、単位対象 $\mathbf{1}$ は一意（同型を除いて）な完全三角
 \[
   e_Y \longrightarrow \mathbf{1} \longrightarrow f_Y \longrightarrow \Sigma e_Y
 \]
@@ -81,7 +81,7 @@ Paul Balmer と Giordano Favi~\cite{BalmerFavi2011} は、空間 $X := \mathrm{S
   \item $f_Y \in \mathcal{L}_Y^\perp := \{t \in \mathcal{T} \mid \forall x \in \mathcal{L}_Y,\; \mathrm{Hom}_{\mathcal{T}}(x, t) = 0\}$（\textbf{右冪等対象}：補集合 $X \setminus Y$ への局所化を与える。$f_Y \otimes f_Y \simeq f_Y$、かつ $e_Y \otimes f_Y \simeq 0$）。
 \end{itemize}
 
-\begin{definition}[弱ネーター空間・Balmer–Favi 冪等対象 $g(\mathcal{P})$・大域支持 $\mathrm{Supp}(t)$]\label{c9:def:bf-supp}\index{ばるまーふぁゔぃしじ@Balmer--Favi 支持}\index{ばるまーふぁゔぃべきとうたいしょう@Balmer--Favi 冪等対象}\index{りっくあーどべきとうげん@Rickard 冪等元}
+\begin{definition}[弱ネーター空間・Balmer--Favi 冪等対象 $g(\mathcal{P})$・大域支持 $\mathrm{Supp}(t)$]\label{c9:def:bf-supp}\index{ばるまーふぁゔぃしじ@Balmer--Favi 支持}\index{ばるまーふぁゔぃべきとうたいしょう@Balmer--Favi 冪等対象}\index{りっくあーどべきとうげん@Rickard 冪等元}
 $\mathcal{T}$ を剛コンパクト生成 tt-圏とし、$X := \mathrm{Spc}(\mathcal{T}^c)$ とおく。
 \begin{enumerate}
   \item \textbf{弱ネーター位相空間（weakly Noetherian space）}: 任意の点 $\mathcal{P} \in X$ に対し、2つのトムソン部分集合 $Y_1, Y_2 \subseteq X$ が存在して
@@ -89,21 +89,21 @@ $\mathcal{T}$ を剛コンパクト生成 tt-圏とし、$X := \mathrm{Spc}(\mat
     \{\mathcal{P}\} \;=\; Y_1 \cap (X \setminus Y_2)
   \]
   と表せるとき、$X$ を\textbf{弱ネーター空間}という（すべてのネーター空間——特に $\mathrm{Spec}(\mathbb{Z})$ やネーター環の $\mathrm{Spec}(R)$——は弱ネーター空間である：実際 $Y_1 := \overline{\{\mathcal{P}\}}$ および $Y_2 := \{\mathcal{Q} \in X \mid \mathcal{P} \notin \overline{\{\mathcal{Q}\}}\}$ がトムソン部分集合であり $Y_1 \cap (X \setminus Y_2) = \{\mathcal{P}\}$ を満たす）。
-  \item \textbf{点 $\mathcal{P}$ の Balmer–Favi 冪等対象 $g(\mathcal{P})$}: $X$ が弱ネーター空間のとき、$\{\mathcal{P}\} = Y_1 \cap (X \setminus Y_2)$ に対して
+  \item \textbf{点 $\mathcal{P}$ の Balmer--Favi 冪等対象 $g(\mathcal{P})$}: $X$ が弱ネーター空間のとき、$\{\mathcal{P}\} = Y_1 \cap (X \setminus Y_2)$ に対して
   \[
     g(\mathcal{P}) \;:=\; e_{Y_1} \otimes f_{Y_2} \;\in\; \mathcal{T}
   \]
   と定義する（この対象は $Y_1, Y_2$ の選び方によらず同型を除いて一意であり、$g(\mathcal{P}) \otimes g(\mathcal{P}) \simeq g(\mathcal{P})$、および $\mathcal{P} \neq \mathcal{Q}$ に対し $g(\mathcal{P}) \otimes g(\mathcal{Q}) \simeq 0$ を満たす）。
-  \item \textbf{Balmer–Favi 支持（大域支持）$\mathrm{Supp}(t)$}: 任意の対象 $t \in \mathcal{T}$ に対し、
+  \item \textbf{Balmer--Favi 支持（大域支持）$\mathrm{Supp}(t)$}: 任意の対象 $t \in \mathcal{T}$ に対し、
   \[
     \mathrm{Supp}(t) \;:=\; \bigl\{\mathcal{P} \in \mathrm{Spc}(\mathcal{T}^c) \;\big|\; g(\mathcal{P}) \otimes t \not\simeq 0\bigr\} \;\subseteq\; \mathrm{Spc}(\mathcal{T}^c)
   \]
-  を $t$ の \textbf{Balmer–Favi 支持}という。コンパクト対象 $c \in \mathcal{T}^c$ に対しては $\mathrm{Supp}(c) = \mathrm{supp}(c)$ が成り立つ（小文字の支持 $\mathrm{supp}$ の自然な拡張である）。
+  を $t$ の \textbf{Balmer--Favi 支持}という。コンパクト対象 $c \in \mathcal{T}^c$ に対しては $\mathrm{Supp}(c) = \mathrm{supp}(c)$ が成り立つ（小文字の支持 $\mathrm{supp}$ の自然な拡張である）。
 \end{enumerate}
 \end{definition}
 
 \begin{example}[$D(\mathbb{Z})$ における $g((p))$ と $g((0))$ の明示計算]\label{c9:ex:dz-idempotents}
-$\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、すべての点での Balmer–Favi 冪等対象を完全に計算しよう。
+$\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、すべての点での Balmer--Favi 冪等対象を完全に計算しよう。
 \begin{enumerate}
   \item \textbf{閉点 $\mathcal{P} = (p)$（素数 $p$）}: $Y_1 = \{(p)\}$（閉点ゆえトムソン）、$Y_2 = \emptyset$（$f_{\emptyset} = \mathbb{Z}[0]$）と選べる。$Y_1 = \{(p)\}$ に対する有限局所化三角は、短完全列 $0 \to \mathbb{Z} \hookrightarrow \mathbb{Z}[1/p] \to \mathbb{Z}/p^\infty\mathbb{Z} \to 0$（ここで $\mathbb{Z}/p^\infty\mathbb{Z} := \mathbb{Z}[1/p]/\mathbb{Z}$ はプリューファー $p$-群）を左に回転した
   \[
@@ -134,7 +134,7 @@ $\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、�
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   tbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.2cm, minimum height=1.1cm},
@@ -161,7 +161,7 @@ $\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、�
   \node[font=\scriptsize, text=primary, fill=white, inner sep=1.5pt] at (0.0, -1.25) {素数ごとの直和分解};
 \end{tikzpicture}%
 }
-\caption{$\mathrm{Spec}(\mathbb{Z})$ 上の Balmer–Favi 冪等対象 $g((0)) \simeq \mathbb{Q}[0]$ と $g((p)) \simeq (\mathbb{Z}/p^\infty\mathbb{Z})[-1]$ による単位対象 $\mathbb{Z}[0]$ の算術的分解（完全三角 $\bigoplus_p g((p)) \to \mathbb{Z}[0] \to g((0)) \to \Sigma \bigoplus_p g((p))$）。}\label{c9:fig:dz-decomp}
+\caption{$\mathrm{Spec}(\mathbb{Z})$ 上の Balmer--Favi 冪等対象 $g((0)) \simeq \mathbb{Q}[0]$ と $g((p)) \simeq (\mathbb{Z}/p^\infty\mathbb{Z})[-1]$ による単位対象 $\mathbb{Z}[0]$ の算術的分解（完全三角 $\bigoplus_p g((p)) \to \mathbb{Z}[0] \to g((0)) \to \Sigma \bigoplus_p g((p))$）。}\label{c9:fig:dz-decomp}
 \end{figure}
 
 
@@ -178,7 +178,7 @@ $\mathcal{T} = D(\mathbb{Z})$、$X = \mathrm{Spec}(\mathbb{Z})$ において、�
 が互いに逆の\textbf{全単射}となるとき、$\mathcal{T}$ は \textbf{層化されている（stratified）} という。
 \end{definition}
 
-Barthel–Heard–Sanders~\cite{BHS2023} の主定理によれば、$\mathcal{T}$ が層化されているための必要十分条件は、次の2つの幾何学的原理がともに成り立つことである：
+Barthel--Heard--Sanders~\cite{BHS2023} の主定理によれば、$\mathcal{T}$ が層化されているための必要十分条件は、次の2つの幾何学的原理がともに成り立つことである：
 \begin{enumerate}
   \item \textbf{局所-大域原理（local-to-global principle）}: 任意の対象 $t \in \mathcal{T}$ に対し、
   \[
@@ -188,15 +188,15 @@ Barthel–Heard–Sanders~\cite{BHS2023} の主定理によれば、$\mathcal{T}
   \item \textbf{各点での極小性（minimality）}: すべての点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{T}^c)$ に対し、$\mathrm{Loc}_\otimes(g(\mathcal{P}))$ は非零な局所化 $\otimes$-イデアルとして\textbf{極小}である（すなわち、$0 \not\simeq t \in \mathrm{Loc}_\otimes(g(\mathcal{P}))$ ならば $\mathrm{Loc}_\otimes(t) = \mathrm{Loc}_\otimes(g(\mathcal{P}))$）。
 \end{enumerate}
 
-\begin{theorem}[Neeman~\cite{Neeman1992} / Barthel–Heard–Sanders~\cite{BHS2023}：$D(\mathbb{Z})$ およびネータースキームの層化]\label{c9:thm:strat-z}
+\begin{theorem}[Neeman~\cite{Neeman1992} / Barthel--Heard--Sanders~\cite{BHS2023}：$D(\mathbb{Z})$ およびネータースキームの層化]\label{c9:thm:strat-z}
 \begin{enumerate}
-  \item 整数環の大きな導来圏 $D(\mathbb{Z})$ は\textbf{層化されている}。すなわち、$D(\mathbb{Z})$ の局所化 $\otimes$-イデアル全体と、$\mathrm{Spec}(\mathbb{Z})$ の任意の部分集合全体（冪集合 $\mathfrak{P}(\mathrm{Spec}(\mathbb{Z}))$）との間には、Balmer–Favi 支持 $\mathrm{Supp}$ による包含を保つ1対1対応が存在する。
-  \item より一般に、任意のネーター可換環 $R$ の導来圏 $D(R)$、および任意のネータースキーム $X$ 上の準連接層の導来圏 $D_{\mathrm{qc}}(X)$ は\textbf{層化されている}。
+  \item 整数環の大きな導来圏 $D(\mathbb{Z})$ は\textbf{層化されている}。すなわち、$D(\mathbb{Z})$ の局所化 $\otimes$-イデアル全体と、$\mathrm{Spec}(\mathbb{Z})$ の任意の部分集合全体（冪集合 $\mathfrak{P}(\mathrm{Spec}(\mathbb{Z}))$）との間には、Balmer--Favi 支持 $\mathrm{Supp}$ による包含を保つ1対1対応が存在する。
+  \item より一般に、任意のネーター可換環 $R$ の導来圏 $D(R)$（Neeman~\cite{Neeman1992}）、および任意のネータースキーム $X$ 上の準連接層の導来圏 $D_{\mathrm{qc}}(X)$（Stevenson による超曲面・局所完全交叉等の結果を経て、一般のネータースキームについては Barthel--Heard--Sanders~\cite{BHS2023} の枠組みで統一的に確立）は\textbf{層化されている}。
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-（証明の核心：$D(\mathbb{Z})$ の場合）まず局所-大域原理は、\ref{c9:sec:bf-supp} 節の完全三角 $\bigoplus_p g((p)) \to \mathbb{Z}[0] \to g((0)) \to \Sigma \bigoplus_p g((p))$ に任意の $t \in D(\mathbb{Z})$ をテンソルした完全三角の錐閉性から従う（演習~\ref{c9:exer:local-global-dz} で完全証明）。次に各点での極小性を確認しよう：生成点 $(0)$ では $g((0)) = \mathbb{Q}[0]$ が体 $\mathbb{Q}$ 上の導来圏 $D(\mathbb{Q})$ に対応するため、任意の非零対象 $t \in \mathrm{Loc}_\otimes(\mathbb{Q})$ は $\mathbb{Q}[n]$ を直和因子にもち $\mathrm{Loc}_\otimes(t) = \mathrm{Loc}_\otimes(\mathbb{Q})$ となる。閉点 $(p)$ では、$\mathbb{Z}/p^\infty\mathbb{Z}$ が増大列 $\mathbb{Z}/p\mathbb{Z} \hookrightarrow \mathbb{Z}/p^2\mathbb{Z} \hookrightarrow \cdots$ のホモトピー余極限（すなわち $\bigoplus_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z} \xrightarrow{\mathrm{id} - \text{遷移写像}} \bigoplus_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$ の錐）として表せるため $g((p)) = (\mathbb{Z}/p^\infty\mathbb{Z})[-1] \in \mathrm{Loc}_\otimes(\mathbb{F}_p)$ である。したがって $0 \not\simeq t \in \mathrm{Loc}_\otimes(g((p)))$ ならば $g((p)) \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq t \not\simeq 0$（$\{x \in D(\mathbb{Z}) \mid g((p)) \otimes_{\mathbb{Z}}^{\mathbf{L}} x \simeq x\}$ は $g((p))$ を含む局所化 $\otimes$-イデアルゆえ $\mathrm{Loc}_\otimes(g((p)))$ を含む）ゆえ $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \not\simeq 0$ である（もし $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \simeq 0$ なら $\{x \mid x \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq 0\}$ は $\mathbb{F}_p$ を含む局所化 $\otimes$-イデアルゆえ $g((p))$ も含み矛盾）。$\mathbb{F}_p$ は体なので $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \in \mathrm{Loc}_\otimes(t)$ は $\mathbb{F}_p[n]$ を直和因子にもち、$\mathbb{F}_p \in \mathrm{Loc}_\otimes(t)$、ゆえに $g((p)) \in \mathrm{Loc}_\otimes(\mathbb{F}_p) \subseteq \mathrm{Loc}_\otimes(t)$ を得る。以上より局所-大域原理と極小性の双方が成立し、$D(\mathbb{Z})$ は層化されている。
+（証明の核心：$D(\mathbb{Z})$ の場合）まず局所-大域原理は、\ref{c9:sec:bf-supp} 節の完全三角 $\bigoplus_p g((p)) \to \mathbb{Z}[0] \to g((0)) \to \Sigma \bigoplus_p g((p))$ に任意の $t \in D(\mathbb{Z})$ をテンソルした完全三角の錐閉性から従う（演習~\ref{c9:exer:local-global-dz} で完全証明）。次に各点での極小性を確認しよう：生成点 $(0)$ では $g((0)) = \mathbb{Q}[0]$ が体 $\mathbb{Q}$ 上の導来圏 $D(\mathbb{Q})$ に対応するため、任意の非零対象 $t \in \mathrm{Loc}_\otimes(\mathbb{Q})$ は $\mathbb{Q}[n]$ を直和因子にもち $\mathrm{Loc}_\otimes(t) = \mathrm{Loc}_\otimes(\mathbb{Q})$ となる。閉点 $(p)$ では、$\mathbb{Z}/p^\infty\mathbb{Z}$ が増大列 $\mathbb{Z}/p\mathbb{Z} \hookrightarrow \mathbb{Z}/p^2\mathbb{Z} \hookrightarrow \cdots$ のホモトピー余極限（すなわち $\bigoplus_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z} \xrightarrow{\mathrm{id} - \text{遷移写像}} \bigoplus_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$ の錐；遷移写像がすべて単射なので $\mathrm{id} - \text{遷移写像}$ も単射となり、錐のホモロジーは $H_0 \cong \varinjlim_n \mathbb{Z}/p^n\mathbb{Z} = \mathbb{Z}/p^\infty\mathbb{Z}$、$H_i = 0$（$i \neq 0$）となる）として表せるため $g((p)) = (\mathbb{Z}/p^\infty\mathbb{Z})[-1] \in \mathrm{Loc}_\otimes(\mathbb{F}_p)$ である。したがって $0 \not\simeq t \in \mathrm{Loc}_\otimes(g((p)))$ ならば $g((p)) \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq t \not\simeq 0$（$\{x \in D(\mathbb{Z}) \mid g((p)) \otimes_{\mathbb{Z}}^{\mathbf{L}} x \simeq x\}$ は $g((p))$ を含む局所化 $\otimes$-イデアルゆえ $\mathrm{Loc}_\otimes(g((p)))$ を含む）ゆえ $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \not\simeq 0$ である（もし $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \simeq 0$ なら $\{x \mid x \otimes_{\mathbb{Z}}^{\mathbf{L}} t \simeq 0\}$ は $\mathbb{F}_p$ を含む局所化 $\otimes$-イデアルゆえ $g((p))$ も含み矛盾）。$\mathbb{F}_p$ は体なので $t \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \in \mathrm{Loc}_\otimes(t)$ は $\mathbb{F}_p[n]$ を直和因子にもち、$\mathbb{F}_p \in \mathrm{Loc}_\otimes(t)$、ゆえに $g((p)) \in \mathrm{Loc}_\otimes(\mathbb{F}_p) \subseteq \mathrm{Loc}_\otimes(t)$ を得る。以上より局所-大域原理と極小性の双方が成立し、$D(\mathbb{Z})$ は層化されている。
 \end{proof}
 
 小さな tt-圏 $D^{\mathrm{perf}}(\mathbb{Z})$ と大きな tt-圏 $D(\mathbb{Z})$ における分類定理の違いを表~\ref{c9:tab:small-vs-big} にまとめる。
@@ -223,20 +223,24 @@ Barthel–Heard–Sanders~\cite{BHS2023} の主定理によれば、$\mathcal{T}
 Balmer スペクトル $\mathrm{Spc}(\mathcal{T}^c)$ は素 $\otimes$-イデアルという「三角圏の内部構造」から構成された。これに対し Paul Balmer~\cite{Balmer2020} は、小さな tt-圏 $\mathcal{T}^c$ をアーベル圏（加群関手圏）へ埋め込むことで、可換環論の素スペクトルにいっそう近い \textbf{ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$} を導入した。
 
 \begin{definition}[ホモロジー的スペクトル $\mathrm{Spc}^h(\mathcal{T}^c)$ と比較写像 $\varphi$：\cite{Balmer2020}]\label{c9:def:spch}\index{ほもろじーすぺくとる@ホモロジースペクトル $\mathrm{Spc}^h(\mathcal{K})$}
-$\mathcal{K} := \mathcal{T}^c$ を本質的に小さい剛な tt-圏とする。$\mathcal{K}$ 上の有限表示反変加法関手（表現可能関手間の射 $h(a) \to h(b)$ の余核として表される関手）$F: \mathcal{K}^{\mathrm{op}} \to \mathbf{Ab}$（アーベル群の圏 $\mathbf{Mod}_{\mathbb{Z}}$）全体がなすアーベル圏を $\mathrm{mod}(\mathcal{K})$ と記し、米田埋め込み $h: \mathcal{K} \hookrightarrow \mathrm{mod}(\mathcal{K})$（$a \mapsto \mathrm{Hom}_{\mathcal{K}}(-, a)$）を考える。$\mathrm{mod}(\mathcal{K})$ は \textbf{Day 畳み込み}（表現可能関手上で $h(a) \otimes h(b) := h(a \otimes b)$ となるよう右完全なテンソル積へ拡張したもの）によって対称モノイド構造をもつ。
+$\mathcal{K} := \mathcal{T}^c$ を本質的に小さい剛な tt-圏とする。三角圏には一般の射の余核が存在しないため、米田埋め込みによって余核を形式的に補ったアーベル圏を構成する~\cite[Section~2]{Balmer2020}。すなわち、$\mathcal{K}$ 上の有限表示反変加法関手（表現可能関手間の射 $h(a) \to h(b)$ の余核として表される関手）$F: \mathcal{K}^{\mathrm{op}} \to \mathbf{Ab}$（アーベル群の圏 $\mathbf{Mod}_{\mathbb{Z}}$）全体がなすアーベル圏を $\mathrm{mod}(\mathcal{K})$ と記し、米田埋め込み $h: \mathcal{K} \hookrightarrow \mathrm{mod}(\mathcal{K})$（$a \mapsto \mathrm{Hom}_{\mathcal{K}}(-, a)$）を考える。$\mathrm{mod}(\mathcal{K})$ は \textbf{Day 畳み込み}（表現可能関手上で $h(a) \otimes h(b) := h(a \otimes b)$ となるよう右完全なテンソル積へ拡張したもの）によって対称モノイド構造をもつ。
 \begin{enumerate}
   \item $\mathrm{mod}(\mathcal{K})$ の極大な真の Serre $\otimes$-イデアル（短完全列の3項のうち両端が属せば中央も属し、部分対象・商対象およびテンソル積で閉じる真部分圏のうち極大なもの）全体の集合を \textbf{ホモロジー的スペクトル（homological spectrum）$\mathrm{Spc}^h(\mathcal{K})$} という（基本閉集合は $\mathrm{supp}^h(a) := \{\mathcal{B} \in \mathrm{Spc}^h(\mathcal{K}) \mid h(a) \notin \mathcal{B}\}$）。
   \item 各 $\mathcal{B} \in \mathrm{Spc}^h(\mathcal{K})$ に引き戻し $h^{-1}(\mathcal{B}) := \{a \in \mathcal{K} \mid h(a) \in \mathcal{B}\}$ を対応させる写像
   \[
-    \varphi: \mathrm{Spc}^h(\mathcal{K}) \twoheadrightarrow \mathrm{Spc}(\mathcal{K}), \qquad \mathcal{B} \longmapsto h^{-1}(\mathcal{B})
+    \varphi: \mathrm{Spc}^h(\mathcal{K}) \longrightarrow \mathrm{Spc}(\mathcal{K}), \qquad \mathcal{B} \longmapsto h^{-1}(\mathcal{B})
   \]
-  は常に\textbf{連続かつ全射}である（\cite[Corollary 3.9]{Balmer2020}）。
+  をホモロジー的比較写像という。
 \end{enumerate}
 \end{definition}
 
-一般の tt-圏に対して $\varphi$ が常に全単射（同相）になるか否か（「Balmer の Nerves of Steel 予想」）は現代テンソル三角幾何学の重要な未解決問題の一つであるが、可換環やネータースキーム（特に $\mathbb{Z}$）においては完全に肯定的に解決されている。
+\begin{remark}[ホモロジー的比較写像 $\varphi$ の連続性と全射性]\label{c9:rem:spch-surj}
+任意の剛な本質的に小さい tt-圏 $\mathcal{K}$ に対し、比較写像 $\varphi: \mathrm{Spc}^h(\mathcal{K}) \twoheadrightarrow \mathrm{Spc}(\mathcal{K})$ は常に連続かつ全射である（\cite[Corollary~3.9]{Balmer2020}）。
+\end{remark}
 
-\begin{proposition}[{$D(\mathbb{Z})$ におけるホモロジー的スペクトルとの一致：\cite[Theorem 5.12]{Balmer2020}}]\label{c9:prop:spch-ring}任意の可換環 $R$（特に $R = \mathbb{Z}$）に対して、比較写像
+一般の tt-圏に対して $\varphi$ が常に全単射（同相）になるか否かという問い（「Balmer の Nerves of Steel 予想」）は長年注目されてきたが、2026年に一般には反例が存在することが報告された（Barthel--Hyslop--Ramzi、および Coulembier~\cite{Coulembier2026}；査読前プレプリント・検証途上）。一方、可換環や準コンパクト・準分離的スキーム（特に $\mathbb{Z}$）においては肯定的に成立している。
+
+\begin{proposition}[{$D(\mathbb{Z})$ におけるホモロジー的スペクトルとの一致：\cite[Corollary~5.11]{Balmer2020}}]\label{c9:prop:spch-ring}任意の可換環 $R$（特に $R = \mathbb{Z}$）に対して、比較写像
 \[
   \varphi: \mathrm{Spc}^h\!\left(D^{\mathrm{perf}}(R)\right) \;\xrightarrow{\;\cong\;}\; \mathrm{Spc}\!\left(D^{\mathrm{perf}}(R)\right) \;\cong\; \mathrm{Spec}(R)
 \]
@@ -263,8 +267,8 @@ $\mathcal{K} := \mathcal{T}^c$ を本質的に小さい剛な tt-圏とする。
 \section{章末演習問題}\label{c9:sec:exercises}
 
 \subsection*{基礎問題}
-\begin{exercise}[$\mathbb{Q}$ と $\mathbb{Q}/\mathbb{Z}$ の Balmer–Favi 支持の計算]\label{c9:exer:q-qz-supp}
-$D(\mathbb{Z})$ における2つの非コンパクト対象 $\mathbb{Q}[0]$ および $(\mathbb{Q}/\mathbb{Z})[0] \cong \bigoplus_{p \text{ 素数}} (\mathbb{Z}/p^\infty\mathbb{Z})[0]$ に対し、\ref{c9:sec:bf-supp} 節の明示式 $g((0)) \simeq \mathbb{Q}[0]$、$g((p)) \simeq (\mathbb{Z}/p^\infty\mathbb{Z})[-1]$ を用いて、それらの Balmer–Favi 支持
+\begin{exercise}[$\mathbb{Q}$ と $\mathbb{Q}/\mathbb{Z}$ の Balmer--Favi 支持の計算]\label{c9:exer:q-qz-supp}
+$D(\mathbb{Z})$ における2つの非コンパクト対象 $\mathbb{Q}[0]$ および $(\mathbb{Q}/\mathbb{Z})[0] \cong \bigoplus_{p \text{ 素数}} (\mathbb{Z}/p^\infty\mathbb{Z})[0]$ に対し、\ref{c9:sec:bf-supp} 節の明示式 $g((0)) \simeq \mathbb{Q}[0]$、$g((p)) \simeq (\mathbb{Z}/p^\infty\mathbb{Z})[-1]$ を用いて、それらの Balmer--Favi 支持
 \[
   \mathrm{Supp}(\mathbb{Q}) \;=\; \{(0)\}, \qquad \mathrm{Supp}(\mathbb{Q}/\mathbb{Z}) \;=\; \{(p) \mid p \text{ はすべての素数}\}
 \]

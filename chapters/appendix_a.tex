@@ -16,8 +16,12 @@
 \end{definition}
 
 \begin{lemma}[Zorn の補題]\label{appA:lem:zorn}\index{つぉるんのほだい@Zorn の補題}
-空でない半順序集合 $(P, \le)$ において、任意の空でない鎖 $C \subseteq P$ が $P$ 内に上界をもつ（帰納的半順序集合である）ならば、$P$ は少なくとも1つの\textbf{極大元}をもつ。（\emph{注}：Zermelo--Fraenkel 集合論 $\mathrm{ZF}$ のもとで、Zorn の補題は\textbf{選択公理（Axiom of Choice）}と同値である。）
+空でない半順序集合 $(P, \le)$ において、任意の空でない鎖 $C \subseteq P$ が $P$ 内に上界をもつ（帰納的半順序集合である）ならば、$P$ は少なくとも1つの\textbf{極大元}をもつ。
 \end{lemma}
+
+\begin{remark}[選択公理との同値性]\label{appA:rem:zorn-ac}
+Zermelo--Fraenkel 集合論 $\mathrm{ZF}$ のもとで、Zorn の補題は\textbf{選択公理（Axiom of Choice）}と同値である。
+\end{remark}
 
 \paragraph{本書における Zorn の補題の2大応用}
 \begin{enumerate}
@@ -45,21 +49,26 @@
 \begin{definition}[構成可能位相と Hochster 双対 $X^\vee$]\label{appA:def:hochster}\index{ほっくすたーそうつい@Hochster 双対 $X^\vee$}\index{こうせいかのういそう@構成可能位相}
 $X$ をスペクトル空間とし、$\mathring{\mathcal{K}}(X)$ を $X$ の準コンパクト開集合全体とする。
 \begin{enumerate}
-  \item \textbf{構成可能位相（constructible / patch topology）$X_{\mathrm{con}}$}: $\mathring{\mathcal{K}}(X)$ とその補集合族 $\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$ の両方を準開基とする $X$ 上の位相を構成可能位相という。$X_{\mathrm{con}}$ はコンパクト・Hausdorff・完全不連結な空間（Stone 空間）である。
+  \item \textbf{構成可能位相（constructible / patch topology）$X_{\mathrm{con}}$}: $\mathring{\mathcal{K}}(X)$ とその補集合族 $\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$ の両方を準開基とする $X$ 上の位相を構成可能位相という。
   \item \textbf{Hochster 双対（Hochster dual）$X^\vee$}: $X$ と同じ台集合の上に、$\{X \setminus U \mid U \in \mathring{\mathcal{K}}(X)\}$（すなわち補集合が準コンパクト開である閉集合全体）を開基として入れた位相空間を $X^\vee$ と記す。
 \end{enumerate}
+\end{definition}
+
+\begin{proposition}[構成可能位相と Hochster 双対の基本性質：\cite{Hochster1969}]\label{appA:prop:hochster-props}
+スペクトル空間 $X$ に対し、次が成り立つ：
 \begin{itemize}
+  \item $X_{\mathrm{con}}$ はコンパクト・Hausdorff・完全不連結な空間（Stone 空間）である。
   \item $X^\vee$ は再びスペクトル空間であり、$(X^\vee)^\vee = X$ を満たす。
-  \item $X$ の\textbf{トムソン部分集合}（補集合が準コンパクト開である閉集合たちの任意の和集合）は、ちょうど $X^\vee$ の\textbf{開集合}と完全に一致する！
+  \item $X$ の\textbf{トムソン部分集合}（補集合が準コンパクト開である閉集合たちの任意の和集合）は、ちょうど $X^\vee$ の\textbf{開集合}と完全に一致する。
   \item 特殊化順序は完全に反転する：$y \in \overline{\{x\}}_X \iff x \in \overline{\{y\}}_{X^\vee}$。
 \end{itemize}
-\end{definition}
+\end{proposition}
 
 $\mathrm{Spec}(\mathbb{Z})$ における通常の Zariski 位相と Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$ の対比を図~\ref{appA:fig:hochster} に示す（演習~\ref{appA:exer:hochster-z} で詳細を証明する）。
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   pt/.style={draw=primary, rounded corners=3pt, fill=white, align=center, font=\scriptsize, inner sep=4pt, minimum width=1.65cm},

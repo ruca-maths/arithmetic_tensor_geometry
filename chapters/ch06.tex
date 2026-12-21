@@ -69,8 +69,8 @@ a \otimes b \in \mathcal{P} \implies a \in \mathcal{P} \;\text{ または }\; b 
 \end{itemize}
 さらに、可換環論で $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ を証明したのと全く同じ精神で、Balmer 理論の心臓部である\textbf{素イデアル分離補題}を証明する。
 
-\begin{lemma}[素イデアル分離補題：Balmer 2005 \cite{Balmer2005}, Lemma 2.2]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
-$\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する。
+\begin{lemma}[{素イデアル分離補題：\cite[Lemma~2.2]{Balmer2005}}]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
+$\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する（なお原論文では $\mathcal{J}$ の根基性や $\mathbf{1} \in \mathcal{S}$ は不要であり、$\mathcal{J} \cap \mathcal{S} = \emptyset \iff \sqrt{\mathcal{J}} \cap \mathcal{S} = \emptyset$ を通じて同じ結論が得られる）。
 
 \end{lemma}
 
@@ -140,7 +140,7 @@ $\{Z(\mathcal{E}) \mid \mathcal{E} \subseteq \mathcal{K}\}$ が実際に $\mathr
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm, minimum height=1.15cm},
@@ -220,7 +220,7 @@ Balmer スペクトルが「正しい」幾何学的空間である最大の根�
 \end{itemize}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ 自身が支持データをなすことは、素 $\otimes$-イデアルの定義（厚部分圏の閉性と素性）から直接確かめられる（演習~\ref{c6:exer:supp-data}）。
 
-\begin{theorem}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：Balmer 2005 \cite{Balmer2005}, Theorem 3.2]\label{c6:thm:univ-supp}
+\begin{theorem}[{$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：\cite[Theorem~3.2]{Balmer2005}}]\label{c6:thm:univ-supp}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は tt-圏 $\mathcal{K}$ 上の\textbf{終支持データ（普遍支持理論）} である。すなわち、$\mathcal{K}$ 上の任意の支持データ $(X, \sigma)$ に対し、すべての $a \in \mathcal{K}$ について 
 \[
 \sigma(a) = f^{-1}(\mathrm{supp}(a))
@@ -235,7 +235,7 @@ f(x) := \{a \in \mathcal{K} \mid x \notin \sigma(a)\} \qquad (x \in X)
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.4cm, minimum height=1.0cm}
@@ -257,7 +257,7 @@ f(x) := \{a \in \mathcal{K} \mid x \notin \sigma(a)\} \qquad (x \in X)
   \item (SD1) より $x \notin \emptyset = \sigma(0)$ ゆえ $0 \in f(x)$、また $x \in X = \sigma(\mathbf{1})$ ゆえ $\mathbf{1} \notin f(x)$（真部分圏）。
   \item (SD2) より $a \oplus b \in f(x) \iff x \notin \sigma(a) \cup \sigma(b) \iff a \in f(x)$ かつ $b \in f(x)$（直和・直和因子で閉じる）。
   \item (SD3) より $a \in f(x) \iff \Sigma a \in f(x)$（シフトで閉じる）。
-  \item (SD4) より、完全三角 $a \to b \to c \to \Sigma a$ で $a, c \in f(x)$ ならば $x \notin \sigma(a) \cup \sigma(c) \supseteq \sigma(b)$ ゆえ $b \in f(x)$（錐閉性）。
+  \item (SD4) より、完全三角 $a \to b \to c \to \Sigma a$ で $a, c \in f(x)$ ならば $x \notin \sigma(a) \cup \sigma(c) \supseteq \sigma(b)$ ゆえ $b \in f(x)$（シフト閉性と TR2 を併用して錐閉性）。
   \item (SD5) より、$a \otimes b \in f(x) \iff x \notin \sigma(a) \cap \sigma(b) \iff x \notin \sigma(a) \text{ または } x \notin \sigma(b) \iff a \in f(x) \text{ または } b \in f(x)$。これより $\otimes$-吸収性（$b \in f(x) \implies a \otimes b \in f(x)$）と素性（$a \otimes b \in f(x) \implies a \in f(x) \text{ または } b \in f(x)$）の双方が同時に従う！よって $f(x) \in \mathrm{Spc}(\mathcal{K})$。
   \item \textbf{条件 $\sigma(a) = f^{-1}(\mathrm{supp}(a))$ と連続性}: 任意の $a \in \mathcal{K}$ と $x \in X$ に対し、 
 \[
@@ -285,7 +285,7 @@ $\mathrm{Spc}(\mathcal{K})$ における「補集合が準コンパクトな閉�
 \end{enumerate}
 以上より、\textbf{$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Y$ がトムソン部分集合であることと、ある部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と表せることは完全に同値である}。
 
-\begin{theorem}[Balmer の分類定理：Balmer 2005 \cite{Balmer2005}, Theorem 4.10]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
+\begin{theorem}[{Balmer の分類定理：\cite[Theorem~4.10]{Balmer2005}}]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
 tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathcal{K})$ のトムソン部分集合全体の間に、包含関係を保つ1対1対応 
 \[
 \bigl\{\text{根基厚 }\otimes\text{-イデアル }\mathcal{J} \subseteq \mathcal{K}\bigr\} \;\underset{\Psi}{\overset{\Phi}{\rightleftarrows}}\; \bigl\{\text{トムソン部分集合 } Y \subseteq \mathrm{Spc}(\mathcal{K})\bigr\}
@@ -300,7 +300,7 @@ tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\
 
 \begin{proof}
 \begin{itemize}
-  \item \textbf{well-defined 性}: $\Phi(\mathcal{J})$ は $\mathrm{supp}(a)$ たちの和集合ゆえ上の特徴付けからトムソン部分集合である。また $\Psi(Y)$ は、$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ が支持データ (SD1)〜(SD5) を満たすことから根基厚 $\otimes$-イデアルとなる：実際、$\mathrm{supp}(0) = \emptyset \subseteq Y$ より $0 \in \Psi(Y)$、$\mathrm{supp}(\Sigma^{\pm 1} a) = \mathrm{supp}(a)$ よりシフト閉性、$\mathrm{supp}(a \oplus b) = \mathrm{supp}(a) \cup \mathrm{supp}(b)$ より直和・直和因子閉性、完全三角に対する $\mathrm{supp}(b) \subseteq \mathrm{supp}(a) \cup \mathrm{supp}(c)$ より錐閉性、$\mathrm{supp}(a \otimes b) = \mathrm{supp}(a) \cap \mathrm{supp}(b) \subseteq \mathrm{supp}(b)$ より $\otimes$-吸収性、そして $\mathrm{supp}(a^{\otimes n}) = \mathrm{supp}(a)$ より根基性がすべて従う。
+  \item \textbf{well-defined 性}: $\Phi(\mathcal{J})$ は $\mathrm{supp}(a)$ たちの和集合ゆえ上の特徴付けからトムソン部分集合である。また $\Psi(Y)$ は、$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ が支持データ (SD1)〜(SD5) を満たすことから根基厚 $\otimes$-イデアルとなる：実際、$\mathrm{supp}(0) = \emptyset \subseteq Y$ より $0 \in \Psi(Y)$、$\mathrm{supp}(\Sigma^{\pm 1} a) = \mathrm{supp}(a)$ よりシフト閉性、$\mathrm{supp}(a \oplus b) = \mathrm{supp}(a) \cup \mathrm{supp}(b)$ より直和・直和因子閉性、完全三角に対する $\mathrm{supp}(b) \subseteq \mathrm{supp}(a) \cup \mathrm{supp}(c)$ より（シフト閉性と TR2 を併用して）錐閉性、$\mathrm{supp}(a \otimes b) = \mathrm{supp}(a) \cap \mathrm{supp}(b) \subseteq \mathrm{supp}(b)$ より $\otimes$-吸収性、そして $\mathrm{supp}(a^{\otimes n}) = \mathrm{supp}(a)$ より根基性がすべて従う。
   \item \textbf{$\Psi(\Phi(\mathcal{J})) = \mathcal{J}$}: 任意の $a \in \mathcal{J}$ は $\mathrm{supp}(a) \subseteq \Phi(\mathcal{J})$ を満たすので $\mathcal{J} \subseteq \Psi(\Phi(\mathcal{J}))$。逆に $a \in \Psi(\Phi(\mathcal{J}))$、すなわち $\mathrm{supp}(a) \subseteq \bigcup_{b \in \mathcal{J}} \mathrm{supp}(b)$ とする。$\mathcal{J} \subseteq \mathcal{P}$ を満たす任意の素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ をとると、すべての $b \in \mathcal{J}$ で $b \in \mathcal{P}$ ゆえ $\mathcal{P} \notin \mathrm{supp}(b)$、したがって $\mathcal{P} \notin \bigcup_{b \in \mathcal{J}} \mathrm{supp}(b) \supseteq \mathrm{supp}(a)$ である。よって $a \in \mathcal{P}$ である。これが $\mathcal{J} \subseteq \mathcal{P}$ なるすべての素 $\otimes$-イデアル $\mathcal{P}$ について成り立つため、定理~\ref{c6:thm:radical-nilp} (1) より $a \in \bigcap_{\mathcal{P} \supseteq \mathcal{J}} \mathcal{P} = \mathcal{J}$ が従う。
   \item \textbf{$\Phi(\Psi(Y)) = Y$}: 定義より $\Phi(\Psi(Y)) = \bigcup_{\mathrm{supp}(a) \subseteq Y} \mathrm{supp}(a) \subseteq Y$。逆に $Y$ はトムソン部分集合なので、上の特徴付けよりある族 $\mathcal{E} \subseteq \mathcal{K}$ を用いて $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と書ける。各 $a \in \mathcal{E}$ は $\mathrm{supp}(a) \subseteq Y$ すなわち $a \in \Psi(Y)$ を満たすため、$\mathrm{supp}(a) \subseteq \Phi(\Psi(Y))$ であり、和集合をとって $Y \subseteq \Phi(\Psi(Y))$ が従う。
 \end{itemize}
@@ -347,16 +347,19 @@ $F$ は三角関手かつ強対称モノイド関手なので、$\mathcal{Q} \in
 \caption{左：Balmer スペクトルの反変関手性 $\mathrm{Spc}(G \circ F) = \mathrm{Spc}(F) \circ \mathrm{Spc}(G)$。右：任意の $a \in \mathcal{K}$ に対する閉支持の引き戻し図式（引き戻し四角形 $\mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) = \mathrm{supp}(F(a))$）。}\label{c6:fig:spc-functor}
 \end{figure}
 
-最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する \cite{Balmer2005, Balmer2010}。
+最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する~\cite[Section~6]{Balmer2005}（比較写像との関係については~\cite{Balmer2010} も参照）。
 
 \begin{definition}[$\mathrm{Spc}(\mathcal{K})$ 上の構造層 $\mathcal{O}_{\mathcal{K}}$]\label{c6:def:spc-sheaf}
-$\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$ は厚 $\otimes$-イデアルをなす。$\mathcal{K}$ を $\mathcal{K}_Z$ で \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章 8.1 節で行う）した圏における単位対象 $\mathbf{1}$ の自己準同型環 
+$\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$（支持の公理より厚 $\otimes$-イデアルをなす）による \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章~\ref{c8:sec:verdier} 節で行う）における単位対象 $\mathbf{1}$ の自己準同型環
 \[
 \mathcal{O}_{\mathcal{K}}^{\mathrm{pre}}(U) := \mathrm{End}_{\mathcal{K}/\mathcal{K}_Z}(\mathbf{1})
 \]
- は、開集合の包含 $V \subseteq U$（$Z_U \subseteq Z_V$）に対する自然な商関手 $\mathcal{K}/\mathcal{K}_{Z_U} \to \mathcal{K}/\mathcal{K}_{Z_V}$ を制限写像とする可換環の前層をなす（任意の加法モノイド圏において、自己準同型 $f, g: \mathbf{1} \to \mathbf{1}$ は単位律子 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ のもとで $f \circ g = (f \otimes \mathrm{id}_{\mathbf{1}}) \circ (\mathrm{id}_{\mathbf{1}} \otimes g) = f \otimes g = (\mathrm{id}_{\mathbf{1}} \otimes g) \circ (f \otimes \mathrm{id}_{\mathbf{1}}) = g \circ f$ を満たす——これを \textbf{Eckmann–Hilton の議論}という——ため、$\mathrm{End}(\mathbf{1})$ は常に可換環となる）。この前層を層化（各点の茎を保ちつつ局所的に整合的な切断の族からなる唯一の層を構成する標準操作；第3章定理~\ref{c3:thm:structure-sheaf} の構成の一般化）して得られる環の層を $\mathrm{Spc}(\mathcal{K})$ の\textbf{構造層 $\mathcal{O}_{\mathcal{K}}$} という。各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ における茎 $\mathcal{O}_{\mathcal{K}, \mathcal{P}} \cong \mathrm{End}_{\mathcal{K}/\mathcal{P}}(\mathbf{1})$ は局所環となり、$(\mathrm{Spc}(\mathcal{K}), \mathcal{O}_{\mathcal{K}})$ は\textbf{局所環付き空間}をなす。
-
+は、開集合の包含 $V \subseteq U$（$Z_U \subseteq Z_V$）に対する自然な商関手 $\mathcal{K}/\mathcal{K}_{Z_U} \to \mathcal{K}/\mathcal{K}_{Z_V}$ を制限写像とする可換環の前層をなす（任意の加法モノイド圏では、単位律子 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ のもとで $f \circ g = (f \otimes \mathrm{id}_{\mathbf{1}}) \circ (\mathrm{id}_{\mathbf{1}} \otimes g) = f \otimes g = g \circ f$ となる Eckmann--Hilton の議論により $\mathrm{End}(\mathbf{1})$ は可換環である）。この前層を層化（各点の茎を保ちつつ局所的に整合的な切断の族からなる唯一の層を構成する標準操作；第3章定理~\ref{c3:thm:structure-sheaf} の構成の一般化）して得られる環の層を $\mathrm{Spc}(\mathcal{K})$ の\textbf{構造層 $\mathcal{O}_{\mathcal{K}}$} という。
 \end{definition}
+
+\begin{remark}[茎の局所環性と可換環の場合の回収]\label{c6:rem:spc-sheaf-stalk}
+各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ における構造層の茎は $\mathcal{O}_{\mathcal{K}, \mathcal{P}} \cong \mathrm{End}_{\mathcal{K}/\mathcal{P}}(\mathbf{1})$ で与えられ、これが局所環となることから $(\mathrm{Spc}(\mathcal{K}), \mathcal{O}_{\mathcal{K}})$ は局所環付き空間をなす~\cite[Proposition~6.5]{Balmer2005}。実際、次章で詳しく扱う $\mathcal{K} = D^{\mathrm{perf}}(R)$（可換環 $R$）では基本開集合 $U = D(f)$ に対して $\mathcal{K}/\mathcal{K}_{V(f)} \simeq D^{\mathrm{perf}}(R_f)$ となり、$\mathcal{O}_{\mathcal{K}}(D(f)) \cong \mathrm{End}_{D^{\mathrm{perf}}(R_f)}(R_f[0]) \cong R_f$ が第3章の構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ をそのまま回収する。
+\end{remark}
 
 これで第II部（基礎理論編）のすべての道具が揃った。次章（第7章）では、ついに本書の金字塔である基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を完全に証明する！
 
@@ -428,7 +431,7 @@ a \in \sqrt{\langle b \rangle} \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b).
 \begin{solution}\label{c6:sol:spc-field}
 
 \begin{enumerate}
-  \item 体 $k$ 上の任意のベクトル空間は自由であり、任意の短完全列は分裂する。したがって $X_\bullet \in D^{\mathrm{perf}}(k)$ の各次数 $n$ で $Z_n = B_n \oplus H_n$、$X_n = Z_n \oplus L_n$ と直和分解でき、$X_\bullet$ は $D^{\mathrm{perf}}(k)$ において $\bigoplus_{n \in \mathbb{Z}} H_n(X)[n]$ と同型である。もし $D^{\mathrm{perf}}(k)$ において $X \not\simeq 0$ ならばある $n \in \mathbb{Z}$ で $H_n(X) \cong k^{r_n}$（$r_n \ge 1$）が非零であり、$k[n]$ が $X$ の直和因子となる。よって任意の厚部分圏 $\mathcal{P}$ が非零対象 $X$ を含むならば、直和因子閉性より $k[n] \in \mathcal{P}$、シフト閉性より $\mathbf{1} = k[0] \in \mathcal{P}$ となり $\mathcal{P} = D^{\mathrm{perf}}(k)$（真イデアルでない）となる。一方 $\{0\}$ は真の厚 $\otimes$-イデアルであり、体上の Künneth の公式 $H_n(X \otimes_k Y) \cong \bigoplus_{i+j=n} H_i(X) \otimes_k H_j(Y)$ から $X \otimes_k Y \simeq 0 \iff \forall i, j,\; H_i(X) \otimes_k H_j(Y) = 0 \iff X \simeq 0 \text{ または } Y \simeq 0$ が成り立つため素 $\otimes$-イデアルである。ゆえに $\mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\{0\}\}$。
+  \item 体 $k$ 上の任意のベクトル空間は自由であり、任意の短完全列は分裂する。したがって $X_\bullet \in D^{\mathrm{perf}}(k)$ の各次数 $n$ で $Z_n = B_n \oplus H_n$、$X_n = Z_n \oplus L_n$ と直和分解でき、$X_\bullet$ は $D^{\mathrm{perf}}(k)$ において $\bigoplus_{n \in \mathbb{Z}} H_n(X)[n]$ と同型である。もし $D^{\mathrm{perf}}(k)$ において $X \not\simeq 0$ ならばある $n \in \mathbb{Z}$ で $H_n(X) \cong k^{r_n}$（$r_n \ge 1$）が非零であり、$k[n]$ が $X$ の直和因子となる。よって任意の厚部分圏 $\mathcal{P}$ が非零対象 $X$ を含むならば、直和因子閉性より $k[n] \in \mathcal{P}$、シフト閉性より $\mathbf{1} = k[0] \in \mathcal{P}$ となり $\mathcal{P} = D^{\mathrm{perf}}(k)$（真イデアルでない）となる。一方 $\{0\}$ は真の厚 $\otimes$-イデアルであり、上の直和分解 $X \cong \bigoplus_i H_i(X)[i],\; Y \cong \bigoplus_j H_j(Y)[j]$ とテンソル積の分配律・シフト整合性から $H_n(X \otimes_k Y) \cong \bigoplus_{i+j=n} H_i(X) \otimes_k H_j(Y)$（体上の Künneth の公式）が直ちに従い、 $X \otimes_k Y \simeq 0 \iff \forall i, j,\; H_i(X) \otimes_k H_j(Y) = 0 \iff X \simeq 0 \text{ または } Y \simeq 0$ が成り立つため素 $\otimes$-イデアルである。ゆえに $\mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\{0\}\}$。
   \item 任意の閉集合 $Z(\mathcal{E})$ について $\mathcal{P} \in Z(\mathcal{E}) \iff \mathcal{P} \cap \mathcal{E} = \emptyset$。もし $\mathcal{Q} \subseteq \mathcal{P}$ ならば $\mathcal{Q} \cap \mathcal{E} \subseteq \mathcal{P} \cap \mathcal{E} = \emptyset$ ゆえ $\mathcal{Q} \in Z(\mathcal{E})$。よって $\{\mathcal{Q} \mid \mathcal{Q} \subseteq \mathcal{P}\} \subseteq \overline{\{\mathcal{P}\}}$。逆に $\mathcal{E} := \mathcal{K} \setminus \mathcal{P}$ とおくと $\mathcal{P} \cap \mathcal{E} = \emptyset$ ゆえ $\mathcal{P} \in Z(\mathcal{E})$ であり、$\overline{\{\mathcal{P}\}} \subseteq Z(\mathcal{E}) = \{\mathcal{Q} \mid \mathcal{Q} \cap (\mathcal{K} \setminus \mathcal{P}) = \emptyset\} = \{\mathcal{Q} \mid \mathcal{Q} \subseteq \mathcal{P}\}$。両包含より等号が成り立つ。
 \end{enumerate}
 \end{solution}

@@ -4,9 +4,9 @@
 %
 %  使い方（マスターファイル main.tex の例）:
 %    \documentclass[lualatex,a4paper,10.5pt,twoside,openany]{ltjsbook}
-%    \relax 
+%    \input{preamble}
 %    \begin{document}
-%      ... \relax  ...
+%      ... \include{chapters/ch01} ...
 %    \end{document}
 %
 %  ※ 既存の ch01.tex〜ch12.tex・appendix_a.tex の全環境
@@ -148,14 +148,13 @@
   every label/.append style={font=\scriptsize, text=black}
 }
 
-% \resizebox{\minof{\width}{\linewidth}}{!}{...} を luatexja + calc 環境でも安全に動作させる
+% 幅が \linewidth を超える図版のみ自動縮小する専用マクロ（graphicx の \resizebox を上書きしない）
 \makeatletter
 \newsavebox{\tb@figbox}
-\let\tb@origresizebox\resizebox
-\renewcommand{\resizebox}[3]{%
-  \sbox{\tb@figbox}{#3}%
+\newcommand{\tbautofit}[1]{%
+  \sbox{\tb@figbox}{#1}%
   \ifdim\wd\tb@figbox>\linewidth
-    \tb@origresizebox{\linewidth}{!}{\usebox{\tb@figbox}}%
+    \resizebox{\linewidth}{!}{\usebox{\tb@figbox}}%
   \else
     \usebox{\tb@figbox}%
   \fi
@@ -280,7 +279,7 @@
 \newtheorem{exercise}{演習}[chapter]
 
 \theoremstyle{textbook-muted}
-\newtheorem{remark}{注意・反例}[chapter]
+\newtheorem{remark}{注意}[chapter]
 \newtheorem{solution}{解答}[chapter]
 
 % --- 役割ごとの tcolorbox 装飾（すべてページ跨ぎ breakable 対応） ---
