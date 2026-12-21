@@ -391,7 +391,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \end{figure}
 
 \section{代数体の整数環 $\mathcal{O}_K$ と算術的スキームに対する再構成定理}\label{c7:sec:ntb}
-\ref{c7:sec:main-thm} 節では $\mathbb{Z}$ が PID であることを用いて $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を初等的に証明した。実は驚くべきことに、この同型は PID やネーター環の仮定すら不要で、任意の可換環 $R$、さらには一般のスキーム $X$（局所環付き空間であって、各点がアフィンスキーム $\mathrm{Spec}(R)$ と同型な開近傍で覆われるもの；第3章~\ref{c3:sec:sheaf} 節）に対しても成り立つ！これが \textbf{Neeman~\cite{Neeman1992}・Thomason~\cite{Thomason1997}・Balmer~\cite{Balmer2005}} の3人の巨人の成果を結集した再構成定理である。
+\ref{c7:sec:main-thm} 節では $\mathbb{Z}$ が PID であることを用いて $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を初等的に証明した。実は驚くべきことに、この同型は PID やネーター環の仮定すら不要で、任意の可換環 $R$、さらには準コンパクトかつ準分離的な一般のスキーム $X$（局所環付き空間であって、各点がアフィンスキーム $\mathrm{Spec}(R)$ と同型な開近傍で覆われるもの；第3章~\ref{c3:sec:sheaf} 節）に対しても成り立つ！これが \textbf{Neeman~\cite{Neeman1992}・Thomason~\cite{Thomason1997}・Balmer~\cite{Balmer2005}} の3人の巨人の成果を結集した再構成定理である。
 
 \begin{theorem}[Neeman–Thomason–Balmer の再構成定理]\label{c7:thm:ntb}\index{にーまんとむそんばるまー@Neeman--Thomason--Balmer の定理}
 \begin{enumerate}
@@ -408,7 +408,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \end{enumerate}
 \end{theorem}
 
-\emph{(証明の指針)} アフィン場合 (1) で残るのは $f_R \circ \rho_R = \mathrm{id}$ を示すことであり、これは任意の $X, Y \in D^{\mathrm{perf}}(R)$ に対する Thomason~\cite{Thomason1997} の生成定理「$\mathrm{supp}_h(X) \subseteq \mathrm{supp}_h(Y) \implies X \in \langle Y \rangle$」（これにより各 $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(R))$ が $\mathcal{P}(\rho_R(\mathcal{P}))$ に一致する）から従う。一般のスキーム (2) は、アフィン開被覆 $X = \bigcup_{i=1}^m U_i$ に対する局所化関手 $D^{\mathrm{perf}}(X) \to D^{\mathrm{perf}}(U_i)$ を用いて局所同型 $(\mathrm{Spc}(D^{\mathrm{perf}}(U_i)), \mathcal{O}) \cong (U_i, \mathcal{O}_{U_i})$ を貼り合わせることで得られる（\cite[Theorem 6.3]{Balmer2005}）。
+\emph{(証明の指針)} アフィン場合 (1) で残るのは $f_R \circ \rho_R = \mathrm{id}$ を示すことであり、これは任意の $X, Y \in D^{\mathrm{perf}}(R)$ に対する Thomason~\cite{Thomason1997} の生成定理「$\mathrm{supp}_h(X) \subseteq \mathrm{supp}_h(Y) \implies X \in \langle Y \rangle$」（これにより各 $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(R))$ が $\mathcal{P}(\rho_R(\mathcal{P}))$ に一致する）から従う。一般のスキーム (2) は、アフィン開被覆 $X = \bigcup_{i=1}^m U_i$ に対する局所化関手 $D^{\mathrm{perf}}(X) \to D^{\mathrm{perf}}(U_i)$ を用いて局所同型 $(\mathrm{Spc}(D^{\mathrm{perf}}(U_i)), \mathcal{O}) \cong (U_i, \mathcal{O}_{U_i})$ を貼り合わせることで得られる（位相的ネータースキームの場合は~\cite[Theorem~6.3]{Balmer2005}；一般の準コンパクト・準分離的スキームへの拡張は Thomason~\cite{Thomason1997} と組み合わせた貼り合わせによる）。
 
 
 \paragraph{算術的スキームへの2つの重要適用例}

@@ -155,7 +155,7 @@ tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（con
 \]
 （詳しい証明は演習~\ref{c8:exer:conservative}。）ここで注意すべきは、\textbf{生成点 $(0)$ のみの情報 $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq 0$ だけでは $X \simeq 0$ は従わない}（ねじれ複体 $\mathbb{Z}/p\mathbb{Z}$ が消えるため）のに対し、\textbf{すべての閉点 $p$ の局所情報 $\{X_{(p)}\}_p$（または $\{X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_p$）を揃えれば、生成点 $(0)$ の情報も自動的に含まれる}点である（なぜなら $\mathbb{Q}$ は任意の $\mathbb{Z}_{(p)}$ のさらなる局所化だからである！）。
 
-さらに、第7章~\ref{c7:sec:koszul} 節の直和分解（補題~\ref{c7:lem:pid-decomp}）から一歩進めると、$\mathbb{Z}$ 上の複体 $X$ は各素数 $p$ における $p$-進情報と有理数体 $\mathbb{Q}$ 上の情報を貼り合わせることで復元される（\textbf{算術的貼り合わせ平方 / Milnor 平方}；図~\ref{c8:fig:local-global}）。
+さらに、第7章~\ref{c7:sec:koszul} 節の直和分解（補題~\ref{c7:lem:pid-decomp}）から一歩進めると、$D^{\mathrm{perf}}(\mathbb{Z})$ の複体 $X$ は、全素数にわたる $p$-進完備化の直積 $\prod_p X^{\wedge}_p$ と有理化 $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q}$ を、共通の有限アデール上の有理化 $(\prod_p X^{\wedge}_p) \otimes_{\mathbb{Z}} \mathbb{Q}$ 上で貼り合わせることで復元される（\textbf{算術的貼り合わせ平方 / Milnor 平方}；図~\ref{c8:fig:local-global}）。
 
 \begin{figure}[!htbp]
 \centering
@@ -170,18 +170,18 @@ tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（con
   \node[box] (Z2) at (-4.6, -2.6) {$\mathrm{Spec}(\mathbb{Z}_2)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (2)$}};
   \node[box] (Z3) at ( 0.0, -2.6) {$\mathrm{Spec}(\mathbb{Z}_3)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (3)$}};
   \node[box] (Zp) at ( 4.6, -2.6) {$\mathrm{Spec}(\mathbb{Z}_p)$\\[-1pt]{\scriptsize $2$ 点：$(0) \leadsto (p)$}};
-  \node[widebox] (Q) at (0.0, -5.2) {共通の有理的開点 $\mathrm{Spec}(\mathbb{Q})$ / $\mathrm{Spec}(\mathbb{Q}_p)$\\[-1pt]{\scriptsize （標数 $0$ での貼り合わせ）}};
+  \node[widebox] (Q) at (0.0, -5.2) {各素数 $p$ の生成点 $\mathrm{Spec}(\mathbb{Q}_p)$ と有限アデール $\mathrm{Spec}(\mathbb{A}_f)$\\[-1pt]{\scriptsize （$\mathbb{A}_f = (\prod_p \mathbb{Z}_p) \otimes_{\mathbb{Z}} \mathbb{Q}$；局所化 $\mathbb{Z}_{(p)}$ では共通の $\mathrm{Spec}(\mathbb{Q})$）}};
 
-  \draw[->, thick, primary] (SpecZ.south west) -- node[elbl] {$p = 2$ で局所化・完備化} (Z2.north);
-  \draw[->, thick, primary] (SpecZ.south)      -- node[elbl] {$p = 3$ で局所化・完備化} (Z3.north);
-  \draw[->, thick, primary] (SpecZ.south east) -- node[elbl] {一般の素数 $p$} (Zp.north);
+  \draw[<-, thick, primary] (SpecZ.south west) -- node[elbl] {$\mathrm{Spec}(\mathbb{Z} \to \mathbb{Z}_2)$} (Z2.north);
+  \draw[<-, thick, primary] (SpecZ.south)      -- node[elbl] {$\mathrm{Spec}(\mathbb{Z} \to \mathbb{Z}_3)$} (Z3.north);
+  \draw[<-, thick, primary] (SpecZ.south east) -- node[elbl] {$\mathrm{Spec}(\mathbb{Z} \to \mathbb{Z}_p)$} (Zp.north);
 
-  \draw[->, thick, primary] (Z2.south) -- node[elbl] {$2$ を反転} (Q.north west);
-  \draw[->, thick, primary] (Z3.south) -- node[elbl] {$3$ を反転} (Q.north);
-  \draw[->, thick, primary] (Zp.south) -- node[elbl] {$p$ を反転} (Q.north east);
+  \draw[<-, thick, primary] (Z2.south) -- node[elbl] {$\mathrm{Spec}(\mathbb{Z}_2 \to \mathbb{Q}_2)$} (Q.north west);
+  \draw[<-, thick, primary] (Z3.south) -- node[elbl] {$\mathrm{Spec}(\mathbb{Z}_3 \to \mathbb{Q}_3)$} (Q.north);
+  \draw[<-, thick, primary] (Zp.south) -- node[elbl] {$\mathrm{Spec}(\mathbb{Z}_p \to \mathbb{Q}_p)$} (Q.north east);
 \end{tikzpicture}%
 }
-\caption{算術的局所-大域原理の概念図。大域的スペクトル $\mathrm{Spec}(\mathbb{Z})$ は、各素数 $p$ ごとの 2点局所スペクトル $\mathrm{Spec}(\mathbb{Z}_p)$ たちへ分解され、それらが標数 $0$ の生成点（$p$ を反転した $\mathbb{Q}_p$）を通じて結びつく。}\label{c8:fig:local-global}
+\caption{算術的局所-大域原理の概念図（$\mathrm{Spec}$ は反変関手であるため、環準同型 $\mathbb{Z} \to \mathbb{Z}_p \to \mathbb{Q}_p$ が誘導する射は下から上へ向かう）。各素数 $p$ ごとの 2点局所スペクトル $\mathrm{Spec}(\mathbb{Z}_p)$ は $p$ の反転により各々 $\mathrm{Spec}(\mathbb{Q}_p)$ を生成点にもち、全素数の直積 $\prod_p \mathbb{Z}_p$ と $\mathbb{Q}$ が有限アデール $\mathbb{A}_f = (\prod_p \mathbb{Z}_p) \otimes_{\mathbb{Z}} \mathbb{Q}$ 上で貼り合わされる。}\label{c8:fig:local-global}
 \end{figure}
 
 
