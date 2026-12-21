@@ -8,7 +8,7 @@
 
 
 \section{もう一つの「テンソルのスペクトル」：Strassen の漸近スペクトルと半環双対性}\label{c12:sec:asymptotic}
-第1章で定義した3階テンソル $T \in U \otimes_k V \otimes_k W$（$U, V, W$ は体 $k$ 上の有限次元ベクトル空間）は、行列積の計算複雑性（行列積指数 $\omega$）や量子情報理論（多者間エンタングルメント変換）の中心的対象である。Volker Strassen (1988) は、テンソルたちの全体が直和とクロネッカー積によって\textbf{前順序付き半環}をなすことを見抜き、可換環の Zariski スペクトルや Balmer スペクトルとは異なる「実数値のスペクトル」を構成した。
+第1章で定義した3階テンソル $T \in U \otimes_k V \otimes_k W$（$U, V, W$ は体 $k$ 上の有限次元ベクトル空間）は、行列積の計算複雑性（行列積指数 $\omega$）や量子情報理論（多者間エンタングルメント変換）の中心的対象である。Volker Strassen~\cite{Strassen1988} は、テンソルたちの全体が直和とクロネッカー積によって\textbf{前順序付き半環}をなすことを見抜き、可換環の Zariski スペクトルや Balmer スペクトルとは異なる「実数値のスペクトル」を構成した。
 
 \begin{definition}[テンソルの前順序付き半環・制限順序・漸近ランク・漸近スペクトル]\label{c12:def:asymptotic}\index{ぜんきんすぺくとる@漸近スペクトル}\index{ぜんきんらんく@漸近ランク}\index{せいげんじゅんじょ@制限順序}
 $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル $T \in U \otimes_k V \otimes_k W$ の同型類全体を $\mathcal{R}$ とおく。
@@ -38,7 +38,7 @@ $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル 
 
 この定義のもとで、Strassen は関数解析の Gelfand 双対や代数幾何の Nullstellensatz にも匹敵する双対定理を証明した。
 
-\begin{theorem}[Strassen の双対定理：Strassen 1988, Theorem 3.8]\label{c12:thm:strassen}\index{しゅとらっせんのそうついせい@Strassen の双対性定理}
+\begin{theorem}[{Strassen の双対定理：\cite[Theorem 3.8]{Strassen1988}}]\label{c12:thm:strassen}\index{しゅとらっせんのそうついせい@Strassen の双対性定理}
 3階テンソルの前順序付き半環 $(\mathcal{R}, \oplus, \boxtimes, \le)$ の漸近スペクトル $X := X(\mathcal{R})$ は\textbf{空でないコンパクト Hausdorff 空間}である。さらに、自然な評価写像 $\Phi: \mathcal{R} \to C(X, \mathbb{R}_{\ge 0})$（$\Phi(T)(\phi) := \phi(T)$）は漸近制限順序を完全に特徴付ける：
 \[
   T \lesssim S \;\Longleftrightarrow\; \forall \phi \in X,\quad \phi(T) \le \phi(S).
@@ -161,13 +161,13 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \begin{table}[!htbp]
 \centering
 \small
-\begin{tabularx}{\linewidth}{X X X X X}
+\begin{tabularx}{\linewidth}{>{\hsize=0.85\hsize}X >{\hsize=0.95\hsize}X >{\hsize=0.75\hsize}X >{\hsize=1.35\hsize}X >{\hsize=1.10\hsize}X}
 \toprule
 \textbf{アプローチ} & \textbf{扱う対象} & \textbf{乗法（テンソル積）} & \textbf{復元・構成されるスペクトル／群} & \textbf{数論的意味・代表的成果} \\
 \midrule
 \textbf{Balmer 流 TTG}（第6〜9章） & 剛な tt-圏 $D^{\mathrm{perf}}(\mathbb{Z}), D(\mathbb{Z})$ & 導来テンソル積 $\otimes_{\mathbb{Z}}^{\mathbf{L}}$ & Balmer スペクトル $\mathrm{Spc} \cong \mathrm{Spec}(\mathbb{Z})$（スペクトル空間） & 素数ごとの局所化・大域支持・層化による導来圏の完全分類 \\
 \textbf{淡中圏の理論}（第10章） & 剛なアーベル対称モノイド圏 $(\mathcal{C}, \otimes, \omega)$ & 表現のテンソル積 $\otimes_k$ & アフィン群スキーム $G = \mathrm{Aut}^\otimes(\omega)$ & ガロア群・エタール基本群・$p$ 進表現・動機的ガロア群の復元 \\
-\textbf{モチーフの TTG}（第11章） & モチーフ tt-圏 $\mathrm{DM}^{\mathrm{gm}}, \mathrm{DAM}^{\mathrm{gm}}$ & モチーフ積 $M(X \times Y)$ & $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z})) \twoheadrightarrow \mathrm{Spec}(\mathbb{Z})$ & 標数 $0$（1点）と標数 $p$（$W_\infty^+$）の算術的ファイバー分解 \\
+\textbf{モチーフの TTG}（第11章） & モチーフ tt-圏 $\mathrm{DM}^{\mathrm{gm}}, \mathrm{DAM}^{\mathrm{gm}}$ & モチーフ積 $M(X \times Y)$ & $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z}))$ $\twoheadrightarrow \mathrm{Spec}(\mathbb{Z})$ & 標数 $0$（1点）と標数 $p$（$W_\infty^+$）の算術的ファイバー分解 \\
 \textbf{Strassen 漸近スペクトル × 積公式}（第12章） & 3階テンソルの前順序付き半環 $\mathcal{R}$ & クロネッカー積 $\boxtimes$ & 漸近スペクトル $X(\mathcal{R})$（コンパクト Hausdorff 空間） & 漸近ランク・行列積指数 $\omega$・局所 $p$ 進可除性と大域サイズの評価 \\
 \bottomrule
 \end{tabularx}
@@ -208,7 +208,7 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 
 \section{章末演習問題}\label{c12:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[単位テンソル $\langle n \rangle$ におけるスペクトル点の値と漸近ランク]\label{c12:exer:unit-tensor}
 定義~\ref{c12:def:asymptotic} の漸近スペクトル $X(\mathcal{R})$ の任意の元 $\phi \in X(\mathcal{R})$ に対し、次を証明せよ：
 \begin{enumerate}
@@ -217,7 +217,7 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \end{enumerate}
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[Strassen のアルゴリズムと $2 \times 2$ 行列積の漸近ランク]\label{c12:exer:strassen-alg}
 2つの $m \times n$ 行列と $n \times p$ 行列の積を表す3階テンソルを $\langle m, n, p \rangle \in k^{mn} \otimes_k k^{np} \otimes_k k^{pm}$ と記す。ブロック行列の積の公式から、クロネッカー積に関して
 \[
@@ -230,7 +230,7 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \end{enumerate}
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[局所可除性 $2^{q+b} \mid \det(M)$ と Hadamard 不等式による評価]\label{c12:exer:hadamard-eval}
 非特異な整数行列 $M = (m_{ij}) \in M_N(\mathbb{Z})$（$\det(M) \neq 0$）が、局所 $2$-進可除性 $2^{q+b} \mid \det(M)$（$q, b \in \mathbb{N}$）を満たし、さらにすべての成分が $|m_{ij}| \le B$（$B \ge 1$）を満たすとする。
 \begin{enumerate}
@@ -243,7 +243,7 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \end{enumerate}
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c12:sol:unit-tensor}
 \begin{enumerate}
   \item まず $0 \oplus 0 = 0$ より $\phi(0) + \phi(0) = \phi(0)$、ゆえに $\phi(0) = 0$ である（$\langle 0 \rangle = 0$）。次に $n \ge 1$ については $\langle n \rangle = \underbrace{\langle 1 \rangle \oplus \cdots \oplus \langle 1 \rangle}_{n \text{ 個}}$ なので、加法性と正規化条件 $\phi(\langle 1 \rangle) = 1$ から

@@ -26,9 +26,9 @@
 \end{enumerate}
 
 \section{スペクトル空間の公理と Hochster 双対}\label{appA:sec:spectral}
-可換環の Zariski スペクトル $\mathrm{Spec}(R)$ や tt-圏の Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ は、一般には Hausdorff 空間ではない（例えば $\mathrm{Spec}(\mathbb{Z})$ の生成点 $(0)$ は任意の空でない開集合に含まれる）。Melvin Hochster (1969) は、可換環の Zariski スペクトルとして現れる位相空間を純粋に位相的公理で完全に特徴付けた。
+可換環の Zariski スペクトル $\mathrm{Spec}(R)$ や tt-圏の Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ は、一般には Hausdorff 空間ではない（例えば $\mathrm{Spec}(\mathbb{Z})$ の生成点 $(0)$ は任意の空でない開集合に含まれる）。Melvin Hochster~\cite{Hochster1969} は、可換環の Zariski スペクトルとして現れる位相空間を純粋に位相的公理で完全に特徴付けた。
 
-\begin{definition}[スペクトル空間：Hochster 1969]\label{appA:def:spectral}\index{すぺくとるくうかん@スペクトル空間}\index{せい@醒（sober）}
+\begin{definition}[スペクトル空間：\cite{Hochster1969}]\label{appA:def:spectral}\index{すぺくとるくうかん@スペクトル空間}\index{せい@醒（sober）}
 位相空間 $X$ が次の4条件をすべて満たすとき、$X$ を\textbf{スペクトル空間（spectral space / Hochster 空間）}という：
 \begin{enumerate}
   \item \textbf{準コンパクト（quasi-compact）}: $X$ の任意の開被覆は有限部分被覆をもつ。
@@ -132,12 +132,12 @@ $\mathrm{Spec}(\mathbb{Z})$ における通常の Zariski 位相と Hochster 双
 
 \begin{theorem}[Stone--Hochster 双対と Balmer スペクトルの束論的再構成]\label{appA:thm:stone-hochster}\index{すとーんほっくすたーそうつい@Stone--Hochster 双対}
 \begin{enumerate}
-  \item \textbf{Stone--Hochster 双対（Stone 1937 / Hochster 1969）}: スペクトル空間とスペクトル写像（準コンパクト開集合の逆像が準コンパクト開となる連続写像）の圏は、有界分配束と有界束準同型の圏の双対圏（反圏）と圏同値である。対応は
+  \item \textbf{Stone--Hochster 双対（Stone~\cite{Stone1937} / Hochster~\cite{Hochster1969}）}: スペクトル空間とスペクトル写像（準コンパクト開集合の逆像が準コンパクト開となる連続写像）の圏は、有界分配束と有界束準同型の圏の双対圏（反圏）と圏同値である。対応は
   \[
   X \longmapsto \mathring{\mathcal{K}}(X), \qquad L \longmapsto \mathrm{Spec}_{\mathrm{lat}}(L)
   \]
   で与えられる。
-  \item \textbf{Balmer スペクトルの束論的再構成（Kock--Pitsch 2017）}: 本質的に小さい剛な tt-圏 $\mathcal{K}$ に対し、開支持 $U(a) := \mathrm{Spc}(\mathcal{K}) \setminus \mathrm{supp}(a)$（$a \in \mathcal{K}$）の全体がなす有界分配束
+  \item \textbf{Balmer スペクトルの束論的再構成（Kock--Pitsch~\cite{KockPitsch2017}）}: 本質的に小さい剛な tt-圏 $\mathcal{K}$ に対し、開支持 $U(a) := \mathrm{Spc}(\mathcal{K}) \setminus \mathrm{supp}(a)$（$a \in \mathcal{K}$）の全体がなす有界分配束
   \[
   L(\mathcal{K}) \;:=\; \bigl(\{U(a) \mid a \in \mathcal{K}\},\; \cup,\; \cap,\; \emptyset = U(\mathbf{1}),\; \mathrm{Spc}(\mathcal{K}) = U(0)\bigr)
   \]
@@ -155,7 +155,7 @@ $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し $\mathfrak{p}_{\mathcal{P}
 
 \section{付録A 演習問題}\label{appA:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 
 \begin{exercise}[鎖条件の反例と Krull の定理]\label{appA:exer:krull}
 \begin{enumerate}
@@ -164,7 +164,7 @@ $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し $\mathfrak{p}_{\mathcal{P}
 \end{enumerate}
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 
 \begin{exercise}[$\mathrm{Spec}(\mathbb{Z})$ の Hochster 双対 $\mathrm{Spec}(\mathbb{Z})^\vee$ の決定]\label{appA:exer:hochster-z}
 $\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(p) \mid p \text{ は素数}\}$ について次を証明せよ：
@@ -174,7 +174,7 @@ $\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(p) \mid p \text{ は素数}\}$ に�
 \end{enumerate}
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 
 \begin{exercise}[3元鎖の素スペクトルと Sierpiński 空間]\label{appA:exer:sierpinski}
 3元からなる全順序集合 $L = \{0 < a < 1\}$ は、$x \vee y = \max(x, y)$、$x \wedge y = \min(x, y)$ によって有界分配束をなす。
@@ -184,7 +184,7 @@ $\mathrm{Spec}(\mathbb{Z}) = \{(0)\} \cup \{(p) \mid p \text{ は素数}\}$ に�
 \end{enumerate}
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 
 \begin{solution}\label{appA:sol:krull}
 \begin{enumerate}

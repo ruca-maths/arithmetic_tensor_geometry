@@ -23,7 +23,7 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
   \]
   より \textbf{$c_2^2 = 1$}、すなわち $c_2 \in \{+1, -1\}$ の2通りしか残らない！こうして、テンソル積を保つ自然同型全体の群は $\{+1, -1\} \cong \mathbb{Z}/2\mathbb{Z}$ と完全に一致する。
 \end{itemize}
-このように、\textbf{「テンソル積の保存」は線形作用素の中から群の元（group-like element）だけを切り出す篩（ふるい）} として機能する。1938年に淡中忠郎がコンパクト群に対して示したこの原理（淡中–Krein 双対）を、Grothendieck・Saavedra Rivano・Deligne–Milne が代数幾何学と圏論の言葉へ昇華させたものが\textbf{淡中圏の理論}である。
+このように、\textbf{「テンソル積の保存」は線形作用素の中から群の元（group-like element）だけを切り出す篩（ふるい）} として機能する。1938年に淡中忠郎がコンパクト群に対して示したこの原理（淡中–Krein 双対）を、Grothendieck・Saavedra Rivano~\cite{SaavedraRivano1972}・Deligne–Milne~\cite{DeligneMilne1982} が代数幾何学と圏論の言葉へ昇華させたものが\textbf{淡中圏の理論}である。
 
 
 \subsection{テンソル三角幾何学（TTG）と淡中理論の対比}
@@ -179,7 +179,7 @@ $k$ を体とする。
 \section{淡中再構成定理（Deligne–Milne）}\label{c10:sec:reconst}
 いよいよ本章の主定理である\textbf{淡中再構成定理}を述べ、その証明の骨格を3つのステップに分けて完全に追う。
 
-\begin{theorem}[淡中再構成定理：Saavedra Rivano 1972 / Deligne–Milne 1982, Theorem 2.11]\label{c10:thm:tannaka}\index{たんなかさいこうせい@淡中再構成定理}
+\begin{theorem}[{淡中再構成定理：Saavedra Rivano~\cite{SaavedraRivano1972} / \cite[Theorem 2.11]{DeligneMilne1982}}]\label{c10:thm:tannaka}\index{たんなかさいこうせい@淡中再構成定理}
 $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。このとき：
 \begin{enumerate}
   \item テンソル自己同型群関手 $G := \mathrm{Aut}^\otimes(\omega): \mathbf{Alg}_k \to \mathbf{Grp}$ は、$k$ 上の\textbf{アフィン群スキームによって表現可能}である（すなわち、ある可換ホップ代数 $A = k[G]$ が存在して $\mathrm{Aut}^\otimes(\omega)(R) \cong \mathrm{Hom}_{\mathbf{Alg}_k}(A, R)$）。
@@ -200,7 +200,7 @@ $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。こ
   \[
     \langle X \rangle_{\mathrm{ab}} \;\xrightarrow{\;\simeq\;}\; \mathrm{Mod}^{\mathrm{fd}}(E_X)
   \]
-  を誘導することが示される（Deligne–Milne 1982, Proposition 2.14）。さらに $E_X$ は有限次元なので、その双対空間 $C_X := E_X^\vee = \mathrm{Hom}_k(E_X, k)$ は自然な\textbf{余代数（coalgebra）} の構造をもち、有限次元左 $E_X$-加群の圏は有限次元右 $C_X$-余加群の圏と圏同値となる：
+  を誘導することが示される（\cite[Proposition 2.14]{DeligneMilne1982}）。さらに $E_X$ は有限次元なので、その双対空間 $C_X := E_X^\vee = \mathrm{Hom}_k(E_X, k)$ は自然な\textbf{余代数（coalgebra）} の構造をもち、有限次元左 $E_X$-加群の圏は有限次元右 $C_X$-余加群の圏と圏同値となる：
   \[
     \langle X \rangle_{\mathrm{ab}} \;\xrightarrow{\;\simeq\;}\; \mathrm{Comod}^{\mathrm{fd}}(C_X).
   \]
@@ -263,7 +263,7 @@ $L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数�
 
 \section{章末演習問題}\label{c10:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[有限群の群環の双対が可換ホップ代数をなすことの検証]\label{c10:exer:dual-hopf}
 $\Gamma$ を有限群、$k$ を体とする。$\Gamma$ 上の $k$-値関数全体 $A := \mathrm{Map}(\Gamma, k)$（各 $\gamma \in \Gamma$ に対し $e_\gamma(\alpha) := \delta_{\gamma, \alpha}$ で定まる基底 $\{e_\gamma\}_{\gamma \in \Gamma}$ をもち、点ごとの積 $e_\alpha e_\beta = \delta_{\alpha, \beta} e_\alpha$、単位元 $1_A = \sum_{\gamma \in \Gamma} e_\gamma$ を備えた可換 $k$-代数）に対し、$k$-線形写像 $\Delta: A \to A \otimes_k A$、$\varepsilon: A \to k$、$S: A \to A$ を
 \[
@@ -276,7 +276,7 @@ $\Gamma$ を有限群、$k$ を体とする。$\Gamma$ 上の $k$-値関数全�
 \end{enumerate}
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[$\mathbb{Z}$-次数付きベクトル空間の圏からの乗法群 $\mathbb{G}_m$ の復元]\label{c10:exer:gm-reconst}
 $\mathcal{C} := \mathbf{Vect}_k^{\mathbb{Z}}$ を $\mathbb{Z}$-次数付き有限次元 $k$-ベクトル空間 $V = \bigoplus_{n \in \mathbb{Z}} V_n$ の圏とし、テンソル積を $(V \otimes W)_n := \bigoplus_{i+j=n} V_i \otimes_k W_j$、単位対象を $\mathbf{1} = k$（次数 $0$ に集中）、ファイバー関手を忘却関手 $\omega(V) := \bigoplus_{n \in \mathbb{Z}} V_n$ と定める。任意の可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対して、群の同型
 \[
@@ -285,7 +285,7 @@ $\mathcal{C} := \mathbf{Vect}_k^{\mathbb{Z}}$ を $\mathbb{Z}$-次数付き有�
 を明示的に構成し、これが $R$ に関して自然な同型であることを証明せよ。（ヒント：次数 $1$ に集中した1次元空間 $k(1)$ 上での作用 $\lambda_{k(1)} \in R^\times$ に着目せよ。）
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[2つのファイバー関手の間の同型関手とトルサー構造]\label{c10:exer:torsor}
 $(\mathcal{C}, \otimes)$ を体 $k$ 上の剛な $k$-線形アーベル対称モノイド圏とし、$\omega_1, \omega_2: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ を2つのファイバー関手とする。$G_1 := \mathrm{Aut}^\otimes(\omega_1)$ とおき、各可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対して、$\omega_1 \otimes_k R$ から $\omega_2 \otimes_k R$ へのテンソル自然同型（自然性・テンソル整合性・単位整合性を満たす同型族）全体の集合を $P(R) := \mathrm{Isom}^\otimes(\omega_1 \otimes_k R,\; \omega_2 \otimes_k R)$ とおく。
 \begin{enumerate}
@@ -294,7 +294,7 @@ $(\mathcal{C}, \otimes)$ を体 $k$ 上の剛な $k$-線形アーベル対称モ
 \end{enumerate}
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c10:sol:dual-hopf}
 \begin{enumerate}
   \item \textbf{代数準同型性}:
@@ -329,9 +329,12 @@ $(\mathcal{C}, \otimes)$ を体 $k$ 上の剛な $k$-線形アーベル対称モ
     (\phi_Y \circ \lambda_Y) \circ (\omega_1(f) \otimes \mathrm{id}_R) \;=\; \phi_Y \circ (\omega_1(f) \otimes \mathrm{id}_R) \circ \lambda_X \;=\; (\omega_2(f) \otimes \mathrm{id}_R) \circ (\phi_X \circ \lambda_X)
   \]
   より自然性が成り立つ。テンソル積についても、モノイド構造同型 $c^{(i)}_{X,Y}$ に対して
-  \[
-    (\phi_{X \otimes Y} \circ \lambda_{X \otimes Y}) \circ c^{(1)}_{X,Y} \;=\; \phi_{X \otimes Y} \circ c^{(1)}_{X,Y} \circ (\lambda_X \otimes_R \lambda_Y) \;=\; c^{(2)}_{X,Y} \circ (\phi_X \otimes_R \phi_Y) \circ (\lambda_X \otimes_R \lambda_Y) \;=\; c^{(2)}_{X,Y} \circ ((\phi_X \circ \lambda_X) \otimes_R (\phi_Y \circ \lambda_Y))
-  \]
+  \begin{align*}
+    (\phi_{X \otimes Y} \circ \lambda_{X \otimes Y}) \circ c^{(1)}_{X,Y}
+      &= \phi_{X \otimes Y} \circ c^{(1)}_{X,Y} \circ (\lambda_X \otimes_R \lambda_Y) \\
+      &= c^{(2)}_{X,Y} \circ (\phi_X \otimes_R \phi_Y) \circ (\lambda_X \otimes_R \lambda_Y) \\
+      &= c^{(2)}_{X,Y} \circ \bigl((\phi_X \circ \lambda_X) \otimes_R (\phi_Y \circ \lambda_Y)\bigr)
+  \end{align*}
   が成り立ち、単位対象上でも $\lambda_{\mathbf{1}} = \mathrm{id}_{\omega_1(\mathbf{1}) \otimes_k R}$ より $(\phi \circ \lambda)_{\mathbf{1}} = \phi_{\mathbf{1}} \circ \lambda_{\mathbf{1}} = \phi_{\mathbf{1}}$ となって単位同型 $\omega_1(\mathbf{1}) \otimes_k R \cong R \cong \omega_2(\mathbf{1}) \otimes_k R$ と整合する。したがって $\phi \circ \lambda \in P(R)$ であり、写像の合成の結合律と単位律から右作用をなす。
   \item $P(R) \neq \emptyset$ とし、任意の2元 $\phi, \psi \in P(R)$ をとる。$\lambda := \phi^{-1} \circ \psi$（すなわち各 $X$ で $\lambda_X := \phi_X^{-1} \circ \psi_X: \omega_1(X) \otimes_k R \xrightarrow{\cong} \omega_1(X) \otimes_k R$）とおく。テンソル自然同型の逆と合成は再びテンソル自然同型であるため $\lambda \in \mathrm{Aut}^\otimes(\omega_1)(R) = G_1(R)$ であり、$\phi \circ \lambda = \phi \circ (\phi^{-1} \circ \psi) = \psi$ を満たす（推移性）。また、もし $\lambda' \in G_1(R)$ も $\phi \circ \lambda' = \psi$ を満たせば、各 $X$ で左から $\phi_X^{-1}$ を合成することで $\lambda'_X = \phi_X^{-1} \circ \psi_X = \lambda_X$ が得られ、一意性（自由性）も従う。以上より $G_1(R)$ の作用は単純推移的である。
 \end{enumerate}
