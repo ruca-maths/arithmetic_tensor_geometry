@@ -2,7 +2,7 @@
 
 第I部と第II部を通じて、我々は3つの異なる数学の柱を築いてきた：第2章の\textbf{対称モノイド圏と剛性}、第3章の可換環 $R$ の\textbf{素スペクトル $\mathrm{Spec}(R)$}、そして第4〜5章の\textbf{三角圏・導来圏 $D^{\mathrm{perf}}(R)$ と厚部分圏}である。
 
-本章では、これら3つの柱を一つに融合させ、Paul Balmer (2005) によって創始された\textbf{テンソル三角幾何学（Tensor Triangular Geometry; TTG）} の中核理論をゼロから構築する。可換環 $R$ の「素イデアル」を、テンソル三角圏 $\mathcal{K}$ の「\textbf{素 $\otimes$-イデアル}」へと昇華させることで、圏 $\mathcal{K}$ 自身から位相空間・局所環付き空間としての \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} が自然に立ち現れる。そして普遍支持理論の定理と \textbf{Balmer の分類定理} を省略なく証明し、第III部（算術的テンソル幾何学の本論）への扉を開く。
+本章では、これら3つの柱を一つに融合させ、Paul Balmer (2005) \cite{Balmer2005} によって創始された\textbf{テンソル三角幾何学（Tensor Triangular Geometry; TTG）} の中核理論をゼロから構築する。可換環 $R$ の「素イデアル」を、テンソル三角圏 $\mathcal{K}$ の「\textbf{素 $\otimes$-イデアル}」へと昇華させることで、圏 $\mathcal{K}$ 自身から位相空間・局所環付き空間としての \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} が自然に立ち現れる。そして普遍支持理論の定理と \textbf{Balmer の分類定理} を省略なく証明し、第III部（算術的テンソル幾何学の本論）への扉を開く。
 
 \takeaway{本章の前提知識}{第2章（対称モノイド圏・剛性・双対可能対象）、第3章（素スペクトル $\mathrm{Spec}(R)$・ザリスキ位相・層・局所環付き空間）、第5章（三角圏・三角関手・$D^{\mathrm{perf}}(R)$・厚部分圏）。 \textbf{集合論的補題の参照}: 補題~\ref{c6:lem:prime-sep} の証明で Zorn の補題（付録 A）を用いる。}
 
@@ -69,7 +69,7 @@ a \otimes b \in \mathcal{P} \implies a \in \mathcal{P} \;\text{ または }\; b 
 \end{itemize}
 さらに、可換環論で $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ を証明したのと全く同じ精神で、Balmer 理論の心臓部である\textbf{素イデアル分離補題}を証明する。
 
-\begin{lemma}[素イデアル分離補題：Balmer 2005, Lemma 2.2]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
+\begin{lemma}[素イデアル分離補題：Balmer 2005 \cite{Balmer2005}, Lemma 2.2]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
 $\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する。
 
 \end{lemma}
@@ -220,7 +220,7 @@ Balmer スペクトルが「正しい」幾何学的空間である最大の根�
 \end{itemize}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ 自身が支持データをなすことは、素 $\otimes$-イデアルの定義（厚部分圏の閉性と素性）から直接確かめられる（演習~\ref{c6:exer:supp-data}）。
 
-\begin{theorem}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：Balmer 2005, Theorem 3.2]\label{c6:thm:univ-supp}
+\begin{theorem}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：Balmer 2005 \cite{Balmer2005}, Theorem 3.2]\label{c6:thm:univ-supp}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は tt-圏 $\mathcal{K}$ 上の\textbf{終支持データ（普遍支持理論）} である。すなわち、$\mathcal{K}$ 上の任意の支持データ $(X, \sigma)$ に対し、すべての $a \in \mathcal{K}$ について 
 \[
 \sigma(a) = f^{-1}(\mathrm{supp}(a))
@@ -285,7 +285,7 @@ $\mathrm{Spc}(\mathcal{K})$ における「補集合が準コンパクトな閉�
 \end{enumerate}
 以上より、\textbf{$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Y$ がトムソン部分集合であることと、ある部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と表せることは完全に同値である}。
 
-\begin{theorem}[Balmer の分類定理：Balmer 2005, Theorem 4.10]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
+\begin{theorem}[Balmer の分類定理：Balmer 2005 \cite{Balmer2005}, Theorem 4.10]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
 tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathcal{K})$ のトムソン部分集合全体の間に、包含関係を保つ1対1対応 
 \[
 \bigl\{\text{根基厚 }\otimes\text{-イデアル }\mathcal{J} \subseteq \mathcal{K}\bigr\} \;\underset{\Psi}{\overset{\Phi}{\rightleftarrows}}\; \bigl\{\text{トムソン部分集合 } Y \subseteq \mathrm{Spc}(\mathcal{K})\bigr\}
@@ -328,7 +328,7 @@ tt-関手 $F: \mathcal{K} \to \mathcal{L}$ に対し、写像
 $F$ は三角関手かつ強対称モノイド関手なので、$\mathcal{Q} \in \mathrm{Spc}(\mathcal{L})$ に対し $F^{-1}(\mathcal{Q})$ はシフト・錐・直和因子・$\otimes$-吸収性で閉じている。また $F(\mathbf{1}_{\mathcal{K}}) \cong \mathbf{1}_{\mathcal{L}} \notin \mathcal{Q}$ ゆえ $\mathbf{1}_{\mathcal{K}} \notin F^{-1}(\mathcal{Q})$（真部分圏）、さらに $a \otimes b \in F^{-1}(\mathcal{Q}) \iff F(a) \otimes F(b) \cong F(a \otimes b) \in \mathcal{Q} \implies F(a) \in \mathcal{Q} \text{ または } F(b) \in \mathcal{Q}$ ゆえ素 $\otimes$-イデアルである。逆像公式は $\mathcal{Q} \in \mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) \iff a \notin F^{-1}(\mathcal{Q}) \iff F(a) \notin \mathcal{Q} \iff \mathcal{Q} \in \mathrm{supp}(F(a))$ より従い、閉集合の逆像が閉集合なので $\mathrm{Spc}(F)$ は連続である。恒等射と合成の反変性も、集合の逆像の等式 $\mathrm{id}^{-1}(\mathcal{P}) = \mathcal{P}$ および $(G \circ F)^{-1}(\mathcal{R}) = F^{-1}(G^{-1}(\mathcal{R}))$ から成り立つ。
 
 \end{proof}
-最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する。
+最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する \cite{Balmer2005, Balmer2010}。
 
 \begin{definition}[$\mathrm{Spc}(\mathcal{K})$ 上の構造層 $\mathcal{O}_{\mathcal{K}}$]\label{c6:def:spc-sheaf}
 $\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$ は厚 $\otimes$-イデアルをなす。$\mathcal{K}$ を $\mathcal{K}_Z$ で \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章 8.1 節で行う）した圏における単位対象 $\mathbf{1}$ の自己準同型環 
@@ -344,7 +344,7 @@ $\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。�
 
 \section{章末演習問題}\label{c6:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は支持データである]\label{c6:exer:supp-data} 定義~\ref{c6:def:spc} で定めた $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ が \ref{c6:sec:classify} 節の支持データの5条件 (SD1)〜(SD5) をすべて満たすことを、素 $\otimes$-イデアルの定義から直接証明せよ。
 
 \end{exercise}
@@ -358,7 +358,7 @@ $\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。�
 
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[剛な tt-圏ではすべての厚 $\otimes$-イデアルが根基である]\label{c6:exer:rigid-radical} $\mathcal{K}$ を剛な tt-圏とする。
 
 \begin{enumerate}
@@ -376,7 +376,7 @@ $\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。�
 
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[tt-圏の直積の Balmer スペクトル]\label{c6:exer:product-spc} 2つの tt-圏 $\mathcal{K}_1, \mathcal{K}_2$ の直積 tt-圏 $\mathcal{K}_1 \times \mathcal{K}_2$（対象は組 $(a_1, a_2)$、テンソル積は成分ごと $(a_1, a_2) \otimes (b_1, b_2) = (a_1 \otimes b_1, a_2 \otimes b_2)$、単位対象は $(\mathbf{1}_1, \mathbf{1}_2)$）を考える。このとき位相同型 
 \[
 \mathrm{Spc}(\mathcal{K}_1 \times \mathcal{K}_2) \;\cong\; \mathrm{Spc}(\mathcal{K}_1) \sqcup \mathrm{Spc}(\mathcal{K}_2)
@@ -394,7 +394,7 @@ a \in \sqrt{\langle b \rangle} \iff \mathrm{supp}(a) \subseteq \mathrm{supp}(b).
 
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c6:sol:supp-data} 任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ について以下を確認する：
 
 \begin{itemize}

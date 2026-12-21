@@ -70,7 +70,7 @@ X \xrightarrow{\;f\;} Y \xrightarrow{\;\iota\;} \mathrm{Cone}(f) \xrightarrow{\;
 
 
 \section{三角圏の公理（TR1〜TR4）と三角関手}\label{c5:sec:triangulated}
-ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である。
+ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である（三角圏・導来圏の体系的解説は \cite{Weibel1994, Neeman2001} を参照）。
 
 \begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}\index{さんかくけん@三角圏}\index{かんぜんさんかく@完全三角}
 加法圏 $\mathcal{T}$、自己圏同値 $\Sigma: \mathcal{T} \xrightarrow{\;\simeq\;} \mathcal{T}$（\textbf{シフト関手}）、および $\mathcal{T}$ 内の図式 
@@ -210,14 +210,15 @@ w_n(x, y) := \bigl(u_{n-1}(x),\; v_n(y) + h_{n-1}(x)\bigr)
 \varphi_n(x, y) := (x,\; v_n(y)), \qquad \psi_n(x, z) := (u_{n-1}(x),\; z)
 \]
  で定める。どちらも微分と可換であり、公理の4つの可換関係式（$\varphi \circ i_1 = i_3 \circ v$ 等）をすべて満たす。残るは $\mathrm{Cone}(\varphi) \simeq \mathrm{Cone}(v)$ である。$\mathrm{Cone}(\varphi)_n = X_{n-2} \oplus Y_{n-1} \oplus X_{n-1} \oplus Z_n$ の微分は 
-\[
-d_n^{\mathrm{Cone}(\varphi)}(x'', y', x', z) = \bigl(d_{n-2}^X(x''),\; -u_{n-2}(x'') - d_{n-1}^Y(y'),\; x'' - d_{n-1}^X(x'),\; v_{n-1}(y') + v_{n-1}u_{n-1}(x') + d_n^Z(z)\bigr)
-\]
+\begin{align*}
+d_n^{\mathrm{Cone}(\varphi)}(x'', y', x', z) &= \bigl(d_{n-2}^X(x''),\; -u_{n-2}(x'') - d_{n-1}^Y(y'), \\
+&\qquad x'' - d_{n-1}^X(x'),\; v_{n-1}(y') + v_{n-1}u_{n-1}(x') + d_n^Z(z)\bigr)
+\end{align*}
  である。2つの鎖写像 $p: \mathrm{Cone}(\varphi) \to \mathrm{Cone}(v)$ と $q: \mathrm{Cone}(v) \to \mathrm{Cone}(\varphi)$ を 
 \[
 p_n(x'', y', x', z) := (y' + u_{n-1}(x'),\; z), \qquad q_n(y', z) := (0,\; y',\; 0,\; z)
 \]
- と定めると、$p \circ q = \mathrm{id}_{\mathrm{Cone}(v)}$ であり、$(\mathrm{id} - q \circ p)_n(x'', y', x', z) = (x'', -u{n-1}(x'), x', 0)$ に対し鎖ホモトピー $t_n(x'', y', x', z) := (x', 0, 0, 0)$ をとれば $(d_{n+1} t_n + t_{n-1} d_n)(x'', y', x', z) = (d_{n-1}^X(x'), -u_{n-1}(x'), x', 0) + (x'' - d_{n-1}^X(x'), 0, 0, 0) = (\mathrm{id} - q \circ p)_n(x'', y', x', z)$ となる。また $p \circ \iota_{\mathrm{Cone}(\varphi)} = \psi$ および $\pi_{\mathrm{Cone}(\varphi)} \circ q = (i_1[1]) \circ p_2$ が成り立つため、TR4 が完全に成立する。
+ と定めると、$p \circ q = \mathrm{id}_{\mathrm{Cone}(v)}$ であり、$(\mathrm{id} - q \circ p)_n(x'', y', x', z) = (x'', -u_{n-1}(x'), x', 0)$ に対し鎖ホモトピー $t_n(x'', y', x', z) := (x', 0, 0, 0)$ をとれば $(d_{n+1} t_n + t_{n-1} d_n)(x'', y', x', z) = (d_{n-1}^X(x'), -u_{n-1}(x'), x', 0) + (x'' - d_{n-1}^X(x'), 0, 0, 0) = (\mathrm{id} - q \circ p)_n(x'', y', x', z)$ となる。また $p \circ \iota_{\mathrm{Cone}(\varphi)} = \psi$ および $\pi_{\mathrm{Cone}(\varphi)} \circ q = (i_1[1]) \circ p_2$ が成り立つため、TR4 が完全に成立する。
 \end{itemize}
 \end{proof}
 三角圏の間の「構造を保つ関手」を定義しておこう。
@@ -235,7 +236,7 @@ F(X) \xrightarrow{F(u)} F(Y) \xrightarrow{F(v)} F(Z) \xrightarrow{\eta_X \circ F
 \section{擬同型の局所化としての導来圏 $D(\mathcal{A})$}\label{c5:sec:derived}
 いよいよ、ホモトピー圏 $K(R)$ の中のすべての\textbf{擬同型（quasi-isomorphism）} を強制的に同型にする操作——\textbf{圏の局所化}——によって\textbf{導来圏 $D(R)$} を構成する。これは第3章で可換環 $R$ の積閉集合 $S$ の元を分母に置いて $S^{-1}R$ を作った構成の、圏論版（Gabriel–Zisman / Verdier の分数計算）である。
 
-\begin{definition}[導来圏 $D(\mathcal{A})$ と $D(R)$]\label{c5:def:derived}
+\begin{definition}[導来圏 $D(\mathcal{A})$ と $D(R)$]\label{c5:def:derived}\index{どうらいけん@導来圏 $D(\mathcal{A})$}
 $K(\mathcal{A})$ 内の擬同型全体のクラスを $\mathrm{Qis}$ と記す。\textbf{導来圏（derived category）} $D(\mathcal{A}) := K(\mathcal{A})[\mathrm{Qis}^{-1}]$（特に $\mathcal{A} = \mathbf{Mod}_R$ のとき \textbf{$D(R) := D(\mathbf{Mod}_R)$}）とは、次の普遍性によって特徴付けられる三角圏および三角関手 $Q: K(\mathcal{A}) \to D(\mathcal{A})$ である：
 
 \begin{enumerate}
@@ -266,7 +267,7 @@ X \otimes_R^{\mathbf{L}} Y := P_X \otimes_R Y \;\simeq\; P_X \otimes_R P_Y \in D
 \section{完全複体の圏 $D^{\mathrm{perf}}(R)$ と厚部分圏（Thick Subcategory）}\label{c5:sec:perf-thick}
 導来圏 $D(R)$ は無限直和や無限長の複体も含む巨大な圏である（その研究は第9章で行う）。第6〜8章で Balmer スペクトル $\mathrm{Spc}$ を構成する際の主役は、$D(R)$ の中の「有限で、双対可能な（剛な）よい複体」全体からなる部分圏——\textbf{完全複体の圏 $D^{\mathrm{perf}}(R)$} である。
 
-\begin{definition}[完全複体と $D^{\mathrm{perf}}(R)$]\label{c5:def:perf}
+\begin{definition}[完全複体と $D^{\mathrm{perf}}(R)$]\label{c5:def:perf}\index{かんぜんふくたい@完全複体 $D^{\mathrm{perf}}(R)$}
 可換環 $R$ 上の鎖複体 $X \in D(R)$ が、\textbf{有限生成射影 $R$-加群からなる有界な鎖複体} 
 \[
 P_\bullet = \bigl(0 \longrightarrow P_b \longrightarrow P_{b-1} \longrightarrow \cdots \longrightarrow P_a \longrightarrow 0\bigr)
@@ -352,7 +353,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 
 \section{章末演習問題}\label{c5:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[完全三角における隣接射の合成は $0$]\label{c5:exer:comp-zero} 三角圏 $(\mathcal{T}, \Sigma, \Delta)$ の任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ において、$v \circ u = 0$、$w \circ v = 0$、および $(\Sigma u) \circ w = 0$ が成り立つことを、公理 TR1〜TR3 のみから証明せよ。
 
 \end{exercise}
@@ -366,7 +367,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[$\mathrm{Hom}_{\mathcal{T}}(A, -)$ のコホモロジー的関手性]\label{c5:exer:hom-cohom} 三角圏 $(\mathcal{T}, \Sigma, \Delta)$ の任意の対象 $A \in \mathcal{T}$ と任意の完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ に対し、誘導されるアーベル群の列 
 \[
 \cdots \longrightarrow \mathrm{Hom}_{\mathcal{T}}(A, X) \xrightarrow{\;u_*\;} \mathrm{Hom}_{\mathcal{T}}(A, Y) \xrightarrow{\;v_*\;} \mathrm{Hom}_{\mathcal{T}}(A, Z) \xrightarrow{\;w_*\;} \mathrm{Hom}_{\mathcal{T}}(A, \Sigma X) \longrightarrow \cdots
@@ -380,7 +381,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[$\mathbb{Q} \notin D^{\mathrm{perf}}(\mathbb{Z})$ の直接証明]\label{c5:exer:q-not-perf} 有理数体 $\mathbb{Q}$（を次数 $0$ に置いた鎖複体 $\mathbb{Q}[0]$）は、完全複体の圏 $D^{\mathrm{perf}}(\mathbb{Z})$ に\textbf{属さない}ことを証明せよ（ヒント：もし有限生成射影 $\mathbb{Z}$-加群の有界複体 $P_\bullet$ と擬同型ならば、$H_0(P_\bullet) \cong \mathbb{Q}$ が有限生成アーベル群になることと矛盾することを導け）。
 
 \end{exercise}
@@ -390,7 +391,7 @@ $\mathcal{T}$ を三角圏、$\mathcal{S} \subseteq \mathcal{T}$ を空でない
 
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c5:sol:comp-zero} TR1 より $X \xrightarrow{\mathrm{id}_X} X \to 0 \to \Sigma X$ は完全三角である。TR3 をこの自明三角と与えられた完全三角 $X \xrightarrow{u} Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X$ に適用する（縦の射として $f = \mathrm{id}_X: X \to X$、$g = u: X \to Y$ をとると、$g \circ \mathrm{id}_X = u = u \circ f$ より左四角形は可換）。すると中央の四角形を可換にする射 $h: 0 \to Z$ が存在し、$v \circ u = h \circ 0 = 0$ が従う。次に TR2 で1回回転した完全三角 $Y \xrightarrow{v} Z \xrightarrow{w} \Sigma X \xrightarrow{-\Sigma u} \Sigma Y$ に同じ結果を用いれば $w \circ v = 0$ が得られ、さらにもう1回回転すれば $(-\Sigma u) \circ w = 0$ すなわち $(\Sigma u) \circ w = 0$ が従う。
 
 \end{solution}
