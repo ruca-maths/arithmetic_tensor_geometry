@@ -92,7 +92,7 @@ $\mathcal{C}, \mathcal{D}, \mathcal{E}$ を圏とする。
 
 \textbf{図~\ref{c2:fig:nat} の読み方}：「自然性」とは、「写像 $f: X \to Y$ で先に変換してから $\eta$ を施しても、先に $\eta$ を施してから $f$ で変換しても結果が完全に一致する」という整合条件である。基底の選び方など恣意的な選択に依存せず定義された写像は、ほとんど常にこの四角形を可換にする。
 
-また、圏の「同じさ」を測る際に $G \circ F = \mathrm{Id}_{\mathcal{C}}$（厳密な等号）ではなく自然同型 $G \circ F \cong \mathrm{Id}_{\mathcal{C}}$（圏同値）を採用するのは、数学では同型な対象を区別しないからである。たとえば、有限次元 $k$-ベクトル空間すべての圏は、対象を $\{k^n \mid n \in \mathbb{N}\}$・射を行列に限った小さな圏と対象の個数はまったく異なるが、各空間が自身の次元 $n$ に対して $V \cong k^n$ となるため両者は圏同値になる。
+また、圏の「同じさ」を測る際に $G \circ F = \mathrm{Id}_{\mathcal{C}}$（厳密な等号）ではなく自然同型 $G \circ F \cong \mathrm{Id}_{\mathcal{C}}$（圏同値）を採用するのは、数学では同型な対象を区別しないからである。たとえば、有限次元 $k$-ベクトル空間すべての圏は、対象を $\{k^n \mid n \in \mathbb{N}\}$・射を行列に限った小さな圏と対象の個数はまったく異なるが、各空間が自身の次元 $n$ に対して $V \cong k^n$ となるため両者は圏同値になる（具体的には、各有限次元空間 $V$ に基底を1つ選んで線形写像を表現行列へ送る準逆関手を構成すれば圏同値が与えられる；一般に関手が圏同値であることと「充満忠実かつ本質的全射」であることは同値である~\cite[IV.4, Theorem~1]{MacLane1998}）。
 
 \begin{example}[第1章に現れた関手と自然同型]\label{c2:ex:functors}
 \mbox{}
@@ -394,31 +394,32 @@ $\mathcal{C}$ のすべての対象が双対可能であるとき、$\mathcal{C}
 
 \begin{figure}[!htbp]
   \centering
+  \tbautofit{%
   \begin{tikzpicture}[
     arr/.style={-{Stealth[length=2.1mm]}, thick},
     lbl/.style={font=\scriptsize},
-    nd/.style={font=\small}
+    nd/.style={font=\small, align=center}
   ]
     % Zigzag 1
-    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.0, 1.35) {(1) ジグザグ恒等式 1（$X$ の恒等射）};
-    \node[nd] (A1) at (-4.8, 0.5) {$X \cong \mathbf{1} \otimes X$};
-    \node[nd] (A2) at (0, 0.5) {$(X \otimes X^\vee) \otimes X \cong X \otimes (X^\vee \otimes X)$};
-    \node[nd] (A3) at (4.8, 0.5) {$X \otimes \mathbf{1} \cong X$};
+    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.2, 1.55) {(1) ジグザグ恒等式 1（$X$ の恒等射）};
+    \node[nd] (A1) at (-5.2, 0.45) {$X \cong \mathbf{1} \otimes X$};
+    \node[nd] (A2) at (0, 0.45) {$(X \otimes X^\vee) \otimes X$ \\ $\cong X \otimes (X^\vee \otimes X)$};
+    \node[nd] (A3) at (5.2, 0.45) {$X \otimes \mathbf{1} \cong X$};
 
-    \draw[arr, primary] (A1) -- node[above, lbl] {$\mathrm{coev}_X \otimes \mathrm{id}_X$} (A2);
-    \draw[arr, primary] (A2) -- node[above, lbl] {$\mathrm{id}_X \otimes \mathrm{ev}_X$} (A3);
+    \draw[arr, primary] (A1) -- node[above=2pt, lbl] {$\mathrm{coev}_X \otimes \mathrm{id}_X$} (A2);
+    \draw[arr, primary] (A2) -- node[above=2pt, lbl] {$\mathrm{id}_X \otimes \mathrm{ev}_X$} (A3);
     \draw[arr, dashed] (A1.south) to[bend right=14] node[below, lbl] {$= \mathrm{id}_X$} (A3.south);
 
     % Zigzag 2
-    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.0, -1.25) {(2) ジグザグ恒等式 2（$X^\vee$ の恒等射）};
-    \node[nd] (B1) at (-4.8, -2.1) {$X^\vee \cong X^\vee \otimes \mathbf{1}$};
-    \node[nd] (B2) at (0, -2.1) {$X^\vee \otimes (X \otimes X^\vee) \cong (X^\vee \otimes X) \otimes X^\vee$};
-    \node[nd] (B3) at (4.8, -2.1) {$\mathbf{1} \otimes X^\vee \cong X^\vee$};
+    \node[font=\small\bfseries\color{primary}, anchor=west] at (-6.2, -1.45) {(2) ジグザグ恒等式 2（$X^\vee$ の恒等射）};
+    \node[nd] (B1) at (-5.2, -2.55) {$X^\vee \cong X^\vee \otimes \mathbf{1}$};
+    \node[nd] (B2) at (0, -2.55) {$X^\vee \otimes (X \otimes X^\vee)$ \\ $\cong (X^\vee \otimes X) \otimes X^\vee$};
+    \node[nd] (B3) at (5.2, -2.55) {$\mathbf{1} \otimes X^\vee \cong X^\vee$};
 
-    \draw[arr, primary] (B1) -- node[above, lbl] {$\mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X$} (B2);
-    \draw[arr, primary] (B2) -- node[above, lbl] {$\mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}$} (B3);
+    \draw[arr, primary] (B1) -- node[above=2pt, lbl] {$\mathrm{id}_{X^\vee} \otimes \mathrm{coev}_X$} (B2);
+    \draw[arr, primary] (B2) -- node[above=2pt, lbl] {$\mathrm{ev}_X \otimes \mathrm{id}_{X^\vee}$} (B3);
     \draw[arr, dashed] (B1.south) to[bend right=14] node[below, lbl] {$= \mathrm{id}_{X^\vee}$} (B3.south);
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \caption{双対可能対象 $(X, X^\vee, \mathrm{ev}_X, \mathrm{coev}_X)$ が満たすべき2つのジグザグ恒等式。実線経路の合成が点線の恒等射に一致する。}\label{c2:fig:zigzag}
 \end{figure}
 
@@ -493,16 +494,18 @@ $R^n$ の標準基底を $\{e_1, \dots, e_n\}$（$n = 0$ のときは空集合�
     $\mathbf{Set}$（集合の圏） & 直積 $\times$ & $\{*\}$ & 1点集合のみ（任意の $X \cong \{*\}$） \\
     $\mathbf{Vect}_k$（$k$-ベクトル空間） & $\otimes_k$ & $k$ & 有限次元 $k$-ベクトル空間（演習~\ref{c2:exer:vect-dual}） \\
     $\mathbf{Mod}_R$（$R$-加群） & $\otimes_R$ & $R$ & 有限生成射影 $R$-加群（命題~\ref{c2:prop:dualizable-mod}） \\
-    $\mathrm{Rep}_k(G)$（群 $G$ の $k$-表現） & $\otimes_k$（対角作用） & 自明表現 $k$ & 有限次元 $k$-表現 \\
+    $\mathrm{Rep}_k(G)$（群 $G$ の $k$-表現） & $\otimes_k$（対角作用） & 自明表現 $k$ & 有限次元 $k$-表現（反傾表現） \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+なお表~\ref{c2:tab:smc} の $\mathrm{Rep}_k(G)$ において、有限次元表現 $(V, \rho_V)$ の双対空間 $V^\vee = \mathrm{Hom}_k(V, k)$ には\textbf{反傾表現（双対表現）} $(\rho_{V^\vee}(g)f)(v) := f(\rho_V(g^{-1})v)$ を入れることで、評価射 $\mathrm{ev}_V$ および余評価射 $\mathrm{coev}_V$ が $G$-同変になる。
 
 \begin{remark}[$\mathbb{Z}/p\mathbb{Z}$ は $\mathbf{Mod}_{\mathbb{Z}}$ では双対可能でない]\label{c2:rem:zp-not-dual}
 命題~\ref{c2:prop:dualizable-mod} により、$\mathbb{Z}$-加群 $\mathbb{Z}/p\mathbb{Z}$ は射影加群ではない（第1章演習~\ref{c1:exer:torsion-flat} (1) より平坦ですらないため、命題~\ref{c1:prop:hierarchy} の対偶から射影でもない）ので、$\mathbf{Mod}_{\mathbb{Z}}$ において\textbf{双対可能ではない}（直接の証明は演習~\ref{c2:exer:zp-not-dual}）。同様に、有理数体 $\mathbb{Q}$ も射影 $\mathbb{Z}$-加群ではない（第1章演習~\ref{c1:exer:q-not-proj}）ため双対可能ではない。
 \end{remark}
 
-\takeaway{先への展望（第5〜6章への伏線）}{「素数 $p$ の情報を担う $\mathbb{Z}/p\mathbb{Z}$ が $\mathbf{Mod}_{\mathbb{Z}}$ で双対可能でない」という事実は、加群の圏のままでは剛なテンソル幾何学を展開できないことを意味している。ところが第5章で\textbf{導来圏} $D(\mathbb{Z})$ へ移行し、$\mathbb{Z}/p\mathbb{Z}$ をその自由分解 $0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0$（第5章で厳密に定義する「完全複体」）とみなした瞬間、$\mathbb{Z}/p\mathbb{Z}$ は $D^{\mathrm{perf}}(\mathbb{Z})$ において見事に\textbf{双対可能対象へと生まれ変わる}！ これこそが導来圏・テンソル三角幾何学へ進む最大の動機である。}
+\takeaway{先への展望（第5〜6章への伏線）}{「素数 $p$ の情報を担う $\mathbb{Z}/p\mathbb{Z}$ が $\mathbf{Mod}_{\mathbb{Z}}$ で双対可能でない」という事実は、加群の圏のままでは剛なテンソル幾何学を展開できないことを意味している。ところが第5章で\textbf{導来圏} $D(\mathbb{Z})$ へ移行し、$\mathbb{Z}/p\mathbb{Z}$ をその自由分解 $0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0$（第5章で厳密に定義する「完全複体（perfect complex）」；第1章の「完全列（exact）」とは別概念で、有限生成射影加群の有界複体を指す）とみなした瞬間、$\mathbb{Z}/p\mathbb{Z}$ は $D^{\mathrm{perf}}(\mathbb{Z})$ において見事に\textbf{双対可能対象へと生まれ変わる}！ これこそが導来圏・テンソル三角幾何学へ進む最大の動機である。}
 
 % ============================================================
 \section{加法圏とアーベル圏の公理}\label{c2:sec:abelian}
@@ -555,7 +558,7 @@ $\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）�
 \end{itemize}
 \end{remark}
 
-このように、アーベル圏の公理は「ねじれ（商対象）」をきちんと圏の内部に収めるための精密な条件であり、第4章でホモロジーと導来関手を定義するための理想的な舞台を提供する。
+このように、アーベル圏の公理は「ねじれ（商対象）」をきちんと圏の内部に収めるための精密な条件であり、第4章でホモロジーと導来関手を定義するための理想的な舞台を提供する。次章（第3章）ではまず可換環の局所化と素スペクトル $\mathrm{Spec}(R)$ を導入し、本章で学んだ関手・反変関手の視点から第1章の数論的現象を幾何学へと結び付けた上で、第4章のホモロジー代数へと進む。
 
 % ============================================================
 \section{章末演習問題}\label{c2:sec:exercises}

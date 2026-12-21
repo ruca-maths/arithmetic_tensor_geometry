@@ -108,7 +108,7 @@ $G$ を副有限群、$k$ を可換環とする。
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.9cm, minimum height=1.05cm},
@@ -171,7 +171,7 @@ $F = \mathbb{F}_q$ を有限体、$k$ を任意の係数体とする。このと
 最も小さい非自明例 $n = 1$（$C_p = \mathbb{Z}/p\mathbb{Z}$、$\mathrm{char}(k) = p$）で仕組みを覗いてみよう。$C_p$ の部分群は $\{1\}$ と $C_p$ の2つである：
 \begin{itemize}
   \item 自明部分群 $H = \{1\}$ に対応するモジュラー商関手 $K(C_p; k) \to D^b(k C_p)$ の像は、有界導来圏 $D^b(k C_p)$ のスペクトル $V_{C_p} = \mathrm{Spc}(D^b(k C_p)) \cong \mathrm{Spec}^h(H^\bullet(C_p, k))$ を与える。これは第8章で学んだ安定加群圏のスペクトル $\mathrm{Proj}\,H^\bullet(C_p, k)$（1つの生成点）に、不要イデアル $\mathfrak{m} = H^{>0}(C_p, k)$ に対応する\textbf{1つの閉点}を付加した\textbf{2点空間}である。
-  \item 全群 $H = C_p$ に対応する固定点（Brauer 商）関手 $\Psi^{C_p}: K(C_p; k) \to D^{\mathrm{perf}}(k)$ の像は、体のスペクトル $V_1 = \mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\ast\}$（\textbf{1点}）を与える。
+  \item 全群 $H = C_p$ に対応するモジュラー固定点（Brauer 商）関手 $\Psi^{C_p}: K(C_p; k) \to D^{\mathrm{perf}}(k)$（置換加群上では $\Psi^{C_p}(k[C_p/H]) = k[(C_p/H)^{C_p}]$、すなわち $\Psi^{C_p}(k[C_p]) = 0$・$\Psi^{C_p}(k) = k$ と振る舞う tt-関手；\cite{BalmerGallauer2024}）の像は、体のスペクトル $V_1 = \mathrm{Spc}(D^{\mathrm{perf}}(k)) = \{\ast\}$（\textbf{1点}）を与える。
 \end{itemize}
 これら $2 + 1 = 3$ 点は、$D^b(k C_p)$ の閉点 $\mathfrak{m}_0$ と $\Psi^{C_p}$ の像である閉点 $\mathfrak{m}_1$ の\textbf{2つの閉点}を両端にもち、中央の\textbf{1つの生成点（開点）} $\mathfrak{p}_1$ が両側の閉点へ特殊化する（$\overline{\{\mathfrak{p}_1\}} = \{\mathfrak{m}_0, \mathfrak{p}_1, \mathfrak{m}_1\}$）「$\wedge$ 字型（3点）」をなす。一般の $C_{p^n}$ では、$n+1$ 個の閉点 $\mathfrak{m}_0, \dots, \mathfrak{m}_n$ と $n$ 個の生成点 $\mathfrak{p}_1, \dots, \mathfrak{p}_n$ がこの構造を連鎖させることで \textbf{$2n+1$ 点の W 字型ジグザグ} $W_n$ を作り、$n \to \infty$ の逆極限で無限に連なる $W_\infty^+$ が誕生するのである！
 
@@ -196,7 +196,7 @@ $F = \mathbb{F}_q$ を有限体、$k$ を任意の係数体とする。このと
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   fbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5.5pt, minimum width=3.3cm, minimum height=1.35cm},

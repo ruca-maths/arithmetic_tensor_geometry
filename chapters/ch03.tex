@@ -253,7 +253,7 @@ n((p)) = 0 \text{ in } \mathbb{F}_p \iff p \mid n \iff (p) \in V(n)
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   gbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm},
@@ -297,9 +297,13 @@ $\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り�
  と記す。
   \item \textbf{ネーター環（Noetherian ring）}: すべてのイデアルが有限生成である可換環 $R$ を\textbf{ネーター環}という（同値に、イデアルの昇鎖 $I_1 \subseteq I_2 \subseteq \cdots$ が必ず有限番目で停留する）。たとえば $\mathbb{Z}$ や体上の多項式環 $k[T]$ はネーター環である。
   \item \textbf{離散付値環（discrete valuation ring; DVR）}: 体ではない主イデアル整域（PID：すべてのイデアルが1元生成の整域）であって、唯一の非零素イデアル $\mathfrak{m} = (\pi)$ をもつ局所環を\textbf{離散付値環}という（$\pi$ を\textbf{素元 / 一様化元}という）。
-  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という（注：これは「ネーターであり、整閉［$R$ 係数のモニック多項式の分数体内の根が $R$ に含まれる性質］かつクルル次元 $1$［すべての非零素イデアルが極大であること］の整域」という標準的定義と完全に同値である）。
+  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という。
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[デデキント環の同値な特徴付け]\label{c3:rem:dedekind-equiv}
+定義~\ref{c3:def:dvr-dedekind} (4) の条件は、「ネーターであり、整閉（$R$ 係数のモニック多項式の分数体内の根が $R$ に含まれる性質）かつクルル次元 $1$（すべての非零素イデアルが極大であること）の整域」という標準的定義と同値である（\cite[Theorem~9.3]{AtiyahMacdonald}）。
+\end{remark}
 
 定義~\ref{c3:def:dvr-dedekind} (1) で述べた「$R_{\mathfrak{p}}$ が唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環である」事実を直ちに確かめておこう。まず $\mathfrak{p}R_{\mathfrak{p}} = \{\frac{a}{s} \mid a \in \mathfrak{p},\; s \in R \setminus \mathfrak{p}\}$ は $1_{R_{\mathfrak{p}}} \notin \mathfrak{p}R_{\mathfrak{p}}$（もし $\frac{1}{1} = \frac{a}{s}$ ならある $t \notin \mathfrak{p}$ で $t(s - a) = 0$ より $ts = ta \in \mathfrak{p}$ となり $t, s \notin \mathfrak{p}$ に矛盾）ゆえ真イデアルである。一方、$\frac{a}{s} \in R_{\mathfrak{p}} \setminus \mathfrak{p}R_{\mathfrak{p}}$ ならば $a \notin \mathfrak{p}$ なので $a \in R \setminus \mathfrak{p}$、ゆえに $\frac{s}{a} \in R_{\mathfrak{p}}$ が逆元となる。したがって $R_{\mathfrak{p}}$ の任意の真イデアルは可逆元を含まないため $\mathfrak{p}R_{\mathfrak{p}}$ に含まれ、$\mathfrak{p}R_{\mathfrak{p}}$ が唯一の極大イデアルである。
 
@@ -311,7 +315,7 @@ $\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り�
 \[
 \mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z} = \left\{(a_1, a_2, a_3, \dots) \in \prod_{n=1}^{\infty} \mathbb{Z}/p^n\mathbb{Z} \;\middle|\; \forall n \ge 1,\; a_{n+1} \equiv a_n \pmod{p^n}\right\}
 \]
- として成分ごとの和と積により可換環として定義される（たとえば $\mathbb{Z}_p$ の元は形式的な $p$-進展開 $\sum_{k=0}^\infty c_k p^k$, $c_k \in \{0, 1, \dots, p-1\}$ と1対1に対応する）。$\mathbb{Z}_p$ の可逆元はちょうど $a_1 \not\equiv 0 \pmod p$ を満たす元全体 $\mathbb{Z}_p \setminus p\mathbb{Z}_p$ であり、任意の非零元は $u p^k$（$u \in \mathbb{Z}_p^\times, k \in \mathbb{N}$）と一意に書ける。このため $\mathbb{Z}_p$ の任意の非零イデアル $I$ は含まれる非零元の最小の指数 $k$ に対する単項イデアル $(p^k)$ に一致して $\mathbb{Z}_p$ は主イデアル整域（PID）となり、したがって $\mathbb{Z}_p$ もまた唯一の非零素イデアル $(p) = p\mathbb{Z}_p$ をもつ離散付値環であり、その分数体が \textbf{$p$ 進数体} $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$ である。
+ として成分ごとの和と積により可換環として定義される（たとえば $\mathbb{Z}_p$ の元は形式的な $p$-進展開 $\sum_{k=0}^\infty c_k p^k$, $c_k \in \{0, 1, \dots, p-1\}$ と1対1に対応する）。ここで記号 $\varprojlim_{n \ge 1}$ は、上の右辺のような整合列 $(a_n)_{n \ge 1}$ 全体のなす環（逆極限）の略記である。$a_1 \not\equiv 0 \pmod p$ ならば各段で $a_n$ は $p^n$ と互いに素であるため $\mathbb{Z}/p^n\mathbb{Z}$ に一意な逆元 $b_n$ をもち、その一意性から $(b_n)_{n \ge 1}$ も整合列をなす。よって $\mathbb{Z}_p$ の可逆元はちょうど $a_1 \not\equiv 0 \pmod p$ を満たす元全体 $\mathbb{Z}_p \setminus p\mathbb{Z}_p$ であり、任意の非零元は $a_k \equiv 0 \pmod{p^k}$ かつ $a_{k+1} \not\equiv 0 \pmod{p^{k+1}}$ となる最小の $k \in \mathbb{N}$ を取り出すことで $u p^k$（$u \in \mathbb{Z}_p^\times$）と一意に書ける。このため $\mathbb{Z}_p$ の任意の非零イデアル $I$ は含まれる非零元の最小の指数 $k$ に対する単項イデアル $(p^k)$ に一致して $\mathbb{Z}_p$ は主イデアル整域（PID）となり、したがって $\mathbb{Z}_p$ もまた唯一の非零素イデアル $(p) = p\mathbb{Z}_p$ をもつ離散付値環であり、その分数体が \textbf{$p$ 進数体} $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$ である。
 
 ここで、本書の記法ルールを改めて確認しておこう：
 
@@ -339,7 +343,7 @@ $\mathrm{Spec}(\mathbb{Z}_p)$ の2点構造と、$\mathrm{Spec}(\mathbb{Z}[i]) \
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=2.3cm},
@@ -458,7 +462,7 @@ g_j a = \sum_{i=1}^m c_i g_j a_i = \sum_{i=1}^m c_i g_i a_j = \left(\sum_{i=1}^m
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   curve/.style={draw=primary, very thick, rounded corners=4pt, fill=accentbg, align=center, font=\small\bfseries, inner sep=7pt, minimum width=10.5cm},

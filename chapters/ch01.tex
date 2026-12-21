@@ -407,9 +407,9 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
 
 （本項は第12章への見通しを与える発展コラムであり、初回通読時は読み飛ばして \ref{c1:sec:z-tensor} 節へ進んでもよい。）
 
-命題~\ref{c1:prop:tensor-props} (4) の結合律により、3つの加群のテンソル積 $L \otimes_R M \otimes_R N$ は括弧の付け方によらず同型を除いて一意に定まる。特に、$R = k$ を体（たとえば $k = \mathbb{R}$）とし、2次元ベクトル空間 $V = k^2$（標準基底 $e_0 = (1, 0)^\top, e_1 = (0, 1)^\top$）の3重テンソル積 $V \otimes_k V \otimes_k V$ を考えよう。
+命題~\ref{c1:prop:tensor-props} (4) の結合律により、3つの加群のテンソル積 $L \otimes_R M \otimes_R N$ は括弧の付け方によらず同型を除いて一意に定まる。特に、$R = K$ を体（たとえば $K = \mathbb{R}$）とし、2次元ベクトル空間 $V = K^2$（標準基底 $e_0 = (1, 0)^\top, e_1 = (0, 1)^\top$）の3重テンソル積 $V \otimes_K V \otimes_K V$ を考えよう。
 
-系~\ref{c1:cor:free-tensor-basis} を2回適用すれば $\{e_i \otimes e_j \otimes e_k\}_{i, j, k \in \{0, 1\}}$ が $V \otimes_k V \otimes_k V$ の基底（次元 $2^3 = 8$）をなすことが厳密に保証されるため、この空間の任意の元は3つの添字 $i, j, k \in \{0, 1\}$ をもつ係数の表 $Y_{ijk} \in k$ によって
+系~\ref{c1:cor:free-tensor-basis} を2回適用すれば $\{e_i \otimes e_j \otimes e_k\}_{i, j, k \in \{0, 1\}}$ が $V \otimes_K V \otimes_K V$ の基底（次元 $2^3 = 8$）をなすことが厳密に保証されるため、この空間の任意の元は3つの添字 $i, j, k \in \{0, 1\}$ をもつ係数の表 $Y_{ijk} \in K$ によって
 \[
   Y = \sum_{i, j, k \in \{0, 1\}} Y_{ijk}\,e_i \otimes e_j \otimes e_k
 \]
@@ -429,16 +429,16 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
     arr/.style={-{Stealth[length=2.3mm]}, thick, primary}
   ]
     \node[box] (Y) {\textbf{3階テンソル} $Y = e_0 \otimes e_0 \otimes e_0 + e_1 \otimes e_1 \otimes e_1$};
-    \node[sbox, below left=1.2cm and 0.1cm of Y] (S0) {%
+    \node[sbox, below left=1.2cm and 0.4cm of Y.south] (S0) {%
       \textbf{スライス $k = 0$（Carol $= 0$）}\\[4pt]
       $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$
     };
-    \node[sbox, below right=1.2cm and 0.1cm of Y] (S1) {%
+    \node[sbox, below right=1.2cm and 0.4cm of Y.south] (S1) {%
       \textbf{スライス $k = 1$（Carol $= 1$）}\\[4pt]
       $\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$
     };
-    \draw[arr] (Y.south west) ++(1.2,0) -- (S0.north);
-    \draw[arr] (Y.south east) ++(-1.2,0) -- (S1.north);
+    \draw[arr] (Y.south) ++(-1.2,0) -- (S0.north);
+    \draw[arr] (Y.south) ++(1.2,0) -- (S1.north);
   \end{tikzpicture}
   \caption{3階テンソル $Y_{ijk} = \mathbf{1}_{i=j=k}$ のスライス表示。第3添字 $k \in \{0, 1\}$ を固定するごとに $2 \times 2$ 行列（スライス）が現れ、2枚の行列を積層することで3階の表が構成される。}\label{c1:fig:3tensor}
 \end{figure}
@@ -599,7 +599,7 @@ $R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする
 \[
   s' \cdot (s \otimes m) := (s's) \otimes m
 \]
-により自然な\textbf{$S$-加群構造}が入る（結合律や分配律は生成元 $s \otimes m$ 上で直ちに確かめられる）。この操作 $M \mapsto S \otimes_R M$ を\textbf{係数拡大（extension of scalars）}または\textbf{底変換（base change）}と呼ぶ。本節の補題~\ref{c1:lem:quotient-tensor} は標準射影 $R \twoheadrightarrow R/I$ に伴う係数拡大 $R/I \otimes_R M \cong M/IM$（「法 $I$ での還元」）、命題~\ref{c1:prop:q-tensor} は包含写像 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ に伴う係数拡大 $\mathbb{Q} \otimes_{\mathbb{Z}} M$（「ねじれを消して $\mathbb{Q}$-ベクトル空間化する操作」）の代表例であり、次章以降ではこの操作が関手・随伴として一般化される。
+により自然な\textbf{$S$-加群構造}が入る（結合律や分配律は生成元 $s \otimes m$ 上で直ちに確かめられる）。この操作 $M \mapsto S \otimes_R M$ を\textbf{係数拡大（extension of scalars）}または\textbf{底変換（base change）}と呼ぶ。本節の補題~\ref{c1:lem:quotient-tensor} は標準射影 $R \twoheadrightarrow R/I$ に伴う係数拡大 $R/I \otimes_R M \cong M/IM$（「法 $I$ での還元」）、命題~\ref{c1:prop:q-tensor} は包含写像 $\mathbb{Z} \hookrightarrow \mathbb{Q}$ に伴う係数拡大 $\mathbb{Q} \otimes_{\mathbb{Z}} M$（「ねじれを消して $\mathbb{Q}$-ベクトル空間化する操作」）の代表例であり、第2章で導入する関手・随伴の言語のもと、第3章以降ではこの操作が係数制限の左随伴として一般化される。
 
 % ============================================================
 \section{完全列・右完全性・自由加群・射影加群・平坦加群の入口}\label{c1:sec:exact}
@@ -783,6 +783,8 @@ $R$ を可換環、$N$ を $R$-加群とする。
   一方、任意の自由 $R$-加群 $\bigoplus_{i \in I} R$ の元の個数は、$I = \emptyset$ のとき $6^0 = 1$、$I$ が有限集合 $|I| = k \ge 1$ のとき $6^k$、$I$ が無限集合のとき無限個であり、いずれも $|N| = 2$ と一致しない。よって $N$ は自由 $R$-加群ではない。
 \end{itemize}
 \end{remark}
+
+本章で個別に確かめたテンソル積の普遍性・代数法則・右完全性を統一的に見通し、さらに「双対可能対象」の概念を明確にするため、次章（第2章）では圏論と対称モノイド圏を導入する。
 
 % ============================================================
 \section{章末演習問題}\label{c1:sec:exercises}

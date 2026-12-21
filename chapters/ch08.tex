@@ -121,7 +121,7 @@ $\mathbb{Z}_p$ 上の完全複体圏は、標数 $0$（$\mathbb{Q}_p$ への局�
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.0cm, minimum height=1.1cm},
@@ -159,7 +159,7 @@ tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（con
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.2cm, minimum height=1.0cm},
@@ -309,7 +309,7 @@ $D^{\mathrm{perf}}(\mathbb{Z})$ 上の局所化関手の族 $\{-\otimes_{\mathbb
 
 \begin{solution}\label{c8:sol:conservative}
 \begin{itemize}
-  \item \textbf{（方法 a：Balmer スペクトルによる証明）} 任意の素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ と仮定する。$\mathbb{Q}$ は $\mathbb{Z}_{(2)}$ のさらなる局所化なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq (X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(2)}) \otimes_{\mathbb{Z}_{(2)}}^{\mathbf{L}} \mathbb{Q} \simeq 0$ も自動的に従う。よってすべての $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ で $X_{\mathfrak{p}} \simeq 0$、すなわち $\mathrm{supp}_h(X) = \emptyset$ である。第7章定理~\ref{c7:thm:spc-z} より $\mathrm{supp}(X) = \emptyset$ であり、$D^{\mathrm{perf}}(\mathbb{Z})$ は剛な tt-圏なので第6章定理~\ref{c6:thm:radical-nilp} (2) より $X \simeq 0$ を得る。
+  \item \textbf{（方法 a：Balmer スペクトルによる証明）} 任意の素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ と仮定する。$\mathbb{Q}$ は $\mathbb{Z}_{(2)}$ のさらなる局所化なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Q} \simeq (X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(2)}) \otimes_{\mathbb{Z}_{(2)}}^{\mathbf{L}} \mathbb{Q} \simeq 0$ も自動的に従う。よってすべての $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ で $X_{\mathfrak{p}} \simeq 0$、すなわち $\mathrm{supph}(X) = \emptyset$ である。第7章定理~\ref{c7:thm:spc-z} より $\mathrm{supp}(X) = \emptyset$ であり、$D^{\mathrm{perf}}(\mathbb{Z})$ は剛な tt-圏なので第6章定理~\ref{c6:thm:radical-nilp} (2) より $X \simeq 0$ を得る。
   \item \textbf{（方法 b：直和分解による直接証明）} 第7章補題~\ref{c7:lem:pid-decomp} より、$X$ は $\mathbb{Z}[n]$ と $(\mathbb{Z}/q^e\mathbb{Z})[n]$（$q$ 素数、$e \ge 1$）の有限直和と同型である。もし $\mathbb{Z}[n]$ が直和因子に現れれば $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(2)}$ は $\mathbb{Z}_{(2)}[n] \not\simeq 0$ を直和因子にもち矛盾し、もし $(\mathbb{Z}/q^e\mathbb{Z})[n]$ が現れれば $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(q)}$ は $(\mathbb{Z}/q^e\mathbb{Z})[n] \not\simeq 0$ を直和因子にもち矛盾する。よって直和因子は1つもなく $X \simeq 0$ である。
   \item \textbf{完備化族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_p$ の保存性}: 各素数 $p$ に対し $\mathbb{Z}_p / p\mathbb{Z}_p \cong \mathbb{F}_p = \kappa((p))$ なので、$X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば $(X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p) \otimes_{\mathbb{Z}_p}^{\mathbf{L}} \mathbb{F}_p \simeq X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{F}_p \simeq 0$ である。第7章補題~\ref{c7:lem:nakayama-residue}（剰余体判定）により $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0$ が従うため、すべての素数 $p$ で $X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0$ ならば上記より $X \simeq 0$ である。
 \end{itemize}

@@ -115,14 +115,14 @@ K(n) \;\simeq\; (\mathbb{Z}/n\mathbb{Z})[0]
 
 ここで、任意の可換環 $R$ 上の完全複体 $X \in D^{\mathrm{perf}}(R)$ に対する\textbf{ホモロジー支持}が、第6章~\ref{c6:sec:classify} 節の意味で支持データをなすことを証明しよう。
 
-\begin{lemma}[ホモロジー支持 $\mathrm{supp}_h$ の支持データ性]\label{c7:lem:supph}
+\begin{lemma}[ホモロジー支持 $\mathrm{supph}$ の支持データ性]\label{c7:lem:supph}
 任意の可換環 $R$ に対し、各 $X \in D^{\mathrm{perf}}(R)$ に $\mathrm{Spec}(R)$ の部分集合 
 \[
-\mathrm{supp}_h(X) := \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X_{\mathfrak{p}} \not\simeq 0\bigr\} \;=\; \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X \notin \mathcal{P}(\mathfrak{p})\bigr\}
+\mathrm{supph}(X) := \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X_{\mathfrak{p}} \not\simeq 0\bigr\} \;=\; \bigl\{\mathfrak{p} \in \mathrm{Spec}(R) \;\big|\; X \notin \mathcal{P}(\mathfrak{p})\bigr\}
 \]
- を対応させる組 $(\mathrm{Spec}(R), \mathrm{supp}_h)$ は $D^{\mathrm{perf}}(R)$ 上の\textbf{支持データ}（第6章~\ref{c6:sec:classify} 節）をなす。特に任意の $x_1, \dots, x_r \in R$ に対し 
+ を対応させる組 $(\mathrm{Spec}(R), \mathrm{supph})$ は $D^{\mathrm{perf}}(R)$ 上の\textbf{支持データ}（第6章~\ref{c6:sec:classify} 節）をなす。特に任意の $x_1, \dots, x_r \in R$ に対し 
 \[
-\mathrm{supp}_h(K(x_1, \dots, x_r)) \;=\; V(x_1, \dots, x_r)
+\mathrm{supph}(K(x_1, \dots, x_r)) \;=\; V(x_1, \dots, x_r)
 \]
  が成り立つ。
 
@@ -130,15 +130,15 @@ K(n) \;\simeq\; (\mathbb{Z}/n\mathbb{Z})[0]
 
 \begin{proof}
 \begin{enumerate}
-  \item \textbf{$\mathrm{supp}_h(X)$ が $\mathrm{Spec}(R)$ の閉集合であること}: 補集合 $U := \mathrm{Spec}(R) \setminus \mathrm{supp}_h(X) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid X_{\mathfrak{p}} \simeq 0\}$ が開集合であることを示す。$X$ を有界な有限生成射影 $R$-加群の複体 $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ で代表させ、$\mathfrak{p} \in U$ を任意にとる。$Q_\bullet := P_\bullet \otimes_R R_{\mathfrak{p}}$ は有界かつ各次数が射影 $R_{\mathfrak{p}}$-加群で完全（$Z_n(Q) = B_n(Q)$）であるため、\ref{c7:sec:prime-ideal} 節の右端からの分裂帰納法により各次数で $Q_n = Z_n(Q) \oplus L_n$ かつ $d_{n+1}: L_{n+1} \xrightarrow{\cong} B_n(Q) = Z_n(Q)$ と分解される。ここで $h_n: Q_n = Z_n(Q) \oplus L_n \to Q_{n+1} = Z_{n+1}(Q) \oplus L_{n+1}$ を $(z, l) \mapsto (0, d_{n+1}^{-1}(z))$ と定めれば、すべての $n \in \mathbb{Z}$ で 
+  \item \textbf{$\mathrm{supph}(X)$ が $\mathrm{Spec}(R)$ の閉集合であること}: 補集合 $U := \mathrm{Spec}(R) \setminus \mathrm{supph}(X) = \{\mathfrak{p} \in \mathrm{Spec}(R) \mid X_{\mathfrak{p}} \simeq 0\}$ が開集合であることを示す。$X$ を有界な有限生成射影 $R$-加群の複体 $P_\bullet \in K^b(\mathbf{Proj}^{\mathrm{fg}}_R)$ で代表させ、$\mathfrak{p} \in U$ を任意にとる。$Q_\bullet := P_\bullet \otimes_R R_{\mathfrak{p}}$ は有界かつ各次数が射影 $R_{\mathfrak{p}}$-加群で完全（$Z_n(Q) = B_n(Q)$）であるため、\ref{c7:sec:prime-ideal} 節の右端からの分裂帰納法により各次数で $Q_n = Z_n(Q) \oplus L_n$ かつ $d_{n+1}: L_{n+1} \xrightarrow{\cong} B_n(Q) = Z_n(Q)$ と分解される。ここで $h_n: Q_n = Z_n(Q) \oplus L_n \to Q_{n+1} = Z_{n+1}(Q) \oplus L_{n+1}$ を $(z, l) \mapsto (0, d_{n+1}^{-1}(z))$ と定めれば、すべての $n \in \mathbb{Z}$ で 
 \[
 d_{n+1} \circ h_n + h_{n-1} \circ d_n = \mathrm{id}_{(P_n)_{\mathfrak{p}}}
 \]
- を満たす。各 $P_n$ は有限生成射影 $R$-加群（すなわち有限階数自由加群 $R^r$ の直和因子）であるため、直和と局所化の交換から $\mathrm{Hom}_{R_{\mathfrak{p}}}((P_n)_{\mathfrak{p}}, (P_{n+1})_{\mathfrak{p}}) \cong \mathrm{Hom}_R(P_n, P_{n+1})_{\mathfrak{p}}$ が成り立ち、さらに $P_n \neq 0$ となる次数 $n$ は有限個しかない。したがって、すべての非零な $h_n$ の分母と、有限個のホモトピー等式 $d_{n+1} h_n + h_{n-1} d_n - \mathrm{id} = 0$ を実現する共通の分母を掛け合わせた単一の元 $f \in R \setminus \mathfrak{p}$ を選ぶことができ、局所化 $P_\bullet[1/f] := P_\bullet \otimes_R R[1/f]$ 上で鎖ホモトピー $\{h_n\}$ と関係式 $d_{n+1} h_n + h_{n-1} d_n = \mathrm{id}$ がそのまま成立する。ゆえに $P_\bullet[1/f] \simeq 0$ である。すると任意の $\mathfrak{q} \in D(f)$（すなわち $f \notin \mathfrak{q}$）に対し、$R_{\mathfrak{q}}$ は $R[1/f]$ のさらなる局所化なので $P_\bullet \otimes_R R_{\mathfrak{q}} \simeq P_\bullet[1/f] \otimes_{R[1/f]} R_{\mathfrak{q}} \simeq 0$ となり $\mathfrak{q} \in U$ である。よって $\mathfrak{p} \in D(f) \subseteq U$ であり、$U$ は開集合、したがって $\mathrm{supp}_h(X)$ は閉集合である。
-  \item \textbf{公理 (SD1)〜(SD5)}: 各 $\mathfrak{p} \in \mathrm{Spec}(R)$ に対して $\mathcal{P}(\mathfrak{p})$ は \ref{c7:sec:prime-ideal} 節で証明した通り $D^{\mathrm{perf}}(R)$ の素 $\otimes$-イデアルである。よって各 $\mathfrak{p} \in \mathrm{Spec}(R)$ について第6章演習~\ref{c6:exer:supp-data} と全く同じ論理により、(SD1) $\mathrm{supp}_h(0) = \emptyset,\; \mathrm{supp}_h(R[0]) = \mathrm{Spec}(R)$、(SD2) $\mathrm{supp}_h(X \oplus Y) = \mathrm{supp}_h(X) \cup \mathrm{supp}_h(Y)$、(SD3) $\mathrm{supp}_h(\Sigma X) = \mathrm{supp}_h(X)$、(SD4) 完全三角 $X \to Y \to Z \to \Sigma X$ に対し $\mathrm{supp}_h(Y) \subseteq \mathrm{supp}_h(X) \cup \mathrm{supp}_h(Z)$、(SD5) $\mathrm{supp}_h(X \otimes_R^{\mathbf{L}} Y) = \mathrm{supp}_h(X) \cap \mathrm{supp}_h(Y)$ がすべて成り立つ。
-  \item \textbf{Koszul 複体の支持}: すでに確認した $\mathrm{supp}_h(K(x)) = V(x)$ と (SD5) を $r$ 回適用すれば、 
+ を満たす。各 $P_n$ は有限生成射影 $R$-加群（すなわち有限階数自由加群 $R^r$ の直和因子）であるため、直和と局所化の交換から $\mathrm{Hom}_{R_{\mathfrak{p}}}((P_n)_{\mathfrak{p}}, (P_{n+1})_{\mathfrak{p}}) \cong \mathrm{Hom}_R(P_n, P_{n+1})_{\mathfrak{p}}$ が成り立ち、さらに $P_n \neq 0$ となる次数 $n$ は有限個しかない。したがって、すべての非零な $h_n$ の分母と、有限個のホモトピー等式 $d_{n+1} h_n + h_{n-1} d_n - \mathrm{id} = 0$ を実現する共通の分母を掛け合わせた単一の元 $f \in R \setminus \mathfrak{p}$ を選ぶことができ、局所化 $P_\bullet[1/f] := P_\bullet \otimes_R R[1/f]$ 上で鎖ホモトピー $\{h_n\}$ と関係式 $d_{n+1} h_n + h_{n-1} d_n = \mathrm{id}$ がそのまま成立する。ゆえに $P_\bullet[1/f] \simeq 0$ である。すると任意の $\mathfrak{q} \in D(f)$（すなわち $f \notin \mathfrak{q}$）に対し、$R_{\mathfrak{q}}$ は $R[1/f]$ のさらなる局所化なので $P_\bullet \otimes_R R_{\mathfrak{q}} \simeq P_\bullet[1/f] \otimes_{R[1/f]} R_{\mathfrak{q}} \simeq 0$ となり $\mathfrak{q} \in U$ である。よって $\mathfrak{p} \in D(f) \subseteq U$ であり、$U$ は開集合、したがって $\mathrm{supph}(X)$ は閉集合である。
+  \item \textbf{公理 (SD1)〜(SD5)}: 各 $\mathfrak{p} \in \mathrm{Spec}(R)$ に対して $\mathcal{P}(\mathfrak{p})$ は \ref{c7:sec:prime-ideal} 節で証明した通り $D^{\mathrm{perf}}(R)$ の素 $\otimes$-イデアルである。よって各 $\mathfrak{p} \in \mathrm{Spec}(R)$ について第6章演習~\ref{c6:exer:supp-data} と全く同じ論理により、(SD1) $\mathrm{supph}(0) = \emptyset,\; \mathrm{supph}(R[0]) = \mathrm{Spec}(R)$、(SD2) $\mathrm{supph}(X \oplus Y) = \mathrm{supph}(X) \cup \mathrm{supph}(Y)$、(SD3) $\mathrm{supph}(\Sigma X) = \mathrm{supph}(X)$、(SD4) 完全三角 $X \to Y \to Z \to \Sigma X$ に対し $\mathrm{supph}(Y) \subseteq \mathrm{supph}(X) \cup \mathrm{supph}(Z)$、(SD5) $\mathrm{supph}(X \otimes_R^{\mathbf{L}} Y) = \mathrm{supph}(X) \cap \mathrm{supph}(Y)$ がすべて成り立つ。
+  \item \textbf{Koszul 複体の支持}: すでに確認した $\mathrm{supph}(K(x)) = V(x)$ と (SD5) を $r$ 回適用すれば、 
 \[
-\mathrm{supp}_h(K(x_1, \dots, x_r)) = \bigcap_{i=1}^r \mathrm{supp}_h(K(x_i)) = \bigcap_{i=1}^r V(x_i) = V(x_1, \dots, x_r)
+\mathrm{supph}(K(x_1, \dots, x_r)) = \bigcap_{i=1}^r \mathrm{supph}(K(x_i)) = \bigcap_{i=1}^r V(x_i) = V(x_1, \dots, x_r)
 \]
  が得られる。
 \end{enumerate}
@@ -175,16 +175,16 @@ X \;\simeq\; \bigoplus_{n \in \mathbb{Z}} H_n(X)[n] \qquad \bigl(D^{\mathrm{perf
 \[
 f: \mathrm{Spec}(\mathbb{Z}) \longrightarrow \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right), \qquad \mathfrak{p} \longmapsto \mathcal{P}(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; X_{\mathfrak{p}} \simeq 0\bigr\}
 \]
- は位相空間の\textbf{同相写像（位相同型）} である。すなわち、$D^{\mathrm{perf}}(\mathbb{Z})$ の素 $\otimes$-イデアルは各素数 $p$ に対応する $\mathcal{P}(p)$ と生成点 $(0)$ に対応する $\mathcal{P}(0)$ のちょうどこれらですべて尽くされ、任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対して $f^{-1}(\mathrm{supp}(X)) = \mathrm{supp}_h(X)$ が成り立つ。
+ は位相空間の\textbf{同相写像（位相同型）} である。すなわち、$D^{\mathrm{perf}}(\mathbb{Z})$ の素 $\otimes$-イデアルは各素数 $p$ に対応する $\mathcal{P}(p)$ と生成点 $(0)$ に対応する $\mathcal{P}(0)$ のちょうどこれらですべて尽くされ、任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対して $f^{-1}(\mathrm{supp}(X)) = \mathrm{supph}(X)$ が成り立つ。
 
 \end{theorem}
 
 \begin{proof}
-補題~\ref{c7:lem:supph} により $(\mathrm{Spec}(\mathbb{Z}), \mathrm{supp}_h)$ は $D^{\mathrm{perf}}(\mathbb{Z})$ 上の支持データであるから、第6章定理~\ref{c6:thm:univ-supp}（$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性）により、 
+補題~\ref{c7:lem:supph} により $(\mathrm{Spec}(\mathbb{Z}), \mathrm{supph})$ は $D^{\mathrm{perf}}(\mathbb{Z})$ 上の支持データであるから、第6章定理~\ref{c6:thm:univ-supp}（$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性）により、 
 \[
-f(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; \mathfrak{p} \notin \mathrm{supp}_h(X)\bigr\} = \mathcal{P}(\mathfrak{p})
+f(\mathfrak{p}) = \bigl\{X \in D^{\mathrm{perf}}(\mathbb{Z}) \;\big|\; \mathfrak{p} \notin \mathrm{supph}(X)\bigr\} = \mathcal{P}(\mathfrak{p})
 \]
- はすべての $X \in D^{\mathrm{perf}}(\mathbb{Z})$ で $f^{-1}(\mathrm{supp}(X)) = \mathrm{supp}_h(X)$ を満たす\textbf{連続写像} $f: \mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を与える。以下、$f$ が単射・全射・閉写像であることを順に証明する。
+ はすべての $X \in D^{\mathrm{perf}}(\mathbb{Z})$ で $f^{-1}(\mathrm{supp}(X)) = \mathrm{supph}(X)$ を満たす\textbf{連続写像} $f: \mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を与える。以下、$f$ が単射・全射・閉写像であることを順に証明する。
 
 \begin{enumerate}
   \item \textbf{単射性}: $\mathfrak{p} \neq \mathfrak{q} \in \mathrm{Spec}(\mathbb{Z})$ をとる。
@@ -217,7 +217,7 @@ X \in \mathcal{P} \iff X \text{ の直和分解に } \mathbb{Z}[n] \text{ も } 
  ゆえに $\mathcal{P} = \mathcal{P}(p) = f((p))$ である。
   \end{itemize}
  以上で $f$ は全単射である。
-  \item \textbf{閉写像性（同相性）}: $\mathrm{Spec}(\mathbb{Z})$ の任意の閉集合は、$\mathbb{Z}$ が PID であるためある整数 $n \in \mathbb{Z}$ を用いて $V(n)$ と表される。補題~\ref{c7:lem:supph} より $V(n) = \mathrm{supp}_h(K(n)) = f^{-1}(\mathrm{supp}(K(n)))$ である。$f$ は全単射なので両辺の $f$ による像をとれば 
+  \item \textbf{閉写像性（同相性）}: $\mathrm{Spec}(\mathbb{Z})$ の任意の閉集合は、$\mathbb{Z}$ が PID であるためある整数 $n \in \mathbb{Z}$ を用いて $V(n)$ と表される。補題~\ref{c7:lem:supph} より $V(n) = \mathrm{supph}(K(n)) = f^{-1}(\mathrm{supp}(K(n)))$ である。$f$ は全単射なので両辺の $f$ による像をとれば 
 \[
 f(V(n)) \;=\; f\!\left(f^{-1}(\mathrm{supp}(K(n)))\right) \;=\; \mathrm{supp}(K(n))
 \]
@@ -228,7 +228,7 @@ f(V(n)) \;=\; f\!\left(f^{-1}(\mathrm{supp}(K(n)))\right) \;=\; \mathrm{supp}(K(
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   lbox/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=5pt, minimum width=3.2cm, minimum height=0.85cm},
@@ -282,7 +282,7 @@ f(V(n)) \;=\; f\!\left(f^{-1}(\mathrm{supp}(K(n)))\right) \;=\; \mathrm{supp}(K(
 \small
 \begin{tabularx}{\linewidth}{X X X X}
 \toprule
-\textbf{代表的な完全複体 $X \in D^{\mathrm{perf}}(\mathbb{Z})$} & \textbf{自由分解（$K^b(\mathbf{Proj}^{\mathrm{fg}}_{\mathbb{Z}})$ での表示）} & \textbf{支持 $\mathrm{supp}(X) \cong \mathrm{supp}_h(X) \subseteq \mathrm{Spec}(\mathbb{Z})$} & \textbf{生成する厚 $\otimes$-イデアル $\langle X \rangle$} \\
+\textbf{代表的な完全複体 $X \in D^{\mathrm{perf}}(\mathbb{Z})$} & \textbf{自由分解（$K^b(\mathbf{Proj}^{\mathrm{fg}}_{\mathbb{Z}})$ での表示）} & \textbf{支持 $\mathrm{supp}(X) \cong \mathrm{supph}(X) \subseteq \mathrm{Spec}(\mathbb{Z})$} & \textbf{生成する厚 $\otimes$-イデアル $\langle X \rangle$} \\
 \midrule
 $0$ & $0$ & $\emptyset$ & $\{0\}$ \\
 $\mathbb{Z}[0]$ & $0 \to \mathbb{Z} \to 0$ & $\mathrm{Spec}(\mathbb{Z})$（全体） & $D^{\mathrm{perf}}(\mathbb{Z})$（全体） \\
@@ -371,7 +371,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.8cm, minimum height=0.95cm}
@@ -408,7 +408,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \end{enumerate}
 \end{theorem}
 
-\emph{(証明の指針)} アフィン場合 (1) で残るのは $f_R \circ \rho_R = \mathrm{id}$ を示すことであり、これは任意の $X, Y \in D^{\mathrm{perf}}(R)$ に対する Thomason~\cite{Thomason1997} の生成定理「$\mathrm{supp}_h(X) \subseteq \mathrm{supp}_h(Y) \implies X \in \langle Y \rangle$」（これにより各 $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(R))$ が $\mathcal{P}(\rho_R(\mathcal{P}))$ に一致する）から従う。一般のスキーム (2) は、アフィン開被覆 $X = \bigcup_{i=1}^m U_i$ に対する局所化関手 $D^{\mathrm{perf}}(X) \to D^{\mathrm{perf}}(U_i)$ を用いて局所同型 $(\mathrm{Spc}(D^{\mathrm{perf}}(U_i)), \mathcal{O}) \cong (U_i, \mathcal{O}_{U_i})$ を貼り合わせることで得られる（位相的ネータースキームの場合は~\cite[Theorem~6.3]{Balmer2005}；一般の準コンパクト・準分離的スキームへの拡張は Thomason~\cite{Thomason1997} と組み合わせた貼り合わせによる）。
+\emph{(証明の指針)} アフィン場合 (1) で残るのは $f_R \circ \rho_R = \mathrm{id}$ を示すことであり、これは任意の $X, Y \in D^{\mathrm{perf}}(R)$ に対する Thomason~\cite{Thomason1997} の生成定理「$\mathrm{supph}(X) \subseteq \mathrm{supph}(Y) \implies X \in \langle Y \rangle$」（これにより各 $\mathcal{P} \in \mathrm{Spc}(D^{\mathrm{perf}}(R))$ が $\mathcal{P}(\rho_R(\mathcal{P}))$ に一致する）から従う。一般のスキーム (2) は、アフィン開被覆 $X = \bigcup_{i=1}^m U_i$ に対する局所化関手 $D^{\mathrm{perf}}(X) \to D^{\mathrm{perf}}(U_i)$ を用いて局所同型 $(\mathrm{Spc}(D^{\mathrm{perf}}(U_i)), \mathcal{O}) \cong (U_i, \mathcal{O}_{U_i})$ を貼り合わせることで得られる（位相的ネータースキームの場合は~\cite[Theorem~6.3]{Balmer2005}；一般の準コンパクト・準分離的スキームへの拡張は Thomason~\cite{Thomason1997} と組み合わせた貼り合わせによる）。
 
 
 \paragraph{算術的スキームへの2つの重要適用例}
@@ -434,7 +434,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \subsection*{基礎問題}
 \begin{exercise}[$\mathbb{Z}/12\mathbb{Z}$ の支持の直接計算]\label{c7:exer:z12-supp} $D^{\mathrm{perf}}(\mathbb{Z})$ の対象 $X = (\mathbb{Z}/12\mathbb{Z})[0] \simeq K(12)$ に対し、定義~\ref{c7:def:loc-kernel} の局所化核 $\mathcal{P}(\mathfrak{p})$ と補題~\ref{c7:lem:supph} を用いて、 
 \[
-\mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z}) \;=\; \{(2), (3)\} \;\subset\; \mathrm{Spec}(\mathbb{Z})
+\mathrm{supph}(\mathbb{Z}/12\mathbb{Z}) \;=\; \{(2), (3)\} \;\subset\; \mathrm{Spec}(\mathbb{Z})
 \]
  を直接計算して証明せよ。また $\mathbb{Z}/12\mathbb{Z}$ が生成する厚 $\otimes$-イデアル $\langle \mathbb{Z}/12\mathbb{Z} \rangle$ が $\langle \mathbb{Z}/6\mathbb{Z} \rangle$ と一致することを説明せよ。
 
@@ -469,12 +469,12 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \begin{solution}\label{c7:sol:z12-supp} 中国剰余定理より $\mathbb{Z}/12\mathbb{Z} \cong \mathbb{Z}/4\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}$ である。各 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における局所化を計算する：
 
 \begin{itemize}
-  \item $\mathfrak{p} = (0)$ のとき：$(\mathbb{Z}/12\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Q} = 0$ ゆえ $(0) \notin \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
-  \item $\mathfrak{p} = (2)$ のとき：$3$ は $\mathbb{Z}_{(2)}$ で可逆なので $(\mathbb{Z}/3\mathbb{Z})_{(2)} = 0$、一方 $(\mathbb{Z}/4\mathbb{Z})_{(2)} \cong \mathbb{Z}/4\mathbb{Z} \neq 0$。よって $(2) \in \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
-  \item $\mathfrak{p} = (3)$ のとき：$4$ は $\mathbb{Z}_{(3)}$ で可逆なので $(\mathbb{Z}/4\mathbb{Z})_{(3)} = 0$、一方 $(\mathbb{Z}/3\mathbb{Z})_{(3)} \cong \mathbb{Z}/3\mathbb{Z} \neq 0$。よって $(3) \in \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
-  \item $p \notin \{2, 3\}$ の素数に対し：$12 = 2^2 \cdot 3$ は $\mathbb{Z}_{(p)}$ で可逆なので $(\mathbb{Z}/12\mathbb{Z})_{(p)} = 0$。よって $(p) \notin \mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z})$。
+  \item $\mathfrak{p} = (0)$ のとき：$(\mathbb{Z}/12\mathbb{Z}) \otimes_{\mathbb{Z}} \mathbb{Q} = 0$ ゆえ $(0) \notin \mathrm{supph}(\mathbb{Z}/12\mathbb{Z})$。
+  \item $\mathfrak{p} = (2)$ のとき：$3$ は $\mathbb{Z}_{(2)}$ で可逆なので $(\mathbb{Z}/3\mathbb{Z})_{(2)} = 0$、一方 $(\mathbb{Z}/4\mathbb{Z})_{(2)} \cong \mathbb{Z}/4\mathbb{Z} \neq 0$。よって $(2) \in \mathrm{supph}(\mathbb{Z}/12\mathbb{Z})$。
+  \item $\mathfrak{p} = (3)$ のとき：$4$ は $\mathbb{Z}_{(3)}$ で可逆なので $(\mathbb{Z}/4\mathbb{Z})_{(3)} = 0$、一方 $(\mathbb{Z}/3\mathbb{Z})_{(3)} \cong \mathbb{Z}/3\mathbb{Z} \neq 0$。よって $(3) \in \mathrm{supph}(\mathbb{Z}/12\mathbb{Z})$。
+  \item $p \notin \{2, 3\}$ の素数に対し：$12 = 2^2 \cdot 3$ は $\mathbb{Z}_{(p)}$ で可逆なので $(\mathbb{Z}/12\mathbb{Z})_{(p)} = 0$。よって $(p) \notin \mathrm{supph}(\mathbb{Z}/12\mathbb{Z})$。
 \end{itemize}
-以上より $\mathrm{supp}_h(\mathbb{Z}/12\mathbb{Z}) = \{(2), (3)\}$ である。一方 $\mathrm{supp}_h(\mathbb{Z}/6\mathbb{Z}) = \mathrm{supp}_h(\mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}) = \{(2), (3)\}$ も一致するため、定理~\ref{c7:thm:spc-z} と第6章演習~\ref{c6:exer:gen-supp}（$D^{\mathrm{perf}}(\mathbb{Z})$ は剛なので $\langle X \rangle = \langle Y \rangle \iff \mathrm{supp}(X) = \mathrm{supp}(Y)$）により $\langle \mathbb{Z}/12\mathbb{Z} \rangle = \langle \mathbb{Z}/6\mathbb{Z} \rangle$ が従う。
+以上より $\mathrm{supph}(\mathbb{Z}/12\mathbb{Z}) = \{(2), (3)\}$ である。一方 $\mathrm{supph}(\mathbb{Z}/6\mathbb{Z}) = \mathrm{supph}(\mathbb{Z}/2\mathbb{Z} \oplus \mathbb{Z}/3\mathbb{Z}) = \{(2), (3)\}$ も一致するため、定理~\ref{c7:thm:spc-z} と第6章演習~\ref{c6:exer:gen-supp}（$D^{\mathrm{perf}}(\mathbb{Z})$ は剛なので $\langle X \rangle = \langle Y \rangle \iff \mathrm{supp}(X) = \mathrm{supp}(Y)$）により $\langle \mathbb{Z}/12\mathbb{Z} \rangle = \langle \mathbb{Z}/6\mathbb{Z} \rangle$ が従う。
 
 \end{solution}
 

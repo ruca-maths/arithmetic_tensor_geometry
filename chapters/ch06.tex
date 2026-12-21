@@ -140,7 +140,7 @@ $\{Z(\mathcal{E}) \mid \mathcal{E} \subseteq \mathcal{K}\}$ が実際に $\mathr
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=4.4cm, minimum height=1.15cm},
@@ -235,7 +235,7 @@ f(x) := \{a \in \mathcal{K} \mid x \notin \sigma(a)\} \qquad (x \in X)
 
 \begin{figure}[!htbp]
 \centering
-\resizebox{\minof{\width}{\linewidth}}{!}{%
+\tbautofit{%
 \begin{tikzpicture}[
   >=Stealth,
   box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.4cm, minimum height=1.0cm}
@@ -347,16 +347,19 @@ $F$ は三角関手かつ強対称モノイド関手なので、$\mathcal{Q} \in
 \caption{左：Balmer スペクトルの反変関手性 $\mathrm{Spc}(G \circ F) = \mathrm{Spc}(F) \circ \mathrm{Spc}(G)$。右：任意の $a \in \mathcal{K}$ に対する閉支持の引き戻し図式（引き戻し四角形 $\mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) = \mathrm{supp}(F(a))$）。}\label{c6:fig:spc-functor}
 \end{figure}
 
-最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する \cite{Balmer2005, Balmer2010}。
+最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する~\cite[Section~6]{Balmer2005}（比較写像との関係については~\cite{Balmer2010} も参照）。
 
 \begin{definition}[$\mathrm{Spc}(\mathcal{K})$ 上の構造層 $\mathcal{O}_{\mathcal{K}}$]\label{c6:def:spc-sheaf}
-$\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$ は厚 $\otimes$-イデアルをなす。$\mathcal{K}$ を $\mathcal{K}_Z$ で \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章 8.1 節で行う）した圏における単位対象 $\mathbf{1}$ の自己準同型環 
+$\mathcal{K}$ を tt-圏とし、$X := \mathrm{Spc}(\mathcal{K})$ とおく。各開集合 $U \subseteq X$ に対し、閉補集合 $Z := X \setminus U$ に支持をもつ対象全体 $\mathcal{K}_Z := \{a \in \mathcal{K} \mid \mathrm{supp}(a) \subseteq Z\}$（支持の公理より厚 $\otimes$-イデアルをなす）による \textbf{Verdier 局所化}（$\mathcal{K}_Z$ の対象を $0$ に潰す商 tt-圏 $\mathcal{K}/\mathcal{K}_Z$；厳密な構成は第8章~\ref{c8:sec:verdier} 節で行う）における単位対象 $\mathbf{1}$ の自己準同型環
 \[
 \mathcal{O}_{\mathcal{K}}^{\mathrm{pre}}(U) := \mathrm{End}_{\mathcal{K}/\mathcal{K}_Z}(\mathbf{1})
 \]
- は、開集合の包含 $V \subseteq U$（$Z_U \subseteq Z_V$）に対する自然な商関手 $\mathcal{K}/\mathcal{K}_{Z_U} \to \mathcal{K}/\mathcal{K}_{Z_V}$ を制限写像とする可換環の前層をなす（任意の加法モノイド圏において、自己準同型 $f, g: \mathbf{1} \to \mathbf{1}$ は単位律子 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ のもとで $f \circ g = (f \otimes \mathrm{id}_{\mathbf{1}}) \circ (\mathrm{id}_{\mathbf{1}} \otimes g) = f \otimes g = (\mathrm{id}_{\mathbf{1}} \otimes g) \circ (f \otimes \mathrm{id}_{\mathbf{1}}) = g \circ f$ を満たす——これを \textbf{Eckmann–Hilton の議論}という——ため、$\mathrm{End}(\mathbf{1})$ は常に可換環となる）。この前層を層化（各点の茎を保ちつつ局所的に整合的な切断の族からなる唯一の層を構成する標準操作；第3章定理~\ref{c3:thm:structure-sheaf} の構成の一般化）して得られる環の層を $\mathrm{Spc}(\mathcal{K})$ の\textbf{構造層 $\mathcal{O}_{\mathcal{K}}$} という。各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ における茎 $\mathcal{O}_{\mathcal{K}, \mathcal{P}} \cong \mathrm{End}_{\mathcal{K}/\mathcal{P}}(\mathbf{1})$ は局所環となり、$(\mathrm{Spc}(\mathcal{K}), \mathcal{O}_{\mathcal{K}})$ は\textbf{局所環付き空間}をなす。
-
+は、開集合の包含 $V \subseteq U$（$Z_U \subseteq Z_V$）に対する自然な商関手 $\mathcal{K}/\mathcal{K}_{Z_U} \to \mathcal{K}/\mathcal{K}_{Z_V}$ を制限写像とする可換環の前層をなす（任意の加法モノイド圏では、単位律子 $\mathbf{1} \otimes \mathbf{1} \cong \mathbf{1}$ のもとで $f \circ g = (f \otimes \mathrm{id}_{\mathbf{1}}) \circ (\mathrm{id}_{\mathbf{1}} \otimes g) = f \otimes g = g \circ f$ となる Eckmann--Hilton の議論により $\mathrm{End}(\mathbf{1})$ は可換環である）。この前層を層化（各点の茎を保ちつつ局所的に整合的な切断の族からなる唯一の層を構成する標準操作；第3章定理~\ref{c3:thm:structure-sheaf} の構成の一般化）して得られる環の層を $\mathrm{Spc}(\mathcal{K})$ の\textbf{構造層 $\mathcal{O}_{\mathcal{K}}$} という。
 \end{definition}
+
+\begin{remark}[茎の局所環性と可換環の場合の回収]\label{c6:rem:spc-sheaf-stalk}
+各点 $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ における構造層の茎は $\mathcal{O}_{\mathcal{K}, \mathcal{P}} \cong \mathrm{End}_{\mathcal{K}/\mathcal{P}}(\mathbf{1})$ で与えられ、これが局所環となることから $(\mathrm{Spc}(\mathcal{K}), \mathcal{O}_{\mathcal{K}})$ は局所環付き空間をなす~\cite[Proposition~6.5]{Balmer2005}。実際、次章で詳しく扱う $\mathcal{K} = D^{\mathrm{perf}}(R)$（可換環 $R$）では基本開集合 $U = D(f)$ に対して $\mathcal{K}/\mathcal{K}_{V(f)} \simeq D^{\mathrm{perf}}(R_f)$ となり、$\mathcal{O}_{\mathcal{K}}(D(f)) \cong \mathrm{End}_{D^{\mathrm{perf}}(R_f)}(R_f[0]) \cong R_f$ が第3章の構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ をそのまま回収する。
+\end{remark}
 
 これで第II部（基礎理論編）のすべての道具が揃った。次章（第7章）では、ついに本書の金字塔である基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を完全に証明する！
 
