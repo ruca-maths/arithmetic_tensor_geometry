@@ -2,7 +2,7 @@
 
 第1章では、異なる2つの素数 $p \neq q$ に対して $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ となる一方、同じ素数同士では $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}$ が生き残ることを見た。この現象は、素数 $p$ と $q$ を「ある幾何学的空間の上の異なる2点」とみなしたとき、最も自然に理解できる。
 
-本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
+本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite{AtiyahMacdonald} も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
 
 \takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録 A（A.1 節）にまとめている。}
 
@@ -72,7 +72,7 @@ t_1\bigl((s_1' s_2)(r m_1) - (s_1 s_2)(r m_1')\bigr) = s_2 r t_1(s_1' m_1 - s_1 
 \[
 \mathbb{Z}_{(p)} = \left\{\frac{a}{b} \in \mathbb{Q} \;\middle|\; a, b \in \mathbb{Z},\; p \nmid b\right\}
 \]
- （分母が $p$ で割り切れない有理数全体）である。また $\mathfrak{p} = (0)$ では $\mathbb{Z}_{(0)} = \mathbb{Q}$ となる。
+ （分母が $p$ で割り切れない有理数全体）である。また $\mathfrak{p} = (0)$ では $\mathbb{Z}_{(0)} = \mathbb{Q}$ となる（一般に整域 $R$ に対し、零素イデアル $(0)$ での局所化 $R_{(0)} = (R \setminus \{0\})^{-1}R$ は体となり、これを $R$ の\textbf{分数体（field of fractions）}という）。
   \item \textbf{元 $f \in R$ での局所化 $R_f$}: $S = \{1_R, f, f^2, f^3, \dots\}$ による局所化を \textbf{$R_f := S^{-1}R$}（あるいは $R[1/f]$）と書く。たとえば $R = \mathbb{Z}, f = 6$ の局所化 $\mathbb{Z}[1/6]$ は分母が $2^a 3^b$ の形の有理数全体である（なお、$R = \mathbb{Z}$ に対しては後述の $p$ 進整数環 $\mathbb{Z}_p$ との混同を避けるため、元での局所化には $\mathbb{Z}[1/f]$ の表記を用いる）。
 \end{enumerate}
 局所化は $R$-線形写像 $f: M \to N$ に対し $S^{-1}f: S^{-1}M \to S^{-1}N$, $\frac{m}{s} \mapsto \frac{f(m)}{s}$ を対応させることで共変関手 $S^{-1}(-): \mathbf{Mod}_R \to \mathbf{Mod}_{S^{-1}R}$ を定める。この関手は極めて良い性質をもつ。
@@ -176,9 +176,11 @@ U = \mathrm{Spec}(R) \setminus \bigcap_{f \in I} V(f) = \bigcup_{f \in I} \bigl(
 まず $\mathfrak{q} \in \mathrm{Spec}(S)$ に対して $\varphi^{-1}(\mathfrak{q}) \in \mathrm{Spec}(R)$ であることを確かめる。$\varphi(1_R) = 1_S \notin \mathfrak{q}$ より $1_R \notin \varphi^{-1}(\mathfrak{q})$ なので真イデアルである。また $a, b \in R$ が $ab \in \varphi^{-1}(\mathfrak{q})$ を満たせば $\varphi(a)\varphi(b) = \varphi(ab) \in \mathfrak{q}$ となり、$\mathfrak{q}$ が素イデアルゆえ $\varphi(a) \in \mathfrak{q}$ または $\varphi(b) \in \mathfrak{q}$、すなわち $a \in \varphi^{-1}(\mathfrak{q})$ または $b \in \varphi^{-1}(\mathfrak{q})$ である。ゆえに $\varphi^*$ は well-defined である。
 
 次に逆像の公式を示す。任意の $\mathfrak{q} \in \mathrm{Spec}(S)$ に対し、 
-\[
-\mathfrak{q} \in (\varphi^*)^{-1}(V(I)) \iff \varphi^{-1}(\mathfrak{q}) \in V(I) \iff I \subseteq \varphi^{-1}(\mathfrak{q}) \iff \varphi(I) \subseteq \mathfrak{q} \iff \varphi(I)S \subseteq \mathfrak{q} \iff \mathfrak{q} \in V(\varphi(I)S).
-\]
+\begin{align*}
+\mathfrak{q} \in (\varphi^*)^{-1}(V(I))
+  &\iff \varphi^{-1}(\mathfrak{q}) \in V(I) \iff I \subseteq \varphi^{-1}(\mathfrak{q}) \\
+  &\iff \varphi(I) \subseteq \mathfrak{q} \iff \varphi(I)S \subseteq \mathfrak{q} \iff \mathfrak{q} \in V(\varphi(I)S).
+\end{align*}
  したがって閉集合の逆像は閉集合であり、$\varphi^*$ は連続写像である。同様に $\mathfrak{q} \in (\varphi^*)^{-1}(D(f)) \iff f \notin \varphi^{-1}(\mathfrak{q}) \iff \varphi(f) \notin \mathfrak{q} \iff \mathfrak{q} \in D(\varphi(f))$ が成り立つ。
 
 最後に反変関手性を確認する。$\mathrm{id}_R^*(\mathfrak{p}) = \mathrm{id}_R^{-1}(\mathfrak{p}) = \mathfrak{p}$ より $\mathrm{Spec}(\mathrm{id}_R) = \mathrm{id}_{\mathrm{Spec}(R)}$。また $\varphi: R \to S$ と $\psi: S \to T$ に対し、任意の $\mathfrak{r} \in \mathrm{Spec}(T)$ について $(\psi \circ \varphi)^{-1}(\mathfrak{r}) = \varphi^{-1}(\psi^{-1}(\mathfrak{r}))$ なので $\mathrm{Spec}(\psi \circ \varphi) = \mathrm{Spec}(\varphi) \circ \mathrm{Spec}(\psi)$ である。
@@ -275,14 +277,14 @@ $\mathrm{Spec}(\mathbb{Z})$ の1つの点 $(p)$ の「ごく近傍」を切り�
 
 \begin{definition}[局所環・ネーター環・離散付値環・デデキント環]\label{c3:def:dvr-dedekind}
 \begin{enumerate}
-  \item \textbf{局所環（local ring）}: 極大イデアルを\textbf{ただ一つ}もつ可換環 $R$ を\textbf{局所環}といい、その唯一の極大イデアルを $\mathfrak{m}$ と書いて $(R, \mathfrak{m})$ と表す。商体 $R/\mathfrak{m}$ を $R$ の\textbf{剰余体（residue field）} という。任意の可換環 $R$ と素イデアル $\mathfrak{p}$ に対し、局所化 $R_{\mathfrak{p}}$ は唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環であり、その剰余体を 
+  \item \textbf{局所環（local ring）}: 極大イデアルを\textbf{ただ一つ}もつ可換環 $R$ を\textbf{局所環}といい、その唯一の極大イデアルを $\mathfrak{m}$ と書いて $(R, \mathfrak{m})$ と表す。商環（体となる）$R/\mathfrak{m}$ を $R$ の\textbf{剰余体（residue field）} という。任意の可換環 $R$ と素イデアル $\mathfrak{p}$ に対し、局所化 $R_{\mathfrak{p}}$ は唯一の極大イデアル $\mathfrak{p}R_{\mathfrak{p}}$ をもつ局所環であり、その剰余体を 
 \[
 \kappa(\mathfrak{p}) := R_{\mathfrak{p}} / \mathfrak{p}R_{\mathfrak{p}}
 \]
  と記す。
   \item \textbf{ネーター環（Noetherian ring）}: すべてのイデアルが有限生成である可換環 $R$ を\textbf{ネーター環}という（同値に、イデアルの昇鎖 $I_1 \subseteq I_2 \subseteq \cdots$ が必ず有限番目で停留する）。たとえば $\mathbb{Z}$ や体上の多項式環 $k[T]$ はネーター環である。
   \item \textbf{離散付値環（discrete valuation ring; DVR）}: 体ではない主イデアル整域（PID：すべてのイデアルが1元生成の整域）であって、唯一の非零素イデアル $\mathfrak{m} = (\pi)$ をもつ局所環を\textbf{離散付値環}という（$\pi$ を\textbf{素元 / 一様化元}という）。
-  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という（注：これは「ネーターであり、整閉［分数体内のモニック多項式の根が元の環に含まれる性質］かつクルル次元 $1$［すべての非零素イデアルが極大であること］の整域」という標準的定義と完全に同値である）。
+  \item \textbf{デデキント環（Dedekind domain）}: 体ではないネーター整域 $R$ であって、任意の非零素イデアル $\mathfrak{p}$ に対する局所化 $R_{\mathfrak{p}}$ がすべて離散付値環になるものを\textbf{デデキント環}という（注：これは「ネーターであり、整閉［$R$ 係数のモニック多項式の分数体内の根が $R$ に含まれる性質］かつクルル次元 $1$［すべての非零素イデアルが極大であること］の整域」という標準的定義と完全に同値である）。
 \end{enumerate}
 \end{definition}
 
@@ -407,7 +409,7 @@ $\mathrm{Spec}(R)$ 上には、基本開集合 $D(f)$ 上の環をちょうど�
 \begin{itemize}
   \item \textbf{全射性}: 任意の $s = (s_{\mathfrak{p}})_{\mathfrak{p} \in D(f)} \in \mathcal{O}_X(D(f))$ をとる。定義より各 $\mathfrak{p} \in D(f)$ に対し、$\mathfrak{p}$ を含む基本開近傍 $D(h_{\mathfrak{p}}) \subseteq D(f)$ と $a_{\mathfrak{p}}, b_{\mathfrak{p}} \in R$ が存在して、すべての $\mathfrak{q} \in D(h_{\mathfrak{p}})$ で $b_{\mathfrak{p}} \notin \mathfrak{q}$ かつ $s_{\mathfrak{q}} = \frac{a_{\mathfrak{p}}}{b_{\mathfrak{p}}}$ in $R_{\mathfrak{q}}$ となる。$D(h_{\mathfrak{p}}) \subseteq D(b_{\mathfrak{p}})$ より $V(b_{\mathfrak{p}}) \subseteq V(h_{\mathfrak{p}})$ すなわち $h_{\mathfrak{p}} \in \sqrt{(b_{\mathfrak{p}})}$ なので、ある $k \in \mathbb{Z}_{>0}$ と $c_{\mathfrak{p}} \in R$ で $h_{\mathfrak{p}}^k = c_{\mathfrak{p}} b_{\mathfrak{p}}$ と書ける。そこで $g_{\mathfrak{p}} := h_{\mathfrak{p}}^k$、$\tilde{a}_{\mathfrak{p}} := c_{\mathfrak{p}} a_{\mathfrak{p}}$ とおけば、$D(g_{\mathfrak{p}}) = D(h_{\mathfrak{p}})$ かつすべての $\mathfrak{q} \in D(g_{\mathfrak{p}})$ で $s_{\mathfrak{q}} = \frac{\tilde{a}_{\mathfrak{p}}}{g_{\mathfrak{p}}}$ である。
 \end{itemize}
-いま $D(f) = \bigcup_{\mathfrak{p} \in D(f)} D(g_{\mathfrak{p}})$ より補集合をとって $V(f) = \bigcap_{\mathfrak{p}} V(g_{\mathfrak{p}}) = V\!\left(\sum_{\mathfrak{p}} (g_{\mathfrak{p}})\right)$ となるので、\ref{c3:sec:zariski} 節の補足より $f \in \sqrt{\sum_{\mathfrak{p}} (g_{\mathfrak{p}})}$ である。ゆえに有限個の元 $g_1, \dots, g_m$（対応する分子を $a_1, \dots, a_m$ とする）と $r_1, \dots, r_m \in R$、$N \in \mathbb{Z}_{>0}$ が存在して $f^N = r_1 g_1 + \cdots + r_m g_m$ かつ $D(f) = D(g_1) \cup \cdots \cup D(g_m)$ となる。各交わり $D(g_i) \cap D(g_j) = D(g_i g_j)$ 上では $\frac{a_i}{g_i}$ と $\frac{a_j}{g_j}$ がともに $s|_{D(g_i g_j)}$ を表すため、$\psi_{g_i g_j}\!\left(\frac{g_j a_i - g_i a_j}{g_i g_j}\right) = 0$ である。すでに示した単射性を $D(g_i g_j)$ に適用すると、ある $k_{ij} \in \mathbb{Z}_{>0}$ が存在して $(g_i g_j)^{k_{ij}}(g_j a_i - g_i a_j) = 0$ in $R$ となる。$k := \max_{1 \le i, j \le m} k_{ij}$ とおき、$a_i$ を $g_i^k a_i$ に、$g_i$ を $g_i^{k+1}$ に置き換えても $D(g_i^{k+1}) = D(g_i)$ かつ $D(g_i)$ 上の分数表示は変わらず、さらにすべての $i, j$ に対して 
+いま $D(f) = \bigcup_{\mathfrak{p} \in D(f)} D(g_{\mathfrak{p}})$ より補集合をとって $V(f) = \bigcap_{\mathfrak{p}} V(g_{\mathfrak{p}}) = V\!\left(\sum_{\mathfrak{p}} (g_{\mathfrak{p}})\right)$ となるので、\ref{c3:sec:zariski} 節の補足より $f \in \sqrt{\sum_{\mathfrak{p}} (g_{\mathfrak{p}})}$ である。ゆえに有限個の元 $g_1, \dots, g_m$（対応する分子を $a_1, \dots, a_m$ とする）と $r_1, \dots, r_m \in R$、$N \in \mathbb{Z}_{>0}$ が存在して $f^N = r_1 g_1 + \cdots + r_m g_m$ かつ $D(f) = D(g_1) \cup \cdots \cup D(g_m)$ となる。各交わり $D(g_i) \cap D(g_j) = D(g_i g_j)$ 上では $\frac{a_i}{g_i}$ と $\frac{a_j}{g_j}$ がともに $s|_{D(g_i g_j)}$ を表すため、$\psi_{g_i g_j}\!\left(\frac{g_j a_i - g_i a_j}{g_i g_j}\right) = 0$ である。すでに示した単射性を $D(g_i g_j)$ に適用すると（$g_i g_j$ が冪零元のときは $(g_i g_j)^{k_{ij}} = 0$ となる $k_{ij}$ をとれば自明に成り立つ）、ある $k_{ij} \in \mathbb{Z}_{>0}$ が存在して $(g_i g_j)^{k_{ij}}(g_j a_i - g_i a_j) = 0$ in $R$ となる。$k := \max_{1 \le i, j \le m} k_{ij}$ とおき、$a_i$ を $g_i^k a_i$ に、$g_i$ を $g_i^{k+1}$ に置き換えても $D(g_i^{k+1}) = D(g_i)$ かつ $D(g_i)$ 上の分数表示は変わらず、さらにすべての $i, j$ に対して 
 \[
 g_j a_i = g_i a_j \quad \text{in } R
 \]

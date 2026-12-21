@@ -4,7 +4,7 @@
 
 しかし第1章の証明を振り返ると、「普遍性から一意な同型が出る」「$-\otimes_R N$ の右完全性が成り立つ」「$\mathbb{Z}/p\mathbb{Z}$ は射影加群ではない」といった現象の背後には、加群に特有の計算を超えた\textbf{普遍的な構造の法則}が隠れていることに気づく。その法則を統一的に記述する言語こそが\textbf{圏論（category theory）}である。
 
-本章では、現代数学の共通言語である圏・関手・自然変換・米田の補題・随伴関手を必要最小限かつ厳密に導入する。そして第1章の主役であったテンソル積を、\textbf{テンソル-Hom 随伴}および\textbf{対称モノイド圏}の枠組みへと昇格させ、さらに「双対可能対象（剛性）」が $\mathbf{Mod}_R$ において有限生成射影加群と完全に一致することを証明する。最後に、第4章以降のホモロジー代数の舞台となる\textbf{アーベル圏}の公理を導入して本章を締めくくる。
+本章では、現代数学の共通言語である圏・関手・自然変換・米田の補題・随伴関手を必要最小限かつ厳密に導入する（圏論全般の標準的参考文献は \cite{MacLane1998}）。そして第1章の主役であったテンソル積を、\textbf{テンソル-Hom 随伴}および\textbf{対称モノイド圏}の枠組みへと昇格させ、さらに「双対可能対象（剛性）」が $\mathbf{Mod}_R$ において有限生成射影加群と完全に一致することを証明する。最後に、第4章以降のホモロジー代数の舞台となる\textbf{アーベル圏}の公理を導入して本章を締めくくる。
 
 \takeaway{本章の前提知識}{第1章（\ref{c1:sec:ring-module}〜\ref{c1:sec:exact} 節：可換環・体・イデアル・商環、$R$-加群、$R$-線形写像、テンソル積 $M \otimes_R N$、命題~\ref{c1:prop:tensor-props} の基本性質、短完全列、自由・射影・平坦加群）。}
 
@@ -13,7 +13,7 @@
 
 数学のさまざまな分野には「対象（ベクトル空間、$R$-加群、群、環、集合など）」と、それらの間の構造を保つ「写像（線形写像、準同型など）」の組が繰り返し現れる。対象の中身を一度忘れ、「対象と射の合成の規則」だけを抽出したものが\textbf{圏}である。
 
-\begin{definition}[圏・局所小圏・同型射・反対圏・直積圏]\label{c2:def:cat}
+\begin{definition}[圏・局所小圏・同型射・反対圏・直積圏]\label{c2:def:cat}\index{けん@圏}
 \textbf{圏（category）} $\mathcal{C}$ とは、以下のデータと公理の組をいう。
 \begin{itemize}
   \item \textbf{対象（object）}の集まり $\mathrm{Ob}(\mathcal{C})$（慣例として $X \in \mathcal{C}$ と略記する）。
@@ -176,7 +176,7 @@ $\mathcal{C}$ を局所小圏、$A \in \mathcal{C}$ を対象、$F: \mathcal{C} 
 
 関手の組が「逆向き」に働きつつ、Hom 集合のレベルで完全に釣り合っている関係を\textbf{随伴}という。本節では随伴関手対を定義し、第1章のテンソル積と Hom 関手の間に成り立つ\textbf{テンソル-Hom 随伴}、およびそれを用いた右完全性の圏論的な見方を確立する。
 
-\begin{definition}[随伴関手対]\label{c2:def:adjoint}
+\begin{definition}[随伴関手対]\label{c2:def:adjoint}\index{ずいはんかんしゅ@随伴関手}
 $\mathcal{C}, \mathcal{D}$ を局所小圏とし、$F: \mathcal{C} \to \mathcal{D}$ および $G: \mathcal{D} \to \mathcal{C}$ を共変関手とする。任意の対象 $X \in \mathcal{C}, Y \in \mathcal{D}$ に対して全単射
 \[
   \Phi_{X, Y} : \mathrm{Hom}_{\mathcal{D}}(F(X), Y) \xrightarrow{\;\cong\;} \mathrm{Hom}_{\mathcal{C}}(X, G(Y))
@@ -348,14 +348,14 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
   \caption{対称モノイド圏の五角形公理 (a) と六角形公理 (b)。いずれの図式においても、2つの経路の合成が一致することが要求される。}\label{c2:fig:coherence}
 \end{figure}
 
-\textbf{図~\ref{c2:fig:coherence} の読み方}：五角形公理と六角形公理は、「3個以上の対象をテンソル積で掛け合わせたり並べ替えたりするとき、どの順番で結合律子や対称律子を適用しても最終的な同型射がただ一つに決まる」という整合性（Mac Lane の整合定理）を保証するための最小限の条件である。
+\textbf{図~\ref{c2:fig:coherence} の読み方}：五角形公理と六角形公理は、「3個以上の対象をテンソル積で掛け合わせたり並べ替えたりするとき、どの順番で結合律子や対称律子を適用しても最終的な同型射がただ一つに決まる」という整合性（Mac Lane の整合定理 \cite{MacLane1998}）を保証するための最小限の条件である。
 
 \begin{example}[対称モノイド圏の基本例]\label{c2:ex:smc}
 \mbox{}
 \begin{enumerate}
   \item \textbf{$(\mathbf{Set}, \times, \{*\})$}：直積集合をテンソル積、1点集合 $\{*\}$ を単位対象とする対称モノイド圏。
   \item \textbf{$(\mathbf{Mod}_R, \otimes_R, R)$}：第1章命題~\ref{c1:prop:tensor-props} の同型たち（$\alpha, \lambda, \rho, \tau$）により対称モノイド圏をなす（五角形・三角形・六角形公理は純粋テンソル $((w \otimes x) \otimes y) \otimes z$ 等の上で両辺の像を直接比較することで確認できる）。特に $R = k$ で $(\mathbf{Vect}_k, \otimes_k, k)$ を得る。
-  \item \textbf{$(\mathrm{Rep}_k(G), \otimes_k, k)$}：2つの表現 $(V, \rho_V), (W, \rho_W)$ に対し、テンソル積空間 $V \otimes_k W$ に $\rho_{V \otimes W}(g)(v \otimes w) := \rho_V(g)v \otimes \rho_W(g)w$ で $G$-作用を入れ、単位対象を自明表現 $\mathbf{1} = k$（$\rho_k(g) = \mathrm{id}_k$）とすると対称モノイド圏をなす。
+  \item \textbf{$(\mathrm{Rep}_k(G), \otimes_k, k)$}：2つの表現 $(V, \rho_V), (W, \rho_W)$ に対し、テンソル積空間 $V \otimes_k W$ に $\rho_{V \otimes W}(g) := \rho_V(g) \otimes \rho_W(g)$（第1章命題~\ref{c1:prop:tensor-props} (1) より well-defined な $k$-線形変換であり、$(f'\circ f)\otimes(g'\circ g) = (f'\otimes g')\circ(f\otimes g)$ より群準同型となる）で $G$-作用を入れ、単位対象を自明表現 $\mathbf{1} = k$（$\rho_k(g) = \mathrm{id}_k$）とすると対称モノイド圏をなす。
 \end{enumerate}
 \end{example}
 
