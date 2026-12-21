@@ -328,6 +328,25 @@ tt-関手 $F: \mathcal{K} \to \mathcal{L}$ に対し、写像
 $F$ は三角関手かつ強対称モノイド関手なので、$\mathcal{Q} \in \mathrm{Spc}(\mathcal{L})$ に対し $F^{-1}(\mathcal{Q})$ はシフト・錐・直和因子・$\otimes$-吸収性で閉じている。また $F(\mathbf{1}_{\mathcal{K}}) \cong \mathbf{1}_{\mathcal{L}} \notin \mathcal{Q}$ ゆえ $\mathbf{1}_{\mathcal{K}} \notin F^{-1}(\mathcal{Q})$（真部分圏）、さらに $a \otimes b \in F^{-1}(\mathcal{Q}) \iff F(a) \otimes F(b) \cong F(a \otimes b) \in \mathcal{Q} \implies F(a) \in \mathcal{Q} \text{ または } F(b) \in \mathcal{Q}$ ゆえ素 $\otimes$-イデアルである。逆像公式は $\mathcal{Q} \in \mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) \iff a \notin F^{-1}(\mathcal{Q}) \iff F(a) \notin \mathcal{Q} \iff \mathcal{Q} \in \mathrm{supp}(F(a))$ より従い、閉集合の逆像が閉集合なので $\mathrm{Spc}(F)$ は連続である。恒等射と合成の反変性も、集合の逆像の等式 $\mathrm{id}^{-1}(\mathcal{P}) = \mathcal{P}$ および $(G \circ F)^{-1}(\mathcal{R}) = F^{-1}(G^{-1}(\mathcal{R}))$ から成り立つ。
 
 \end{proof}
+命題~\ref{c6:prop:spc-functor} の反変関手性と支持の引き戻し公式は、図~\ref{c6:fig:spc-functor} のように整理される。第3章の図~\ref{c3:fig:spec-functor} と見比べると、環準同型 $R \to S$ が tt-関手 $F: \mathcal{K} \to \mathcal{L}$ に、閉集合の逆像公式 $(\varphi^*)^{-1}(V(I)) = V(\varphi(I)S)$ が $\mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) = \mathrm{supp}(F(a))$ にそのまま対応していることが見て取れる。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=normal]
+  \mathcal{K} \arrow[r, "F"] & \mathcal{L} \arrow[r, "G"] & \mathcal{M} \\
+  \mathrm{Spc}(\mathcal{K}) &
+  \mathrm{Spc}(\mathcal{L}) \arrow[l, "\mathrm{Spc}(F)"'] &
+  \mathrm{Spc}(\mathcal{M}) \arrow[l, "\mathrm{Spc}(G)"']
+\end{tikzcd}
+\hspace{1.8em}
+\begin{tikzcd}[column sep=large, row sep=normal]
+  \mathrm{supp}(F(a)) \arrow[r, hook] \arrow[d, "\mathrm{Spc}(F)"'] &
+  \mathrm{Spc}(\mathcal{L}) \arrow[d, "\mathrm{Spc}(F)"] \\
+  \mathrm{supp}(a) \arrow[r, hook] & \mathrm{Spc}(\mathcal{K})
+\end{tikzcd}
+\caption{左：Balmer スペクトルの反変関手性 $\mathrm{Spc}(G \circ F) = \mathrm{Spc}(F) \circ \mathrm{Spc}(G)$。右：任意の $a \in \mathcal{K}$ に対する閉支持の引き戻し図式（引き戻し四角形 $\mathrm{Spc}(F)^{-1}(\mathrm{supp}(a)) = \mathrm{supp}(F(a))$）。}\label{c6:fig:spc-functor}
+\end{figure}
+
 最後に、$\mathrm{Spc}(\mathcal{K})$ を単なる位相空間から\textbf{局所環付き空間}（第3章定義~\ref{c3:def:sheaf} (4)）へと高める構造層を導入する \cite{Balmer2005, Balmer2010}。
 
 \begin{definition}[$\mathrm{Spc}(\mathcal{K})$ 上の構造層 $\mathcal{O}_{\mathcal{K}}$]\label{c6:def:spc-sheaf}

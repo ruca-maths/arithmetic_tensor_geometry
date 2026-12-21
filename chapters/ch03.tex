@@ -187,6 +187,19 @@ U = \mathrm{Spec}(R) \setminus \bigcap_{f \in I} V(f) = \bigcup_{f \in I} \bigl(
 
 \end{proof}
 
+反変関手 $\mathrm{Spec}: \mathbf{CRing}^{\mathrm{op}} \to \mathbf{Top}$ は、環の間の射の向きをすべて反転させて位相空間の連続写像へ翻訳する。特に、剰余環への全射 $R \twoheadrightarrow R/I$ は閉部分空間 $V(I)$ の埋め込みへ、積閉集合による局所化 $R \to R_f$ は基本開集合 $D(f)$ の埋め込みへと対応する（図~\ref{c3:fig:spec-functor}）。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=5.2em, row sep=normal]
+  R/I & R \arrow[l, two heads, "\pi"'] \arrow[r, "\iota_f"] & R_f \\
+  \mathrm{Spec}(R/I) \arrow[r, hook, "\pi^*"', "\text{閉埋め込み } V(I)"] &
+  \mathrm{Spec}(R) &
+  \mathrm{Spec}(R_f) \arrow[l, hook', "\iota_f^*", "\text{開埋め込み } D(f)"']
+\end{tikzcd}
+\caption{反変関手 $\mathrm{Spec}: \mathbf{CRing}^{\mathrm{op}} \to \mathbf{Top}$ による代数と幾何の反転対応。商環への全射 $\pi$ が閉埋め込み $V(I)$ を、局所化 $\iota_f$ が基本開集合 $D(f)$ への開埋め込みを誘導する。}\label{c3:fig:spec-functor}
+\end{figure}
+
 \paragraph{補足：根基の素イデアル特徴付けと局所化のスペクトル}
 後続の議論と演習で用いる2つの基本事実をここで証明しておく。
 

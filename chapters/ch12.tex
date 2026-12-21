@@ -2,7 +2,7 @@
 
 第1章の多重線形代数と $\mathbb{Z}$ 上のテンソル積から始まった本書の旅も、いよいよ最終章を迎えた。第6〜9章では Balmer のテンソル三角幾何学（TTG）、第10章では淡中圏、第11章ではアルティン・モチーフの tt-幾何を通じて、「テンソル積という乗法構造から\textbf{スペクトルや群}を取り出し、算術的問題を幾何学的に解く」視座を培ってきた。
 
-本章では視野をさらに広げ、圏論的スペクトルとは異なるもう1つの強力な「テンソルのスペクトル」——Volker Strassen による\textbf{漸近スペクトル（asymptotic spectrum）}——と、3階テンソルの凸幾何・情報共有コスト、さらに整数行列式の局所 $p$ 進可除性と大域サイズを結びつける\textbf{数論的積公式}による評価手法を紹介する。最後に、本書で学んだ4つのアプローチを総括し、現代数学の最先端へ踏み出すための読書ロードマップを掲げる。
+本章では視野をさらに広げ、圏論的スペクトルとは異なるもう1つの強力な「テンソルのスペクトル」——Volker Strassen による\textbf{漸近スペクトル（asymptotic spectrum）}——と、3階テンソルの凸幾何・情報共有コスト、さらに整数行列式の局所 $p$ 進可除性と大域サイズを結びつける\textbf{数論的積公式}による評価手法を紹介する。続いて、2026年11〜12月に OpenAI から公開された一連の査読前プレプリント群における「算術的テンソル幾何学（Arithmetic Tensor Geometry）」の定式化と主定理（二誤差評価）を一次資料に基づいて検証的に概観する。最後に、本書で学んだ4つのアプローチを総括し、現代数学の最先端へ踏み出すための読書ロードマップを掲げる。
 
 \takeaway{本章の前提知識}{第1章（3階テンソル・テンソル積・テンソルランク）、第6章（スペクトルによる普遍的分類の思想）、第7章（素数ごとの局所データと大域の対比）。}
 
@@ -155,6 +155,137 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \end{itemize}
 
 
+
+\section{2026年の新展開：OpenAI プレプリントにおける「算術的テンソル幾何学」}\label{c12:sec:openai-atg}
+前節のトイモデル（命題~\ref{c12:prop:hadamard-2adic}）では、$2$-進可除性（局所情報）と Hadamard 不等式（大域サイズ）を積公式で結びつけた。2026年11〜12月、OpenAI の数学研究チーム（AI 支援による証明探索を含む）は、この発想を Strassen の漸近スペクトルとユークリッド幾何学・代数的数論に統合した一連のプレプリント群を公開した~\cite{OpenAI2026ETG, OpenAI2026ATG}。本節では、一次資料である2026年12月11日付プレプリント \emph{Arithmetic tensor geometry}~\cite{OpenAI2026ATG}（およびその前段となる2026年11月24日付 \emph{Euclidean geometry in the asymptotic spectrum of tensors}~\cite{OpenAI2026ETG}）の第1節の定義・主定理に厳密に基づき、その理論構造と既存のテンソル三角幾何学との対比を整理する。
+
+\begin{remark}[査読前プレプリントとしての位置づけと検証状況]\label{c12:rem:preprint-status}
+本節で紹介する文献~\cite{OpenAI2026ETG, OpenAI2026ATG}（および関連解説~\cite{Feng2026}）は、いずれも2026年11〜12月に公開された\textbf{査読前（un-refereed）プレプリントであり、現在も数学界による検証途上}にある。OpenAI 自身もこれらの文書を完成された学術論文ではなく生の研究データ（research data）として位置づけている。一部の応用主張（一般リーマン予想・$abc$ 予想・Schanuel 予想などへの帰結）については Lean~4 形式化コードの再検証が外部研究者（A.~Sutherland、M.~Rubinstein ら）によって試みられているが、形式証明の機械的再実行は「形式化された命題が非形式的な原主張や本節の主定理と完全に一致するか」を自動保証するものではない点が明示的に指摘されている。したがって本節では、\textbf{一次資料の定義と定理の正確な記述}と\textbf{今後の査読・検証課題}を厳格に区別して扱う。
+\end{remark}
+
+\subsection{ユークリッド平面配置と幾何学的コスト}\label{c12:subsec:planar-cost}
+Strassen の漸近スペクトル（定義~\ref{c12:def:asymptotic}）では3階テンソル $U \otimes V \otimes W$ の3因子は抽象的な添字 $\{1, 2, 3\}$ に載っていた。OpenAI~\cite{OpenAI2026ETG, OpenAI2026ATG} の第1の着想は、テンソルの各因子を\textbf{ユークリッド平面 $\mathbb{R}^2$ 上の有限点集合 $S$} の各点 $x \in S$ に配置し、部分集合 $I \subseteq S$ 上で共有される添字の「幾何学的コスト」を凸包の半周長で測ることにある。
+
+\begin{definition}[{平面配置テンソル・ワイヤー・幾何学的コスト：\cite[\S1]{OpenAI2026ATG}}]\label{c12:def:planar-cost}\index{きかがくてきこすと@幾何学的コスト $w(Y)$}\index{わいやー@ワイヤー（wire）}
+$S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点集合とする。各点 $x \in S$ に標準基底を備えた有限次元複素ベクトル空間 $V_x$ を割り当てたテンソル空間 $\bigotimes_{x \in S} V_x$ を考える。
+\begin{enumerate}
+  \item \textbf{凸包の半周長 $\Delta(I)$}: 空でない部分集合 $I \subseteq S$ に対し、$\Delta(I)$ を $I$ の凸包の周長の半分と定める（$|I| = 2$ のときは2点間の線分長、$|I| = 1$ のときは $\Delta(I) = 0$）。
+  \item \textbf{共有添字テンソル $D_I(d)$ とワイヤー}: 正整数 $d$ と空でない $I \subseteq S$ に対し、標準基底を用いた対角テンソル
+  \[
+    D_I(d) \;:=\; \sum_{j=1}^d \bigotimes_{x \in I} e_j \;\;(\otimes \mathbf{1}_{S \setminus I})
+  \]
+  を\textbf{共有添字テンソル}という（$S \setminus I$ の点には自明な1次元因子 $\mathbf{1}$ を置く）。特に $|I| = 2$ のとき $D_I(d)$ を\textbf{ワイヤー（wire）}と呼ぶ（第12章~\ref{c12:sec:triangle} 節の $T_{AB}, T_{BC}, T_{CA}$ に相当）。
+  \item \textbf{幾何学的コスト $w(Y)$}: 独立な共有添字テンソルのテンソル積 $Y = \bigotimes_\nu D_{I_\nu}(d_\nu)$ に対し、その\textbf{総幾何学的コスト}を
+  \[
+    w(Y) \;:=\; \sum_\nu \Delta(I_\nu)\log_2 d_\nu
+  \]
+  と定める（原論文~\cite{OpenAI2026ATG} では対数 $\log$ は底 $2$ で用いられる）。
+\end{enumerate}
+\end{definition}
+
+たとえば $S = \{x, w, y\}$ を1辺の長さ $1$ の正三角形の3頂点とするとき、$Y = D_{\{x,w,y\}}(2)$（3者間1ビット共有）の凸包の半周長は $\Delta(S) = 3/2$ であり、幾何学的コストは $w(Y) = \frac{3}{2}\log_2 2 = 3/2$ となる。興味深いことに、3頂点を 2点間のワイヤーだけで結ぶ最小全域木（2辺）の総長は $2$、シュタイナー木（重心を経由）の総長は $\sqrt{3} \approx 1.732$ であるのに対し、Strassen の漸近スペクトルが許す情報共有の下界はそれらよりさらに低い半周長 $3/2$ で与えられる（図~\ref{c12:fig:two-error-bridge} 左）。
+
+\subsection{平面スペクトル汎関数と二誤差評価（主定理）}\label{c12:subsec:two-error}
+前節の積公式トイモデル（命題~\ref{c12:prop:hadamard-2adic}）をテンソルの漸近スペクトルへ持ち上げたものが、文献~\cite{OpenAI2026ATG} の主定理である\textbf{二誤差評価（two-error bound）}である。ここでは、目標の共有添字テンソル $Y$ を、
+\begin{itemize}
+  \item \textbf{二進有理近似 $Z \in 2^{-b}\mathbb{Z}$}（分母のビット数が高々 $b$ の低複雑度テンソル）、
+  \item \textbf{合同誤差 $G \in 2^q\mathbb{Z}$}（ノルムはいくら大きくてもよいが、すべての成分が $2^q$ で割り切れる整数テンソル）、
+  \item \textbf{ノルム誤差 $L$}（合同条件は満たさなくてよいが、Frobenius ノルム $\|L\|_F$ が小さい誤差）
+\end{itemize}
+の和 $Y = Z + G + L$ に分解したとき、近似 $Z$ のスペクトル複雑度 $\mathcal{P}(Z)$ が元のコスト $w(Y)$ をほとんど下回れないことが主張される。
+
+\begin{theorem}[{平面スペクトル汎関数と二誤差評価：\cite[Theorem 1.1]{OpenAI2026ATG}（査読前）}]\label{c12:thm:two-error}\index{にごさひょうか@二誤差評価（two-error bound）}\index{へいめんすぺくとるはんかんすう@平面スペクトル汎関数 $\mathcal{P}$}
+ユークリッド平面 $\mathbb{R}^2$ 上の任意の空でない有限点集合 $S$ 上の複素テンソルに対し、整合的な通常スペクトル汎関数 $H$ が存在して、任意の空でない $I \subseteq S$ で $H(D_I(d)) = \Delta(I)\log_2 d$ を満たす。ここで $\Delta(S) > 0$ のとき $H = \Delta(S)\log_2 \varphi_S$ の形をとり、非負関数 $\varphi_S$ は非零単純テンソル上で $1$、零テンソル上で $0$、テンソル制限に関して単調、テンソル積に関して乗法的、各点でブロック分離された直和に関して加法的であり、自明因子の付随・削除に対して $\varphi_S(V \otimes \mathbf{1}_{S \setminus I}) = \varphi_I(V)^{\Delta(I)/\Delta(S)}$ を満たす。平面全体にわたるこの種の複素スペクトル汎関数 $H$ の点ごとの上限を $\mathcal{P} = \mathcal{P}_2$ とおく。
+
+いま $Y = \bigotimes_\nu D_{I_\nu}(d_\nu)$ を $S$ 上の共有添字テンソルの積（ゆえに $\mathcal{P}(Y) = H(Y) = w(Y)$）とし、整数 $b \ge 0$、$q \ge 1$ に対して成分ごとの分解
+\[
+  Y \;=\; Z + G + L \qquad \bigl(Z \in 2^{-b}\mathbb{Z},\;\; G \in 2^q\mathbb{Z}\bigr)
+\]
+が与えられているとする。$\alpha := \log_2\!\bigl(1 + 3\|L\|_F/\|Y\|_F\bigr)$ および $\beta := b/(b + q)$ とおくとき、$\alpha + \beta < 1$ である限り次が成り立つ：
+\[
+  (1 - \alpha - \beta)\bigl(\mathcal{P}(Y) - \mathcal{P}(Z)\bigr)
+  \;\le\; (\alpha + \beta)\operatorname{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3.
+\]
+ここで $D_Y$ は（零成分も含めた）$Y$ の全成分数、$\operatorname{diam}(S)$ は点集合 $S$ の直径である（特に $L = Y - Z - G$ の各成分も $2^{-b}\mathbb{Z}$ に属する）。
+\end{theorem}
+
+定理~\ref{c12:thm:two-error} をテンソルべき $Y^{\otimes n}$ に適用し、$D_{Y^{\otimes n}} = D_Y^n$ および $\mathcal{P}(Y^{\otimes n}) = n w(Y)$ を用いて両辺を $n$ で割ると、直ちに次の漸近下界が得られる。
+
+\begin{corollary}[{1コピーあたりの漸近下界：\cite[Corollary 1.2]{OpenAI2026ATG}（査読前）}]\label{c12:cor:no-saving}
+固定された共有添字テンソルの積 $Y$ に対し、分解 $Y^{\otimes n} = Z_n + G_n + L_n$ が定理~\ref{c12:thm:two-error} の仮定を満たし、さらに $n \to \infty$ で $b_n / q_n \to 0$ かつ $\|L_n\|_F / \|Y\|_F^n \to 0$ とする。このとき
+\[
+  \liminf_{n \to \infty} \frac{\mathcal{P}(Z_n)}{n} \;\ge\; w(Y)
+\]
+が成り立つ。特に $Z_n$ が $S$ 上のワイヤー積のテンソル制限 $2^{o(n)}$ 個の和として表されるならば、それらのワイヤー積の中で最大の重み付きワイヤー総長は少なくとも $n w(Y) - o(n)$ である（単位正三角形上の $D_S(2)$ では $3n/2 - o(n)$ ビット）。
+\end{corollary}
+
+この二誤差評価が通常の「カットランク（2分割平坦化の行列ランク）」よりも本質的に強いことを示すのが、次の Coppersmith–Winograd テンソルとの対比である。
+
+\begin{example}[{カットランクでは見えない差：Coppersmith–Winograd テンソル：\cite[\S1.2]{OpenAI2026ATG}}]\label{c12:ex:cw-gap}
+単位正三角形 $S = \{x, w, y\}$ 上で、$d \ge 2$ に対して2つの3階テンソル
+\[
+  Y \;=\; D_{\{x,w,y\}}(d) \;=\; \sum_{j=1}^d e_j \otimes e_j \otimes e_j, \qquad
+  U \;=\; \sum_{j=2}^d \bigl(e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1\bigr)
+\]
+を比較する（$d \ge 3$ のとき $U$ は little Coppersmith–Winograd テンソルと呼ばれる）。どの1頂点と残り2頂点への2分割（カット）をとっても、$Y$ と $U$ の平坦化ランクはいずれも $d$ で完全に一致する（演習~\ref{c12:exer:cw-cut-rank}）。しかし $U$ は3本の長さ $1$ のワイヤー（各々が第3頂点に固定ベクトル $e_1$ をもち、各々の寄与が $\log_2(d-1)$ であるもの）の直和に局所線形写像を施した和であるため、$\varphi_S$ の加法性・単調性（直和の3項により $\varphi_S$ が高々 $3$ 倍、したがって $H = \frac{3}{2}\log_2\varphi_S$ に高々 $\frac{3}{2}\log_2 3$ 加算）から
+\[
+  \mathcal{P}(U) \;\le\; \log_2(d - 1) + \frac{3}{2}\log_2 3, \qquad w(Y) \;=\; \frac{3}{2}\log_2 d
+\]
+が成り立つ。したがって $d \to \infty$ のとき両者の差 $w(Y) - \mathcal{P}(U)$ は $\frac{1}{2}\log_2 d - O(1) \to \infty$ と発散し、平坦化ランクでは見分けられない本質的なギャップを平面スペクトル汎関数 $\mathcal{P}$ が検出する。
+\end{example}
+
+\subsection{体のトレースによる数論的応用への橋渡しと未解決課題}\label{c12:subsec:field-trace}
+定理~\ref{c12:thm:two-error} の二誤差分解 $Y = Z + G + L$ は、一見すると特殊な形に見えるが、実は代数体 $K/\mathbb{Q}$ における\textbf{体のトレース（field trace）}を通じてディオファントス近似と直結する（\cite[\S1.3]{OpenAI2026ATG}）。ある埋め込み $\iota: K \hookrightarrow \mathbb{C}$ において $Y$ に近い代数係数テンソル $T$ に対し、適切な整数化因子 $\xi \in K$ を掛けて成分ごとのトレースをとると、
+\[
+  G \;:=\; \operatorname{Tr}_{K/\mathbb{Q}}(\xi T) \;=\; \sum_{\sigma: K \hookrightarrow \mathbb{C}} \sigma(\xi)\,\sigma(T) \;\in\; 2^q \mathbb{Z}
+\]
+のようにすべての成分が高い $2$-べきで割り切れる整数テンソル（合同誤差 $G$）が得られる。この共役和を、元の埋め込み $\iota$ の寄与（$\approx Y$）、多項式証明書によって $\mathcal{P}$ が $w(Y)$ より厳しく抑えられる共役群の和 $A$、および残りの微小誤差 $R$ に分けると、$G = Y + A + R \iff Y = (-A) + G - R$ となり、$-A$ を二進有理近似 $Z$ に丸めることでまさに定理~\ref{c12:thm:two-error} の設定 $Y = Z + G + L$ が立ち現れる（図~\ref{c12:fig:two-error-bridge} 右）。これは前節の積公式（$2$-進評価とアルキメデス評価の対比）の多変数テンソル版・アデール版とみなせる。
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  vtx/.style={circle, draw=primary, fill=accentbg, inner sep=2.2pt, font=\scriptsize\bfseries},
+  box/.style={draw=primary, rounded corners=3pt, fill=accentbg, align=center, font=\scriptsize, inner sep=5pt, minimum width=2.5cm, minimum height=0.8cm},
+  gbox/.style={draw=accent, rounded corners=3pt, fill=defbg, align=center, font=\scriptsize, inner sep=5pt, minimum width=2.7cm, minimum height=0.8cm}
+]
+  % Left panel: geometric cost comparison on unit equilateral triangle
+  \node[font=\small\bfseries, text=primary] at (2.1, 3.85) {単位正三角形上のコスト比較};
+  \node[vtx] (X) at (2.1, 3.0) {$x$};
+  \node[vtx] (W) at (0.5, 0.7) {$w$};
+  \node[vtx] (Y) at (3.7, 0.7) {$y$};
+  \draw[thick, primary] (X) -- (W) -- (Y) -- (X);
+  \node[font=\scriptsize, align=left, draw=rulegray, rounded corners=2pt, fill=white, inner sep=4pt] at (2.1, -0.35) {%
+    全域木（2辺）：$2.000$\\
+    シュタイナー木：$\sqrt{3} \approx 1.732$\\
+    \textbf{\color{accent}半周長 $\Delta(S)$：$3/2 = 1.500$}
+  };
+
+  % Divider
+  \draw[dashed, rulegray] (4.9, -1.0) -- (4.9, 4.1);
+
+  % Right panel: field trace -> two-error decomposition
+  \node[font=\small\bfseries, text=primary] at (10.0, 3.85) {体のトレースと二誤差分解 $Y = Z + G + L$};
+  \node[box] (Tr) at (10.0, 2.85) {体のトレース $G = \operatorname{Tr}_{K/\mathbb{Q}}(\xi T) \in 2^q\mathbb{Z}$\\{\tiny（全共役和 $\iota$ と $\sigma \neq \iota$ の分離）}};
+  \node[gbox] (Z) at (6.8, 1.05) {二進有理近似 $Z \in 2^{-b}\mathbb{Z}$\\{\tiny（$-A$ の丸め：$\mathcal{P}(Z)$ を上界評価）}};
+  \node[box] (G) at (10.0, 1.05) {合同誤差 $G \in 2^q\mathbb{Z}$\\{\tiny（$2$-進可除性：ノルム任意）}};
+  \node[box] (L) at (13.2, 1.05) {微小誤差 $L$\\{\tiny（$\|L\|_F / \|Y\|_F$ が小）}};
+  \node[gbox, minimum width=7.2cm] (Res) at (10.0, -0.45) {定理~\ref{c12:thm:two-error}（二誤差評価）：$(1-\alpha-\beta)(\mathcal{P}(Y)-\mathcal{P}(Z)) \le (\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3$};
+
+  \draw[->, thick, primary] (Tr) -- (Z);
+  \draw[->, thick, primary] (Tr) -- (G);
+  \draw[->, thick, primary] (Tr) -- (L);
+  \draw[->, thick, accent] (Z) -- (Res);
+  \draw[->, thick, primary] (G) -- (Res);
+  \draw[->, thick, primary] (L) -- (Res);
+\end{tikzpicture}%
+}
+\caption{左：単位正三角形の3頂点 $S = \{x, w, y\}$ における全域木（$2$）・シュタイナー木（$\sqrt{3}$）・凸包半周長（$3/2$）の比較。右：体のトレース $G = \operatorname{Tr}_{K/\mathbb{Q}}(\xi T)$ から二誤差分解 $Y = Z + G + L$ を経て定理~\ref{c12:thm:two-error} へ至る構造。}\label{c12:fig:two-error-bridge}
+\end{figure}
+
+なお、文献~\cite{OpenAI2026ETG, OpenAI2026ATG} に続く同リリース群では、この枠組みの応用として行列積指数 $\omega = 9/4$（2026年11月24日プレプリント）、Erd\H{o}s–Rado ひまわり補題の改良、Valiant 予想、Dedekind ゼータ関数の一般リーマン予想（ERH）、$abc$/Vojta 予想、Schanuel 予想、BSD 予想・Tate–Shafarevich 群の有限性などの極めて広範な応用が主張されているが、注意・反例~\ref{c12:rem:preprint-status} で述べた通り、\textbf{これらはいずれも査読前・検証途上}である。特に、(i) 定理~\ref{c12:thm:two-error} の証明に現れる高次元構成と定数評価の完全な人手査読、(ii) 各数論的応用における多項式証明書（$\mathcal{P}(Z) \le w(Y) - g$）の構成に論理の飛躍がないかの検証、(iii) 本書第6〜11章で学んだ Balmer のテンソル三角幾何学やモチーフ理論との厳密な圏論的橋渡しが可能か否かは、2026年現在の最も熱い未解決課題として開かれている。
+
 \section{二つの「算術的テンソル幾何学」の対話}\label{c12:sec:dialogue}
 ここで本書全12章の歩みを振り返り、私たちが旅してきた4つのアプローチを\textbf{総括比較表（表~\ref{c12:tab:four-approaches}）} にまとめる。
 
@@ -168,7 +299,7 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \textbf{Balmer 流 TTG}（第6〜9章） & 剛な tt-圏 $D^{\mathrm{perf}}(\mathbb{Z}), D(\mathbb{Z})$ & 導来テンソル積 $\otimes_{\mathbb{Z}}^{\mathbf{L}}$ & Balmer スペクトル $\mathrm{Spc} \cong \mathrm{Spec}(\mathbb{Z})$（スペクトル空間） & 素数ごとの局所化・大域支持・層化による導来圏の完全分類 \\
 \textbf{淡中圏の理論}（第10章） & 剛なアーベル対称モノイド圏 $(\mathcal{C}, \otimes, \omega)$ & 表現のテンソル積 $\otimes_k$ & アフィン群スキーム $G = \mathrm{Aut}^\otimes(\omega)$ & ガロア群・エタール基本群・$p$ 進表現・動機的ガロア群の復元 \\
 \textbf{モチーフの TTG}（第11章） & モチーフ tt-圏 $\mathrm{DM}^{\mathrm{gm}}, \mathrm{DAM}^{\mathrm{gm}}$ & モチーフ積 $M(X \times Y)$ & $\mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(\mathbb{F}_q; \mathbb{Z}))$ $\twoheadrightarrow \mathrm{Spec}(\mathbb{Z})$ & 標数 $0$（1点）と標数 $p$（$W_\infty^+$）の算術的ファイバー分解 \\
-\textbf{Strassen 漸近スペクトル × 積公式}（第12章） & 3階テンソルの前順序付き半環 $\mathcal{R}$ & クロネッカー積 $\boxtimes$ & 漸近スペクトル $X(\mathcal{R})$（コンパクト Hausdorff 空間） & 漸近ランク・行列積指数 $\omega$・局所 $p$ 進可除性と大域サイズの評価 \\
+\textbf{Strassen 漸近スペクトル・OpenAI ATG}（第12章） & 平面配置テンソルの前順序付き半環 $\mathcal{R}$ & クロネッカー積 $\boxtimes$ & 漸近スペクトル $X(\mathcal{R})$・平面汎関数 $\mathcal{P}$ & 漸近ランク・情報共有コスト・二誤差評価（査読前~\cite{OpenAI2026ATG}） \\
 \bottomrule
 \end{tabularx}
 \caption{本書で学んだ算術的テンソル幾何学の4つのアプローチの総括比較。}\label{c12:tab:four-approaches}
@@ -178,8 +309,34 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
 \begin{itemize}
   \item Balmer の tt-圏 $\mathcal{K}$ の Grothendieck 群（あるいは対象全体の半環的構造）は直和 $\oplus$ とテンソル積 $\otimes$ をもち、素 $\otimes$-イデアルは「乗法を保つ $\{0, 1\}$-値の指示関数（$\mathcal{P}$ に属せば $0$、属さねば $1$）」とみなせる。
   \item 一方、Strassen の漸近スペクトル点 $\phi: \mathcal{R} \to \mathbb{R}_{\ge 0}$ は、この $\{0, 1\}$-値判定を\textbf{実数値の測度}へと連続化したものと捉えることができる。
-  \item そして数論幾何学の舞台 $\mathrm{Spec}(\mathbb{Z})$ においては、すべての有限素点 $(p)$ と無限素点 $\infty$ を統合する「局所と大域の対話」こそが、双方の理論を貫く不変の指導原理となっている。
+  \item そして数論幾何学の舞台 $\mathrm{Spec}(\mathbb{Z})$ においては、すべての有限素点 $(p)$ と無限素点 $\infty$ を統合する「局所と大域の対話」こそが、双方の理論を貫く不変の指導原理となっている（図~\ref{c12:fig:atg-landscape}）。
 \end{itemize}
+
+\begin{figure}[!htbp]
+\centering
+\resizebox{\minof{\width}{\linewidth}}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  pillar/.style={draw=primary, rounded corners=4pt, fill=accentbg, align=center, font=\small, inner sep=6pt, minimum width=3.6cm, minimum height=1.35cm},
+  core/.style={draw=accent, very thick, rounded corners=5pt, fill=defbg, align=center, font=\small\bfseries, inner sep=7pt, minimum width=4.4cm, minimum height=1.1cm}
+]
+  \node[core]   (Core) at (0, 0)    {テンソル積 $\otimes$ と算術的局所-大域原理\\{\scriptsize\normalfont $\mathrm{Spec}(\mathbb{Z})$（素数 $p$ と無限素点 $\infty$）}};
+  \node[pillar] (TTG)  at (-4.6, 2.3) {\textbf{\color{primary}Balmer 流 TTG}\\{\scriptsize 第6〜9章：$D^{\mathrm{perf}}(\mathbb{Z}), D(\mathbb{Z})$}\\{\scriptsize $\{0,1\}$-値素イデアル・層化}};
+  \node[pillar] (Tan)  at ( 4.6, 2.3) {\textbf{\color{primary}淡中圏・モチーフ}\\{\scriptsize 第10〜11章：$\mathrm{Rep}_k(G), \mathrm{DAM}^{\mathrm{gm}}$}\\{\scriptsize 対称性群 $G$ と算術的ファイバー}};
+  \node[pillar] (Str)  at (-4.6,-2.3) {\textbf{\color{primary}Strassen 漸近スペクトル}\\{\scriptsize 第12章前段：$(\mathcal{R}, \oplus, \boxtimes, \le)$}\\{\scriptsize 実数値測度 $\phi: \mathcal{R} \to \mathbb{R}_{\ge 0}$}};
+  \node[pillar] (OAI)  at ( 4.6,-2.3) {\textbf{\color{accent}OpenAI 算術的テンソル幾何}\\{\scriptsize 第12章新展開（査読前）：$\mathcal{P}_2$}\\{\scriptsize 凸包半周長 $\Delta(I)$ と二誤差評価}};
+
+  \draw[<->, thick, primary] (Core) -- (TTG);
+  \draw[<->, thick, primary] (Core) -- (Tan);
+  \draw[<->, thick, primary] (Core) -- (Str);
+  \draw[<->, thick, accent]  (Core) -- (OAI);
+  \draw[<->, dashed, secondary] (TTG) -- node[above, font=\scriptsize] {モチーフの tt-幾何} (Tan);
+  \draw[<->, dashed, secondary] (Str) -- node[below, font=\scriptsize] {ユークリッド幾何・$2$-進合同} (OAI);
+  \draw[<->, dotted, inkgray] (TTG) -- node[left, font=\scriptsize, align=right] {$\{0,1\}$-値 $\leftrightarrow$\\実数値の連続化} (Str);
+\end{tikzpicture}%
+}
+\caption{本書が案内した4つの「算術的テンソル幾何学」の全体見取り図。圏論的スペクトル（上段）と漸近スペクトル・二誤差評価（下段）が、テンソル積と局所-大域原理を軸に呼応している。}\label{c12:fig:atg-landscape}
+\end{figure}
 
 
 \section{さらに学ぶためのロードマップ（論文・専門書案内）}\label{c12:sec:roadmap}
@@ -200,7 +357,8 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
   \item \textbf{漸近スペクトルとテンソル計算複雑性を探求する}:
   \begin{itemize}
     \item Volker Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. \textbf{384} (1988), 102–152（第12章定理~\ref{c12:thm:strassen} の原論文）。
-    \item Avi Wigderson and Jeroen Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions} (2023 サーベイ講義録；漸近スペクトルを現代的視点から明快に解説した名著)。
+    \item Avi Wigderson and Jeroen Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), 199--331（漸近スペクトルを現代的視点から明快に解説した決定版サーベイ；\cite{WigdersonZuiddam2026}）。
+    \item OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}（2026年11月24日）および \emph{Arithmetic tensor geometry}（2026年12月11日）（いずれも査読前プレプリント・検証途上；\cite{OpenAI2026ETG, OpenAI2026ATG}。入門的解説として P.~Feng~\cite{Feng2026} も参照）。
   \end{itemize}
 \end{enumerate}
 整数環 $\mathbb{Z}$ の素因数分解から出発し、$\mathrm{Spec}(\mathbb{Z})$ の位相、導来圏と Balmer スペクトル、層化理論、淡中圏によるガロア群の復元、アルティン・モチーフの算術的ファイバー分解、そして Strassen の漸近スペクトルと積公式まで——読者はすでに、現代の「算術的テンソル幾何学」の広大な地図を自らの手に収めている。この地図を携えて、ぜひ未踏の数論と幾何のフロンティアへ一歩を踏み出してほしい。
@@ -240,6 +398,14 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
   \]
   を証明せよ。
   \item $N = 2$、$M = \begin{pmatrix} 2 & 0 \\ 2 & 4 \end{pmatrix}$ に対して、最大の $q + b$、最小の $B$、および上の不等式の両辺の具体的な数値を計算して検証せよ。
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Coppersmith–Winograd テンソルのカットランクと平面スペクトル上界]\label{c12:exer:cw-cut-rank}
+具体例~\ref{c12:ex:cw-gap} で導入した単位正三角形 $S = \{x, w, y\}$ 上の2つの3階テンソル $Y = D_{\{x,w,y\}}(d)$ および $U = \sum_{j=2}^d (e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1)$（$d \ge 2$）を考える。
+\begin{enumerate}
+  \item $U$ を「頂点 $x$ の空間 $k^d$」と「残り2頂点の空間 $k^d \otimes k^d$」へ平坦化した線形写像（$d \times d^2$ 行列）の各行ベクトル $e_1 \mapsto \sum_{j=2}^d e_j \otimes e_j$、$e_j \mapsto e_1 \otimes e_j + e_j \otimes e_1$（$j = 2, \dots, d$）が互いに交わらない台をもつ非零ベクトルであることを確認し、すべての非自明カットで $\operatorname{rank}(U) = \operatorname{rank}(Y) = d$ であることを示せ。
+  \item 具体例~\ref{c12:ex:cw-gap} の評価 $\mathcal{P}(U) \le \log_2(d-1) + \frac{3}{2}\log_2 3$ と $w(Y) = \frac{3}{2}\log_2 d$ について、$w(Y) > \mathcal{P}(U)$ が確実に成り立つ最小の整数 $d$ を求めよ。
 \end{enumerate}
 \end{exercise}
 
@@ -286,5 +452,20 @@ $\det(M)$ は非零整数であり $2^k \mid \det(M)$ なので、積公式（$\
     N \log_2 B + \frac{N}{2} \log_2 N \;=\; 2 \log_2 4 + \frac{2}{2} \log_2 2 \;=\; 2 \cdot 2 + 1 \cdot 1 \;=\; 5
   \]
   となる。確かに $3 \le 5$ が成り立っている（なお、各列の正確なノルムは $\|m_1\|_2 = \sqrt{8}$、$\|m_2\|_2 = 4$ であり、Hadamard 不等式自体は $|\det(M)| = 8 \le 4\sqrt{8} \approx 11.31$ を与えている）。
+\end{enumerate}
+\end{solution}
+
+\begin{solution}\label{c12:sol:cw-cut-rank}
+\begin{enumerate}
+  \item $U$ を頂点 $x$ の基底 $e_1, \dots, e_d$ で展開すると、
+  \[
+    U \;=\; e_1 \otimes \Bigl(\sum_{j=2}^d e_j \otimes e_j\Bigr) \;+\; \sum_{j=2}^d e_j \otimes (e_1 \otimes e_j + e_j \otimes e_1)
+  \]
+  となる。$k^d \otimes k^d$ の標準基底 $\{e_a \otimes e_b\}$ において、第1行の台は $\{(j, j) \mid 2 \le j \le d\}$、第 $j$ 行（$2 \le j \le d$）の台は $\{(1, j), (j, 1)\}$ である。これらはすべて非空かつ互いに素であるため、$d$ 本の行ベクトルは線形独立であり、カット $\{x\} \mid \{w, y\}$ に関する平坦化ランクは $d$ である。$U$ は3頂点に関して完全に対称なので、残り2つのカットでもランクは $d$ である。また $Y = \sum_{j=1}^d e_j \otimes e_j \otimes e_j$ の平坦化ランクも明らかに $d$ である。
+  \item 不等式 $\frac{3}{2}\log_2 d > \log_2(d - 1) + \frac{3}{2}\log_2 3$ は、両辺を $2$ 倍して $2$ のべきにとると
+  \[
+    d^3 \;>\; 27(d - 1)^2
+  \]
+  と同値である。小さい整数を順に調べると、$d = 25$ では $25^3 = 15625$ に対し $27 \cdot 24^2 = 15552$ となり $15625 > 15552$ が成り立つ。一方 $d = 24$ では $24^3 = 13824 < 27 \cdot 23^2 = 14283$ である。実際、$f(x) := x^3 - 27(x - 1)^2$ の導関数は $f'(x) = 3(x^2 - 18x + 18)$ であり、$2 \le x \le 16$ で単調減少、$x \ge 17$ で単調増加となるため、$2 \le d \le 24$ では $f(d) \le \max\{f(2), f(24)\} = \max\{-19, -459\} < 0$ が常に成り立つ。したがって求める最小の整数は $d = 25$ である。
 \end{enumerate}
 \end{solution}

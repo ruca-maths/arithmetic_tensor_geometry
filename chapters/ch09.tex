@@ -191,7 +191,7 @@ Barthel–Heard–Sanders~\cite{BHS2023} の主定理によれば、$\mathcal{T}
 \begin{theorem}[Neeman~\cite{Neeman1992} / Barthel–Heard–Sanders~\cite{BHS2023}：$D(\mathbb{Z})$ およびネータースキームの層化]\label{c9:thm:strat-z}
 \begin{enumerate}
   \item 整数環の大きな導来圏 $D(\mathbb{Z})$ は\textbf{層化されている}。すなわち、$D(\mathbb{Z})$ の局所化 $\otimes$-イデアル全体と、$\mathrm{Spec}(\mathbb{Z})$ の任意の部分集合全体（冪集合 $\mathfrak{P}(\mathrm{Spec}(\mathbb{Z}))$）との間には、Balmer–Favi 支持 $\mathrm{Supp}$ による包含を保つ1対1対応が存在する。
-  \item より一般に、任意のネーター可換環 $R$ の導来圏 $D(R)$、および任意のネータースキーム $X$ 上の擬連接層の導来圏 $D_{\mathrm{qc}}(X)$ は\textbf{層化されている}。
+  \item より一般に、任意のネーター可換環 $R$ の導来圏 $D(R)$、および任意のネータースキーム $X$ 上の準連接層の導来圏 $D_{\mathrm{qc}}(X)$ は\textbf{層化されている}。
 \end{enumerate}
 \end{theorem}
 
@@ -243,7 +243,21 @@ $\mathcal{K} := \mathcal{T}^c$ を本質的に小さい剛な tt-圏とする。
 は位相空間の\textbf{同相写像}である。特に $R = \mathbb{Z}$ では、ホモロジー的素イデアルも各素数 $p$ と $(0)$ によって完全に分類され、剰余体 $\kappa(\mathfrak{p})$（$\mathbb{Q}$ および $\mathbb{F}_p$）のホモロジー関手 $H_*(- \otimes_{\mathbb{Z}}^{\mathbf{L}} \kappa(\mathfrak{p}))$ の核として実現される。
 \end{proposition}
 
-これで第III部（算術的テンソル幾何学の本論：第7〜9章）が完了した。次章からの\textbf{第IV部（具体例・応用・発展編）} では、これまで築き上げたテンソル三角幾何学の視座を携えて、数論幾何のもう1つの巨大な柱である\textbf{淡中圏（Tannakian category）とガロワ群（第10章）}、\textbf{アルティンモチーフと動機的ガロワ群（第11章）}、そして最先端の\textbf{漸近スペクトルと2026年現在の算術的テンソル幾何学（第12章）} へと羽ばたく。
+米田埋め込み $h: \mathcal{K} \hookrightarrow \mathrm{mod}(\mathcal{K})$ と、3つのスペクトル $\mathrm{Spc}^h$・$\mathrm{Spc}$・$\mathrm{Spec}$ を結ぶ比較写像の全体像を図~\ref{c9:fig:spch-comparison} に示す。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=normal]
+  \mathcal{K} = D^{\mathrm{perf}}(R) \arrow[r, hook, "h\;(\text{米田埋め込み})"] &
+  \mathrm{mod}(\mathcal{K}) \\
+  \mathrm{Spc}^h\bigl(D^{\mathrm{perf}}(R)\bigr) \arrow[r, "\varphi", "\cong"'] &
+  \mathrm{Spc}\bigl(D^{\mathrm{perf}}(R)\bigr) \arrow[r, "\rho_R", "\cong"'] &
+  \mathrm{Spec}(R)
+\end{tikzcd}
+\caption{上段：小さな tt-圏 $\mathcal{K}$ の有限表示関手圏 $\mathrm{mod}(\mathcal{K})$ への米田埋め込み。下段：任意の可換環 $R$ におけるホモロジー的スペクトル・Balmer スペクトル・Zariski スペクトルの同相鎖（命題~\ref{c9:prop:spch-ring}）。}\label{c9:fig:spch-comparison}
+\end{figure}
+
+これで第III部（算術的テンソル幾何学の本論：第7〜9章）が完了した。次章からの\textbf{第IV部（具体例・応用・発展編）} では、これまで築き上げたテンソル三角幾何学の視座を携えて、数論幾何のもう1つの巨大な柱である\textbf{淡中圏（Tannakian category）とガロワ群（第10章）}、\textbf{アルティン・モチーフと動機的ガロワ群（第11章）}、そして最先端の\textbf{漸近スペクトルと2026年現在の算術的テンソル幾何学（第12章）} へと羽ばたく。
 
 
 \section{章末演習問題}\label{c9:sec:exercises}

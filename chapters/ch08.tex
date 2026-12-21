@@ -66,7 +66,26 @@ $(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathca
 したがって (1) より $\mathrm{Spc}(\mathcal{K}(U)) \xrightarrow{\cong} U$ が従う。
 \end{proof}
 
-\emph{(注意)} $\mathrm{Spec}(\mathbb{Z})$ や次節の $\mathrm{Spec}(\mathbb{Z}_p)$ のようにネーター位相空間（すべての開集合が準コンパクトな空間）では、任意の開集合 $U$ に対して命題~\ref{c8:prop:verdier-spc} (2) がそのまま成り立つ。
+命題~\ref{c8:prop:verdier-spc} における Verdier 局所化・冪等完備化と、Balmer スペクトルの開部分空間 $U \hookrightarrow \mathrm{Spc}(\mathcal{K})$ との対応を図~\ref{c8:fig:verdier-open} にまとめる。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=normal]
+  \mathcal{K}_Z \arrow[r, hook] &
+  \mathcal{K} \arrow[r, "q"] \arrow[rr, bend left=22, "\tilde{q}"] &
+  \mathcal{K}/\mathcal{K}_Z \arrow[r, hook, "\iota"] &
+  (\mathcal{K}/\mathcal{K}_Z)^\natural = \mathcal{K}(U) \\
+  &
+  \mathrm{Spc}(\mathcal{K}) &
+  \mathrm{Spc}(\mathcal{K}/\mathcal{K}_Z) \arrow[l, hook', "\mathrm{Spc}(q)"'] &
+  \mathrm{Spc}(\mathcal{K}(U)) \arrow[l, "\mathrm{Spc}(\iota)"', "\cong"] \arrow[ll, bend left=22, hook', "\mathrm{Spc}(\tilde{q})\;(\text{像 } U)"]
+\end{tikzcd}
+\caption{Verdier 局所化 $q$ と冪等完備化 $\iota$ が誘導する Balmer スペクトルの開埋め込み（命題~\ref{c8:prop:verdier-spc}）。冪等完備化 $\iota$ はスペクトルを変えず同相を誘導する。}\label{c8:fig:verdier-open}
+\end{figure}
+
+\begin{remark}[ネーター位相空間における開集合]\label{c8:rem:noetherian-open}
+$\mathrm{Spec}(\mathbb{Z})$ や次節の $\mathrm{Spec}(\mathbb{Z}_p)$ のようにネーター位相空間（すべての開集合が準コンパクトな空間）では、任意の開集合 $U$ に対して命題~\ref{c8:prop:verdier-spc} (2) がそのまま成り立つ。
+\end{remark}
 
 
 \section{離散付値環 $\mathbb{Z}_p$ のテンソル三角幾何}\label{c8:sec:zp}
@@ -239,12 +258,12 @@ Balmer スペクトル $\mathrm{Spc}$ & $1$ 点空間 $\{(0)\}$ & $2$ 点空間 
 \caption{標数 $0$（$\mathbb{Q}_p$）・混合標数（$\mathbb{Z}_p$）・正標数モジュラー表現（$\mathbb{F}_q G$）における Balmer スペクトルの比較。}\label{c8:tab:three-worlds}
 \end{table}
 
-\section{（発展コラム）非剛な圏におけるスペクトル膨張：$\mathbb{Z}_p$ 上の擬連接複体}\label{c8:sec:column}
+\section{（発展コラム）非剛な圏におけるスペクトル膨張：$\mathbb{Z}_p$ 上の準連接複体}\label{c8:sec:column}
 本章まで我々が扱ってきた $D^{\mathrm{perf}}(R)$ や $\mathrm{stmod}(\mathbb{F}_q G)$ は、すべての対象が双対可能である\textbf{剛な tt-圏}であった。剛な圏では第6章演習~\ref{c6:exer:rigid-radical} よりすべての厚 $\otimes$-イデアルが自動的に根基となり、$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}_p))$ はわずか 2点の Sierpiński 空間に美しく収まった。
 
-では、「剛性（すべての対象が双対可能であること）」を外したら何が起こるだろうか？たとえば $D^{\mathrm{perf}}(\mathbb{Z}_p)$ よりも少し大きい圏——有限生成とは限らない $\mathbb{Z}_p$-加群の有界導来圏や、$\mathbb{Z}_p$ 上の擬連接複体の特定の非剛な tt-部分圏——を考えると、状況は一変する。双対をもたない「無限階数」や「非コンパクト」な対象（たとえば $\mathbb{Q}_p$ 自身や $p$ 進完備化・ねじれ加群 $\mathbb{Q}_p/\mathbb{Z}_p$ の無限直和など）が圏に入ることで、テンソル積に対する振る舞いが劇的に細分化し、\textbf{Balmer スペクトル $\mathrm{Spc}$ の点（素 $\otimes$-イデアル）が元の $\mathrm{Spec}(\mathbb{Z}_p)$ の 2点から爆発的に膨張する現象（スペクトル膨張）} が生じる。
+では、「剛性（すべての対象が双対可能であること）」を外したら何が起こるだろうか？たとえば $D^{\mathrm{perf}}(\mathbb{Z}_p)$ よりも少し大きい圏——有限生成とは限らない $\mathbb{Z}_p$-加群の有界導来圏や、$\mathbb{Z}_p$ 上の準連接複体の特定の非剛な tt-部分圏——を考えると、状況は一変する。双対をもたない「無限階数」や「非コンパクト」な対象（たとえば $\mathbb{Q}_p$ 自身や $p$ 進完備化・ねじれ加群 $\mathbb{Q}_p/\mathbb{Z}_p$ の無限直和など）が圏に入ることで、テンソル積に対する振る舞いが劇的に細分化し、\textbf{Balmer スペクトル $\mathrm{Spc}$ の点（素 $\otimes$-イデアル）が元の $\mathrm{Spec}(\mathbb{Z}_p)$ の 2点から爆発的に膨張する現象（スペクトル膨張）} が生じる。
 
-実際、近年の研究（非剛な tt-圏や $\mathbb{Z}_p$ 上の非コンパクト・擬連接複体圏の Balmer スペクトル解析）では、剛性を仮定しない tt-圏においては、比較写像 $\rho_{\mathcal{K}}$ が全単射から大きく外れ、無限個あるいは連続濃度の素 $\otimes$-イデアルが新たな「境界点」として現れることが示されている。これは逆に言えば、第6章〜第8章で築いた\textbf{「剛な tt-圏（コンパクト対象全体）」の世界がいかに奇跡的に制御された幾何学的舞台であるか}を浮き彫りにしている。次章（第9章）では、無限直和を許す「大きな導来圏」$D(\mathbb{Z})$ へと舞台を広げつつ、剛なコンパクト対象 $D^{\mathrm{perf}}(\mathbb{Z})$ の情報から大きな圏全体を制御する\textbf{層化（stratification）理論}を学んでいく。
+実際、近年の研究（非剛な tt-圏や $\mathbb{Z}_p$ 上の非コンパクト・準連接複体圏の Balmer スペクトル解析）では、剛性を仮定しない tt-圏においては、比較写像 $\rho_{\mathcal{K}}$ が全単射から大きく外れ、無限個あるいは連続濃度の素 $\otimes$-イデアルが新たな「境界点」として現れることが示されている。これは逆に言えば、第6章〜第8章で築いた\textbf{「剛な tt-圏（コンパクト対象全体）」の世界がいかに奇跡的に制御された幾何学的舞台であるか}を浮き彫りにしている。次章（第9章）では、無限直和を許す「大きな導来圏」$D(\mathbb{Z})$ へと舞台を広げつつ、剛なコンパクト対象 $D^{\mathrm{perf}}(\mathbb{Z})$ の情報から大きな圏全体を制御する\textbf{層化（stratification）理論}を学んでいく。
 
 
 \section{章末演習問題}\label{c8:sec:exercises}

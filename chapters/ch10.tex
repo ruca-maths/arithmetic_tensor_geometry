@@ -219,6 +219,23 @@ $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。こ
 \end{enumerate}
 \end{proof}
 
+淡中再構成定理（定理~\ref{c10:thm:tannaka}）が与える圏同値の可換三角形と、証明の3ステップにおける代数・余代数の流れを図~\ref{c10:fig:tannaka-reconst} にまとめる。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  \mathcal{C} \arrow[rr, "\widetilde{\omega}", "\simeq"'] \arrow[dr, "\omega"'] & &
+  \mathrm{Rep}_k\bigl(\mathrm{Aut}^\otimes(\omega)\bigr) \arrow[dl, "\omega_{\mathrm{for}}"] \\
+  & \mathbf{Vect}_k^{\mathrm{fd}} &
+\end{tikzcd}
+\hspace{1.8em}
+\begin{tikzcd}[column sep=normal, row sep=normal]
+  \langle X \rangle_{\mathrm{ab}} \arrow[r, "\simeq"] & \mathrm{Comod}^{\mathrm{fd}}(C_X) \arrow[d, "\varinjlim_X"] \\
+  \mathcal{C} \arrow[r, "\simeq"] & \mathrm{Comod}^{\mathrm{fd}}(A) = \mathrm{Rep}_k(G)
+\end{tikzcd}
+\caption{左：淡中再構成定理の可換三角形 $\omega_{\mathrm{for}} \circ \widetilde{\omega} \cong \omega$。右：単一対象が生成する部分圏 $\langle X \rangle_{\mathrm{ab}}$ の双対余代数 $C_X = E_X^\vee$ から帰納極限 $A = \varinjlim_X C_X$ によりホップ代数 $A = k[G]$ を構成する流れ。}\label{c10:fig:tannaka-reconst}
+\end{figure}
+
 \begin{example}[$\mathrm{Rep}_k(\mathbb{Z}/2\mathbb{Z})$ からのホップ代数の復元]\label{c10:ex:z2-hopf}
 \ref{c10:sec:idea} 節で見た $\mathcal{C} = \mathrm{Rep}_k(\mathbb{Z}/2\mathbb{Z})$（$\mathrm{char}(k) \neq 2$）と忘却関手 $\omega$ に対し、上の3ステップを具体的に計算しよう。
 \begin{enumerate}
@@ -257,7 +274,7 @@ $L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数�
 \begin{enumerate}
   \item \textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$}: 連結なスキーム $X$（例えば整数環の開部分スキーム $\mathrm{Spec}(\mathbb{Z}[1/N])$ や代数曲線）と幾何点 $\overline{x} \to X$ に対し、$X$ 上の有限エタール被覆の圏のファイバー関手から得られる副有限群が\textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$} である。$X = \mathrm{Spec}(K)$ のとき $\pi_1^{\text{ét}}(\mathrm{Spec}(K), \overline{x}) \cong \mathrm{Gal}(\overline{K}/K)$ となり、ガロア理論と位相幾何学の基本群が完全に統一される。
   \item \textbf{$p$ 進ガロア表現の淡中圏}: $p$ 進体 $\mathbb{Q}_p$ の絶対ガロア群 $G_{\mathbb{Q}_p} = \mathrm{Gal}(\overline{\mathbb{Q}}_p/\mathbb{Q}_p)$ の連続 $\mathbb{Q}_p$-線形表現のうち、良い幾何的性質をもつ部分圏（例えば\textbf{クリスタル表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{cris}}(G_{\mathbb{Q}_p})$ や \textbf{de Rham 表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{dR}}(G_{\mathbb{Q}_p})$）は中性淡中圏をなす。Fontaine の $p$ 進ホッジ理論では、これらの淡中圏が「許容フィルター付き $\varphi$-加群」などの純粋に線形代数的な淡中圏と同値であることが示され、テンソル自己同型群として $p$ 進的な対称性が精密に解析される。
-  \item \textbf{モチーフと動機的ガロア群（第11章への橋渡し）}: Grothendieck が夢見た「純モチーフの圏」や、現代数論で確立された「$\mathbb{Z}$ 上の\textbf{混合テイトモチーフ（mixed Tate motives）} の圏 $\mathrm{MTM}(\mathbb{Z})$」は、Betti コホモロジーや de Rham コホモロジーをファイバー関手とする中性淡中圏をなす。その淡中群 $G_{\mathrm{mot}} = \mathrm{Aut}^\otimes(\omega)$ こそが\textbf{動機的ガロア群（motivic Galois group）} であり、多重ゼータ値や $L$-関数の特殊値の背後に潜む隠れた対称性を支配している。次章（第11章）では、いよいよこの\textbf{アルティンモチーフと動機的ガロア群}の具体的な計算へ踏み込む。
+  \item \textbf{モチーフと動機的ガロア群（第11章への橋渡し）}: Grothendieck が夢見た「純モチーフの圏」や、現代数論で確立された「$\mathbb{Z}$ 上の\textbf{混合テイトモチーフ（mixed Tate motives）} の圏 $\mathrm{MTM}(\mathbb{Z})$」は、Betti コホモロジーや de Rham コホモロジーをファイバー関手とする中性淡中圏をなす。その淡中群 $G_{\mathrm{mot}} = \mathrm{Aut}^\otimes(\omega)$ こそが\textbf{動機的ガロア群（motivic Galois group）} であり、多重ゼータ値や $L$-関数の特殊値の背後に潜む隠れた対称性を支配している。次章（第11章）では、いよいよこの\textbf{アルティン・モチーフと動機的ガロア群}の具体的な計算へ踏み込む。
 \end{enumerate}
 
 

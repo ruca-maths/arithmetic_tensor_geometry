@@ -357,7 +357,17 @@ $\mathcal{K} = D^{\mathrm{perf}}(R)$ のとき、$\mathrm{End}_{D^{\mathrm{perf}
 \[
 x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \mathcal{P}(\mathfrak{p}) \iff K(x)_{\mathfrak{p}} \not\simeq 0 \iff x \in \mathfrak{p}
 \]
- となるため、\textbf{$\rho_R \circ f_R = \mathrm{id}_{\mathrm{Spec}(R)}$} が任意の可換環 $R$ で常に成り立つ！さらに環準同型（特に局所化 $R \to R_{\mathfrak{p}}$）に対して、比較写像は次の可換図式（図~\ref{c7:fig:rho-nat}）を満たす。
+ となるため、\textbf{$\rho_R \circ f_R = \mathrm{id}_{\mathrm{Spec}(R)}$} が任意の可換環 $R$ で常に成り立つ（図~\ref{c7:fig:comparison-iso}）！特に $f_R$ が全射（すなわち $\mathrm{Spc}(D^{\mathrm{perf}}(R))$ のすべての素 $\otimes$-イデアルが $\mathcal{P}(\mathfrak{p})$ の形）であれば、$f_R$ と $\rho_R$ は互いに逆な同相写像となる。さらに環準同型（特に局所化 $R \to R_{\mathfrak{p}}$）に対して、比較写像は次の可換図式（図~\ref{c7:fig:rho-nat}）を満たす。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=5.5em, row sep=large]
+  \mathrm{Spec}(R) \arrow[r, "f_R"] \arrow[rr, bend right=26, "\mathrm{id}_{\mathrm{Spec}(R)}"'] &
+  \mathrm{Spc}\bigl(D^{\mathrm{perf}}(R)\bigr) \arrow[r, "\rho_R"] &
+  \mathrm{Spec}(R)
+\end{tikzcd}
+\caption{普遍写像 $f_R\colon \mathfrak{p} \mapsto \mathcal{P}(\mathfrak{p})$（補題~\ref{c7:lem:supph}）と比較写像 $\rho_R\colon \mathcal{P} \mapsto \{x \mid K(x) \notin \mathcal{P}\}$（定義~\ref{c7:def:rho}）の合成 $\rho_R \circ f_R = \mathrm{id}_{\mathrm{Spec}(R)}$。定理~\ref{c7:thm:ntb} により、任意の可換環 $R$ で両写像は互いに逆な同相写像を与える。}\label{c7:fig:comparison-iso}
+\end{figure}
 
 \begin{figure}[!htbp]
 \centering
