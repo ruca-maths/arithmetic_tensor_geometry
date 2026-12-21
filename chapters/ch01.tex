@@ -604,7 +604,7 @@ $R$ を可換環、$I \subseteq R$ をイデアル、$M$ を $R$-加群とする
 % ============================================================
 \section{完全列・右完全性・自由加群・射影加群・平坦加群の入口}\label{c1:sec:exact}
 
-加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する（可換環上の加群・テンソル積・平坦性の標準的解説は \cite{AtiyahMacdonald} も参照）。
+加群の構造を調べるうえで最も基本的な手法は、加群 $M$ を部分加群 $M'$ と商加群 $M'' = M/M'$ に分解することである。では、この分解をテンソル積 $- \otimes_R N$ に通したとき、分解の構造はそのまま保たれるのだろうか。本節ではホモロジー代数（第4章）への最初の橋渡しとして、完全列とテンソル積の\textbf{右完全性}を厳密に証明し、左完全性の破れから\textbf{平坦加群}という重要なクラスを導入する（可換環上の加群・テンソル積・平坦性の標準的解説は \cite[Chapter~2]{AtiyahMacdonald} や、無料公開オンライン教材 The Stacks Project, Sections 10.12 (Tag 00CV)・10.39 (Tag 00HB) も参照）。
 
 \begin{definition}[完全列と短完全列]\label{c1:def:exact}\index{かんぜんれつ@完全列}\index{たんかんぜんれつ@短完全列}
 $R$-加群と $R$-線形写像の列
@@ -711,7 +711,7 @@ $0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightar
 $R$ を可換環、$N$ を $R$-加群とする。
 \begin{enumerate}
   \item \textbf{自由加群（free module）}：ある添字集合 $I$ に対して $N \cong \bigoplus_{i \in I} R$ であるとき、$N$ を\textbf{自由 $R$-加群}という（\ref{c1:subsec:modules} 項で示した通り、これは $N$ が基底をもつことと同値である）。
-  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。（注：射影加群は「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する。）
+  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。（注：射影加群は「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する；The Stacks Project, Section 10.77 (Tag 05CD) も参照。）
   \item \textbf{平坦加群（flat module）}：任意の単射 $R$-線形写像 $i: M' \hookrightarrow M$ に対して $i \otimes \mathrm{id}_N: M' \otimes_R N \to M \otimes_R N$ も単射になるとき（定理~\ref{c1:thm:right-exact} と合わせれば、任意の短完全列に対して $-\otimes_R N$ が短完全列を保つとき）、$N$ を\textbf{平坦 $R$-加群}という。なお、交換律（命題~\ref{c1:prop:tensor-props} (2)）による同型 $\tau_M: M \otimes_R N \xrightarrow{\;\cong\;} N \otimes_R M$ は $(\mathrm{id}_N \otimes i) \circ \tau_{M'} = \tau_M \circ (i \otimes \mathrm{id}_N)$ を満たすので、$i \otimes \mathrm{id}_N$ が単射であることと $\mathrm{id}_N \otimes i$ が単射であることは完全に同値である。
 \end{enumerate}
 \end{definition}

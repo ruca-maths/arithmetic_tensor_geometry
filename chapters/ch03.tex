@@ -2,7 +2,7 @@
 
 第1章では、異なる2つの素数 $p \neq q$ に対して $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/q\mathbb{Z} = 0$ となる一方、同じ素数同士では $\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z} \cong \mathbb{Z}/p\mathbb{Z}$ が生き残ることを見た。この現象は、素数 $p$ と $q$ を「ある幾何学的空間の上の異なる2点」とみなしたとき、最も自然に理解できる。
 
-本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite{AtiyahMacdonald} も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
+本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite[Chapters~1, 3]{AtiyahMacdonald} および The Stacks Project, Chapter 10 も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
 
 \takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録 A（A.1 節）にまとめている。}
 
@@ -241,7 +241,7 @@ U = \mathrm{Spec}(R) \setminus \bigcap_{f \in I} V(f) = \bigcup_{f \in I} \bigl(
 \end{itemize}
 したがって $\mathrm{Spec}(\mathbb{Z})$ の真閉部分集合は\textbf{「有限個の素数（閉点）の集合」} に限られる！そして点 $(0)$ の閉包は $\overline{\{(0)\}} = V(0) = \mathrm{Spec}(\mathbb{Z})$ であるから、$(0)$ は空間全体に広がる\textbf{唯一の生成点}である。
 
-ここで、整数 $n \in \mathbb{Z}$ を「空間 $\mathrm{Spec}(\mathbb{Z})$ 上の関数」とみなしてみよう。各点 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における「値の住処」として、剰余体 $\kappa(\mathfrak{p}) := \mathbb{Z}_{\mathfrak{p}}/\mathfrak{p}\mathbb{Z}_{\mathfrak{p}}$（閉点 $(p)$ では有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$、生成点 $(0)$ では有理数体 $\mathbb{Q}$）をとる。すると整数 $n \in \mathbb{Z}$ の点 $\mathfrak{p}$ での「値」は 
+ここで、整数 $n \in \mathbb{Z}$ を「空間 $\mathrm{Spec}(\mathbb{Z})$ 上の関数」とみなしてみよう。各点 $\mathfrak{p} \in \mathrm{Spec}(\mathbb{Z})$ における「値の住処」として、剰余体 $\kappa(\mathfrak{p}) := \mathbb{Z}_{\mathfrak{p}}/\mathfrak{p}\mathbb{Z}_{\mathfrak{p}}$（一般の定義は次節定義~\ref{c3:def:dvr-dedekind} (1) を参照；閉点 $(p)$ では有限体 $\mathbb{F}_p = \mathbb{Z}/p\mathbb{Z}$、生成点 $(0)$ では有理数体 $\mathbb{Q}$）をとる。すると整数 $n \in \mathbb{Z}$ の点 $\mathfrak{p}$ での「値」は 
 \[
 n((p)) := n \bmod p \in \mathbb{F}_p, \qquad n((0)) := n \in \mathbb{Q}
 \]
@@ -583,7 +583,7 @@ $(R, \mathfrak{m})$ を局所環とする。
   \[
     \mathrm{Spec}(\mathbb{Z}[1/6]) = \{(0)\} \cup \{(p)\mathbb{Z}[1/6] \mid p \ge 5 \text{ は素数}\}
   \]
-  であり、これは $\mathrm{Spec}(\mathbb{Z})$ の開部分空間 $D(6) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(2), (3)\}$ と同相である。閉集合は全体、空集合、および $p \ge 5$ の有限個の閉点からなる集合である。
+  であり、基本開集合の対応 $\iota_6^*(D(a/6^k)) = D(6a) \subseteq D(6)$ も保たれるため、これは $\mathrm{Spec}(\mathbb{Z})$ の開部分空間 $D(6) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(2), (3)\}$ と同相である。閉集合は全体、空集合、および $p \ge 5$ の有限個の閉点からなる集合である。
 \end{enumerate}
 \end{solution}
 

@@ -70,7 +70,7 @@ X \xrightarrow{\;f\;} Y \xrightarrow{\;\iota\;} \mathrm{Cone}(f) \xrightarrow{\;
 
 
 \section{三角圏の公理（TR1〜TR4）と三角関手}\label{c5:sec:triangulated}
-ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である（三角圏・導来圏の体系的解説は \cite{Weibel1994, Neeman2001} を参照）。
+ホモトピー圏 $K(R)$ における標準完全三角が満たす普遍的な性質を抽象化し、公理系として定式化したものが Verdier による\textbf{三角圏（triangulated category）} である（三角圏・導来圏の体系的解説は \cite[Chapter~10]{Weibel1994}, \cite[Chapters~1--2]{Neeman2001} および The Stacks Project, Chapter 13 を参照）。
 
 \begin{definition}[三角圏の公理 TR1〜TR4]\label{c5:def:triangulated}\index{さんかくけん@三角圏}\index{かんぜんさんかく@完全三角}
 加法圏 $\mathcal{T}$、自己圏同値 $\Sigma: \mathcal{T} \xrightarrow{\;\simeq\;} \mathcal{T}$（\textbf{シフト関手}）、および $\mathcal{T}$ 内の図式 
@@ -269,7 +269,7 @@ $D(R)$ の射は具体的に「屋根（roof / 分数）」として表される
 \[
 X \xleftarrow{\;s\;} W \xrightarrow{\;f\;} Y \qquad (s \in \mathrm{Qis})
 \]
- （形式的な分数 $f \circ s^{-1}$ と思う）の適切な同値類である。この分数表示がうまく機能する鍵は、$\mathrm{Qis}$ が「左・右の分数計算条件（Ore 条件）」を満たすことにある：任意の図式 $X \xrightarrow{f} Y \xleftarrow{s} W$（$s \in \mathrm{Qis}$）に対し、写像錐と TR3 を用いて $X \xleftarrow{t} V \xrightarrow{g} W$（$t \in \mathrm{Qis}$）で $f \circ t = s \circ g$（$K(R)$ での可換性）を満たすものが必ず存在する（実際、合成 $X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ の写像錐のシフト $V := \mathrm{Cone}(X \to \mathrm{Cone}(s))[-1]$ をとれば、$\mathrm{Cone}(s)$ が非輪状なので $V \to X$ が擬同型となる）。
+ （形式的な分数 $f \circ s^{-1}$ と思う）の適切な同値類である。この分数表示がうまく機能する鍵は、$\mathrm{Qis}$ が「左・右の分数計算条件（Ore 条件）」を満たすことにある：任意の図式 $X \xrightarrow{f} Y \xleftarrow{s} W$（$s \in \mathrm{Qis}$）に対し、写像錐と TR3 を用いて $X \xleftarrow{t} V \xrightarrow{g} W$（$t \in \mathrm{Qis}$）で $f \circ t = s \circ g$（$K(R)$ での可換性）を満たすものが必ず存在する（実際、合成 $X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ の写像錐のシフト $V := \mathrm{Cone}(X \to \mathrm{Cone}(s))[-1]$ をとれば、$\mathrm{Cone}(s)$ が非輪状なので $t: V \to X$ が擬同型となり、さらに完全三角の隣接射の合成 $V \xrightarrow{t} X \xrightarrow{f} Y \to \mathrm{Cone}(s)$ が $K(R)$ で $0$ となることから公理 (TR3) により $s \circ g = f \circ t$ を満たす射 $g: V \to W$ が誘導される。また $\mathrm{Qis}$ は恒等射を含み合成で閉じ、さらに等化子条件 $s \circ (f - g) = 0 \implies \exists t \in \mathrm{Qis},\; (f - g) \circ t = 0$ も同様に成り立つ；詳細は \cite[Section~10.3]{Weibel1994} 参照）。
 
 特に、\textbf{射影分解}と $D(R)$ の関係が極めて重要である。$P_\bullet \xrightarrow{\varepsilon} M[0]$ を $M$ の射影分解とすると、$\varepsilon$ は擬同型なので $D(R)$ において $P_\bullet \simeq M[0]$（同型！）となる。しかも、任意の鎖複体 $Y$ と下に有界な射影加群の複体 $P$ に対して、自然な写像 
 \[

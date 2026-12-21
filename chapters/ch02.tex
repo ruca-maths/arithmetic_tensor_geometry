@@ -4,7 +4,7 @@
 
 しかし第1章の証明を振り返ると、「普遍性から一意な同型が出る」「$-\otimes_R N$ の右完全性が成り立つ」「$\mathbb{Z}/p\mathbb{Z}$ は射影加群ではない」といった現象の背後には、加群に特有の計算を超えた\textbf{普遍的な構造の法則}が隠れていることに気づく。その法則を統一的に記述する言語こそが\textbf{圏論（category theory）}である。
 
-本章では、現代数学の共通言語である圏・関手・自然変換・米田の補題・随伴関手を必要最小限かつ厳密に導入する（圏論全般の標準的参考文献は \cite{MacLane1998}）。そして第1章の主役であったテンソル積を、\textbf{テンソル-Hom 随伴}および\textbf{対称モノイド圏}の枠組みへと昇格させ、さらに「双対可能対象（剛性）」が $\mathbf{Mod}_R$ において有限生成射影加群と完全に一致することを証明する。最後に、第4章以降のホモロジー代数の舞台となる\textbf{アーベル圏}の公理を導入して本章を締めくくる。
+本章では、現代数学の共通言語である圏・関手・自然変換・米田の補題・随伴関手を必要最小限かつ厳密に導入する（圏論全般の標準的参考文献は \cite{MacLane1998}、また初学向けの無料公開オンライン教科書として Leinster~\cite{Leinster2014}［Ch.~1 圏・関手・自然変換、Ch.~2 随伴、Ch.~4 米田の補題、Ch.~6 極限と随伴］も有用である）。そして第1章の主役であったテンソル積を、\textbf{テンソル-Hom 随伴}および\textbf{対称モノイド圏}の枠組みへと昇格させ、さらに「双対可能対象（剛性）」が $\mathbf{Mod}_R$ において有限生成射影加群と完全に一致することを証明する。最後に、第4章以降のホモロジー代数の舞台となる\textbf{アーベル圏}の公理を導入して本章を締めくくる。
 
 \takeaway{本章の前提知識}{第1章（\ref{c1:sec:ring-module}〜\ref{c1:sec:exact} 節：可換環・体・イデアル・商環、$R$-加群、$R$-線形写像、テンソル積 $M \otimes_R N$、命題~\ref{c1:prop:tensor-props} の基本性質、短完全列、自由・射影・平坦加群）。}
 
@@ -288,7 +288,7 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
 \end{enumerate}
 \end{proof}
 
-命題~\ref{c2:prop:hom-exact} とテンソル-Hom 随伴（定理~\ref{c2:thm:tensor-hom}）を合わせると、「任意の短完全列 $0 \to M' \to M \to M'' \to 0$ に $-\otimes_R N$ を施した列が右完全であること」は、「任意の $P$ に対し $\mathrm{Hom}_R(-, \mathrm{Hom}_R(N, P))$ を施した列が左完全であること」と完全に同値になり、第1章の定理~\ref{c1:thm:right-exact} が圏論的な一般原理（\textbf{左随伴関手は右完全性を保つ}）の直接の帰結として理解できる。
+命題~\ref{c2:prop:hom-exact} とテンソル-Hom 随伴（定理~\ref{c2:thm:tensor-hom}）を合わせると、「任意の短完全列 $0 \to M' \to M \to M'' \to 0$ に $-\otimes_R N$ を施した列が右完全であること」は、「任意の $P$ に対し $\mathrm{Hom}_R(-, \mathrm{Hom}_R(N, P))$ を施した列が左完全であること」と完全に同値になり、第1章の定理~\ref{c1:thm:right-exact} が圏論的な一般原理（\textbf{左随伴関手は右完全性を保つ}；\cite[Ch.~6, \S 6.3]{Leinster2014}）の直接の帰結として理解できる。
 
 % ============================================================
 \section{対称モノイド圏と剛性（双対可能対象）}\label{c2:sec:monoidal}
@@ -365,7 +365,7 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
   \caption{対称モノイド圏の五角形公理 (a) と六角形公理 (b)。いずれの図式においても、2つの経路の合成が一致することが要求される。}\label{c2:fig:coherence}
 \end{figure}
 
-\textbf{図~\ref{c2:fig:coherence} の読み方}：五角形公理と六角形公理（および定義~\ref{c2:def:smc} の三角形公理・対称性公理）は、「3個以上の対象をテンソル積で掛け合わせたり並べ替えたりするとき、\textbf{因子の同じ置換を誘導する限り}、どの順番で結合律子・単位律子・対称律子を適用しても最終的な正準同型射がただ一つに決まる」という整合性（Mac Lane の整合定理~\cite[Ch.~XI, \S 1]{MacLane1998}）を保証するための条件である（同じ対象の入れ替え $\tau_{X, X}$ と恒等射 $\mathrm{id}_{X \otimes X}$ のように異なる置換に対応する射は一般には一致しない）。
+\textbf{図~\ref{c2:fig:coherence} の読み方}：五角形公理と六角形公理（および定義~\ref{c2:def:smc} の三角形公理・対称性公理）は、「3個以上の対象をテンソル積で掛け合わせたり並べ替えたりするとき、\textbf{因子の同じ置換を誘導する限り}、どの順番で結合律子・単位律子・対称律子を適用しても最終的な正準同型射がただ一つに決まる」という整合性（Mac Lane の整合定理~\cite[Ch.~VII, \S 2; Ch.~XI, \S 1]{MacLane1998}）を保証するための条件である（同じ対象の入れ替え $\tau_{X, X}$ と恒等射 $\mathrm{id}_{X \otimes X}$ のように異なる置換に対応する射は一般には一致しない）。
 
 \begin{example}[対称モノイド圏の基本例]\label{c2:ex:smc}
 \mbox{}
@@ -543,11 +543,11 @@ $\mathcal{A}$ を加法圏、$f: X \to Y$ を $\mathcal{A}$ の射とする。
 \end{definition}
 
 \begin{remark}[アーベル圏の公理と準同型定理]\label{c2:rem:ab1-ab2}
-加法圏において上の2条件は、Grothendieck の原公理 \textbf{(AB1)}（すべての射が核および余核をもつ）および \textbf{(AB2)}（任意の射 $f: X \to Y$ に対して余像 $\mathrm{coim}(f) := \mathrm{coker}(\ker(f))$ から圏論的像 $\mathrm{im}(f) := \ker(\mathrm{coker}(f))$ への標準射 $\mathrm{coim}(f) \xrightarrow{\;\cong\;} \mathrm{im}(f)$ が同型である）と同値である（\cite[\S 1.4]{Grothendieck1957}, \cite[Ch.~VIII, \S 3]{MacLane1998}, \cite{Weibel1994} 参照）。これによりアーベル圏では準同型定理が圏論的に成り立ち、$\mathbf{Mod}_R$ では $\mathrm{im}(f)$ は通常の像 $\mathrm{Im}(f)$ と一致する。
+加法圏において上の2条件は、Grothendieck の原公理 \textbf{(AB1)}（すべての射が核および余核をもつ）および \textbf{(AB2)}（任意の射 $f: X \to Y$ に対して余像 $\mathrm{coim}(f) := \mathrm{coker}(\ker(f))$ から圏論的像 $\mathrm{im}(f) := \ker(\mathrm{coker}(f))$ への標準射 $\mathrm{coim}(f) \xrightarrow{\;\cong\;} \mathrm{im}(f)$ が同型である）と同値である（\cite[\S 1.4]{Grothendieck1957}, \cite[Ch.~VIII, \S 3]{MacLane1998}, \cite{Weibel1994}、および無料公開教材 The Stacks Project, Definition 12.5.1 (Tag 0109)・R.~Vakil, \emph{The Rising Sea}, Section 1.6 参照）。これによりアーベル圏では準同型定理が圏論的に成り立ち、$\mathbf{Mod}_R$ では $\mathrm{im}(f)$ は通常の像 $\mathrm{Im}(f)$ と一致する。
 \end{remark}
 
 \begin{example}[アーベル圏の基本例]\label{c2:ex:abelian}
-$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、定義~\ref{c2:def:abelian} (4) の2条件も満たされる。
+$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し（単射性はテスト対象に $Z = R$ を、全射性は $W = N/\mathrm{Im}(f)$ をとると直ちに確かめられる）、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、定義~\ref{c2:def:abelian} (4) の2条件も満たされる。
 \end{example}
 
 \begin{remark}[アーベル圏ではない例]\label{c2:rem:not-abelian}
