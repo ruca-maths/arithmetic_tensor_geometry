@@ -39,7 +39,7 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
 入力となる圏 & 剛なテンソル三角圏 $(\mathcal{K}, \otimes, \mathbf{1})$ & 剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ \\
 追加データ & なし（圏の内部構造のみ） & ファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$（中性の場合） \\
 復元される対象 & 位相空間（Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$） & アフィン群スキーム $G = \mathrm{Aut}^\otimes(\omega)$ \\
-典型例（数論幾何） & $D^{\mathrm{perf}}(\mathbb{Z}) \leadsto \mathrm{Spec}(\mathbb{Z})$ & $\mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}}) \leadsto \mathrm{Gal}(\overline{K}/K)$ の代数包 \\
+典型例（数論幾何） & $D^{\mathrm{perf}}(\mathbb{Z}) \leadsto \mathrm{Spec}(\mathbb{Z})$ & $\mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}}) \leadsto \mathrm{Gal}(K^{\mathrm{sep}}/K)$ の代数包 \\
 再構成定理の核心 & 厚 $\otimes$-イデアル $\leftrightarrow$ トムソン部分集合 & 圏同値 $\mathcal{C} \simeq \mathrm{Rep}_k(\mathrm{Aut}^\otimes(\omega))$ \\
 \bottomrule
 \end{tabularx}
@@ -104,12 +104,12 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
 \begin{definition}[中性淡中圏・ファイバー関手・テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$]\label{c10:def:tannakian}\index{たんなかけん@淡中圏（Tannakian category）}\index{ふぁいばーかんしゅ@ファイバー関手}
 $k$ を体とする。
 \begin{enumerate}
-  \item \textbf{ファイバー関手（fiber functor）}: $(\mathcal{C}, \otimes, \mathbf{1})$ を剛な $k$-線形アーベル対称モノイド圏で $\mathrm{End}_{\mathcal{C}}(\mathbf{1}) \cong k$ を満たすものとする。$k$-線形な対称モノイド関手
+  \item \textbf{ファイバー関手（fiber functor）}: $(\mathcal{C}, \otimes, \mathbf{1})$ を本質的に小さい剛な $k$-線形アーベル対称モノイド圏で $\mathrm{End}_{\mathcal{C}}(\mathbf{1}) \cong k$ を満たすものとする。$k$-線形な対称モノイド関手
   \[
     \omega: \mathcal{C} \longrightarrow \mathbf{Vect}_k^{\mathrm{fd}}
   \]
   が\textbf{完全（exact）}（短完全列を短完全列へ移す）かつ\textbf{忠実（faithful）}（任意の $X, Y \in \mathcal{C}$ に対して $\mathrm{Hom}_{\mathcal{C}}(X, Y) \to \mathrm{Hom}_k(\omega(X), \omega(Y))$ が単射）であるとき、$\omega$ を $k$ 上の\textbf{ファイバー関手}という。
-  \item \textbf{中性淡中圏（neutral Tannakian category）}: 上記の条件を満たす剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ が、$k$ 上のファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ をもつとき、$(\mathcal{C}, \otimes)$（あるいはファイバー関手を明示して $(\mathcal{C}, \otimes, \omega)$）を $k$ 上の\textbf{中性淡中圏}という。（\emph{補足}：体 $k$ 自身の上にはファイバー関手が存在しないが、ある非空 $k$-スキーム $S$ 上の局所自由層圏へファイバー関手が存在する場合を一般の\textbf{淡中圏}という。）
+  \item \textbf{中性淡中圏（neutral Tannakian category）}: 上記の条件を満たす剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ が、$k$ 上のファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ をもつとき、$(\mathcal{C}, \otimes)$（あるいはファイバー関手を明示して $(\mathcal{C}, \otimes, \omega)$）を $k$ 上の\textbf{中性淡中圏}という。（\emph{補足}：体 $k$ 自身の上にはファイバー関手が存在しないが、ある非空 $k$-スキーム $S$ 上の有限階数局所自由層圏へファイバー関手が存在する場合を一般の\textbf{淡中圏}という。）
   \item \textbf{テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$}: 各可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対し、関手 $\omega_R: \mathcal{C} \to \mathbf{Mod}_R$ を $\omega_R(X) := \omega(X) \otimes_k R$ で定める。$\omega_R$ の\textbf{テンソル自然同型（tensor natural isomorphism）} $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ とは、各対象 $X \in \mathcal{C}$ ごとに $R$-線形自己同型 $\lambda_X: \omega(X) \otimes_k R \xrightarrow{\cong} \omega(X) \otimes_k R$ を与えた族 $\{\lambda_X\}_{X \in \mathcal{C}}$ であって、次の3条件を満たすものをいう：
   \begin{itemize}
     \item \textbf{自然性}: 任意の射 $f: X \to Y$ in $\mathcal{C}$ に対し、$\lambda_Y \circ (\omega(f) \otimes \mathrm{id}_R) = (\omega(f) \otimes \mathrm{id}_R) \circ \lambda_X$。
@@ -256,8 +256,8 @@ $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。こ
 \begin{example}[有限ガロア拡大 $L/K$ における $K$-エタール代数と $\mathrm{Gal}(L/K)$ の復元]\label{c10:ex:galois-tannaka}\index{がろあぐん@絶対 Galois 群}
 $L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数体 $k$ は標数 $0$（例えば $k = \mathbb{Q}$）とする。
 \begin{enumerate}
-  \item \textbf{Grothendieck のガロア理論（集合レベル）}: $L$ で分解する有限エタール $K$-代数（すなわち $E \otimes_K L \cong L^n$ を満たす有限次元可換 $K$-代数 $E$）の圏の反圏 $\mathbf{FEt}_{L/K}^{\mathrm{op}}$ に対し、ファイバー関手 $F(E) := \mathrm{Hom}_{K\text{-alg}}(E, L)$ を考えると、$F$ の自己同型群 $\mathrm{Aut}(F)$ は $\mathrm{Gal}(L/K)$ と自然に同型になる。具体例として $K = \mathbb{Q}$、$L = \mathbb{Q}(\sqrt{2})$、$E = \mathbb{Q}[x]/(x^2 - 2) \cong \mathbb{Q}(\sqrt{2})$ をとると、$E \otimes_{\mathbb{Q}} L \cong L[x]/(x-\sqrt{2})(x+\sqrt{2}) \cong L \times L$ となり、$F(E) = \mathrm{Hom}_{\mathbb{Q}\text{-alg}}(E, L) = \{\iota_+, \iota_-\}$（$\iota_\pm(\sqrt{2}) = \pm\sqrt{2}$）は2点集合である。$F(E)$ の置換のうち $K$-代数準同型と整合するものが $\{\mathrm{id}, \sigma\}$（$\sigma(\sqrt{2}) = -\sqrt{2}$）すなわち $\mathrm{Gal}(\mathbb{Q}(\sqrt{2})/\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z}$ を復元する。
-  \item \textbf{淡中圏としての線形化（表現レベル）}: 上の幾何的対象を線形化し、$\mathrm{Spec}(K)_{\text{ét}}$ 上の有限次元 $k$-局所系であって $\mathrm{Spec}(L)$ 上で自明化されるもの全体の圏 $\mathcal{C} := \mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}})_{L}$ を考える（具体的には、有限次元 $k$-ベクトル空間 $V$ と、ファイバー積 $\mathrm{Spec}(L \otimes_K L)$ 上の定数層同型であってコサイクル条件を満たす降下データの組として純粋に幾何的に定義される。特に $k = K$ のときは、$V \otimes_K L$ 上の古典的なガロア降下データに一致する）。幾何点 $\overline{x}: \mathrm{Spec}(L) \to \mathrm{Spec}(K)$ での茎（ファイバー）をとる関手
+  \item \textbf{Grothendieck のガロア理論（集合レベル）}: $L$ で分解する有限エタール $K$-代数（すなわち $E \otimes_K L \cong L^n$ を満たす有限次元可換 $K$-代数 $E$）の圏の反圏 $\mathbf{FEt}_{L/K}^{\mathrm{op}}$ に対し、ファイバー関手 $F(E) := \mathrm{Hom}_{K\text{-alg}}(E, L)$ を考えると、$F$ の自己同型群 $\mathrm{Aut}(F)$ は $\mathrm{Gal}(L/K)$ と自然に同型になる。具体例として $K = \mathbb{Q}$、$L = \mathbb{Q}(\sqrt{2})$、$E = \mathbb{Q}[x]/(x^2 - 2) \cong \mathbb{Q}(\sqrt{2})$ をとると、$E \otimes_{\mathbb{Q}} L \cong L[x]/\bigl((x-\sqrt{2})(x+\sqrt{2})\bigr) \cong L \times L$ となり、$F(E) = \mathrm{Hom}_{\mathbb{Q}\text{-alg}}(E, L) = \{\iota_+, \iota_-\}$（$\iota_\pm(\sqrt{2}) = \pm\sqrt{2}$）は2点集合である。各 $E_1, E_2 \in \mathbf{FEt}_{L/K}$ の間のすべての $K$-代数準同型 $E_1 \to E_2$ に対する自然性（特に $E$ の自己同型 $\tau(\sqrt{2}) = -\sqrt{2}$ との可換性）を保つ $F$ の自然自己同型全体は、$F(E)$ 上の置換 $\{\mathrm{id}, \sigma\}$（$\sigma(\iota_\pm) = \iota_\mp$）と1対1に対応し、$\mathrm{Gal}(\mathbb{Q}(\sqrt{2})/\mathbb{Q}) \cong \mathbb{Z}/2\mathbb{Z}$ を復元する。
+  \item \textbf{淡中圏としての線形化（表現レベル）}: 上の幾何的対象を線形化し、$\mathrm{Spec}(K)_{\text{ét}}$ 上の有限次元 $k$-局所系であって $\mathrm{Spec}(L)$ 上で自明化されるもの全体の圏 $\mathcal{C} := \mathrm{Loc}_k(\mathrm{Spec}(K)_{\text{ét}})_{L}$ を考える（具体的には、有限次元 $k$-ベクトル空間 $V$ と、ファイバー積 $\mathrm{Spec}(L \otimes_K L)$ 上の定数層同型であってコサイクル条件を満たす降下データの組として純粋に幾何的に定義される。特に $k = K$ のときは、$V \otimes_K L$ 上の古典的なガロア降下データに一致する）。（$L \hookrightarrow K^{\mathrm{sep}}$ を固定した）幾何点 $\overline{x}: \mathrm{Spec}(K^{\mathrm{sep}}) \to \mathrm{Spec}(K)$ での茎（$\mathrm{Spec}(L)$ 上で自明化されるため、$L$-値点 $\mathrm{Spec}(L) \to \mathrm{Spec}(K)$ への引き戻しの大域切断と一致する）をとる関手
   \[
     \omega_{\overline{x}}: \mathcal{C} \longrightarrow \mathbf{Vect}_k^{\mathrm{fd}}
   \]
@@ -272,7 +272,7 @@ $L/K$ を有限ガロア拡大、$\Gamma := \mathrm{Gal}(L/K)$ とし、係数�
 \paragraph{エタール基本群・$p$ 進表現・動機的ガロア群への展望}
 具体例~\ref{c10:ex:galois-tannaka} の発想をさらに押し広げると、現代数論幾何の3つの中心概念が一望できる：
 \begin{enumerate}
-  \item \textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$}: 連結なスキーム $X$（例えば整数環の開部分スキーム $\mathrm{Spec}(\mathbb{Z}[1/N])$ や代数曲線）と幾何点 $\overline{x} \to X$ に対し、$X$ 上の有限エタール被覆の圏のファイバー関手から得られる副有限群が\textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$} である。$X = \mathrm{Spec}(K)$ のとき $\pi_1^{\text{ét}}(\mathrm{Spec}(K), \overline{x}) \cong \mathrm{Gal}(\overline{K}/K)$ となり、ガロア理論と位相幾何学の基本群が完全に統一される。
+  \item \textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$}: 連結なスキーム $X$（例えば整数環の開部分スキーム $\mathrm{Spec}(\mathbb{Z}[1/N])$ や代数曲線）と幾何点 $\overline{x} \to X$ に対し、$X$ 上の有限エタール被覆の圏のファイバー関手から得られる副有限群が\textbf{エタール基本群 $\pi_1^{\text{ét}}(X, \overline{x})$} である。$X = \mathrm{Spec}(K)$ のとき $\pi_1^{\text{ét}}(\mathrm{Spec}(K), \overline{x}) \cong \mathrm{Gal}(K^{\mathrm{sep}}/K)$ となり、ガロア理論と位相幾何学の基本群が完全に統一される。
   \item \textbf{$p$ 進ガロア表現の淡中圏}: $p$ 進体 $\mathbb{Q}_p$ の絶対ガロア群 $G_{\mathbb{Q}_p} = \mathrm{Gal}(\overline{\mathbb{Q}}_p/\mathbb{Q}_p)$ の連続 $\mathbb{Q}_p$-線形表現のうち、良い幾何的性質をもつ部分圏（例えば\textbf{クリスタル表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{cris}}(G_{\mathbb{Q}_p})$ や \textbf{de Rham 表現} $\mathrm{Rep}_{\mathbb{Q}_p}^{\mathrm{dR}}(G_{\mathbb{Q}_p})$）は中性淡中圏をなす。Fontaine の $p$ 進ホッジ理論では、これらの淡中圏が「許容フィルター付き $\varphi$-加群」などの純粋に線形代数的な淡中圏と同値であることが示され、テンソル自己同型群として $p$ 進的な対称性が精密に解析される。
   \item \textbf{モチーフと動機的ガロア群（第11章への橋渡し）}: Grothendieck が夢見た「純モチーフの圏」や、現代数論で確立された「$\mathbb{Z}$ 上の\textbf{混合テイトモチーフ（mixed Tate motives）} の圏 $\mathrm{MTM}(\mathbb{Z})$」は、Betti コホモロジーや de Rham コホモロジーをファイバー関手とする中性淡中圏をなす。その淡中群 $G_{\mathrm{mot}} = \mathrm{Aut}^\otimes(\omega)$ こそが\textbf{動機的ガロア群（motivic Galois group）} であり、多重ゼータ値や $L$-関数の特殊値の背後に潜む隠れた対称性を支配している。次章（第11章）では、いよいよこの\textbf{アルティン・モチーフと動機的ガロア群}の具体的な計算へ踏み込む。
 \end{enumerate}

@@ -36,7 +36,7 @@ $k$ を体とする。有限次元 $k$-ベクトル空間上の3階テンソル 
 \end{enumerate}
 \end{definition}
 
-この定義のもとで、Strassen は関数解析の Gelfand 双対や代数幾何の Nullstellensatz にも匹敵する双対定理を証明した。
+3階テンソルの前順序付き半環 $\mathcal{R}$ は、Strassen の双対定理が要請する公理系（任意の非零テンソル $T \neq 0$ に対する $\langle 1 \rangle \le T$［非零成分を取り出す座標射影による制限］、任意の $T$ に対する有界性 $T \le \langle R(T) \rangle$、および自然数上の順序反射性 $\langle m \rangle \le \langle n \rangle \iff m \le n$［平坦化ランクの単調性から従う］）をすべて満たす。この枠組みのもとで、Strassen は関数解析の Gelfand 双対や代数幾何の Nullstellensatz にも匹敵する双対定理を証明した。
 
 \begin{theorem}[{Strassen の双対定理：\cite[Theorem 3.8]{Strassen1988}}]\label{c12:thm:strassen}\index{しゅとらっせんのそうついせい@Strassen の双対性定理}
 3階テンソルの前順序付き半環 $(\mathcal{R}, \oplus, \boxtimes, \le)$ の漸近スペクトル $X := X(\mathcal{R})$ は\textbf{空でないコンパクト Hausdorff 空間}である。さらに、自然な評価写像 $\Phi: \mathcal{R} \to C(X, \mathbb{R}_{\ge 0})$（$\Phi(T)(\phi) := \phi(T)$）は漸近制限順序を完全に特徴付ける：
@@ -344,19 +344,19 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
 \begin{enumerate}
   \item \textbf{テンソル三角幾何学（TTG）と層化理論を深める}:
   \begin{itemize}
-    \item Paul Balmer, \emph{The spectrum of prime ideals in tensor triangulated categories}, J. Reine Angew. Math. \textbf{588} (2005), 149–168（第6〜7章の原点となった記念碑的論文）。
-    \item Paul Balmer, \emph{Spectra, spectra, spectra — Tensor triangular spectra versus Zariski spectra of endomorphism rings}, Algebr. Geom. Topol. \textbf{10} (2010), 1521–1563（第7章の比較写像 $\rho_{\mathcal{K}}$ の明快な解説）。
-    \item Tobias Barthel, Drew Heard, and Beren Sanders, \emph{Stratification in tensor triangular geometry with applications to spectral Mackey functors}, Camb. J. Math. \textbf{11} (2023), 829–915（第9章の層化理論の現代的決定版）。
+    \item Paul Balmer, \emph{The spectrum of prime ideals in tensor triangulated categories}, J. Reine Angew. Math. \textbf{588} (2005), 149--168（第6〜7章の原点となった記念碑的論文；\cite{Balmer2005}）。
+    \item Paul Balmer, \emph{Spectra, spectra, spectra --- Tensor triangular spectra versus Zariski spectra of endomorphism rings}, Algebr. Geom. Topol. \textbf{10} (2010), 1521--1563（第7章の比較写像 $\rho_{\mathcal{K}}$ の明快な解説；\cite{Balmer2010}）。
+    \item Tobias Barthel, Drew Heard, and Beren Sanders, \emph{Stratification in tensor triangular geometry with applications to spectral Mackey functors}, Camb. J. Math. \textbf{11} (2023), 829--915（第9章の層化理論の現代的決定版；\cite{BHS2023}）。
   \end{itemize}
   \item \textbf{淡中圏・モチーフ・アルティン・モチーフの tt-幾何へ進む}:
   \begin{itemize}
-    \item Pierre Deligne and James S. Milne, \emph{Tannakian Categories}, Lecture Notes in Math. \textbf{900} (1982), 101–228（第10章の標準的リファレンス）。
-    \item Carlo Mazza, Vladimir Voevodsky, and Charles Weibel, \emph{Lecture Notes on Motivic Cohomology}, Clay Math. Monogr. \textbf{2} (2006)（第11章のモチーフ圏 $\mathrm{DM}$ の入門講義録）。
-    \item Paul Balmer and Martin Gallauer, \emph{The spectrum of Artin motives}, Trans. Amer. Math. Soc. \textbf{378} (2025), 1733–1754（arXiv:2401.02722；第11章の主定理の原論文）。
+    \item Pierre Deligne and James S. Milne, \emph{Tannakian Categories}, Lecture Notes in Math. \textbf{900} (1982), 101--228（第10章の標準的リファレンス；\cite{DeligneMilne1982}）。
+    \item Carlo Mazza, Vladimir Voevodsky, and Charles Weibel, \emph{Lecture Notes on Motivic Cohomology}, Clay Math. Monogr. \textbf{2} (2006)（第11章のモチーフ圏 $\mathrm{DM}$ の入門講義録；\cite{MazzaVoevodskyWeibel2006}）。
+    \item Paul Balmer and Martin Gallauer, \emph{The spectrum of Artin motives}, Trans. Amer. Math. Soc. \textbf{378} (2025), 1733--1754（arXiv:2401.02722；第11章の主定理の原論文；\cite{BalmerGallauer2024}）。
   \end{itemize}
   \item \textbf{漸近スペクトルとテンソル計算複雑性を探求する}:
   \begin{itemize}
-    \item Volker Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. \textbf{384} (1988), 102–152（第12章定理~\ref{c12:thm:strassen} の原論文）。
+    \item Volker Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. \textbf{384} (1988), 102--152（第12章定理~\ref{c12:thm:strassen} の原論文；\cite{Strassen1988}）。
     \item Avi Wigderson and Jeroen Zuiddam, \emph{Asymptotic spectra: theory, applications and extensions}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{63} (2026), 199--331（漸近スペクトルを現代的視点から明快に解説した決定版サーベイ；\cite{WigdersonZuiddam2026}）。
     \item OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}（2026年11月24日）および \emph{Arithmetic tensor geometry}（2026年12月11日）（いずれも査読前プレプリント・検証途上；\cite{OpenAI2026ETG, OpenAI2026ATG}。入門的解説として P.~Feng~\cite{Feng2026} も参照）。
   \end{itemize}
@@ -466,6 +466,6 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
   \[
     d^3 \;>\; 27(d - 1)^2
   \]
-  と同値である。小さい整数を順に調べると、$d = 25$ では $25^3 = 15625$ に対し $27 \cdot 24^2 = 15552$ となり $15625 > 15552$ が成り立つ。一方 $d = 24$ では $24^3 = 13824 < 27 \cdot 23^2 = 14283$ である。実際、$f(x) := x^3 - 27(x - 1)^2$ の導関数は $f'(x) = 3(x^2 - 18x + 18)$ であり、$2 \le x \le 16$ で単調減少、$x \ge 17$ で単調増加となるため、$2 \le d \le 24$ では $f(d) \le \max\{f(2), f(24)\} = \max\{-19, -459\} < 0$ が常に成り立つ。したがって求める最小の整数は $d = 25$ である。
+  と同値である。小さい整数を順に調べると、$d = 25$ では $25^3 = 15625$ に対し $27 \cdot 24^2 = 15552$ となり $15625 > 15552$ が成り立つ。一方 $d = 24$ では $24^3 = 13824 < 27 \cdot 23^2 = 14283$ である。実際、$f(x) := x^3 - 27(x - 1)^2$ の導関数は $f'(x) = 3(x^2 - 18x + 18)$ であり、その根は $x_\pm = 9 \pm 3\sqrt{7}$（$x_- \approx 1.06 < 2$、$x_+ \approx 16.94$）である。ゆえに $f$ は $[2, x_+]$ 上で単調減少、$[x_+, \infty)$ 上で単調増加となるため、$2 \le d \le 24$ では $f(d) \le \max\{f(2), f(24)\} = \max\{-19, -459\} < 0$ が常に成り立つ。したがって求める最小の整数は $d = 25$ である。
 \end{enumerate}
 \end{solution}

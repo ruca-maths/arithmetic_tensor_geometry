@@ -12,9 +12,9 @@
 
 代数多様体 $X$ には、Betti コホモロジー・de Rham コホモロジー・$\ell$ 進エタールコホモロジーなど、一見まったく異なるさまざまなコホモロジー理論が存在する。Grothendieck は、これらすべてのコホモロジー理論の背後に共通の「普遍的コホモロジー対象」——すなわち\textbf{モチーフ（motive）} のアーベル淡中圏 $\mathbf{MM}(F)$——が存在し、各コホモロジー理論はそのファイバー関手（実現関手）として統一されるという壮大な夢を描いた。
 
-しかし、$\mathbf{MM}(F)$ をアーベル圏として直接構成することは極めて難しい。そこで 1990 年代に Voevodsky~\cite{Voevodsky2000} が発想を転換し、アーベル圏の代わりに「混合モチーフの導来圏」に相当する\textbf{大きなテンソル三角圏 $\mathrm{DM}(F; k)$}（体 $F$ 上、係数可換環 $k$）を、滑らかな $F$-多様体と\textbf{有限対応（finite correspondence）} の圏から $\mathbb{A}^1$-ホモトピー不変性と Nisnevich（またはエタール）降下を課して直接構成した。
+しかし、$\mathbf{MM}(F)$ をアーベル圏として直接構成することは極めて難しい。そこで 1990 年代に Voevodsky~\cite{Voevodsky2000} が発想を転換し、アーベル圏の代わりに「混合モチーフの導来圏」に相当する\textbf{大きなテンソル三角圏 $\mathrm{DM}(F; k)$}（体 $F$ 上、係数可換環 $k$）を、滑らかな $F$-多様体と\textbf{有限対応（finite correspondence）} の圏から $\mathbb{A}^1$-ホモトピー不変性と Nisnevich 降下を課して直接構成した（以下、特に断らない限り $\mathrm{DM}(F; k)$ は Nisnevich 位相による版を指す；なお $\mathbb{Q} \subseteq k$ のときはエタール版と一致する）。
 \begin{itemize}
-  \item $\mathrm{DM}(F; k)$ は剛コンパクト生成 tt-圏（第9章定義~\ref{c9:def:rcg}）をなし、そのコンパクト対象全体がなす小さな剛 tt-圏を\textbf{幾何的モチーフの圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$} と記す。
+  \item 適切な仮定のもと（例えば $F$ が完全体であり、かつ $F$ の指数標数が $k$ で可逆であるとき）、$\mathrm{DM}(F; k)$ は剛コンパクト生成 tt-圏（第9章定義~\ref{c9:def:rcg}）をなし、そのコンパクト対象全体がなす小さな剛 tt-圏を\textbf{幾何的モチーフの圏 $\mathrm{DM}^{\mathrm{gm}}(F; k)$} と記す（なお、後述のアルティン・モチーフ圏 $\mathrm{DAM}(F; k)$ は任意の体 $F$ と任意の可換環 $k$ に対して剛コンパクト生成である）。
   \item 任意の滑らかな $F$-多様体 $X$ に対してモチーフ $M(X) \in \mathrm{DM}^{\mathrm{gm}}(F; k)$ が対応し、直積多様体はテンソル積 $M(X \times_F Y) \simeq M(X) \otimes M(Y)$ へ移る（単位対象は一点のモチーフ $\mathbf{1} = M(\mathrm{Spec}(F))$）。
   \item 各種コホモロジー実現（Betti・de Rham・$\ell$ 進エタールなど）は、$\mathrm{DM}^{\mathrm{gm}}(F; k)$ からの \textbf{tt-関手} として定式化される。
 \end{itemize}
@@ -91,7 +91,7 @@ $G$ を副有限群、$k$ を可換環とする。
 ここで、幾何学（アルティン・モチーフ）と表現論（絶対ガロア群の置換加群）が完全に一致する基本定理が成り立つ。
 
 \begin{theorem}[Voevodsky~\cite{Voevodsky2000} / Balmer–Gallauer~\cite{BalmerGallauer2024}：アルティン・モチーフと置換加群圏の同値]\label{c11:thm:dam-equiv}\index{もちーふ@モチーフ}
-任意の体 $F$（絶対ガロア群 $G_F := \mathrm{Gal}(F^{\mathrm{sep}}/F)$）および任意の可換環 $k$ に対し、自然な tt-同値
+任意の体 $F$（絶対ガロア群 $G_F := \mathrm{Gal}(F^{\mathrm{sep}}/F)$）および任意の可換環 $k$ に対し（Nisnevich 位相に基づく $\mathrm{DAM}^{\mathrm{gm}}(F; k)$ について）、自然な tt-同値
 \[
   \mathrm{DAM}^{\mathrm{gm}}(F; k) \;\xrightarrow{\;\simeq\;}\; K(G_F; k) \;=\; K^b(\mathrm{perm}(G_F; k))^\natural
 \]
@@ -100,7 +100,7 @@ $G$ を副有限群、$k$ を可換環とする。
 
 \emph{(同値の直観的仕組み)} 第10章具体例~\ref{c10:ex:galois-tannaka} で見た Grothendieck のガロア対応により、有限エタール $F$-スキームの圏は有限連続 $G_F$-集合の圏と圏同値であり、有限分離拡大 $\mathrm{Spec}(E)$ は有限 $G_F$-集合 $\mathrm{Hom}_F(E, F^{\mathrm{sep}}) \cong G_F/H$（$H = \mathrm{Gal}(F^{\mathrm{sep}}/E)$）に対応する。モチーフの構成において有限対応（finite correspondences）をとる操作は、0次元ではちょうど $G_F$-集合を $k$-線形化して置換加群 $k[G_F/H]$ を作る操作に一致し、$\mathbb{A}^1$-不変性も0次元では非自明な関係式を生まないため、有界複体のホモトピー圏（冪等完備化）として完全に同値となる。
 
-さらに、包含関手 $i: \mathrm{DAM}(F; k) \hookrightarrow \mathrm{DM}(F; k)$ は任意の直和を保つ充満忠実な tt-関手であり、その右随伴関手 $U$ は $U(\mathbf{1}_{\mathrm{DM}}) = U(i(\mathbf{1}_{\mathrm{DAM}})) \simeq \mathbf{1}_{\mathrm{DAM}}$ を満たす。したがって Balmer~\cite{Balmer2018} の全射性判定定理により、コンパクト対象への制限 $\mathrm{DAM}^{\mathrm{gm}}(F; k) \hookrightarrow \mathrm{DM}^{\mathrm{gm}}(F; k)$ は Balmer スペクトル間の\textbf{連続な全射}
+さらに、包含関手 $i: \mathrm{DAM}(F; k) \hookrightarrow \mathrm{DM}(F; k)$ は充満忠実な tt-関手であるから、コンパクト対象への制限 $i^{\mathrm{gm}}: \mathrm{DAM}^{\mathrm{gm}}(F; k) \hookrightarrow \mathrm{DM}^{\mathrm{gm}}(F; k)$ も充満忠実であり、特に射の $\otimes$-冪零性を自明に検出する（$i^{\mathrm{gm}}(f)^{\otimes n} = 0 \implies f^{\otimes n} = 0$）。したがって Balmer~\cite{Balmer2018} の全射性判定定理（射の $\otimes$-冪零性を検出する tt-関手は Balmer スペクトル間の全射を誘導する）により、$\mathrm{DAM}^{\mathrm{gm}}(F; k) \hookrightarrow \mathrm{DM}^{\mathrm{gm}}(F; k)$ は Balmer スペクトル間の\textbf{連続な全射}
 \[
   \mathrm{Spc}(\mathrm{DM}^{\mathrm{gm}}(F; k)) \;\twoheadrightarrow\; \mathrm{Spc}(\mathrm{DAM}^{\mathrm{gm}}(F; k)) \;\cong\; \mathrm{Spc}(K(G_F; k))
 \]
