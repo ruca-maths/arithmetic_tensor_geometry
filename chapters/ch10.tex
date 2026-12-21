@@ -2,14 +2,14 @@
 
 第III部（第7〜9章）では、Balmer のテンソル三角幾何学（TTG）を通じて、「三角圏のテンソル構造から\textbf{位相空間（スペクトル）}を復元する」理論を築き上げた。本章から始まる\textbf{第IV部（具体例・応用・発展編）}では、もう1つの巨大な算術的テンソル幾何の柱——「アーベル圏のテンソル構造から\textbf{対称性（群スキーム・ガロア群）}を復元する」\textbf{淡中圏（Tannakian category）} の理論へ進む。
 
-なぜテンソル積を知れば群が復元できるのだろうか。その鍵は、表現空間の間の「テンソル積を保つ自己同型」にある。本章では、アフィン群スキームとホップ代数の言葉から出発し、ファイバー関手と中性淡中圏を厳密に定義したうえで、\textbf{淡中再構成定理（Deligne–Milne）} の構造を解明する。そして最後に、ガロア理論・エタール基本群・$p$ 進表現・モチーフという現代数論の主役たちが、すべて「淡中圏のテンソル自己同型群」として統一的に捉えられる見通しを得る。
+なぜテンソル積を知れば群が復元できるのだろうか。その鍵は、表現空間の間の「テンソル積を保つ自己同型」にある。本章では、アフィン群スキームとホップ代数の言葉から出発し、ファイバー関手と中性淡中圏を厳密に定義したうえで、\textbf{淡中再構成定理（Deligne--Milne）} の構造を解明する。そして最後に、ガロア理論・エタール基本群・$p$ 進表現・モチーフという現代数論の主役たちが、すべて「淡中圏のテンソル自己同型群」として統一的に捉えられる見通しを得る。
 
 \takeaway{本章の前提知識}{第2章（剛な対称モノイド圏・双対可能対象・表現可能関手と米田の補題・アーベル圏）、第3章（アフィンスキーム）、第6〜9章（Balmer スペクトルとの比較）。}
 
 
 \section{テンソル構造から対称性（群）を復元する発想}\label{c10:sec:idea}
 
-\subsection{古典的淡中–Krein 双対の直観}
+\subsection{古典的淡中--Krein 双対の直観}
 群 $G$ が与えられたとき、その有限次元表現の全体 $\mathrm{Rep}_k(G)$ を考えることは標準的な操作である（なお第2章では無限次元表現も含めたが、本章では特に断らない限り $\mathrm{Rep}_k(G)$ は有限次元表現の圏を指す）。逆に、\textbf{表現の圏 $\mathcal{C} = \mathrm{Rep}_k(G)$ だけを手渡されたとき、元の群 $G$ を復元できるだろうか？}
 
 答えは「アーベル圏の構造だけでは不十分だが、\textbf{テンソル積 $\otimes$} と\textbf{忘却関手 $\omega: \mathrm{Rep}_k(G) \to \mathbf{Vect}_k^{\mathrm{fd}}$}（表現空間の基底ベクトル空間を取り出す関手）を併せて用いれば、$G$ を完全に復元できる」である。直観を最小の非自明な群 $\Gamma = \mathbb{Z}/2\mathbb{Z} = \{1, \sigma\}$（体 $k$ の標数は $2$ でないとする）で確かめよう。
@@ -23,7 +23,7 @@ $\Gamma = \mathbb{Z}/2\mathbb{Z}$ の既約表現は、自明表現 $\mathbf{1} 
   \]
   より \textbf{$c_2^2 = 1$}、すなわち $c_2 \in \{+1, -1\}$ の2通りしか残らない！こうして、テンソル積を保つ自然同型全体の群は $\{+1, -1\} \cong \mathbb{Z}/2\mathbb{Z}$ と完全に一致する。
 \end{itemize}
-このように、\textbf{「テンソル積の保存」は線形作用素の中から群の元（group-like element）だけを切り出す篩（ふるい）} として機能する。1938年に淡中忠郎がコンパクト群に対して示したこの原理（淡中–Krein 双対）を、Grothendieck・Saavedra Rivano~\cite{SaavedraRivano1972}・Deligne–Milne~\cite{DeligneMilne1982} が代数幾何学と圏論の言葉へ昇華させたものが\textbf{淡中圏の理論}である。
+このように、\textbf{「テンソル積の保存」は線形作用素の中から群の元（group-like element）だけを切り出す篩（ふるい）} として機能する。1938年に淡中忠郎がコンパクト群に対して示したこの原理（淡中--Krein 双対）を、Grothendieck・Saavedra Rivano~\cite{SaavedraRivano1972}・Deligne--Milne~\cite{DeligneMilne1982} が代数幾何学と圏論の言葉へ昇華させたものが\textbf{淡中圏の理論}である。
 
 
 \subsection{テンソル三角幾何学（TTG）と淡中理論の対比}
@@ -109,7 +109,7 @@ $k$ を体とする。
     \omega: \mathcal{C} \longrightarrow \mathbf{Vect}_k^{\mathrm{fd}}
   \]
   が\textbf{完全（exact）}（短完全列を短完全列へ移す）かつ\textbf{忠実（faithful）}（任意の $X, Y \in \mathcal{C}$ に対して $\mathrm{Hom}_{\mathcal{C}}(X, Y) \to \mathrm{Hom}_k(\omega(X), \omega(Y))$ が単射）であるとき、$\omega$ を $k$ 上の\textbf{ファイバー関手}という。
-  \item \textbf{中性淡中圏（neutral Tannakian category）}: 上記の条件を満たす剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ が、$k$ 上のファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ をもつとき、$(\mathcal{C}, \otimes)$（あるいはファイバー関手を明示して $(\mathcal{C}, \otimes, \omega)$）を $k$ 上の\textbf{中性淡中圏}という。（\emph{補足}：体 $k$ 自身の上にはファイバー関手が存在しないが、ある非空 $k$-スキーム $S$ 上の有限階数局所自由層圏へファイバー関手が存在する場合を一般の\textbf{淡中圏}という。）
+  \item \textbf{中性淡中圏（neutral Tannakian category）}: 上記の条件を満たす剛な $k$-線形アーベル対称モノイド圏 $(\mathcal{C}, \otimes, \mathbf{1})$ が、$k$ 上のファイバー関手 $\omega: \mathcal{C} \to \mathbf{Vect}_k^{\mathrm{fd}}$ をもつとき、$(\mathcal{C}, \otimes)$（あるいはファイバー関手を明示して $(\mathcal{C}, \otimes, \omega)$）を $k$ 上の\textbf{中性淡中圏}という。（なお、体 $k$ 自身の上ではなく非空 $k$-スキーム $S$ 上の有限階数局所自由層圏へファイバー関手が存在する場合を一般の\textbf{淡中圏}という。）
   \item \textbf{テンソル自己同型群関手 $\mathrm{Aut}^\otimes(\omega)$}: 各可換 $k$-代数 $R \in \mathbf{Alg}_k$ に対し、関手 $\omega_R: \mathcal{C} \to \mathbf{Mod}_R$ を $\omega_R(X) := \omega(X) \otimes_k R$ で定める。$\omega_R$ の\textbf{テンソル自然同型（tensor natural isomorphism）} $\lambda \in \mathrm{Aut}^\otimes(\omega)(R)$ とは、各対象 $X \in \mathcal{C}$ ごとに $R$-線形自己同型 $\lambda_X: \omega(X) \otimes_k R \xrightarrow{\cong} \omega(X) \otimes_k R$ を与えた族 $\{\lambda_X\}_{X \in \mathcal{C}}$ であって、次の3条件を満たすものをいう：
   \begin{itemize}
     \item \textbf{自然性}: 任意の射 $f: X \to Y$ in $\mathcal{C}$ に対し、$\lambda_Y \circ (\omega(f) \otimes \mathrm{id}_R) = (\omega(f) \otimes \mathrm{id}_R) \circ \lambda_X$。
@@ -176,7 +176,7 @@ $k$ を体とする。
 \end{proof}
 
 
-\section{淡中再構成定理（Deligne–Milne）}\label{c10:sec:reconst}
+\section{淡中再構成定理（Deligne--Milne）}\label{c10:sec:reconst}
 いよいよ本章の主定理である\textbf{淡中再構成定理}を述べ、その証明の骨格を3つのステップに分けて完全に追う。
 
 \begin{theorem}[{淡中再構成定理：Saavedra Rivano~\cite{SaavedraRivano1972} / \cite[Theorem 2.11]{DeligneMilne1982}}]\label{c10:thm:tannaka}\index{たんなかさいこうせい@淡中再構成定理}
@@ -192,7 +192,7 @@ $(\mathcal{C}, \otimes, \omega)$ を体 $k$ 上の中性淡中圏とする。こ
 \end{theorem}
 
 \begin{proof}
-（証明の骨子：Deligne–Milne の3ステップ構成）
+（証明の骨子：Deligne--Milne の3ステップ構成）
 \begin{enumerate}
   \item \textbf{ステップ1（単一対象が生成する部分圏と有限次元代数による表現）}: まず任意の対象 $X \in \mathcal{C}$ を固定し、$X$ の有限直和 $X^{\oplus n}$ の部分商（部分対象の商対象）全体がなす充満アーベル部分圏を $\langle X \rangle_{\mathrm{ab}} \subseteq \mathcal{C}$ とおく。$\omega$ は忠実完全であり有限次元 $k$-ベクトル空間に値をとるため、$\langle X \rangle_{\mathrm{ab}}$ の各対象 $Y$ の真の減少列は $\dim_k \omega(Y)$ 以下の長さで必ず停止し、したがって $\langle X \rangle_{\mathrm{ab}}$ のすべての対象は有限長（組成列をもつ）である。制限関手 $\omega|_{\langle X \rangle_{\mathrm{ab}}}$ の自己準同型環 $E_X := \mathrm{End}(\omega|_{\langle X \rangle_{\mathrm{ab}}})$ を考えると、任意の $\alpha \in E_X$ は $X$ 上の値 $\alpha_X \in \mathrm{End}_k(\omega(X))$ によって一意に決まる（$\langle X \rangle_{\mathrm{ab}}$ の任意の対象が $X^{\oplus n}$ の部分商であり、$\omega$ が完全なので $\alpha_Y$ は $\alpha_X$ から完全に決まるため）。したがって $E_X \hookrightarrow \mathrm{End}_k(\omega(X))$ は\textbf{有限次元 $k$-代数}である。
 

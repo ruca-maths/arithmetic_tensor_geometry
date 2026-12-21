@@ -4,7 +4,7 @@
 
 本章では、A. Grothendieck によって確立された現代代数幾何学・数論幾何学の出発点である\textbf{素スペクトル $\mathrm{Spec}(R)$} をゼロから構成する（可換環の局所化・素スペクトルの基礎は \cite[Chapters~1, 3]{AtiyahMacdonald} および The Stacks Project, Chapter 10 も参照）。可換環 $R$ の「素イデアル」を空間の「点」とみなし、ザリスキ位相と局所化による構造層 $\mathcal{O}_{\mathrm{Spec}(R)}$ を載せることで、整数環 $\mathbb{Z}$ は1次元の算術的曲線 $\mathrm{Spec}(\mathbb{Z})$ として、$p$ 進整数環 $\mathbb{Z}_p$ は2点空間として、多項式環 $\mathbb{Z}[T]$ は2次元の算術的曲面として立ち現れる。ここで築く「環の素イデアル $\leftrightarrow$ 空間の点」という辞書は、第6〜7章でテンソル三角圏の \textbf{Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$} を構成するときの直接の雛形となる。
 
-\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録 A（A.1 節）にまとめている。}
+\takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、平坦加群）、第2章（圏・共変/反変関手・具体圏 $\mathbf{CRing}$）。 \textbf{集合論的補題の参照}: 本章の一部（極大イデアルの存在など）では Zorn の補題を用いる。Zorn の補題の正確な定式化は付録~\ref{appA:chap}（\ref{appA:sec:zorn} 節）にまとめている。}
 
 
 \section{素イデアル・極大イデアルと積閉集合による局所化}\label{c3:sec:prime-loc}
@@ -488,6 +488,7 @@ g_j a = \sum_{i=1}^m c_i g_j a_i = \sum_{i=1}^m c_i g_i a_j = \left(\sum_{i=1}^m
   \node[base] (B5) at (5.4, -2.2) {$(5)$};
 
   % Intersections from curve to fibers
+  \draw[->, dashed, thick, primary] (Curve.south west) -- node[elbl, pos=0.55] {生成交点\\$(T^2+1)$} (F0.north);
   \draw[->, dashed, thick, primary] (Curve.south -| F2) -- node[elbl] {分岐\\$(2, T+1)$} (F2.north);
   \draw[->, dashed, thick, primary] (Curve.south -| F3) -- node[elbl] {1点交点\\$(3, T^2+1)$} (F3.north);
   \draw[->, dashed, thick, primary] (Curve.south east) -- node[elbl, pos=0.55] {2点交点\\$(5, T-2),\,(5, T-3)$} (F5.north);
@@ -616,7 +617,7 @@ $(R, \mathfrak{m})$ を局所環とする。
 \mbox{}
 \begin{enumerate}
   \item $u \in R^\times$ ならば $u$ を含むイデアルは $1_R = u^{-1}u$ を含むため $R$ 全体となり、真イデアル $\mathfrak{m}$ には含まれない。よって $R^\times \subseteq R \setminus \mathfrak{m}$。逆に $x \in R \setminus R^\times$ とすると単項イデアル $(x)$ は真イデアルなので、ある極大イデアルに含まれる。ところが $R$ の極大イデアルは $\mathfrak{m}$ のみなので $x \in (x) \subseteq \mathfrak{m}$。対偶をとって $R \setminus \mathfrak{m} \subseteq R^\times$ である。ゆえに $R \setminus \mathfrak{m} = R^\times$。
-  \item 注意・反例~\ref{c3:rem:non-hausdorff} より閉点は極大イデアルと一致するので、$\mathfrak{m}$ が唯一の閉点である。また $\mathfrak{m}$ を含む開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ をとると、$\mathfrak{m} \notin V(I)$ すなわち $I \not\subseteq \mathfrak{m}$ である。もし $I$ が真イデアルなら唯一の極大イデアル $\mathfrak{m}$ に含まれるはずなので矛盾し、$I = R$ が従う。よって $V(I) = \emptyset$ すなわち $U = \mathrm{Spec}(R)$ である。
+  \item 注意~\ref{c3:rem:non-hausdorff} より閉点は極大イデアルと一致するので、$\mathfrak{m}$ が唯一の閉点である。また $\mathfrak{m}$ を含む開集合 $U = \mathrm{Spec}(R) \setminus V(I)$ をとると、$\mathfrak{m} \notin V(I)$ すなわち $I \not\subseteq \mathfrak{m}$ である。もし $I$ が真イデアルなら唯一の極大イデアル $\mathfrak{m}$ に含まれるはずなので矛盾し、$I = R$ が従う。よって $V(I) = \emptyset$ すなわち $U = \mathrm{Spec}(R)$ である。
 \end{enumerate}
 \end{solution}
 

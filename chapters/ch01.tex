@@ -61,7 +61,7 @@
   \[
     (r + I)(s + I) := rs + I
   \]
-  が代表元の選び方によらず well-defined に定まる（実際、$r - r' \in I$ かつ $s - s' \in I$ ならば $rs - r's' = (r - r')s + r'(s - s') \in I$ である）。この加法と乗法によって $R/I$ は単位元 $1_R + I$ をもつ可換環となり、これを $I$ による\textbf{商環（剰余環）}という。特に元 $a \in R$ に対して $aR := \{ar \mid r \in R\}$ はイデアルをなす（単項イデアル $(a)$ とも書く）。
+  が代表元の選び方によらず well-defined に定まる（実際、$r - r' \in I$ かつ $s - s' \in I$ ならば $rs - r's' = (r - r')s + r'(s - s') \in I$ である）。この加法と乗法によって $R/I$ は単位元 $1_R + I$ をもつ可換環となり、これを $I$ による\textbf{商環（剰余環）}という。特に元 $a \in R$ に対して $aR := \{ar \mid r \in R\}$ はイデアルをなす（主イデアル（単項イデアル）$(a)$ とも書く）。
   \item \textbf{環準同型・環同型}：2つの可換環 $R, S$ の間の写像 $\varphi: R \to S$ が、すべての $r, s \in R$ に対して
   \[
     \varphi(r + s) = \varphi(r) + \varphi(s), \qquad \varphi(rs) = \varphi(r)\varphi(s), \qquad \varphi(1_R) = 1_S
@@ -400,7 +400,7 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
 \[
   M \otimes_R N \xleftarrow{\;\cong\;} \left(\bigoplus_{i \in I} R\right) \otimes_R \left(\bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \left(R \otimes_R \bigoplus_{j \in J} R\right) \xrightarrow{\;\cong\;} \bigoplus_{i \in I} \bigoplus_{j \in J} (R \otimes_R R) \xrightarrow{\;\cong\;} \bigoplus_{(i, j) \in I \times J} R.
 \]
-各段階の明示的な対応を追うと、純粋テンソル $e_i \otimes f_j$ はまさに $\bigoplus_{(i, j) \in I \times J} R$ の第 $(i, j)$ 成分のみが $1_R$ の標準元 $\delta_{(i, j)}$ に対応する。したがって \ref{c1:subsec:modules} 項の同値性より $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底である。特に $V, W$ が有限次元 $k$-ベクトル空間であれば $|I| = \dim_k V$、$|J| = \dim_k W$ より $|I \times J| = (\dim_k V)(\dim_k W)$ となり、次元公式が従う。
+各段階の明示的な対応を追うと、純粋テンソル $e_i \otimes f_j$ はまさに $\bigoplus_{(i, j) \in I \times J} R$ の第 $(i, j)$ 成分のみが $1_R$ の標準元 $\delta_{(i, j)}$ に対応する。したがって~\ref{c1:subsec:modules} 項の同値性より $\{e_i \otimes f_j\}_{(i, j) \in I \times J}$ は $M \otimes_R N$ の基底である。特に $V, W$ が有限次元 $k$-ベクトル空間であれば $|I| = \dim_k V$、$|J| = \dim_k W$ より $|I \times J| = (\dim_k V)(\dim_k W)$ となり、次元公式が従う。
 \end{proof}
 
 \subsection{（発展コラム）3階テンソルとスライス表示 — 第12章への布石}\label{c1:subsec:3-tensor}
@@ -711,10 +711,14 @@ $0 \longrightarrow M' \xrightarrow{\;i\;} M \xrightarrow{\;p\;} M'' \longrightar
 $R$ を可換環、$N$ を $R$-加群とする。
 \begin{enumerate}
   \item \textbf{自由加群（free module）}：ある添字集合 $I$ に対して $N \cong \bigoplus_{i \in I} R$ であるとき、$N$ を\textbf{自由 $R$-加群}という（\ref{c1:subsec:modules} 項で示した通り、これは $N$ が基底をもつことと同値である）。
-  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。（注：射影加群は「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する；The Stacks Project, Section 10.77 (Tag 05CD) も参照。）
+  \item \textbf{射影加群（projective module）}：ある $R$-加群 $N'$ が存在して直和 $N \oplus N'$ が自由 $R$-加群になるとき（すなわち $N$ が自由 $R$-加群の直和因子であるとき）、$N$ を\textbf{射影 $R$-加群}という。
   \item \textbf{平坦加群（flat module）}：任意の単射 $R$-線形写像 $i: M' \hookrightarrow M$ に対して $i \otimes \mathrm{id}_N: M' \otimes_R N \to M \otimes_R N$ も単射になるとき（定理~\ref{c1:thm:right-exact} と合わせれば、任意の短完全列に対して $-\otimes_R N$ が短完全列を保つとき）、$N$ を\textbf{平坦 $R$-加群}という。なお、交換律（命題~\ref{c1:prop:tensor-props} (2)）による同型 $\tau_M: M \otimes_R N \xrightarrow{\;\cong\;} N \otimes_R M$ は $(\mathrm{id}_N \otimes i) \circ \tau_{M'} = \tau_M \circ (i \otimes \mathrm{id}_N)$ を満たすので、$i \otimes \mathrm{id}_N$ が単射であることと $\mathrm{id}_N \otimes i$ が単射であることは完全に同値である。
 \end{enumerate}
 \end{definition}
+
+\begin{remark}[射影加群の持ち上げ性質による特徴付け]\label{c1:rem:proj-lifting}
+定義~\ref{c1:def:free-proj-flat} (2) の射影加群は、「任意の全射 $g: A \twoheadrightarrow B$ と任意の $R$-線形写像 $h: N \to B$ に対し $g \circ \tilde{h} = h$ を満たす $\tilde{h}: N \to A$ が存在する」という持ち上げ性質とも同値である。この同値性は第4章で射影分解を扱う際に改めて確認する（The Stacks Project, Section 10.77 (Tag 05CD) も参照）。
+\end{remark}
 
 これら3つのクラスの間には、次の明確な包含関係が成り立つ。
 

@@ -2,7 +2,7 @@
 
 第7章では、整数環 $\mathbb{Z}$ の完全複体圏に対し基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$（第7章定理~\ref{c7:thm:spc-z}）を証明し、素数全体が織りなす大域的スペクトルの全体像を掴んだ。現代数論では、この大域的空間 $\mathrm{Spec}(\mathbb{Z})$ を\textbf{ただ1つの素数 $p$ にズームイン}して調べる（局所化 $\mathbb{Z}_{(p)}$・$p$ 進完備化 $\mathbb{Z}_p$・剰余体 $\mathbb{F}_p$ への還元）ことと、各素数 $p$ での局所情報を再び大域へ貼り合わせる\textbf{局所-大域原理}が中心的な役割を果たす。
 
-本章では、第6章で予告した \textbf{Verdier 局所化（Verdier 商）} を厳密に導入し、Balmer スペクトルの開集合への制限と幾何学的局所化の対応を証明する。その上で、混合標数の離散付値環である \textbf{$p$ 進整数環 $\mathbb{Z}_p$} の 2点スペクトル、$\mathbb{Z}$ から各素数 $p$ への局所-大域原理、さらに\textbf{有限体 $\mathbb{F}_q$ 上の有限群表現圏（モジュラー表現論）} における Balmer スペクトル（Benson–Carlson–Rickard / Balmer の定理）へと進む。
+本章では、第6章で予告した \textbf{Verdier 局所化（Verdier 商）} を厳密に導入し、Balmer スペクトルの開集合への制限と幾何学的局所化の対応を証明する。その上で、混合標数の離散付値環である \textbf{$p$ 進整数環 $\mathbb{Z}_p$} の 2点スペクトル、$\mathbb{Z}$ から各素数 $p$ への局所-大域原理、さらに\textbf{有限体 $\mathbb{F}_q$ 上の有限群表現圏（モジュラー表現論）} における Balmer スペクトル（Benson--Carlson--Rickard / Balmer の定理）へと進む。
 
 \takeaway{本章の前提知識}{第3章（局所化・$\mathrm{Spec}(\mathbb{Z})$・離散付値環と $p$ 進整数環 $\mathbb{Z}_p$）、第5章（三角圏・厚部分圏・$D^{\mathrm{perf}}(R)$）、第6章（tt-圏・Balmer スペクトル・分類定理・反変関手性）、第7章（基本定理 $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$・比較写像・再構成定理）。}
 
@@ -20,7 +20,7 @@ $(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathca
     S_{\mathcal{J}} := \bigl\{s: a \to b \text{（}\mathcal{K}\text{ の射）} \;\big|\; \mathrm{Cone}(s) \in \mathcal{J}\bigr\}
   \]
   のすべての射を形式的に可逆にして得られる圏（対象は $\mathcal{K}$ と同じで、射は屋根図式 $a \xleftarrow{s} c \xrightarrow{f} b$（$s \in S_{\mathcal{J}}$）の同値類として与えられる）を \textbf{Verdier 商}といい、$\mathcal{K}/\mathcal{J}$ と記す。自然な商関手 $q: \mathcal{K} \to \mathcal{K}/\mathcal{J}$ は次の普遍性をもつ：任意の三角関手 $F: \mathcal{K} \to \mathcal{L}$ がすべての $x \in \mathcal{J}$ で $F(x) \simeq 0$ を満たすならば、$F$ は $q$ を通じてただ1つの三角関手 $\overline{F}: \mathcal{K}/\mathcal{J} \to \mathcal{L}$ に分解する（$F = \overline{F} \circ q$）。さらに $\mathcal{J}$ が厚 $\otimes$-イデアルなので $\mathcal{K}/\mathcal{J}$ は自然に tt-圏の構造をもち、$q$ は tt-関手となる。
-  \item \textbf{冪等完備化（idempotent completion / Karoubi 展開）$\mathcal{L}^\natural$}: 任意の加法圏 $\mathcal{L}$ に対し、対象を組 $(a, e)$（$a \in \mathcal{L}$、$e: a \to a$ は $e^2 = e$ を満たす冪等射）、射 $(a, e) \to (b, e')$ を $e' \circ f = f = f \circ e$ を満たす射 $f: a \to b$ として定まる圏を $\mathcal{L}^\natural$ と記す。$\mathcal{L}$ が三角圏（あるいは tt-圏）のとき、$\mathcal{L}^\natural$ も自然に三角圏（あるいは tt-圏）となり（Balmer–Schlichting~\cite{BalmerSchlichting2001}）、埋め込み $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$（$a \mapsto (a, \mathrm{id}_a)$）はすべての対象 $y \in \mathcal{L}^\natural$ がある $x \in \mathcal{L}$ の直和因子となる（$(a, e) \oplus (a, \mathrm{id}_a - e) \cong (a, \mathrm{id}_a)$）ような tt-関手である。
+  \item \textbf{冪等完備化（idempotent completion / Karoubi 展開）$\mathcal{L}^\natural$}: 任意の加法圏 $\mathcal{L}$ に対し、対象を組 $(a, e)$（$a \in \mathcal{L}$、$e: a \to a$ は $e^2 = e$ を満たす冪等射）、射 $(a, e) \to (b, e')$ を $e' \circ f = f = f \circ e$ を満たす射 $f: a \to b$ として定まる圏を $\mathcal{L}^\natural$ と記す。$\mathcal{L}$ が三角圏（あるいは tt-圏）のとき、$\mathcal{L}^\natural$ も自然に三角圏（あるいは tt-圏）となり（Balmer--Schlichting~\cite{BalmerSchlichting2001}）、埋め込み $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$（$a \mapsto (a, \mathrm{id}_a)$）はすべての対象 $y \in \mathcal{L}^\natural$ がある $x \in \mathcal{L}$ の直和因子となる（$(a, e) \oplus (a, \mathrm{id}_a - e) \cong (a, \mathrm{id}_a)$）ような tt-関手である。
 \end{enumerate}
 \end{definition}
 
@@ -89,7 +89,7 @@ $\mathrm{Spec}(\mathbb{Z})$ や次節の $\mathrm{Spec}(\mathbb{Z}_p)$ のよう
 
 
 \section{離散付値環 $\mathbb{Z}_p$ のテンソル三角幾何}\label{c8:sec:zp}
-整数環 $\mathbb{Z}$ を1つの素数 $p$ に局所化した $\mathbb{Z}_{(p)}$、およびさらに $p$ 進完備化した \textbf{$p$ 進整数環 $\mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$}（第3章~\ref{c3:sec:dvr-dedekind} 節）は、ともに\textbf{離散付値環（DVR）}——唯一の非零素イデアル $(p)$ をもつ単項イデアル整域（PID）——である。$\mathbb{Z}_p$ の分数体は \textbf{$p$ 進数体 $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$}（標数 $0$）、剰余体は\textbf{有限体 $\mathbb{F}_p = \mathbb{Z}_p/p\mathbb{Z}_p$}（標数 $p$）であり、$\mathbb{Z}_p$ は標数 $0$ と標数 $p$ を1つの環の中に橋渡しする\textbf{混合標数（mixed characteristic）} の最も基本的な舞台である。
+整数環 $\mathbb{Z}$ を1つの素数 $p$ に局所化した $\mathbb{Z}_{(p)}$、およびさらに $p$ 進完備化した \textbf{$p$ 進整数環 $\mathbb{Z}_p := \varprojlim_{n \ge 1} \mathbb{Z}/p^n\mathbb{Z}$}（第3章~\ref{c3:sec:dvr-dedekind} 節）は、ともに\textbf{離散付値環（DVR）}——唯一の非零素イデアル $(p)$ をもつ主イデアル整域（PID）——である。$\mathbb{Z}_p$ の分数体は \textbf{$p$ 進数体 $\mathbb{Q}_p = \mathbb{Z}_p[1/p]$}（標数 $0$）、剰余体は\textbf{有限体 $\mathbb{F}_p = \mathbb{Z}_p/p\mathbb{Z}_p$}（標数 $p$）であり、$\mathbb{Z}_p$ は標数 $0$ と標数 $p$ を1つの環の中に橋渡しする\textbf{混合標数（mixed characteristic）} の最も基本的な舞台である。
 
 \begin{theorem}[$\mathbb{Z}_p$ の Balmer スペクトルと Sierpiński 空間]\label{c8:thm:spc-zp}\index{ぴーしんせいすうかん@$p$ 進整数環 $\mathbb{Z}_p$}
 素数 $p$ に対し、$p$ 進整数環 $\mathbb{Z}_p$ の完全複体圏 $D^{\mathrm{perf}}(\mathbb{Z}_p)$ の Balmer スペクトルは、ちょうど2点からなる位相空間（\textbf{Sierpiński 空間}）である：
@@ -138,7 +138,9 @@ $\mathbb{Z}_p$ 上の完全複体圏は、標数 $0$（$\mathbb{Q}_p$ への局�
 \caption{離散付値環 $\mathbb{Z}_p$ 上の完全複体圏から、分数体 $\mathbb{Q}_p$（標数 $0$）への局所化と剰余体 $\mathbb{F}_p$（標数 $p$）への底変換（還元）。前者は開点 $(0)$ を、後者は閉点 $(p)$ を取り出す。}\label{c8:fig:zp-bridge}
 \end{figure}
 
-\emph{(注)} 局所化 $\mathbb{Z}_{(p)}$ と $p$ 進完備化 $\mathbb{Z}_p$ の Balmer スペクトルは、位相空間としてはどちらも同じ 2点 Sierpiński 空間 $\{(0) \leadsto (p)\}$ であり、底変換 $-\otimes_{\mathbb{Z}_{(p)}}^{\mathbf{L}} \mathbb{Z}_p$ は $\mathrm{Spc}$ 上に位相同型を誘導する。一方、構造層（自己準同型環 $\mathrm{End}(\mathbf{1})$）のレベルでは $\mathbb{Z}_{(p)} \subsetneq \mathbb{Z}_p$ と完備化による差が明瞭に刻まれる。
+\begin{remark}[局所化 $\mathbb{Z}_{(p)}$ と完備化 $\mathbb{Z}_p$ のスペクトルと構造層の違い]\label{c8:rem:zp-vs-zloc}
+局所化 $\mathbb{Z}_{(p)}$ と $p$ 進完備化 $\mathbb{Z}_p$ の Balmer スペクトルは、位相空間としてはどちらも同じ 2点 Sierpiński 空間 $\{(0) \leadsto (p)\}$ であり、底変換 $-\otimes_{\mathbb{Z}_{(p)}}^{\mathbf{L}} \mathbb{Z}_p$ は $\mathrm{Spc}$ 上に位相同型を誘導する。一方、構造層（自己準同型環 $\mathrm{End}(\mathbf{1})$）のレベルでは $\mathbb{Z}_{(p)} \subsetneq \mathbb{Z}_p$ と完備化による差が明瞭に刻まれる。
+\end{remark}
 
 
 \section{局所-大域原理の tt-幾何学的表現}\label{c8:sec:local-global}
@@ -149,7 +151,7 @@ tt-圏の言葉では、これは\textbf{局所化関手の族が保存的（con
   \item 関手の族 $\{F_i: \mathcal{K} \to \mathcal{L}_i\}_{i \in I}$ が\textbf{保存的（conservative）} であるとは、「すべての $i \in I$ で $F_i(a) \simeq 0 \implies a \simeq 0$」が成り立つこと（同値に、すべての $i$ で $F_i(f)$ が同型 $\implies f$ が同型）をいう。
 \end{itemize}
 
-実際、第7章定理~\ref{c7:thm:spc-z} と第6章定理~\ref{c6:thm:radical-nilp} (2)（剛な tt-圏では $\mathrm{supp}(a) = \emptyset \iff a = 0$）を組み合わせると、$D^{\mathrm{perf}}(\mathbb{Z})$ に対して次が成り立つ：
+実際、第7章定理~\ref{c7:thm:spc-z} と第6章定理~\ref{c6:thm:radical-nilp} (2)（剛な tt-圏では $\mathrm{supp}(a) = \emptyset \iff a \simeq 0$）を組み合わせると、$D^{\mathrm{perf}}(\mathbb{Z})$ に対して次が成り立つ：
 \[
   X \simeq 0 \;\text{（}D^{\mathrm{perf}}(\mathbb{Z})\text{ において）} \;\iff\; \forall p\text{（素数）},\; X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)} \simeq 0 \;\iff\; \forall p\text{（素数）},\; X \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p \simeq 0.
 \]
@@ -214,15 +216,15 @@ $k := \mathbb{F}_q$ を標数 $p > 0$ の有限体、$G$ を有限群とする�
   \[
     H^\bullet(G, k) \;:=\; \bigoplus_{n \ge 0} \mathrm{Ext}^n_{kG}(k, k)
   \]
-  （積はカップ積／合成積）は、次数付き可換な有限生成 $k$-代数（Evens–Venkov の有限生成定理）をなす。ここで安定加群圏の自己準同型群 $\bigoplus_{n \ge 0} \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ との間には、$p \mid |G|$ のときすべての $n \ge 0$ で同型 $\mathrm{Ext}^n_{kG}(k, k) \cong \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ が成り立つ。一方 $p \nmid |G|$ のときは $n \ge 1$ でともに $0$ となるが、$n = 0$ では左辺が $k$ であるのに対し、右辺は $\mathrm{stmod}(kG) \simeq 0$ ゆえ $0$ である。
+  （積はカップ積／合成積）は、次数付き可換な有限生成 $k$-代数（Evens--Venkov の有限生成定理）をなす。ここで安定加群圏の自己準同型群 $\bigoplus_{n \ge 0} \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ との間には、$p \mid |G|$ のときすべての $n \ge 0$ で同型 $\mathrm{Ext}^n_{kG}(k, k) \cong \underline{\mathrm{Hom}}_{kG}(k, \Sigma^n k)$ が成り立つ。一方 $p \nmid |G|$ のときは $n \ge 1$ でともに $0$ となるが、$n = 0$ では左辺が $k$ であるのに対し、右辺は $\mathrm{stmod}(kG) \simeq 0$ ゆえ $0$ である。
 \end{enumerate}
 \end{definition}
 
-ここで、$H^\bullet(G, k)$ のように非負次数付きの（次数付き）可換環 $R^\bullet = \bigoplus_{n \ge 0} R^n$（次数付き可換則 $xy = (-1)^{|x||y|}yx$ を満たす環；奇素数標数でも奇数次の元は $x^2 = 0$ より冪零となるため、素イデアルの議論は偶数次部分環上の通常の可換環論と同様に扱える）が与えられたとき、正次数の元全体からなる\textbf{不要イデアル} $R^+ := \bigoplus_{n > 0} R^n$（$R^0$ が体である場合、たとえば $H^0(G, k) = k$ では極大イデアルとなる）を含まない\textbf{斉次素イデアル}全体からなる位相空間を \textbf{$\mathrm{Proj}(R^\bullet)$}（射影スペクトル）という（閉集合は斉次イデアル $I$ に対する $V_+(I) = \{\mathfrak{p} \in \mathrm{Proj}(R^\bullet) \mid I \subseteq \mathfrak{p}\}$）。
+ここで、$H^\bullet(G, k)$ のように非負次数付きの（次数付き）可換環 $R^\bullet = \bigoplus_{n \ge 0} R^n$（次数付き可換則 $xy = (-1)^{|x||y|}yx$ を満たす環；奇素数標数でも奇数次の元は $x^2 = 0$ より冪零となるため、素イデアルの議論は偶数次部分環上の通常の可換環論と同様に扱える）が与えられたとき、正次数の元全体からなる\textbf{無関係イデアル} $R^+ := \bigoplus_{n > 0} R^n$（$R^0$ が体である場合、たとえば $H^0(G, k) = k$ では極大イデアルとなる）を含まない\textbf{斉次素イデアル}全体からなる位相空間を \textbf{$\mathrm{Proj}(R^\bullet)$}（射影スペクトル）という（閉集合は斉次イデアル $I$ に対する $V_+(I) = \{\mathfrak{p} \in \mathrm{Proj}(R^\bullet) \mid I \subseteq \mathfrak{p}\}$）。
 
 第7章~\ref{c7:sec:comparison} 節の比較写像 $\rho_{\mathcal{K}}$ を次数付き自己準同型環 $\mathrm{End}^\bullet_{\mathcal{K}}(\mathbf{1}) := \bigoplus_{n \in \mathbb{Z}} \mathrm{Hom}_{\mathcal{K}}(\mathbf{1}, \Sigma^n \mathbf{1})$（およびその非負次数部分環 $\mathrm{End}^{\ge 0}_{\mathcal{K}}(\mathbf{1}) := \bigoplus_{n \ge 0} \mathrm{End}^n_{\mathcal{K}}(\mathbf{1})$）へ自然に拡張し、各素 $\otimes$-イデアル $\mathcal{P}$ に斉次素イデアル $\bigoplus_{n \ge 0} \{f \in \mathrm{End}^n_{\mathcal{K}}(\mathbf{1}) \mid \mathrm{Cone}(f) \notin \mathcal{P}\}$（あるいは全次数 $n \in \mathbb{Z}$ にわたる斉次素イデアル；$\mathrm{stmod}(\mathbb{F}_q G)$ では $n \in \mathbb{Z}$ 全体をとると Tate コホモロジー環 $\widehat{H}^\bullet(G, \mathbb{F}_q)$ となり、非負次数 $n \ge 0$ に制限すると通常の群コホモロジー環 $H^\bullet(G, \mathbb{F}_q)$ となる）を対応させることで、モジュラー表現論の金字塔である次の定理が Balmer スペクトルとして統一的に記述される。
 
-\begin{theorem}[{Benson–Carlson–Rickard~\cite{BCR1997} / \cite[Corollary 5.10]{Balmer2005}}]\label{c8:thm:bcr-balmer}\index{こほもろじーかん@群コホモロジー環 $H^\bullet(G, k)$}有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
+\begin{theorem}[{Benson--Carlson--Rickard~\cite{BCR1997} / \cite[Corollary 5.10]{Balmer2005}}]\label{c8:thm:bcr-balmer}\index{こほもろじーかん@群コホモロジー環 $H^\bullet(G, k)$}有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
 \[
   \mathrm{Spc}\!\left(\mathrm{stmod}(\mathbb{F}_q G)\right) \;\xrightarrow{\;\cong\;}\; \mathrm{Proj}\!\left(H^\bullet(G, \mathbb{F}_q)\right)
 \]

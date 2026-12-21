@@ -6,9 +6,9 @@
 \[
 \mathrm{Spc}\!\left(D^{\mathrm{perf}}(\mathbb{Z})\right) \;\cong\; \mathrm{Spec}(\mathbb{Z})
 \]
- を省略なく完全に証明することである。さらに後半では、Balmer の\textbf{比較写像 $\rho_{\mathcal{K}}$} を導入し、代数体の整数環 $\mathcal{O}_K$ や算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T])$ を含む一般の算術的スキーム $X$ に対する \textbf{Neeman–Thomason–Balmer の再構成定理} へと視野を広げる。
+ を省略なく完全に証明することである。さらに後半では、Balmer の\textbf{比較写像 $\rho_{\mathcal{K}}$} を導入し、代数体の整数環 $\mathcal{O}_K$ や算術的曲面 $\mathrm{Spec}(\mathbb{Z}[T])$ を含む一般の算術的スキーム $X$ に対する \textbf{Neeman--Thomason--Balmer の再構成定理} へと視野を広げる。
 
-\takeaway{本章の前提知識}{第3章（$\mathrm{Spec}(\mathbb{Z})$・$\mathrm{Spec}(\mathcal{O}_K)$・$\mathrm{Spec}(\mathbb{Z}[T])$・局所化とザリスキ位相）、第4章（鎖複体・全テンソル積・単項イデアル整域上の加群）、第5章（$D^{\mathrm{perf}}(R)$・完全三角・八面体公理 (TR4)）、第6章（Balmer スペクトル・支持データ・普遍性・分類定理・反変関手性・構造層）。}
+\takeaway{本章の前提知識}{第3章（$\mathrm{Spec}(\mathbb{Z})$・$\mathrm{Spec}(\mathcal{O}_K)$・$\mathrm{Spec}(\mathbb{Z}[T])$・局所化とザリスキ位相）、第4章（鎖複体・全テンソル積・主イデアル整域上の加群）、第5章（$D^{\mathrm{perf}}(R)$・完全三角・八面体公理 (TR4)）、第6章（Balmer スペクトル・支持データ・普遍性・分類定理・反変関手性・構造層）。}
 
 
 \section{$\mathbb{Z}$ の素数から素 $\otimes$-イデアルを作る：$\mathcal{P}(\mathfrak{p}) = \ker(-\otimes_R^{\mathbf{L}} R_{\mathfrak{p}})$}\label{c7:sec:prime-ideal}
@@ -143,7 +143,7 @@ d_{n+1} \circ h_n + h_{n-1} \circ d_n = \mathrm{id}_{(P_n)_{\mathfrak{p}}}
  が得られる。
 \end{enumerate}
 \end{proof}
-続いて、$R = \mathbb{Z}$ における完全複体の構造を完全に解き明かそう。整数環 $\mathbb{Z}$ は単項イデアル整域（PID）であり、自由 $\mathbb{Z}$-加群の部分加群は再び自由である。この事実から、$D^{\mathrm{perf}}(\mathbb{Z})$ のすべての対象は驚くほど単純な形に分解される。
+続いて、$R = \mathbb{Z}$ における完全複体の構造を完全に解き明かそう。整数環 $\mathbb{Z}$ は主イデアル整域（PID）であり、自由 $\mathbb{Z}$-加群の部分加群は再び自由である。この事実から、$D^{\mathrm{perf}}(\mathbb{Z})$ のすべての対象は驚くほど単純な形に分解される。
 
 
 \begin{lemma}[PID 上の完全複体の直和分解と $p$-べき生成]\label{c7:lem:pid-decomp}
@@ -308,19 +308,22 @@ $\mathbb{Z}[0] \oplus (\mathbb{Z}/p\mathbb{Z})[1]$ & $(0 \to \mathbb{Z} \to 0) \
 \section{比較写像 $\rho_{\mathcal{K}}: \mathrm{Spc}(\mathcal{K}) \to \mathrm{Spec}(\mathrm{End}_{\mathcal{K}}(\mathbf{1}))$}\label{c7:sec:comparison}
 前節では $\mathrm{Spec}(\mathbb{Z}) \to \mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}))$ を普遍性から構成した。逆に、\textbf{任意の} tt-圏 $\mathcal{K}$ が与えられたとき、その Balmer スペクトル $\mathrm{Spc}(\mathcal{K})$ から可換環の素スペクトルへと向かう自然な連続写像が存在する。これが Paul Balmer~\cite{Balmer2010} が導入した\textbf{比較写像（comparison map）} である。
 
-第6章定義~\ref{c6:def:spc-sheaf} で確認した通り、任意の tt-圏 $\mathcal{K}$ の単位対象の自己準同型環 $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ は Eckmann–Hilton の議論により可換環をなす。また任意の $g \in R_{\mathcal{K}}$ と任意の対象 $x \in \mathcal{K}$ に対し、$g$ は $g \otimes \mathrm{id}_x: x \cong \mathbf{1} \otimes x \to \mathbf{1} \otimes x \cong x$ として $x$ 上に自然に作用する（\textbf{中心作用}）。
+第6章定義~\ref{c6:def:spc-sheaf} で確認した通り、任意の tt-圏 $\mathcal{K}$ の単位対象の自己準同型環 $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ は Eckmann--Hilton の議論により可換環をなす。また任意の $g \in R_{\mathcal{K}}$ と任意の対象 $x \in \mathcal{K}$ に対し、$g$ は $g \otimes \mathrm{id}_x: x \cong \mathbf{1} \otimes x \to \mathbf{1} \otimes x \cong x$ として $x$ 上に自然に作用する（\textbf{中心作用}）。
 
-\begin{definition}[{比較写像 $\rho_{\mathcal{K}}$：\cite[Definition 5.1]{Balmer2010}}]\label{c7:def:rho}\index{ひかくしゃぞう@比較写像 $\rho_{\mathcal{K}}$}tt-圏 $\mathcal{K}$ の単位対象の自己準同型環を $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ とおく。各素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し、 
+\begin{definition}[{比較写像 $\rho_{\mathcal{K}}$：\cite[Definition~5.1]{Balmer2010}}]\label{c7:def:rho}\index{ひかくしゃぞう@比較写像 $\rho_{\mathcal{K}}$}tt-圏 $\mathcal{K}$ の単位対象の自己準同型環を $R_{\mathcal{K}} := \mathrm{End}_{\mathcal{K}}(\mathbf{1})$ とおく。各素 $\otimes$-イデアル $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対し、部分集合
 \[
-\rho_{\mathcal{K}}(\mathcal{P}) := \bigl\{f \in R_{\mathcal{K}} \;\big|\; \mathrm{Cone}(f) \notin \mathcal{P}\bigr\}
+\rho_{\mathcal{K}}(\mathcal{P}) := \bigl\{f \in R_{\mathcal{K}} \;\big|\; \mathrm{Cone}(f) \notin \mathcal{P}\bigr\} \;\subseteq\; R_{\mathcal{K}}
 \]
- と定める。このとき $\rho_{\mathcal{K}}(\mathcal{P}) \in \mathrm{Spec}(R_{\mathcal{K}})$ であり、写像 
+を対応させる写像 $\rho_{\mathcal{K}}: \mathrm{Spc}(\mathcal{K}) \to \mathrm{Spec}(\mathrm{End}_{\mathcal{K}}(\mathbf{1}))$（well-defined 性は次の命題~\ref{c7:prop:rho-cont} で示す）を $\mathcal{K}$ の\textbf{比較写像}という。
+\end{definition}
+
+\begin{proposition}[比較写像 $\rho_{\mathcal{K}}$ の well-defined 性と連続性]\label{c7:prop:rho-cont}
+任意の $\mathcal{P} \in \mathrm{Spc}(\mathcal{K})$ に対して $\rho_{\mathcal{K}}(\mathcal{P}) \in \mathrm{Spec}(R_{\mathcal{K}})$ であり、写像
 \[
 \rho_{\mathcal{K}}: \mathrm{Spc}(\mathcal{K}) \longrightarrow \mathrm{Spec}\!\left(\mathrm{End}_{\mathcal{K}}(\mathbf{1})\right)
 \]
- はすべての $f \in R_{\mathcal{K}}$ に対して $\rho_{\mathcal{K}}^{-1}(V(f)) = \mathrm{supp}(\mathrm{Cone}(f))$ を満たす\textbf{連続写像}である。これを $\mathcal{K}$ の\textbf{比較写像}という。
-
-\end{definition}
+はすべての $f \in R_{\mathcal{K}}$ に対して $\rho_{\mathcal{K}}^{-1}(V(f)) = \mathrm{supp}(\mathrm{Cone}(f))$ を満たす\textbf{連続写像}である。
+\end{proposition}
 
 \begin{proof}[well-defined 性と連続性の証明]
 まず、任意の $f \in R_{\mathcal{K}}$ に対して中心作用 $f \otimes \mathrm{id}_{\mathrm{Cone}(f)}$ が\textbf{2乗すると $0$ になる}という重要な補題を確かめる。完全三角 $\mathbf{1} \xrightarrow{f} \mathbf{1} \xrightarrow{u} \mathrm{Cone}(f) \xrightarrow{v} \Sigma\mathbf{1}$ において、連続する2射の合成は $0$ なので $u \circ f = 0$ かつ $(\Sigma f) \circ v = 0$ である。中心作用の自然性より $(f \otimes \mathrm{id}_{\mathrm{Cone}(f)}) \circ u = u \circ f = 0$ であるため、$\mathrm{Hom}(-, \mathrm{Cone}(f))$ が誘導する完全系列からある射 $h: \Sigma\mathbf{1} \to \mathrm{Cone}(f)$ が存在して $f \otimes \mathrm{id}_{\mathrm{Cone}(f)} = h \circ v$ と分解される。中心作用の自然性とシフト同型との両立性より $v \circ (f \otimes \mathrm{id}_{\mathrm{Cone}(f)}) = (f \otimes \mathrm{id}_{\Sigma\mathbf{1}}) \circ v = (\Sigma f) \circ v$ なので、 
@@ -393,7 +396,7 @@ x \in \rho_R(f_R(\mathfrak{p})) \iff K(x) = \mathrm{Cone}(\times x) \notin \math
 \section{代数体の整数環 $\mathcal{O}_K$ と算術的スキームに対する再構成定理}\label{c7:sec:ntb}
 \ref{c7:sec:main-thm} 節では $\mathbb{Z}$ が PID であることを用いて $\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z})) \cong \mathrm{Spec}(\mathbb{Z})$ を初等的に証明した。実は驚くべきことに、この同型は PID やネーター環の仮定すら不要で、任意の可換環 $R$、さらには準コンパクトかつ準分離的な一般のスキーム $X$（局所環付き空間であって、各点がアフィンスキーム $\mathrm{Spec}(R)$ と同型な開近傍で覆われるもの；第3章~\ref{c3:sec:sheaf} 節）に対しても成り立つ！これが \textbf{Neeman~\cite{Neeman1992}・Thomason~\cite{Thomason1997}・Balmer~\cite{Balmer2005}} の3人の巨人の成果を結集した再構成定理である。
 
-\begin{theorem}[Neeman–Thomason–Balmer の再構成定理]\label{c7:thm:ntb}\index{にーまんとむそんばるまー@Neeman--Thomason--Balmer の定理}
+\begin{theorem}[Neeman--Thomason--Balmer の再構成定理]\label{c7:thm:ntb}\index{にーまんとむそんばるまー@Neeman--Thomason--Balmer の定理}
 \begin{enumerate}
   \item 任意の可換環 $R$ に対し、\ref{c7:sec:comparison} 節の比較写像 $\rho_R: \mathrm{Spc}(D^{\mathrm{perf}}(R)) \to \mathrm{Spec}(R)$ と \ref{c7:sec:main-thm} 節の普遍写像 $f_R: \mathrm{Spec}(R) \to \mathrm{Spc}(D^{\mathrm{perf}}(R))$ は互いに逆な\textbf{位相同型}であり、さらに構造層（第6章定義~\ref{c6:def:spc-sheaf}）まで込めて局所環付き空間の同型 
 \[

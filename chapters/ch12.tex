@@ -219,15 +219,15 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
 が成り立つ。特に $Z_n$ が $S$ 上のワイヤー積のテンソル制限 $2^{o(n)}$ 個の和として表されるならば、それらのワイヤー積の中で最大の重み付きワイヤー総長は少なくとも $n w(Y) - o(n)$ である（単位正三角形上の $D_S(2)$ では $3n/2 - o(n)$ ビット）。
 \end{corollary}
 
-この二誤差評価が通常の「カットランク（2分割平坦化の行列ランク）」よりも本質的に強いことを示すのが、次の Coppersmith–Winograd テンソルとの対比である。
+この二誤差評価が通常の「カットランク（2分割平坦化の行列ランク）」よりも本質的に強いことを示すのが、次の Coppersmith--Winograd テンソルとの対比である。
 
-\begin{example}[{カットランクでは見えない差：Coppersmith–Winograd テンソル：\cite[\S1.2]{OpenAI2026ATG}}]\label{c12:ex:cw-gap}
+\begin{example}[{カットランクでは見えない差：Coppersmith--Winograd テンソル：\cite[\S1.2]{OpenAI2026ATG}}]\label{c12:ex:cw-gap}
 単位正三角形 $S = \{x, w, y\}$ 上で、$d \ge 2$ に対して2つの3階テンソル
 \[
   Y \;=\; D_{\{x,w,y\}}(d) \;=\; \sum_{j=1}^d e_j \otimes e_j \otimes e_j, \qquad
   U \;=\; \sum_{j=2}^d \bigl(e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1\bigr)
 \]
-を比較する（$d \ge 3$ のとき $U$ は little Coppersmith–Winograd テンソルと呼ばれる）。どの1頂点と残り2頂点への2分割（カット）をとっても、$Y$ と $U$ の平坦化ランクはいずれも $d$ で完全に一致する（演習~\ref{c12:exer:cw-cut-rank}）。しかし $U$ は3本の長さ $1$ のワイヤー（各々が第3頂点に固定ベクトル $e_1$ をもち、各々の寄与が $\log_2(d-1)$ であるもの）の直和に局所線形写像を施した和であるため、$\varphi_S$ の加法性・単調性（直和の3項により $\varphi_S$ が高々 $3$ 倍、したがって $H = \frac{3}{2}\log_2\varphi_S$ に高々 $\frac{3}{2}\log_2 3$ 加算）から
+を比較する（$d \ge 3$ のとき $U$ は little Coppersmith--Winograd テンソルと呼ばれる）。どの1頂点と残り2頂点への2分割（カット）をとっても、$Y$ と $U$ の平坦化ランクはいずれも $d$ で完全に一致する（演習~\ref{c12:exer:cw-cut-rank}）。しかし $U$ は3本の長さ $1$ のワイヤー（各々が第3頂点に固定ベクトル $e_1$ をもち、各々の寄与が $\log_2(d-1)$ であるもの）の直和に局所線形写像を施した和であるため、$\varphi_S$ の加法性・単調性（直和の3項により $\varphi_S$ が高々 $3$ 倍、したがって $H = \frac{3}{2}\log_2\varphi_S$ に高々 $\frac{3}{2}\log_2 3$ 加算）から
 \[
   \mathcal{P}(U) \;\le\; \log_2(d - 1) + \frac{3}{2}\log_2 3, \qquad w(Y) \;=\; \frac{3}{2}\log_2 d
 \]
@@ -284,7 +284,7 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
 \caption{左：単位正三角形の3頂点 $S = \{x, w, y\}$ における全域木（$2$）・シュタイナー木（$\sqrt{3}$）・凸包半周長（$3/2$）の比較。右：体のトレース $G = \operatorname{Tr}_{K/\mathbb{Q}}(\xi T)$ から二誤差分解 $Y = Z + G + L$ を経て定理~\ref{c12:thm:two-error} へ至る構造。}\label{c12:fig:two-error-bridge}
 \end{figure}
 
-なお、文献~\cite{OpenAI2026ETG, OpenAI2026ATG} に続く同リリース群では、この枠組みの応用として行列積指数 $\omega = 9/4$（2026年11月24日プレプリント）、Erd\H{o}s–Rado ひまわり補題の改良、Valiant 予想、Dedekind ゼータ関数の一般リーマン予想（ERH）、$abc$/Vojta 予想、Schanuel 予想、BSD 予想・Tate–Shafarevich 群の有限性などの極めて広範な応用が主張されているが、注意・反例~\ref{c12:rem:preprint-status} で述べた通り、\textbf{これらはいずれも査読前・検証途上}である。特に、(i) 定理~\ref{c12:thm:two-error} の証明に現れる高次元構成と定数評価の完全な人手査読、(ii) 各数論的応用における多項式証明書（$\mathcal{P}(Z) \le w(Y) - g$）の構成に論理の飛躍がないかの検証、(iii) 本書第6〜11章で学んだ Balmer のテンソル三角幾何学やモチーフ理論との厳密な圏論的橋渡しが可能か否かは、2026年現在の最も熱い未解決課題として開かれている。
+なお、文献~\cite{OpenAI2026ETG, OpenAI2026ATG} に続く同リリース群では、この枠組みの応用として行列積指数 $\omega = 9/4$（2026年11月24日プレプリント）、Erd\H{o}s--Rado ひまわり補題の改良、Valiant 予想、Dedekind ゼータ関数の一般リーマン予想（ERH）、$abc$/Vojta 予想、Schanuel 予想、BSD 予想・Tate--Shafarevich 群の有限性などの極めて広範な応用が主張されているが、注意~\ref{c12:rem:preprint-status} で述べた通り、\textbf{これらはいずれも査読前・検証途上}である。特に、(i) 定理~\ref{c12:thm:two-error} の証明に現れる高次元構成と定数評価の完全な人手査読、(ii) 各数論的応用における多項式証明書（$\mathcal{P}(Z) \le w(Y) - g$）の構成に論理の飛躍がないかの検証、(iii) 本書第6〜11章で学んだ Balmer のテンソル三角幾何学やモチーフ理論との厳密な圏論的橋渡しが可能か否かは、2026年現在の最も熱い未解決課題として開かれている。
 
 \section{二つの「算術的テンソル幾何学」の対話}\label{c12:sec:dialogue}
 ここで本書全12章の歩みを振り返り、私たちが旅してきた4つのアプローチを\textbf{総括比較表（表~\ref{c12:tab:four-approaches}）} にまとめる。
@@ -401,7 +401,7 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
 \end{enumerate}
 \end{exercise}
 
-\begin{exercise}[Coppersmith–Winograd テンソルのカットランクと平面スペクトル上界]\label{c12:exer:cw-cut-rank}
+\begin{exercise}[Coppersmith--Winograd テンソルのカットランクと平面スペクトル上界]\label{c12:exer:cw-cut-rank}
 具体例~\ref{c12:ex:cw-gap} で導入した単位正三角形 $S = \{x, w, y\}$ 上の2つの3階テンソル $Y = D_{\{x,w,y\}}(d)$ および $U = \sum_{j=2}^d (e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1)$（$d \ge 2$）を考える。
 \begin{enumerate}
   \item $U$ を「頂点 $x$ の空間 $k^d$」と「残り2頂点の空間 $k^d \otimes k^d$」へ平坦化した線形写像（$d \times d^2$ 行列）の各行ベクトル $e_1 \mapsto \sum_{j=2}^d e_j \otimes e_j$、$e_j \mapsto e_1 \otimes e_j + e_j \otimes e_1$（$j = 2, \dots, d$）が互いに交わらない台をもつ非零ベクトルであることを確認し、すべての非自明カットで $\operatorname{rank}(U) = \operatorname{rank}(Y) = d$ であることを示せ。

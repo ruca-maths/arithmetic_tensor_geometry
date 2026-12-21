@@ -66,7 +66,7 @@ $\mathcal{C}, \mathcal{D}, \mathcal{E}$ を圏とする。
   \[
     G(f) \circ \eta_X = \eta_Y \circ F(f)
   \]
-  を満たすものをいう（\textbf{図~\ref{c2:fig:nat}}）。すべての $X \in \mathcal{C}$ について $\eta_X$ が同型射であるとき、$\eta$ を\textbf{自然同型（natural isomorphism）}といい、$F \cong G$ と書く。 同様に、2つの反変関手 $F, G: \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$ の間の自然変換 $\eta: F \Rightarrow G$ は、$\mathcal{C}$ の任意の射 $f: X \to Y$ に対して自然性条件 $G(f) \circ \eta_Y = \eta_X \circ F(f)$ を満たす射の族 $\{\eta_X: F(X) \to G(X)\}_{X \in \mathcal{C}}$ として定義される（これは反対圏 $\mathcal{C}^{\mathrm{op}}$ 上の共変関手間の自然変換にほかならない）。
+  を満たすものをいう（\textbf{図~\ref{c2:fig:nat}}）。すべての $X \in \mathcal{C}$ について $\eta_X$ が同型射であるとき、$\eta$ を\textbf{自然同型（natural isomorphism）}といい、$F \cong G$ と書く。同様に、2つの反変関手 $F, G: \mathcal{C}^{\mathrm{op}} \to \mathcal{D}$ の間の自然変換 $\eta: F \Rightarrow G$ は、$\mathcal{C}$ の任意の射 $f: X \to Y$ に対して自然性条件 $G(f) \circ \eta_Y = \eta_X \circ F(f)$ を満たす射の族 $\{\eta_X: F(X) \to G(X)\}_{X \in \mathcal{C}}$ として定義される（これは反対圏 $\mathcal{C}^{\mathrm{op}}$ 上の共変関手間の自然変換にほかならない）。
   \item 2つの関手 $F: \mathcal{C} \to \mathcal{D}$ と $G: \mathcal{D} \to \mathcal{C}$ の組が、恒等関手との自然同型 $G \circ F \cong \mathrm{Id}_{\mathcal{C}}$ および $F \circ G \cong \mathrm{Id}_{\mathcal{D}}$ を満たすとき、$F$（および $G$）を\textbf{圏同値（equivalence of categories）}といい、$\mathcal{C} \simeq \mathcal{D}$ と書く。
 \end{enumerate}
 \end{definition}
@@ -487,7 +487,7 @@ $R^n$ の標準基底を $\{e_1, \dots, e_n\}$（$n = 0$ のときは空集合�
 \begin{table}[!htbp]
   \centering
   \caption{代表的な対称モノイド圏の構造と双対可能対象の一覧。（注：$\mathbf{Set}$ では余評価射 $\mathrm{coev}_X: \{*\} \to X \times X^\vee$ がただ1つの対 $(x_0, y_0)$ を選ぶため、ジグザグ恒等式 1 により任意の $x \in X$ が $x = x_0$ に強制され、1点集合のみが双対可能となる。）}\label{c2:tab:smc}
-  \begin{tabularx}{\linewidth}{lccX}
+  \begin{tabularx}{\linewidth}{p{4.0cm}ccX}
     \toprule
     \textbf{対称モノイド圏 $\mathcal{C}$} & \textbf{テンソル積 $\otimes$} & \textbf{単位対象 $\mathbf{1}$} & \textbf{双対可能対象 $X$} \\
     \midrule
@@ -510,7 +510,7 @@ $R^n$ の標準基底を $\{e_1, \dots, e_n\}$（$n = 0$ のときは空集合�
 % ============================================================
 \section{加法圏とアーベル圏の公理}\label{c2:sec:abelian}
 
-第1章 \ref{c1:sec:exact} 節で定義した「完全列」や、第4章で導入する「鎖複体とホモロジー」は、実は $\mathbf{Mod}_R$ だけでなく、核（$\ker$）や余核（$\mathrm{coker}$）がうまく振る舞う一般の圏の上でそのまま展開できる。それが\textbf{アーベル圏}である。本節では、まず射の足し算ができる「加法圏」を定義し、その上で元を一切使わずに核・余核を普遍性で定式化してアーベル圏の公理を導入する。
+第1章~\ref{c1:sec:exact} 節で定義した「完全列」や、第4章で導入する「鎖複体とホモロジー」は、実は $\mathbf{Mod}_R$ だけでなく、核（$\ker$）や余核（$\mathrm{coker}$）がうまく振る舞う一般の圏の上でそのまま展開できる。それが\textbf{アーベル圏}である。本節では、まず射の足し算ができる「加法圏」を定義し、その上で元を一切使わずに核・余核を普遍性で定式化してアーベル圏の公理を導入する。
 
 \begin{definition}[零対象・加法圏・加法関手]\label{c2:def:additive}
 \mbox{}
@@ -547,7 +547,7 @@ $\mathcal{A}$ を加法圏、$f: X \to Y$ を $\mathcal{A}$ の射とする。
 \end{remark}
 
 \begin{example}[アーベル圏の基本例]\label{c2:ex:abelian}
-$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し（単射性はテスト対象に $Z = R$ を、全射性は $W = N/\mathrm{Im}(f)$ をとると直ちに確かめられる）、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、定義~\ref{c2:def:abelian} (4) の2条件も満たされる。
+$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し（単射性はテスト対象に $Z = R$ を、全射性は $W = N/\mathrm{Im}(f)$ をとると直ちに確かめられる）、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、定義~\ref{c2:def:abelian} (4) の2条件も満たされる。
 \end{example}
 
 \begin{remark}[アーベル圏ではない例]\label{c2:rem:not-abelian}

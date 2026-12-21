@@ -237,7 +237,7 @@ f_\bullet \sim g_\bullet \implies \forall n \in \mathbb{Z},\quad H_n(f_\bullet) 
 \end{itemize}
 自然な射影 $\varepsilon_0: \mathbb{Z} \twoheadrightarrow \mathbb{Z}/p\mathbb{Z}$ は鎖写像 $\varepsilon_\bullet: P_\bullet \to M[0]$ を定める（次数 $1 \to 0$ の可換性は $\varepsilon_0(p \cdot k) = 0$ より成立）。$P_\bullet$ のホモロジーは 
 \[
-H_0(P_\bullet) = \mathbb{Z}/p\mathbb{Z}, \qquad H_1(P_\bullet) = \ker(\times p: \mathbb{Z} \to \mathbb{Z}) = 0, \qquad H_n(P_\bullet) = 0 \quad (n \neq 0)
+H_0(P_\bullet) = \mathbb{Z}/p\mathbb{Z}, \qquad H_1(P_\bullet) = \ker(\times p: \mathbb{Z} \to \mathbb{Z}) = 0, \qquad H_n(P_\bullet) = 0 \quad (n \neq 0, 1)
 \]
  なので、$\varepsilon_\bullet: P_\bullet \to M[0]$ は\textbf{擬同型}である。
 
@@ -389,7 +389,7 @@ mx \equiv 0 \pmod{n} \iff d m' x \equiv 0 \pmod{d n'} \iff m' x \equiv 0 \pmod{n
 \]
  である（最後の同値は $\gcd(m', n') = 1$ による）。よって $\ker(\times m)$ は $\bar{n}' = n' + n\mathbb{Z}$ で生成される巡回部分群 $\{0, \bar{n}', 2\bar{n}', \dots, (d-1)\bar{n}'\}$ であり、位数は $d$ である。ゆえに $\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z}, \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}$ である。
 
-\textbf{(2)} 任意の $\mathbb{Z}$-加群 $M$ に対し、自由 $\mathbb{Z}$-加群からの全射 $\varepsilon: F_0 \twoheadrightarrow M$ をとる。単項イデアル整域（特に $\mathbb{Z}$）の基本定理「自由 $\mathbb{Z}$-加群の任意の部分加群は再び自由 $\mathbb{Z}$-加群である」（Zorn の補題（付録 A）を用いて示される単項イデアル整域上の標準的事実；有限生成の場合は基本単因子論から初等的に従う）より、核 $F_1 := \ker(\varepsilon) \subseteq F_0$ は自由 $\mathbb{Z}$-加群である。したがって $M$ は長さ高々 $1$ の自由分解 $0 \to F_1 \hookrightarrow F_0 \xrightarrow{\varepsilon} M \to 0$（$F_k = 0$ for $k \ge 2$）をもつ。この分解に $-\otimes_{\mathbb{Z}} N$ を施した複体は次数 $k \ge 2$ で $0$ なので、すべての $k \ge 2$ で $\mathrm{Tor}_k^{\mathbb{Z}}(M, N) = 0$ である。
+\textbf{(2)} 任意の $\mathbb{Z}$-加群 $M$ に対し、自由 $\mathbb{Z}$-加群からの全射 $\varepsilon: F_0 \twoheadrightarrow M$ をとる。主イデアル整域（特に $\mathbb{Z}$）の基本定理「自由 $\mathbb{Z}$-加群の任意の部分加群は再び自由 $\mathbb{Z}$-加群である」（Zorn の補題（付録~\ref{appA:chap}）を用いて示される主イデアル整域上の標準的事実；有限生成の場合は基本単因子論から初等的に従う）より、核 $F_1 := \ker(\varepsilon) \subseteq F_0$ は自由 $\mathbb{Z}$-加群である。したがって $M$ は長さ高々 $1$ の自由分解 $0 \to F_1 \hookrightarrow F_0 \xrightarrow{\varepsilon} M \to 0$（$F_k = 0$ for $k \ge 2$）をもつ。この分解に $-\otimes_{\mathbb{Z}} N$ を施した複体は次数 $k \ge 2$ で $0$ なので、すべての $k \ge 2$ で $\mathrm{Tor}_k^{\mathbb{Z}}(M, N) = 0$ である。
 
 \end{proof}
 命題~\ref{c4:prop:tor-z} (1) において $m = p, n = q$（素数）と置いた結果を振り返ろう：
