@@ -6,7 +6,7 @@
 \]
  に $-\otimes_{\mathbb{Z}} \mathbb{Z}/p\mathbb{Z}$ を施すと、左端の写像が零写像 $\mathbb{Z}/p\mathbb{Z} \xrightarrow{\;0\;} \mathbb{Z}/p\mathbb{Z}$ に潰れ、核として $\mathbb{Z}/p\mathbb{Z}$ が「こぼれ落ちる」。
 
-このとき失われた情報は消滅したわけではない。単一の加群の世界 $\mathbf{Mod}_R$ から一歩抜け出し、加群の列と境界写像からなる\textbf{鎖複体（chain complex）} の世界で考えることで、失われた核は高次のホモロジー群（\textbf{導来関手 $\mathrm{Tor}_n^R$}）として寸分違わず回収される。本章は、第II部（基礎理論編）の最初の柱として、鎖複体・ホモロジー・射影分解・$\mathrm{Tor}$ 関手・複体のテンソル積をゼロから構成し、次章の\textbf{導来圏 $D(R)$} と\textbf{導来テンソル積 $\otimes_R^{\mathbf{L}}$} への確かな橋を架ける。
+このとき失われた情報は消滅したわけではない。単一の加群の世界 $\mathbf{Mod}_R$ から一歩抜け出し、加群の列と境界写像からなる\textbf{鎖複体（chain complex）} の世界で考えることで、失われた核は高次のホモロジー群（\textbf{導来関手 $\mathrm{Tor}_n^R$}）として寸分違わず回収される。本章は、第II部（基礎理論編）の最初の柱として、鎖複体・ホモロジー・射影分解・$\mathrm{Tor}$ 関手・複体のテンソル積をゼロから構成し（ホモロジー代数の体系的参考文献は \cite{Weibel1994}）、次章の\textbf{導来圏 $D(R)$} と\textbf{導来テンソル積 $\otimes_R^{\mathbf{L}}$} への確かな橋を架ける。
 
 \takeaway{本章の前提知識}{第1章（$R$-加群、テンソル積、短完全列、右完全性、自由・射影・平坦加群）、第2章（圏・関手・加法圏・アーベル圏）。}
 
@@ -28,9 +28,10 @@ d_n \circ d_{n+1} = 0
 \]
  を満たすデータをいう。
   \item 鎖複体 $X_\bullet$ の第 $n$ 次の\textbf{輪体（cycle）}、\textbf{境界（boundary）}、および\textbf{第 $n$ 次ホモロジー加群（$n$-th homology module）} をそれぞれ 
-\[
-Z_n(X_\bullet) := \ker(d_n), \qquad B_n(X_\bullet) := \mathrm{Im}(d_{n+1}), \qquad H_n(X_\bullet) := Z_n(X_\bullet) / B_n(X_\bullet) = \ker(d_n) / \mathrm{Im}(d_{n+1})
-\]
+\begin{align*}
+Z_n(X_\bullet) &:= \ker(d_n), \qquad B_n(X_\bullet) := \mathrm{Im}(d_{n+1}), \\
+H_n(X_\bullet) &:= Z_n(X_\bullet) / B_n(X_\bullet) = \ker(d_n) / \mathrm{Im}(d_{n+1})
+\end{align*}
  と定義する（$d_n \circ d_{n+1} = 0$ より $\mathrm{Im}(d_{n+1}) \subseteq \ker(d_n)$ なので商加群が定義できる）。すべての $n \in \mathbb{Z}$ で $H_n(X_\bullet) = 0$ であるとき、$X_\bullet$ は\textbf{完全（exact）} または\textbf{非輪状（acyclic）} であるという。
   \item 2つの鎖複体 $(X_\bullet, d_\bullet^X)$ と $(Y_\bullet, d_\bullet^Y)$ の間の\textbf{鎖写像（chain map）} $f_\bullet: X_\bullet \to Y_\bullet$ とは、各 $n \in \mathbb{Z}$ の $R$-線形写像 $f_n: X_n \to Y_n$ の族であって、すべての $n \in \mathbb{Z}$ で 
 \[
@@ -177,7 +178,7 @@ $0 \to X_\bullet' \xrightarrow{f_\bullet} X_\bullet \xrightarrow{g_\bullet} X_\b
 \]
  に一致する。ここで次の可換図式を考える： 
 \[
-\begin{array}{ccccccccc} & & X_n'/B_n(X_\bullet') & \xrightarrow{\;\bar{f}_n\;} & X_n/B_n(X_\bullet) & \xrightarrow{\;\bar{g}_n\;} & X_n''/B_n(X_\bullet'') & \longrightarrow & 0 \\ & & \downarrow\scriptstyle \bar{d}_n' & & \downarrow\scriptstyle \bar{d}_n & & \downarrow\scriptstyle \bar{d}_n'' & & \\ 0 & \longrightarrow & Z{n-1}(X\bullet') & \xrightarrow{\;f_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet) & \xrightarrow{\;g_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet'') & & \end{array}
+\begin{array}{ccccccccc} & & X_n'/B_n(X_\bullet') & \xrightarrow{\;\bar{f}_n\;} & X_n/B_n(X_\bullet) & \xrightarrow{\;\bar{g}_n\;} & X_n''/B_n(X_\bullet'') & \longrightarrow & 0 \\ & & \downarrow\scriptstyle \bar{d}_n' & & \downarrow\scriptstyle \bar{d}_n & & \downarrow\scriptstyle \bar{d}_n'' & & \\ 0 & \longrightarrow & Z_{n-1}(X_\bullet') & \xrightarrow{\;f_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet) & \xrightarrow{\;g_{n-1}|_{Z}\;} & Z_{n-1}(X_\bullet'') & & \end{array}
 \]
  上段と下段が完全であることを確認しよう：
 
@@ -255,7 +256,7 @@ H_0(P_\bullet) = \mathbb{Z}/p\mathbb{Z}, \qquad H_1(P_\bullet) = \ker(\times p: 
 \section{射影分解・平坦分解の存在と比較定理}\label{c4:sec:resolution}
 上で見た $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0) \to \mathbb{Z}/p\mathbb{Z}$ のように、一般の $R$-加群 $M$ を「扱いやすい射影加群（または平坦加群）からなる鎖複体」で擬同型に近似したものが\textbf{分解（resolution）} である。
 
-\begin{definition}[射影分解・平坦分解]\label{c4:def:resolution}\index{しゃえいぶんかい@射影分解}\index{にゅうしゃぶんかい@入射分解}
+\begin{definition}[射影分解・平坦分解]\label{c4:def:resolution}\index{しゃえいぶんかい@射影分解}\index{へいたんぶんかい@平坦分解}
 $M$ を $R$-加群とする。
 
 \begin{enumerate}
@@ -327,7 +328,7 @@ $R$ を可換環とする。
 
 さらに \ref{c4:sec:homotopy} 節で見た通り、加法関手 $-\otimes_R N$ はホモトピー同値をホモトピー同値に送るため、ホモロジー $H_n(P_\bullet \otimes_R N)$ は射影分解 $P_\bullet$ の選び方によらず標準的同型を除いて一意に定まる！これがテンソル積の\textbf{左導来関手 $\mathrm{Tor}$} である。
 
-\begin{definition}[$\mathrm{Tor}$ 関手]\label{c4:def:tor}\index{Tor@$\mathrm{Tor}_n^R$}\index{Ext@$\mathrm{Ext}_R^n$}\index{どうらいかんしゅ@導来関手}
+\begin{definition}[$\mathrm{Tor}$ 関手]\label{c4:def:tor}\index{Tor@$\mathrm{Tor}_n^R$}\index{どうらいかんしゅ@導来関手}
 $M, N$ を $R$-加群とし、$P_\bullet \xrightarrow{\varepsilon} M$ を $M$ の射影分解とする。各 $n \in \mathbb{N}$ に対し、鎖複体 $P_\bullet \otimes_R N$（各次が $P_n \otimes_R N$、微分が $d_n \otimes \mathrm{id}_N$）の第 $n$ 次ホモロジーを 
 \[
 \mathrm{Tor}_n^R(M, N) := H_n(P_\bullet \otimes_R N)
@@ -345,9 +346,10 @@ $\mathrm{Tor}$ の基本的な3つの性質を確認しよう：
 \]
 
   \item \textbf{第2変数の短完全列に対する $\mathrm{Tor}$ 長完全列}: $0 \to N' \xrightarrow{i} N \xrightarrow{p} N'' \to 0$ を $R$-加群の短完全列、$P_\bullet \to M$ を射影分解とする。各 $P_k$ は射影加群ゆえ第1章命題~\ref{c1:prop:hierarchy} より平坦加群である。したがって各次数 $k$ で $0 \to P_k \otimes_R N' \to P_k \otimes_R N \to P_k \otimes_R N'' \to 0$ は短完全列、すなわち $0 \to P_\bullet \otimes_R N' \to P_\bullet \otimes_R N \to P_\bullet \otimes_R N'' \to 0$ は鎖複体の短完全列である。定理~\ref{c4:thm:les} を適用すると、長完全列 
-\[
-\cdots \longrightarrow \mathrm{Tor}_1^R(M, N') \longrightarrow \mathrm{Tor}_1^R(M, N) \longrightarrow \mathrm{Tor}_1^R(M, N'') \xrightarrow{\;\partial_1\;} M \otimes_R N' \longrightarrow M \otimes_R N \longrightarrow M \otimes_R N'' \longrightarrow 0
-\]
+\begin{align*}
+\cdots \longrightarrow \mathrm{Tor}_1^R(M, N') &\longrightarrow \mathrm{Tor}_1^R(M, N) \longrightarrow \mathrm{Tor}_1^R(M, N'') \\
+&\xrightarrow{\;\partial_1\;} M \otimes_R N' \longrightarrow M \otimes_R N \longrightarrow M \otimes_R N'' \longrightarrow 0
+\end{align*}
  が得られる！第1章で失われた $M \otimes_R N' \to M \otimes_R N$ の核は、まさに $\mathrm{Im}(\partial_1)$（$\mathrm{Tor}_1^R(M, N'')$ からの像）によって正確に記述されている。
   \item \textbf{平坦加群では高次 $\mathrm{Tor}$ が消える}: $N$ が平坦 $R$-加群ならば、完全列 $\cdots \to P_2 \to P_1 \to P_0 \to M \to 0$ に平坦関手 $-\otimes_R N$ を施しても完全性が保たれるため、すべての $n \ge 1$ で $\mathrm{Tor}_n^R(M, N) = 0$ である。また $M$ が射影加群ならば $0 \to M \to 0$ 自身が射影分解なので、すべての $n \ge 1$ で $\mathrm{Tor}_n^R(M, N) = 0$ である。
 \end{enumerate}
@@ -358,9 +360,11 @@ $\mathrm{Tor}$ の基本的な3つの性質を確認しよう：
 \begin{proposition}[整数環 $\mathbb{Z}$ 上の $\mathrm{Tor}$ 計算と高次 $\mathrm{Tor}$ の消滅]\label{c4:prop:tor-z}
 \begin{enumerate}
   \item 任意の正整数 $m, n \in \mathbb{Z}_{>0}$ に対し、$d := \gcd(m, n)$ とおくと 
-\[
-\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}, \qquad \mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}, \qquad \mathrm{Tor}_k^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) = 0 \quad (k \ge 2).
-\]
+\begin{align*}
+\mathrm{Tor}_0^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) &\cong \mathbb{Z}/d\mathbb{Z}, \qquad
+\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) \cong \mathbb{Z}/d\mathbb{Z}, \\
+\mathrm{Tor}_k^{\mathbb{Z}}(\mathbb{Z}/m\mathbb{Z},\; \mathbb{Z}/n\mathbb{Z}) &= 0 \quad (k \ge 2).
+\end{align*}
 
   \item より一般に、任意の $\mathbb{Z}$-加群 $M, N$ に対して、すべての $k \ge 2$ で $\mathrm{Tor}_k^{\mathbb{Z}}(M, N) = 0$ である。
 \end{enumerate}
@@ -491,7 +495,7 @@ $n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自�
 
 \section{章末演習問題}\label{c4:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[1変数および2変数の Koszul 複体のホモロジー]\label{c4:exer:koszul} $k$ を体とする。
 
 \begin{enumerate}
@@ -509,7 +513,7 @@ $n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自�
 
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[$\mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z}, M)$ とねじれ部分加群]\label{c4:exer:tor-qz} 短完全列 $0 \to \mathbb{Z} \hookrightarrow \mathbb{Q} \twoheadrightarrow \mathbb{Q}/\mathbb{Z} \to 0$ を用いて、任意の $\mathbb{Z}$-加群 $M$ に対して 
 \[
 \mathrm{Tor}_1^{\mathbb{Z}}(\mathbb{Q}/\mathbb{Z},\; M) \cong M_{\mathrm{tors}} := \{m \in M \mid \exists n \in \mathbb{Z}_{>0},\; nm = 0\}
@@ -527,7 +531,7 @@ $n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自�
 
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[$\mathbb{Z}/p\mathbb{Z} \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}/q\mathbb{Z}$ の完全計算：$p = q$ vs $p \neq q$]\label{c4:exer:zp-zq} 異なる2つの素数 $p \neq q$ に対し、$\mathbb{Z}/p\mathbb{Z}$ の射影分解 $P_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times p} \mathbb{Z} \to 0)$ と $\mathbb{Z}/q\mathbb{Z}$ の射影分解 $Q_\bullet = (0 \to \mathbb{Z} \xrightarrow{\times q} \mathbb{Z} \to 0)$ の全テンソル積 $P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ を定義~\ref{c4:def:total-tensor} に従って具体的に構成し、
 
 \begin{enumerate}
@@ -545,7 +549,7 @@ $n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自�
 
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c4:sol:koszul}
 
 \begin{enumerate}
