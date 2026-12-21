@@ -206,7 +206,7 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
   (1 - \alpha - \beta)\bigl(\mathcal{P}(Y) - \mathcal{P}(Z)\bigr)
   \;\le\; (\alpha + \beta)\operatorname{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3.
 \]
-ここで $D_Y$ は（零成分も含めた）$Y$ の全成分数、$\operatorname{diam}(S)$ は点集合 $S$ の直径である。
+ここで $D_Y$ は（零成分も含めた）$Y$ の全成分数、$\operatorname{diam}(S)$ は点集合 $S$ の直径である（特に $L = Y - Z - G$ の各成分も $2^{-b}\mathbb{Z}$ に属する）。
 \end{theorem}
 
 定理~\ref{c12:thm:two-error} をテンソルべき $Y^{\otimes n}$ に適用し、$D_{Y^{\otimes n}} = D_Y^n$ および $\mathcal{P}(Y^{\otimes n}) = n w(Y)$ を用いて両辺を $n$ で割ると、直ちに次の漸近下界が得られる。
@@ -227,7 +227,7 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
   Y \;=\; D_{\{x,w,y\}}(d) \;=\; \sum_{j=1}^d e_j \otimes e_j \otimes e_j, \qquad
   U \;=\; \sum_{j=2}^d \bigl(e_1 \otimes e_j \otimes e_j + e_j \otimes e_1 \otimes e_j + e_j \otimes e_j \otimes e_1\bigr)
 \]
-を比較する（$d \ge 3$ のとき $U$ は little Coppersmith–Winograd テンソルと呼ばれる）。どの1頂点と残り2頂点への2分割（カット）をとっても、$Y$ と $U$ の平坦化ランクはいずれも $d$ で完全に一致する（演習~\ref{c12:exer:cw-cut-rank}）。しかし $U$ は3本のワイヤー（各々が第3頂点に固定ベクトル $e_1$ をもつ）の和であるため、直和と局所線形写像により
+を比較する（$d \ge 3$ のとき $U$ は little Coppersmith–Winograd テンソルと呼ばれる）。どの1頂点と残り2頂点への2分割（カット）をとっても、$Y$ と $U$ の平坦化ランクはいずれも $d$ で完全に一致する（演習~\ref{c12:exer:cw-cut-rank}）。しかし $U$ は3本の長さ $1$ のワイヤー（各々が第3頂点に固定ベクトル $e_1$ をもち、各々の寄与が $\log_2(d-1)$ であるもの）の直和に局所線形写像を施した和であるため、$\varphi_S$ の加法性・単調性（直和の3項により $\varphi_S$ が高々 $3$ 倍、したがって $H = \frac{3}{2}\log_2\varphi_S$ に高々 $\frac{3}{2}\log_2 3$ 加算）から
 \[
   \mathcal{P}(U) \;\le\; \log_2(d - 1) + \frac{3}{2}\log_2 3, \qquad w(Y) \;=\; \frac{3}{2}\log_2 d
 \]
@@ -271,7 +271,7 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
   \node[gbox] (Z) at (6.8, 1.05) {二進有理近似 $Z \in 2^{-b}\mathbb{Z}$\\{\tiny（$-A$ の丸め：$\mathcal{P}(Z)$ を上界評価）}};
   \node[box] (G) at (10.0, 1.05) {合同誤差 $G \in 2^q\mathbb{Z}$\\{\tiny（$2$-進可除性：ノルム任意）}};
   \node[box] (L) at (13.2, 1.05) {微小誤差 $L$\\{\tiny（$\|L\|_F / \|Y\|_F$ が小）}};
-  \node[gbox, minimum width=7.2cm] (Res) at (10.0, -0.45) {定理~\ref{c12:thm:two-error}（二誤差評価）：$(1-\alpha-\beta)(\mathcal{P}(Y)-\mathcal{P}(Z)) \le O((\alpha+\beta)\log_2 D_Y) + \Delta(S)\log_2 3$};
+  \node[gbox, minimum width=7.2cm] (Res) at (10.0, -0.45) {定理~\ref{c12:thm:two-error}（二誤差評価）：$(1-\alpha-\beta)(\mathcal{P}(Y)-\mathcal{P}(Z)) \le (\alpha+\beta)\operatorname{diam}(S)\log_2 D_Y + \Delta(S)\log_2 3$};
 
   \draw[->, thick, primary] (Tr) -- (Z);
   \draw[->, thick, primary] (Tr) -- (G);
@@ -466,6 +466,6 @@ $S \subset \mathbb{R}^2$ をユークリッド平面上の空でない有限点�
   \[
     d^3 \;>\; 27(d - 1)^2
   \]
-  と同値である。小さい整数を順に調べると、$d = 25$ では $25^3 = 15625$ に対し $27 \cdot 24^2 = 15552$ となり $15625 > 15552$ が成り立つ。一方 $d = 24$ では $24^3 = 13824 < 27 \cdot 23^2 = 14283$ である（$f(d) = d^3 - 27(d-1)^2$ は $d \ge 18$ で単調増加なので $d \le 24$ では常に $f(d) < 0$、ただし $d = 2$ でも $8 < 27$）。したがって求める最小の整数は $d = 25$ である。
+  と同値である。小さい整数を順に調べると、$d = 25$ では $25^3 = 15625$ に対し $27 \cdot 24^2 = 15552$ となり $15625 > 15552$ が成り立つ。一方 $d = 24$ では $24^3 = 13824 < 27 \cdot 23^2 = 14283$ である。実際、$f(x) := x^3 - 27(x - 1)^2$ の導関数は $f'(x) = 3(x^2 - 18x + 18)$ であり、$2 \le x \le 16$ で単調減少、$x \ge 17$ で単調増加となるため、$2 \le d \le 24$ では $f(d) \le \max\{f(2), f(24)\} = \max\{-19, -459\} < 0$ が常に成り立つ。したがって求める最小の整数は $d = 25$ である。
 \end{enumerate}
 \end{solution}
