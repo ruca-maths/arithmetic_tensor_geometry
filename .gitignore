@@ -3,6 +3,7 @@
 *.bbl
 *.bcf
 *.blg
+*.dvi
 *.fdb_latexmk
 *.fls
 *.idx
@@ -15,6 +16,19 @@
 *.out
 *.run.xml
 *.snm
+*.synctex
 *.synctex.gz
+*.synctex(busy)
 *.toc
 *.xdv
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc

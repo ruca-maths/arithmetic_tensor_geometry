@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ガイドライン・記法規約を確認する
+    url: https://github.com/ruca-maths/arithmetic_tensor_geometry/blob/main/CONTRIBUTING.md
+    about: Issue の書き方、AI 査読結果の投稿ルール、記法規約（STYLE_GUIDE.md）を確認できます。

@@ -1,0 +1,92 @@
+name: "数学的誤り・証明ギャップ報告"
+description: "定理・命題の誤り、仮定の抜け、証明の論理ギャップ、演習解答のミスを報告します"
+title: "[Math] "
+labels: ["type:math", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        数学的な誤り・仮定漏れ・証明ギャップ・計算ミスを報告するフォームです。
+        編集作業はプロジェクトオーナーが `status:approved` ラベルを付与した後に開始されます。
+
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: 対象ファイル
+      options:
+        - chapters/ch01.tex
+        - chapters/ch02.tex
+        - chapters/ch03.tex
+        - chapters/ch04.tex
+        - chapters/ch05.tex
+        - chapters/ch06.tex
+        - chapters/ch07.tex
+        - chapters/ch08.tex
+        - chapters/ch09.tex
+        - chapters/ch10.tex
+        - chapters/ch11.tex
+        - chapters/ch12.tex
+        - chapters/appendix_a.tex
+        - 複数章・全体
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 該当箇所（定理・命題・演習番号・行番号）
+      placeholder: "例: 定理 8.5 / 図 8.2 / ch08.tex L257-L284"
+    validations:
+      required: true
+
+  - type: textarea
+    id: quote
+    attributes:
+      label: 該当箇所の原文抜粋（完全一致の短い引用）
+      description: 該当箇所を機械的に特定できるよう、修正対象の LaTeX ソースを 1〜5 行ほどそのまま引用してください。
+      render: tex
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 深刻度
+      options:
+        - "P0: 明確な数学的誤り（反例あり・主張が偽・方向の逆転など）"
+        - "P1: 重要な仮定の抜け・証明のギャップ"
+        - "P2: 軽微な厳密化・補足の改善"
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: 問題の詳細と数学的根拠（反例・矛盾点）
+      description: なぜ誤り／不十分なのかを、反例・具体計算・原論文の条件などで具体的に記述してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 最小差分の修正案
+      description: 該当箇所をどのように直すべきか、可能な範囲で具体的な修正方針・文案を記載してください。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reporter_type
+    attributes:
+      label: 報告者種別
+      options:
+        - 人間（読者・協力者・オーナー）
+        - AI査読（Gemini Task 等の結果を検証済み）
+    validations:
+      required: true
+
+  - type: input
+    id: ai_meta
+    attributes:
+      label: AI査読の場合の補足（任意）
+      placeholder: "例: Gemini App Task（厳密性ロール）→ Antigravity で裏取り済み"
