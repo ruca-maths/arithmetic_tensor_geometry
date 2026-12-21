@@ -20,7 +20,7 @@ $(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathca
     S_{\mathcal{J}} := \bigl\{s: a \to b \text{（}\mathcal{K}\text{ の射）} \;\big|\; \mathrm{Cone}(s) \in \mathcal{J}\bigr\}
   \]
   のすべての射を形式的に可逆にして得られる圏（対象は $\mathcal{K}$ と同じで、射は屋根図式 $a \xleftarrow{s} c \xrightarrow{f} b$（$s \in S_{\mathcal{J}}$）の同値類として与えられる）を \textbf{Verdier 商}といい、$\mathcal{K}/\mathcal{J}$ と記す。自然な商関手 $q: \mathcal{K} \to \mathcal{K}/\mathcal{J}$ は次の普遍性をもつ：任意の三角関手 $F: \mathcal{K} \to \mathcal{L}$ がすべての $x \in \mathcal{J}$ で $F(x) \simeq 0$ を満たすならば、$F$ は $q$ を通じてただ1つの三角関手 $\overline{F}: \mathcal{K}/\mathcal{J} \to \mathcal{L}$ に分解する（$F = \overline{F} \circ q$）。さらに $\mathcal{J}$ が厚 $\otimes$-イデアルなので $\mathcal{K}/\mathcal{J}$ は自然に tt-圏の構造をもち、$q$ は tt-関手となる。
-  \item \textbf{冪等完備化（idempotent completion / Karoubi 展開）$\mathcal{L}^\natural$}: 任意の加法圏 $\mathcal{L}$ に対し、対象を組 $(a, e)$（$a \in \mathcal{L}$、$e: a \to a$ は $e^2 = e$ を満たす冪等射）、射 $(a, e) \to (b, e')$ を $e' \circ f = f = f \circ e$ を満たす射 $f: a \to b$ として定まる圏を $\mathcal{L}^\natural$ と記す。$\mathcal{L}$ が三角圏（あるいは tt-圏）のとき、$\mathcal{L}^\natural$ も自然に三角圏（あるいは tt-圏）となり（Balmer–Schlichting 2001）、埋め込み $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$（$a \mapsto (a, \mathrm{id}_a)$）はすべての対象 $y \in \mathcal{L}^\natural$ がある $x \in \mathcal{L}$ の直和因子となる（$(a, e) \oplus (a, \mathrm{id}_a - e) \cong (a, \mathrm{id}_a)$）ような tt-関手である。
+  \item \textbf{冪等完備化（idempotent completion / Karoubi 展開）$\mathcal{L}^\natural$}: 任意の加法圏 $\mathcal{L}$ に対し、対象を組 $(a, e)$（$a \in \mathcal{L}$、$e: a \to a$ は $e^2 = e$ を満たす冪等射）、射 $(a, e) \to (b, e')$ を $e' \circ f = f = f \circ e$ を満たす射 $f: a \to b$ として定まる圏を $\mathcal{L}^\natural$ と記す。$\mathcal{L}$ が三角圏（あるいは tt-圏）のとき、$\mathcal{L}^\natural$ も自然に三角圏（あるいは tt-圏）となり（Balmer–Schlichting~\cite{BalmerSchlichting2001}）、埋め込み $\iota: \mathcal{L} \hookrightarrow \mathcal{L}^\natural$（$a \mapsto (a, \mathrm{id}_a)$）はすべての対象 $y \in \mathcal{L}^\natural$ がある $x \in \mathcal{L}$ の直和因子となる（$(a, e) \oplus (a, \mathrm{id}_a - e) \cong (a, \mathrm{id}_a)$）ような tt-関手である。
 \end{enumerate}
 \end{definition}
 
@@ -28,8 +28,7 @@ $(\mathcal{K}, \otimes, \mathbf{1})$ を tt-圏、$\mathcal{J} \subseteq \mathca
 
 この代数的な局所化操作が、Balmer スペクトル上では「開集合への制限」という極めて幾何学的な操作に翻訳されることを証明しよう。
 
-\begin{proposition}[Verdier 局所化と Balmer スペクトルの開部分空間：Balmer 2005, Proposition 3.11]\label{c8:prop:verdier-spc}
-$\mathcal{K}$ を tt-圏とする。
+\begin{proposition}[{Verdier 局所化と Balmer スペクトルの開部分空間：\cite[Proposition 3.11]{Balmer2005}}]\label{c8:prop:verdier-spc}$\mathcal{K}$ を tt-圏とする。
 \begin{enumerate}
   \item 任意の厚 $\otimes$-イデアル $\mathcal{J} \subseteq \mathcal{K}$ に対し、商 tt-関手 $q: \mathcal{K} \to \mathcal{K}/\mathcal{J}$ および冪等完備化との合成 $\tilde{q}: \mathcal{K} \xrightarrow{q} \mathcal{K}/\mathcal{J} \hookrightarrow (\mathcal{K}/\mathcal{J})^\natural$ が誘導する連続写像は、ともに像の上への\textbf{位相同型}
   \[
@@ -200,12 +199,11 @@ $k := \mathbb{F}_q$ を標数 $p > 0$ の有限体、$G$ を有限群とする�
 \end{enumerate}
 \end{definition}
 
-ここで、$H^\bullet(G, k)$ のように次数付き可換環 $R^\bullet = \bigoplus_{n \ge 0} R^n$ が与えられたとき、正次数の元全体からなる極大イデアル $R^+ := \bigoplus_{n > 0} R^n$ を含まない\textbf{斉次素イデアル}全体からなる位相空間を \textbf{$\mathrm{Proj}(R^\bullet)$}（射影スペクトル）という（閉集合は斉次イデアル $I$ に対する $V_+(I) = \{\mathfrak{p} \in \mathrm{Proj}(R^\bullet) \mid I \subseteq \mathfrak{p}\}$）。
+ここで、$H^\bullet(G, k)$ のように非負次数付きの（次数付き）可換環 $R^\bullet = \bigoplus_{n \ge 0} R^n$（次数付き可換則 $xy = (-1)^{|x||y|}yx$ を満たす環；奇素数標数でも奇数次の元は $x^2 = 0$ より冪零となるため、素イデアルの議論は偶数次部分環上の通常の可換環論と同様に扱える）が与えられたとき、正次数の元全体からなる\textbf{不要イデアル} $R^+ := \bigoplus_{n > 0} R^n$（$R^0$ が体である場合、たとえば $H^0(G, k) = k$ では極大イデアルとなる）を含まない\textbf{斉次素イデアル}全体からなる位相空間を \textbf{$\mathrm{Proj}(R^\bullet)$}（射影スペクトル）という（閉集合は斉次イデアル $I$ に対する $V_+(I) = \{\mathfrak{p} \in \mathrm{Proj}(R^\bullet) \mid I \subseteq \mathfrak{p}\}$）。
 
 第7章~\ref{c7:sec:comparison} 節の比較写像 $\rho_{\mathcal{K}}$ を次数付き自己準同型環 $\mathrm{End}^\bullet_{\mathcal{K}}(\mathbf{1}) := \bigoplus_{n \in \mathbb{Z}} \mathrm{Hom}_{\mathcal{K}}(\mathbf{1}, \Sigma^n \mathbf{1})$ へ自然に拡張する（$\mathcal{P} \mapsto \{f \in \mathrm{End}^n_{\mathcal{K}}(\mathbf{1}) \mid \mathrm{Cone}(f) \notin \mathcal{P}\}$）ことで、モジュラー表現論の金字塔である次の定理が Balmer スペクトルとして統一的に記述される。
 
-\begin{theorem}[Benson–Carlson–Rickard 1997 / Balmer 2005, Corollary 5.10]\label{c8:thm:bcr-balmer}\index{こほもろじーかん@群コホモロジー環 $H^*(G, k)$}
-有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
+\begin{theorem}[{Benson–Carlson–Rickard~\cite{BCR1997} / \cite[Corollary 5.10]{Balmer2005}}]\label{c8:thm:bcr-balmer}\index{こほもろじーかん@群コホモロジー環 $H^\bullet(G, k)$}有限体 $k = \mathbb{F}_q$（標数 $p > 0$）と有限群 $G$ に対し、次数付き比較写像は位相空間の\textbf{同相写像}
 \[
   \mathrm{Spc}\!\left(\mathrm{stmod}(\mathbb{F}_q G)\right) \;\xrightarrow{\;\cong\;}\; \mathrm{Proj}\!\left(H^\bullet(G, \mathbb{F}_q)\right)
 \]
@@ -251,12 +249,12 @@ Balmer スペクトル $\mathrm{Spc}$ & $1$ 点空間 $\{(0)\}$ & $2$ 点空間 
 
 \section{章末演習問題}\label{c8:sec:exercises}
 
-\subsection{基礎問題}
+\subsection*{基礎問題}
 \begin{exercise}[$\mathbb{Z}$ の 1素数 $p$ における Verdier 局所化]\label{c8:exer:z-invert-p}
 素数 $p$ に対し、$D^{\mathrm{perf}}(\mathbb{Z})$ を厚 $\otimes$-イデアル $\mathcal{J} := \langle \mathbb{Z}/p\mathbb{Z} \rangle$ で Verdier 局所化した圏の冪等完備化 $\mathcal{K}(U) := (D^{\mathrm{perf}}(\mathbb{Z}) / \langle \mathbb{Z}/p\mathbb{Z} \rangle)^\natural$（$U = D(p) = \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$）が、底変換関手 $-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p]$ を通じて $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ と tt-圏同値であることを確認せよ。さらに命題~\ref{c8:prop:verdier-spc} を用いて、$\mathrm{Spc}(D^{\mathrm{perf}}(\mathbb{Z}[1/p])) \cong \mathrm{Spec}(\mathbb{Z}) \setminus \{(p)\}$ となることを検証せよ。
 \end{exercise}
 
-\subsection{標準問題}
+\subsection*{標準問題}
 \begin{exercise}[巡回群 $C_p$ の安定加群圏の Balmer スペクトル]\label{c8:exer:cp-spc}
 素数 $p$ に対し、位数 $p$ の巡回群 $C_p = \langle g \mid g^p = 1 \rangle$ の $\mathbb{F}_p$-表現の安定加群圏 $\mathrm{stmod}(\mathbb{F}_p C_p)$ を考える。
 \begin{enumerate}
@@ -265,7 +263,7 @@ Balmer スペクトル $\mathrm{Spc}$ & $1$ 点空間 $\{(0)\}$ & $2$ 点空間 
 \end{enumerate}
 \end{exercise}
 
-\subsection{発展問題}
+\subsection*{発展問題}
 \begin{exercise}[素数ごとの局所化族の保存性]\label{c8:exer:conservative}
 $D^{\mathrm{perf}}(\mathbb{Z})$ 上の局所化関手の族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_{(p)}\}_{p \text{ 素数}}$ が\textbf{保存的（conservative）} であること、すなわち任意の $X \in D^{\mathrm{perf}}(\mathbb{Z})$ に対し
 \[
@@ -274,7 +272,7 @@ $D^{\mathrm{perf}}(\mathbb{Z})$ 上の局所化関手の族 $\{-\otimes_{\mathbb
 が成り立つことを、2通りの方法——(a) 第6章定理~\ref{c6:thm:radical-nilp} (2) と第7章定理~\ref{c7:thm:spc-z} を用いる方法、および (b) 第7章補題~\ref{c7:lem:pid-decomp} の直和分解から直接証明する方法——の双方で証明せよ。さらに、同じ保存性が完備化族 $\{-\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}_p\}_{p \text{ 素数}}$ についても成り立つことを示せ。
 \end{exercise}
 
-\subsection{演習問題の解答・ヒント}
+\subsection*{演習問題の解答・ヒント}
 \begin{solution}\label{c8:sol:z-invert-p}
 底変換 tt-関手 $F := -\otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p]: D^{\mathrm{perf}}(\mathbb{Z}) \to D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ は $(\mathbb{Z}/p\mathbb{Z}) \otimes_{\mathbb{Z}}^{\mathbf{L}} \mathbb{Z}[1/p] \simeq 0$ を満たすため、定義~\ref{c8:def:verdier} (1) の普遍性より tt-関手 $\overline{F}: D^{\mathrm{perf}}(\mathbb{Z})/\langle \mathbb{Z}/p\mathbb{Z} \rangle \to D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ が誘導される。任意の $X, Y \in D^{\mathrm{perf}}(\mathbb{Z})$ に対し、$\times p^N: X \to X$ の錐は $X \otimes_{\mathbb{Z}}^{\mathbf{L}} K(p^N) \in \langle \mathbb{Z}/p\mathbb{Z} \rangle$ であり、逆に $\langle \mathbb{Z}/p\mathbb{Z} \rangle$ に錐をもつ任意の射 $s: W \to X$ はある $N \ge 0$ に対し $\times p^N: X \to X$ を経由して右逆をもつ（$H_*(s)$ の核・余核が有限 $p$-べきねじれ群ゆえ）。したがって屋根図式による射の集合は $\mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z})}(X, Y)[1/p] \cong \mathrm{Hom}_{D^{\mathrm{perf}}(\mathbb{Z}[1/p])}(F(X), F(Y))$ と同型（充満忠実）である。また $\mathbb{Z}[1/p]$ も PID であるため、第7章補題~\ref{c7:lem:pid-decomp}（PID 上の直和分解）により $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ のすべての対象は $\mathbb{Z}[1/p][n]$ と $(\mathbb{Z}/q^e\mathbb{Z})[n]$（$q \neq p$）の有限直和であり、これらはすべて $F(\mathbb{Z}[n])$ と $F((\mathbb{Z}/q^e\mathbb{Z})[n])$ の像に現れる（本質的に全射、かつ $D^{\mathrm{perf}}(\mathbb{Z}[1/p])$ はすでに冪等完備）。よって $\overline{F}$ は tt-圏同値を与える。
 
