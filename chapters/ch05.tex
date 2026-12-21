@@ -245,6 +245,22 @@ $K(\mathcal{A})$ 内の擬同型全体のクラスを $\mathrm{Qis}$ と記す�
 \end{enumerate}
 \end{definition}
 
+導来圏 $D(\mathcal{A})$ の普遍性と屋根図式による射の表現は、図~\ref{c5:fig:localization-univ} の可換図式として視覚化できる。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  K(\mathcal{A}) \arrow[r, "Q"] \arrow[dr, "F"'] & D(\mathcal{A}) \arrow[d, dashed, "\exists!\,\bar{F}"] \\
+  & \mathcal{C}
+\end{tikzcd}
+\hspace{3em}
+\begin{tikzcd}[column sep=normal, row sep=normal]
+  & W \arrow[dl, "s \in \mathrm{Qis}"'] \arrow[dr, "f"] & \\
+  X \arrow[rr, dashed, "f \circ s^{-1}"'] & & Y
+\end{tikzcd}
+\caption{左：擬同型の局所化としての導来圏 $D(\mathcal{A}) = K(\mathcal{A})[\mathrm{Qis}^{-1}]$ の普遍性（定義~\ref{c5:def:derived}）。右：$D(\mathcal{A})$ における射の屋根（分数）表示 $f \circ s^{-1}$。}\label{c5:fig:localization-univ}
+\end{figure}
+
 $D(R)$ の射は具体的に「屋根（roof / 分数）」として表される：$X$ から $Y$ への $D(R)$ の射とは、$K(R)$ の射の組 
 \[
 X \xleftarrow{\;s\;} W \xrightarrow{\;f\;} Y \qquad (s \in \mathrm{Qis})

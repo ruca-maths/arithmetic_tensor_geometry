@@ -140,6 +140,13 @@
 
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage{tikz-cd}
+\tikzcdset{
+  arrow style=tikz,
+  diagrams={>={Stealth[length=5pt,width=4pt]}},
+  every arrow/.append style={draw=primary, semithick},
+  every label/.append style={font=\scriptsize, text=black}
+}
 
 % \resizebox{\minof{\width}{\linewidth}}{!}{...} を luatexja + calc 環境でも安全に動作させる
 \makeatletter

@@ -42,6 +42,27 @@
 \end{itemize}
 
 
+これら6関手の随伴関係と、開・閉部分スキームの分解 $U \hookrightarrow S \hookleftarrow Z$ に伴う局所化完全三角を図~\ref{c11:fig:six-functors} に示す。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=huge, row sep=normal]
+  \mathrm{DM}(X; k)
+    \arrow[r, shift left=2.4ex, "f_!"]
+    \arrow[r, shift right=2.4ex, "f_*"']
+  &
+  \mathrm{DM}(S; k)
+    \arrow[l, "f^*" description]
+    \arrow[l, shift right=4.6ex, "f^!"']
+\end{tikzcd}
+\hspace{2.2em}
+\begin{tikzcd}[column sep=large, row sep=normal]
+  U \arrow[r, hook, "j\;(\text{開})"] & S & Z \arrow[l, hook', "i\;(\text{閉})"'] \\
+  j_! j^* M \arrow[r] & M \arrow[r] & i_* i^* M
+\end{tikzcd}
+\caption{左：スキームの射 $f: X \to S$ に対する 6関手形式の随伴対（$f^* \dashv f_*$、$f_! \dashv f^!$；各圏上ではさらに $\otimes \dashv \underline{\mathrm{Hom}}$ が働く）。右：開・閉分解 $U \xrightarrow{j} S \xleftarrow{i} Z$ に伴う局所化完全三角 $j_! j^* M \to M \to i_* i^* M \to \Sigma j_! j^* M$。}\label{c11:fig:six-functors}
+\end{figure}
+
 \section{アルティン・モチーフ $\mathrm{DAM}^{\mathrm{gm}}(F; k)$ と副有限群の置換加群}\label{c11:sec:dam}
 $\mathrm{DM}^{\mathrm{gm}}(F; k)$ 全体（曲線や高次元多様体のモチーフまで含む巨大な圏）の Balmer スペクトルをいきなり計算するのはまだ困難である。そこでまず、\textbf{0次元多様体（すなわち有限分離拡大 $\mathrm{Spec}(E)$）が生成するモチーフの部分圏}から攻略する。これが\textbf{アルティン・モチーフ（Artin motives）} である。
 

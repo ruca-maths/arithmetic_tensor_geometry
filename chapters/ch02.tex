@@ -192,6 +192,23 @@ $\mathcal{C}, \mathcal{D}$ を局所小圏とし、$F: \mathcal{C} \to \mathcal{
 と記す。
 \end{definition}
 
+随伴関手対 $F \dashv G$ の構造とテンソル-Hom 随伴における Hom 集合の自然な1対1対応を図式化すると、図~\ref{c2:fig:adjunction} のようになる。
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  \mathcal{C} \arrow[r, shift left=1.4ex, "F"] & \mathcal{D} \arrow[l, shift left=1.4ex, "G"] \arrow[l, phantom, "\scriptscriptstyle\bot"]
+\end{tikzcd}
+\hspace{2.2em}
+\begin{tikzcd}[column sep=large, row sep=normal]
+  \mathrm{Hom}_R(M \otimes_R N, P) \arrow[r, "\Phi_{M,P}", "\cong"'] \arrow[d, "{(-)\circ(u\otimes\mathrm{id}_N)}"'] &
+  \mathrm{Hom}_R\bigl(M, \mathrm{Hom}_R(N, P)\bigr) \arrow[d, "{(-)\circ u}"] \\
+  \mathrm{Hom}_R(M' \otimes_R N, P) \arrow[r, "\Phi_{M',P}", "\cong"'] &
+  \mathrm{Hom}_R\bigl(M', \mathrm{Hom}_R(N, P)\bigr)
+\end{tikzcd}
+\caption{左：随伴関手対 $F \dashv G$。右：テンソル-Hom 随伴（定理~\ref{c2:thm:tensor-hom}）における $u: M' \to M$ に関する自然性の可換図式。}\label{c2:fig:adjunction}
+\end{figure}
+
 この概念の最も重要かつ具体的な実例が、テンソル積関手と Hom 関手を結ぶ\textbf{テンソル-Hom 随伴}である。直観的には、2変数の線形化写像 $f: M \otimes_R N \to P$ を「まず $m \in M$ を1つ受け取り、残りの変数 $n \in N$ に対する線形写像 $n \mapsto f(m \otimes n)$ を返す写像」へ読み替える操作（計算機科学でいう\textbf{カリー化}に相当する）が、完全な1対1対応を与えるという定理である。
 
 \begin{theorem}[テンソル-Hom 随伴]\label{c2:thm:tensor-hom}\index{てんそるほむずいはん@テンソル-Hom 随伴}
