@@ -1,0 +1,86 @@
+name: "原論文照合・文献参照チェック"
+description: "引用文献の正確性、原論文の定理番号・条件との照合、BibTeX・未査読プレプリントの扱いを報告します"
+title: "[Ref] "
+labels: ["type:reference", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        学術書スタイルに向けた原論文照合・参考文献（`\cite` / BibTeX）整備のための報告フォームです。
+
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: 対象ファイル
+      options:
+        - chapters/ch01.tex
+        - chapters/ch02.tex
+        - chapters/ch03.tex
+        - chapters/ch04.tex
+        - chapters/ch05.tex
+        - chapters/ch06.tex
+        - chapters/ch07.tex
+        - chapters/ch08.tex
+        - chapters/ch09.tex
+        - chapters/ch10.tex
+        - chapters/ch11.tex
+        - chapters/ch12.tex
+        - chapters/appendix_a.tex
+        - references.tex / references.bib
+        - 複数章・全体
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 該当箇所（節・定理番号・行番号）
+      placeholder: "例: 定理 11.3 / ch11.tex L266-L272"
+    validations:
+      required: true
+
+  - type: textarea
+    id: citation_info
+    attributes:
+      label: 対象論文・専門書の書誌情報
+      description: 著者名・論文題名・掲載誌（巻号・年・ページ）または arXiv ID / URL、該当する定理番号を明記してください。
+      placeholder: "例: P. Balmer and M. Gallauer, The spectrum of Artin motives, Trans. Amer. Math. Soc. 378 (2025), 1733–1754 (arXiv:2401.02722), Corollary 7.4"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: peer_review_status
+    attributes:
+      label: 対象文献の査読ステータス
+      options:
+        - 査読済み論文・定番専門書
+        - 査読前プレプリント（arXiv / GitHub 等）
+        - 無料公開オンライン教材・講義録
+    validations:
+      required: true
+
+  - type: textarea
+    id: discrepancy
+    attributes:
+      label: 本文との相違点・不足している引用
+      description: 原論文の条件・主張・定理番号との差異、または追加すべき `\cite`・書誌エントリを記述してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 修正案・追加する書誌情報
+      render: tex
+    validations:
+      required: false
+
+  - type: dropdown
+    id: reporter_type
+    attributes:
+      label: 報告者種別
+      options:
+        - 人間（読者・協力者・オーナー）
+        - AI査読（実在確認・裏取り済み）
+    validations:
+      required: true

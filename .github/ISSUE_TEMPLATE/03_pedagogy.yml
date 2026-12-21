@@ -1,0 +1,78 @@
+name: "教育的配慮・分かりやすさ改善"
+description: "前提知識ギャップ、抽象度の急上昇、オンライン教材への参照ガイド、具体例や説明の改善を提案します"
+title: "[Pedagogy] "
+labels: ["type:pedagogy", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        想定読者（大学学部 2〜3 年相当）にとっての読みやすさ・理解のしやすさを改善する提案フォームです。
+        第 7〜12 章は現行のコンパクトさを維持しつつ、必要最小限の補足や優れた無料教材・定番書への参照追加を優先します。
+
+  - type: dropdown
+    id: chapter
+    attributes:
+      label: 対象ファイル
+      options:
+        - chapters/ch01.tex
+        - chapters/ch02.tex
+        - chapters/ch03.tex
+        - chapters/ch04.tex
+        - chapters/ch05.tex
+        - chapters/ch06.tex
+        - chapters/ch07.tex
+        - chapters/ch08.tex
+        - chapters/ch09.tex
+        - chapters/ch10.tex
+        - chapters/ch11.tex
+        - chapters/ch12.tex
+        - chapters/appendix_a.tex
+        - 複数章・全体
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 改善カテゴリ
+      options:
+        - 前提知識ギャップ・外部教材（無料オンライン教材含む）への案内追加
+        - 抽象度ジャンプの緩和（直観的説明・1〜2行の橋渡し）
+        - 章間接続・予告の整合性修正
+        - 具体例・反例・演習問題の改善
+    validations:
+      required: true
+
+  - type: input
+    id: location
+    attributes:
+      label: 該当箇所（節・環境・行番号）
+      placeholder: "例: 5.4 節 / ch05.tex L352-L381"
+    validations:
+      required: true
+
+  - type: textarea
+    id: issue_desc
+    attributes:
+      label: 読者が躓きやすいポイント
+      description: どの知識・ステップが飛躍しているか、具体的に記述してください。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 改善案（コンパクトさを保つ最小限の追記・参照先教材）
+      description: オンライン無料教材（Stacks Project, Vakil, Milne, Leinster 等）や定番書の該当章節があれば併記してください。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reporter_type
+    attributes:
+      label: 報告者種別
+      options:
+        - 人間（読者・協力者・オーナー）
+        - AI査読（裏取り済み）
+    validations:
+      required: true
