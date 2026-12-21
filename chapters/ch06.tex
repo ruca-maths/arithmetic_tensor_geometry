@@ -69,8 +69,8 @@ a \otimes b \in \mathcal{P} \implies a \in \mathcal{P} \;\text{ または }\; b 
 \end{itemize}
 さらに、可換環論で $\sqrt{I} = \bigcap_{\mathfrak{p} \supseteq I} \mathfrak{p}$ を証明したのと全く同じ精神で、Balmer 理論の心臓部である\textbf{素イデアル分離補題}を証明する。
 
-\begin{lemma}[素イデアル分離補題：Balmer 2005 \cite{Balmer2005}, Lemma 2.2]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
-$\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する。
+\begin{lemma}[{素イデアル分離補題：\cite[Lemma~2.2]{Balmer2005}}]\label{c6:lem:prime-sep}\index{そいであるぶんりほだい@素イデアル分離補題}\index{ゆそういである@輸送イデアル}
+$\mathcal{K}$ を tt-圏、$\mathcal{J} \subseteq \mathcal{K}$ を根基厚 $\otimes$-イデアル、$\mathcal{S} \subseteq \mathcal{K}$ を空でない $\otimes$-積閉族（$\mathbf{1} \in \mathcal{S}$ かつ $s, t \in \mathcal{S} \implies s \otimes t \in \mathcal{S}$）とする。もし $\mathcal{J} \cap \mathcal{S} = \emptyset$ ならば、$\mathcal{J} \subseteq \mathcal{P}$ かつ $\mathcal{P} \cap \mathcal{S} = \emptyset$ を満たす\textbf{素 $\otimes$-イデアル} $\mathcal{P} \subsetneq \mathcal{K}$ が存在する（なお原論文では $\mathcal{J}$ の根基性や $\mathbf{1} \in \mathcal{S}$ は不要であり、$\mathcal{J} \cap \mathcal{S} = \emptyset \iff \sqrt{\mathcal{J}} \cap \mathcal{S} = \emptyset$ を通じて同じ結論が得られる）。
 
 \end{lemma}
 
@@ -220,7 +220,7 @@ Balmer スペクトルが「正しい」幾何学的空間である最大の根�
 \end{itemize}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ 自身が支持データをなすことは、素 $\otimes$-イデアルの定義（厚部分圏の閉性と素性）から直接確かめられる（演習~\ref{c6:exer:supp-data}）。
 
-\begin{theorem}[$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：Balmer 2005 \cite{Balmer2005}, Theorem 3.2]\label{c6:thm:univ-supp}
+\begin{theorem}[{$(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ の普遍性：\cite[Theorem~3.2]{Balmer2005}}]\label{c6:thm:univ-supp}
 $(\mathrm{Spc}(\mathcal{K}), \mathrm{supp})$ は tt-圏 $\mathcal{K}$ 上の\textbf{終支持データ（普遍支持理論）} である。すなわち、$\mathcal{K}$ 上の任意の支持データ $(X, \sigma)$ に対し、すべての $a \in \mathcal{K}$ について 
 \[
 \sigma(a) = f^{-1}(\mathrm{supp}(a))
@@ -285,7 +285,7 @@ $\mathrm{Spc}(\mathcal{K})$ における「補集合が準コンパクトな閉�
 \end{enumerate}
 以上より、\textbf{$\mathrm{Spc}(\mathcal{K})$ の部分集合 $Y$ がトムソン部分集合であることと、ある部分族 $\mathcal{E} \subseteq \mathcal{K}$ に対し $Y = \bigcup_{a \in \mathcal{E}} \mathrm{supp}(a)$ と表せることは完全に同値である}。
 
-\begin{theorem}[Balmer の分類定理：Balmer 2005 \cite{Balmer2005}, Theorem 4.10]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
+\begin{theorem}[{Balmer の分類定理：\cite[Theorem~4.10]{Balmer2005}}]\label{c6:thm:balmer-class}\index{とむそんぶぶんしゅうごう@トムソン部分集合}\index{ばるまーのぶんるいていり@Balmer の分類定理}
 tt-圏 $\mathcal{K}$ において、根基厚 $\otimes$-イデアル全体と $\mathrm{Spc}(\mathcal{K})$ のトムソン部分集合全体の間に、包含関係を保つ1対1対応 
 \[
 \bigl\{\text{根基厚 }\otimes\text{-イデアル }\mathcal{J} \subseteq \mathcal{K}\bigr\} \;\underset{\Psi}{\overset{\Phi}{\rightleftarrows}}\; \bigl\{\text{トムソン部分集合 } Y \subseteq \mathrm{Spc}(\mathcal{K})\bigr\}

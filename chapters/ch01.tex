@@ -120,7 +120,7 @@ $R$ を可換環とする。
 
 また、$R$-加群 $M$ の部分集合 $S \subseteq M$ に対し、$S$ の元の有限 $R$-線形結合 $\sum_{k=1}^n r_k s_k$（$n \in \mathbb{N},\; r_k \in R,\; s_k \in S$）全体が $M$ に一致するとき $S$ を $M$ の\textbf{生成系}といい、さらに「任意の相異なる有限個の元 $s_1, \dots, s_n \in S$ と $r_1, \dots, r_n \in R$ に対し $\sum_{k=1}^n r_k s_k = 0 \implies r_1 = \cdots = r_n = 0$」を満たすとき $S$ は $R$ 上\textbf{線形独立}であるという。線形独立な生成系を $M$ の\textbf{基底（basis）}という。
 
-ここで、任意の $R$-加群 $N$ に対して「$N$ が添字集合 $I$ で添字付けられた基底 $\{e_i\}_{i \in I}$ をもつこと」と「$N$ が直和 $\bigoplus_{i \in I} R$ に $R$-加群として同型であること（\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} (1) で定義する\textbf{自由 $R$-加群}であること）」は完全に同値である。実際、$R = \{0\}$ のときは $N = \{0\} = \bigoplus_{i \in \emptyset} R$ であり空集合 $\emptyset$ が基底をなす。$R \neq \{0\}$ のとき、まず $N$ が基底 $\{e_i\}_{i \in I}$ をもてば、写像 $\psi: \bigoplus_{i \in I} R \to N$ を $\psi\bigl((r_i)_{i \in I}\bigr) := \sum_{i \in I} r_i e_i$（非零成分が高々有限個なので有限和として well-defined）で定めると、$\psi$ は $R$-線形であり、生成系であることから全射、線形独立性から $\ker(\psi) = \{0\}$（単射）となるため同型 $\bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ を与える。逆に同型 $\varphi: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ が存在すれば、第 $i$ 成分のみが $1_R$ で他が $0_R$ の標準元 $\delta_i \in \bigoplus_{i \in I} R$ の像 $e_i := \varphi(\delta_i)$ は $N$ の基底をなす（任意の元 $(r_i)_{i \in I} = \sum_{i \in I} r_i \delta_i$ の像として $N$ を生成し、$\sum_{k=1}^n r_k e_{i_k} = 0$ ならば $\varphi$ の単射性より $\sum_{k=1}^n r_k \delta_{i_k} = 0$ すなわち $r_1 = \cdots = r_n = 0$ が従い、$1_R \neq 0_R$ より $i \neq j \implies e_i \neq e_j$ である）。
+ここで、任意の $R$-加群 $N$ に対して「$N$ が基底をもつこと」と「ある添字集合 $I$ に対して $N$ が直和 $\bigoplus_{i \in I} R$ に $R$-加群として同型であること（\ref{c1:sec:exact} 節定義~\ref{c1:def:free-proj-flat} (1) で定義する\textbf{自由 $R$-加群}であること）」は完全に同値であり、さらに $R \neq \{0\}$ のときは同じ添字集合 $I$ に対して「基底 $\{e_i\}_{i \in I}$ をもつこと」と「$N \cong \bigoplus_{i \in I} R$ であること」が対応する。実際、$R = \{0\}$ のときは $N = \{0\} = \bigoplus_{i \in \emptyset} R$ であり空集合 $\emptyset$ が基底をなす。$R \neq \{0\}$ のとき、まず $N$ が基底 $\{e_i\}_{i \in I}$ をもてば、写像 $\psi: \bigoplus_{i \in I} R \to N$ を $\psi\bigl((r_i)_{i \in I}\bigr) := \sum_{i \in I} r_i e_i$（非零成分が高々有限個なので有限和として well-defined）で定めると、$\psi$ は $R$-線形であり、生成系であることから全射、線形独立性から $\ker(\psi) = \{0\}$（単射）となるため同型 $\bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ を与える。逆に同型 $\varphi: \bigoplus_{i \in I} R \xrightarrow{\;\cong\;} N$ が存在すれば、第 $i$ 成分のみが $1_R$ で他が $0_R$ の標準元 $\delta_i \in \bigoplus_{i \in I} R$ の像 $e_i := \varphi(\delta_i)$ は $N$ の基底をなす（任意の元 $(r_i)_{i \in I} = \sum_{i \in I} r_i \delta_i$ の像として $N$ を生成し、$\sum_{k=1}^n r_k e_{i_k} = 0$ ならば $\varphi$ の単射性より $\sum_{k=1}^n r_k \delta_{i_k} = 0$ すなわち $r_1 = \cdots = r_n = 0$ が従い、$1_R \neq 0_R$ より $i \neq j \implies e_i \neq e_j$ である）。
 
 群論の準同型定理は、そのまま $R$-加群にも拡張される。今後の商加群からの写像構成で繰り返し用いるため、補題として明示しておこう。
 
@@ -443,7 +443,7 @@ $R$ を非零可換環とし、$M \cong \bigoplus_{i \in I} R$（基底 $\{e_i\}
   \caption{3階テンソル $Y_{ijk} = \mathbf{1}_{i=j=k}$ のスライス表示。第3添字 $k \in \{0, 1\}$ を固定するごとに $2 \times 2$ 行列（スライス）が現れ、2枚の行列を積層することで3階の表が構成される。}\label{c1:fig:3tensor}
 \end{figure}
 
-\textbf{図~\ref{c1:fig:3tensor} の読み方と展望}：2階のテンソル（行列）では行と列の2方向しか存在しないが、3階テンソルでは3つの添字が対称に絡み合う。この単純なテンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ に対し、局所線形変換と数論的積公式を用いて「情報共有コスト」を幾何学的に評価する視点が、第12章で紹介する現代の新たな算術的テンソル幾何学へと直結している。
+\textbf{図~\ref{c1:fig:3tensor} の読み方と展望}：2階のテンソル（行列）では行と列の2方向しか存在しないが、3階テンソルでは3つの添字が対称に絡み合う。この単純なテンソル $Y = e_0^{\otimes 3} + e_1^{\otimes 3}$ に対し、局所線形変換と数論的積公式を用いて「情報共有コスト」を幾何学的に評価する視点は、2026年末の査読前プレプリント群~\cite{OpenAI2026ATG, Feng2026}（検証途上）で提案され第12章で紹介する新たな算術的テンソル幾何学へと直結している。
 
 % ============================================================
 \section{整数環 $\mathbb{Z}$ 上のテンソル積計算と「ねじれ」の消滅}\label{c1:sec:z-tensor}
@@ -769,7 +769,7 @@ $R$ を可換環、$N$ を $R$-加群とする。
     \draw[arr] (Proj) -- node[above, font=\scriptsize] {$\subsetneq$} (Flat);
     \draw[arr] (Flat) -- node[above, font=\scriptsize] {$\subsetneq$} (All);
   \end{tikzpicture}
-  \caption{$R$-加群の4つのクラスの厳密な包含関係（左から右へ真に含まれる）。各クラスを区別する具体的な反例をノード内に併記した。}\label{c1:fig:hierarchy}
+  \caption{$R$-加群の4つのクラスの包含関係（一般の可換環 $R$ に対しては左から右へ真に含まれる；体など特定の環では一致し得る）。各クラスを区別する具体的な反例をノード内に併記した。}\label{c1:fig:hierarchy}
 \end{figure}
 
 \textbf{図~\ref{c1:fig:hierarchy} の読み方}：すべての自由加群は射影的であり、すべての射影加群は平坦であるが、各矢印の逆向きは一般には成り立たない。これらの反例を次に確認しよう。

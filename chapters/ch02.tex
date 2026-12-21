@@ -376,7 +376,7 @@ $R$-加群と $R$-線形写像の列 $A \xrightarrow{\;f\;} B \xrightarrow{\;g\;
 \end{enumerate}
 \end{example}
 
-次に、対称モノイド圏の中で「有限次元ベクトル空間の双対空間 $\mathrm{Hom}_k(V, k)$」の性質を圏論的に抽出した\textbf{双対可能対象}と\textbf{剛性}を定義する。本書では前合成による反変作用 $f^*$ との混同を避けて、双対対象を\textbf{$X^\vee$}と書く。
+次に、対称モノイド圏の中で「有限次元ベクトル空間の双対空間 $\mathrm{Hom}_k(V, k)$」の性質を圏論的に抽出した\textbf{双対可能対象}と\textbf{剛性}を定義する。本書では前合成による反変作用 $f^*$ との混同を避けて、双対対象を\textbf{$X^\vee$}と書く（双対可能対象と剛性の基礎は~\cite{DoldPuppe1980, DeligneMilne1982} を参照）。
 
 \begin{definition}[双対可能対象と剛な対称モノイド圏]\label{c2:def:dualizable}\index{そうついかのうたいしょう@双対可能対象}\index{ごうなたいしょうものいどけん@剛な対称モノイド圏}
 $(\mathcal{C}, \otimes, \mathbf{1})$ を対称モノイド圏とする。対象 $X \in \mathcal{C}$ が\textbf{双対可能（dualizable / rigid）}であるとは、ある対象 $X^\vee \in \mathcal{C}$ と2つの射
@@ -531,17 +531,20 @@ $\mathcal{A}$ を加法圏、$f: X \to Y$ を $\mathcal{A}$ の射とする。
   \item \textbf{核（kernel）}：射 $k: K \to X$ が $f \circ k = 0$ を満たし、さらに「$f \circ u = 0$ を満たす任意の射 $u: Z \to X$ に対し、$k \circ \tilde{u} = u$ となる射 $\tilde{u}: Z \to K$ がただ一つ存在する」という普遍性を満たすとき、$(K, k)$ を $f$ の\textbf{核}といい $\ker(f)$ と記す。
   \item \textbf{余核（cokernel）}：射 $c: Y \to C$ が $c \circ f = 0$ を満たし、さらに「$v \circ f = 0$ を満たす任意の射 $v: Y \to W$ に対し、$\tilde{v} \circ c = v$ となる射 $\tilde{v}: C \to W$ がただ一つ存在する」という普遍性を満たすとき、$(C, c)$ を $f$ の\textbf{余核}といい $\mathrm{coker}(f)$ と記す。
   \item \textbf{モノ射（単射の一般化）・エピ射（全射の一般化）}：任意の射 $u_1, u_2: Z \to X$ に対し $f \circ u_1 = f \circ u_2 \implies u_1 = u_2$ となるとき $f$ を\textbf{モノ射（monomorphism）}といい、任意の射 $v_1, v_2: Y \to W$ に対し $v_1 \circ f = v_2 \circ f \implies v_1 = v_2$ となるとき $f$ を\textbf{エピ射（epimorphism）}という。
-  \item \textbf{アーベル圏（abelian category）}：加法圏 $\mathcal{A}$ が次の2公理を満たすとき、$\mathcal{A}$ を\textbf{アーベル圏}という：
+  \item \textbf{アーベル圏（abelian category）}：加法圏 $\mathcal{A}$ が次の2条件を満たすとき、$\mathcal{A}$ を\textbf{アーベル圏}という：
   \begin{itemize}
-    \item (AB1) すべての射が核および余核をもつ。
-    \item (AB2) すべてのモノ射は（ある射の）核であり、すべてのエピ射は（ある射の）余核である。
+    \item すべての射が核および余核をもつ。
+    \item すべてのモノ射は（ある射の）核であり、すべてのエピ射は（ある射の）余核である。
   \end{itemize}
-  （注：加法圏では (AB1) と (AB2) から、任意の射 $f: X \to Y$ に対して余像 $\mathrm{coim}(f) := \mathrm{coker}(\ker(f))$ から圏論的像 $\mathrm{im}(f) := \ker(\mathrm{coker}(f))$ への標準射 $\mathrm{coim}(f) \xrightarrow{\;\cong\;} \mathrm{im}(f)$ が同型になることが従い、準同型定理が圏論的に成り立つ。$\mathbf{Mod}_R$ では $\mathrm{im}(f)$ は通常の像 $\mathrm{Im}(f)$ と一致する。）
 \end{enumerate}
 \end{definition}
 
+\begin{remark}[アーベル圏の公理と準同型定理]\label{c2:rem:ab1-ab2}
+加法圏において上の2条件は、Grothendieck の原公理 \textbf{(AB1)}（すべての射が核および余核をもつ）および \textbf{(AB2)}（任意の射 $f: X \to Y$ に対して余像 $\mathrm{coim}(f) := \mathrm{coker}(\ker(f))$ から圏論的像 $\mathrm{im}(f) := \ker(\mathrm{coker}(f))$ への標準射 $\mathrm{coim}(f) \xrightarrow{\;\cong\;} \mathrm{im}(f)$ が同型である）と同値である（\cite[\S 1.4]{Grothendieck1957}, \cite[Ch.~VIII, \S 3]{MacLane1998}, \cite{Weibel1994} 参照）。これによりアーベル圏では準同型定理が圏論的に成り立ち、$\mathbf{Mod}_R$ では $\mathrm{im}(f)$ は通常の像 $\mathrm{Im}(f)$ と一致する。
+\end{remark}
+
 \begin{example}[アーベル圏の基本例]\label{c2:ex:abelian}
-$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、公理 (AB2) も満たされる。
+$\mathbf{Mod}_R$（特に $\mathbf{Mod}_{\mathbb{Z}}$ と $\mathbf{Vect}_k$）および群の表現圏 $\mathrm{Rep}_k(G)$ は典型的なアーベル圏である。$\mathbf{Mod}_R$ において、射 $f: M \to N$ の圏論的な核は包含 $\ker(f) \hookrightarrow M$、余核は自然な商写像 $N \twoheadrightarrow N/\mathrm{Im}(f)$ と完全に一致する。 また、$\mathbf{Mod}_R$ ではモノ射は単射、エピ射は全射に一致し、任意の単射 $f: M \hookrightarrow N$ はその余核 $N \twoheadrightarrow N/\mathrm{Im}(f)$ の核であり、任意の全射 $g: M \twoheadrightarrow N$ はその核 $\ker(g) \hookrightarrow M$ の余核（準同型定理より $M/\ker(g) \cong N$）となるため、定義~\ref{c2:def:abelian} (4) の2条件も満たされる。
 \end{example}
 
 \begin{remark}[アーベル圏ではない例]\label{c2:rem:not-abelian}

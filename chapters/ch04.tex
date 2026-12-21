@@ -450,7 +450,7 @@ $R = \mathbb{Z}$、$M = N = \mathbb{Z}/p\mathbb{Z}$ とし、射影分解 $P_\bu
 
 \begin{itemize}
   \item \textbf{全次数 $2$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_2 = P_1 \otimes_{\mathbb{Z}} P_1 \cong \mathbb{Z}$
-  \item \textbf{全次数 $1$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_1 = (P_1 \otimes_{\mathbb{Z}} P_0) \oplus (P_0 \otimes_{\mathbb{Z}} P_1) \cong \mathbb{Z} \oplus \mathbb{Z}$
+  \item \textbf{全次数 $1$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_1 = (P_0 \otimes_{\mathbb{Z}} P_1) \oplus (P_1 \otimes_{\mathbb{Z}} P_0) \cong \mathbb{Z} \oplus \mathbb{Z}$
   \item \textbf{全次数 $0$}: $(P_\bullet \otimes_{\mathbb{Z}} P_\bullet)_0 = P_0 \otimes_{\mathbb{Z}} P_0 \cong \mathbb{Z}$
 \end{itemize}
 微分を定義~\ref{c4:def:total-tensor} の符号規約で書き下すと：
@@ -554,7 +554,7 @@ $n \ge 2$ & $0$ & $0$ & 任意の $\mathbb{Z}$-加群が長さ高々 $1$ の自�
 
 \begin{enumerate}
   \item $R = k[x]$ は整域なので $\times x: R \to R$ は単射である。よって $H_1(K_\bullet(x)) = \ker(\times x) = 0$、$H_0(K_\bullet(x)) = k[x]/(x) \cong k$、その他の次数は $0$ である。
-  \item $K_\bullet(x, y)$ は次数 $2, 1, 0$ にそれぞれ $S, S \oplus S, S$ をもつ。定義~\ref{c4:def:total-tensor} の符号規約より、 
+  \item $K_\bullet(x, y)$ は次数 $2, 1, 0$ にそれぞれ $S$、$(K_0(x) \otimes_S K_1(y)) \oplus (K_1(x) \otimes_S K_0(y)) \cong S \oplus S$、$S$ をもつ。定義~\ref{c4:def:total-tensor} の符号規約より、 
 \[
 d_2(1) = (x, -y) \in S \oplus S, \qquad d_1(a, b) = ya + xb \in S
 \]
@@ -618,7 +618,7 @@ f_n u_n - g_n u_n = d_{n+1}^Y (s_n u_n) + (s_{n-1} u_{n-1}) d_n^W
 \begin{solution}\label{c4:sol:zp-zq}
 
 \begin{enumerate}
-  \item 全テンソル積 $T_\bullet := P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ は次数 $2, 1, 0$ に $\mathbb{Z}, \mathbb{Z} \oplus \mathbb{Z}, \mathbb{Z}$ をもち、微分は定義~\ref{c4:def:total-tensor} より 
+  \item 全テンソル積 $T_\bullet := P_\bullet \otimes_{\mathbb{Z}} Q_\bullet$ は次数 $2, 1, 0$ に $\mathbb{Z}$、$(P_0 \otimes_{\mathbb{Z}} Q_1) \oplus (P_1 \otimes_{\mathbb{Z}} Q_0) \cong \mathbb{Z} \oplus \mathbb{Z}$、$\mathbb{Z}$ をもち、微分は定義~\ref{c4:def:total-tensor} より 
 \[
 d_2(1) = (p, -q) \in \mathbb{Z} \oplus \mathbb{Z}, \qquad d_1(u, v) = qu + pv \in \mathbb{Z}
 \]
