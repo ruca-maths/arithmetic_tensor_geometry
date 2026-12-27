@@ -128,6 +128,9 @@ def main() -> int:
                     if pat.search(line):
                         warnings.append(f"[TYPO] {rel}:{lineno}: {msg}")
                 for pat, msg in style_patterns:
+                    # ch08 の発展コラムは擬連接複体（pseudo-coherent complex）そのものを扱う
+                    if rel == "chapters/ch08.tex" and pat.pattern == "擬連接":
+                        continue
                     if pat.search(line):
                         warnings.append(f"[STYLE] {rel}:{lineno}: {msg}")
 
